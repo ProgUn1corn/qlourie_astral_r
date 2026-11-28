@@ -169,26 +169,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
-		"offLoadGain": 0.69,
+		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0.5,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -9,
+		"eqLowFreq": 250,
+		"eqLowGain": -4.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 3,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -421,26 +421,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
-		"offLoadGain": 0.69,
+		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -9,
+		"eqLowFreq": 250,
+		"eqLowGain": -4.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 3,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -673,26 +673,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
-		"offLoadGain": 0.69,
+		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -9,
+		"eqLowFreq": 250,
+		"eqLowGain": -4.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 3,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -926,26 +926,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 3,
+		"highShelfGain": 0,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -6,
+		"eqLowFreq": 250,
+		"eqLowGain": -3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 1.5,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -1179,26 +1179,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
-		"offLoadGain": 0.69,
+		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0.5,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -9,
+		"eqLowFreq": 250,
+		"eqLowGain": -3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 1.5,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -1415,26 +1415,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPF_EX",
 
-		"mainGain": -4,
+		"mainGain": -9,
 		"onLoadGain": 1,
-		"offLoadGain": 0.69,
+		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -9,
+		"eqLowFreq": 250,
+		"eqLowGain": -3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 3,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 0
@@ -1624,26 +1624,26 @@
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -6,
+		"mainGain": -9,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": -3,
-		"lowShelfFreq": 210,
+		"lowShelfGain": 0,
+		"lowShelfFreq": 500,
 
-		"highShelfGain": 1.5,
+		"highShelfGain": 0.5,
 		"highShelfFreq": 2500,
 
-		"eqLowFreq": 450,
-		"eqLowGain": -6,
+		"eqLowFreq": 250,
+		"eqLowGain": -4.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 15,
-		"eqHighWidth": 0.27,
+		"eqHighGain": 3,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": -3

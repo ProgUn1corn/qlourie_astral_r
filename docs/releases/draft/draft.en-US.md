@@ -162,12 +162,10 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 - The old Type-A valving is now the **Linear Piston**, and Type-B is the **Digressive Piston**. I tried making the shim stacks interchangeable, but a stiff stack on the digressive piston could give much the same curve as the linear setup. Each piston now comes with its own stack.
 
-- On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range. The middle click keeps the 26.11.11 digressive curve on tarmac, gravel and RX.
-  - From full soft to full hard, the tarmac Linear knee moves from 0.54 to 0.28 m/s, and the gravel knee from 0.76 to 0.44 m/s. That lets the hard setting build support earlier without the old spread in force at landing speeds.
+- On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range and keeps the original curve at the middle click.
+  - From full soft to full hard, the tarmac Linear knee moves from 0.54 to 0.28 m/s, and the gravel knee from 0.76 to 0.44 m/s.
 
-- On the tarmac linear piston at −12c, going from full soft to full hard adds 924 N per damper at 0.5 m/s, up from 760 N in 26.11.11. At 2.0 m/s the same adjustment adds 4,012 N, down from 6,760 N. On gravel the spread at 1.0 m/s went from 1,520 to 1,328 N. Both axles use the new curves. At the middle click, the second knee adds 3,200 N·s/m to the compression slope on tarmac, 2,400 on gravel and 1,700 on RX.
-
-- Jump landings felt smoother in Finland. Comparing the final Finland setups with their 26.11.11 counterparts, the base compression force per front damper at 1.0 m/s is about 69 N lower on Rally2 and 12 N lower on WRC17. At 2.0 m/s the difference grows to 932 N and 557 N respectively. These are calculated damper forces at the stated shaft speeds.
+- I added high-speed compression to the Linear Piston on tarmac, gravel and RX. Tarmac changed the most. At the default tarmac settings (−12c and the middle HSC click), the second knee is still at 0.41 m/s. At 0.5 m/s each damper now makes 99 N more compression force. At 1.0 m/s it went from 4,499 to 5,148 N, a gain of 649 N. At 2.0 m/s the gain reaches 1,749 N.
 
 - Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. I also softened the hydraulic rebound stops front and rear. WRC17 tarmac now uses 2,000 N·s/m, while WRC17 gravel, Rally1 gravel and RX1 use 1,000 N·s/m.
 
@@ -199,7 +197,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 - Updated the [gearing and shift-light workbook](../../gearing_shiftlights.xlsx) with the six rally engine exports and the per-gear shift points. The figures on the power curves are in hp. The WRC16 sheet now uses the ratios fitted to the car. Removed six separate engine curve JSON exports and cleared obsolete ALS throttle, brake and rpm thresholds from ten vehicle presets.
 
-- Updated the piston selector in the three damper workbooks. The Linear Piston high-speed compression curves now match the in-game settings on both axles.
+- Updated the piston selector in all three damper workbooks and matched the Linear Piston curves to the in-game settings. The RAx0 workbook now plots shaft speeds up to 1.0 m/s.
 
 - Updated the [aerodynamics workbook](../../aerodynamics.xlsx) with the component measurements and rear-wing crosswind tests. The Rally2 sheet now lets you select the standard car, the WRC16 wing swap or the WRC Kit. For the Kit, the parts gave an estimate of 1478 N of drag and 2050 N of downforce, within 3 N and 1 N of the complete car.
 
