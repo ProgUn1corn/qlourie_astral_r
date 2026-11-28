@@ -106,7 +106,7 @@ local function build(page)
     add(box(0, 134, 472, 264, black), "panel")
     add(box(472, 134, 2, 264, line))
     add(text("", 0, 170, 472, 195, 152, "center"), "preset")
-    add(text("", 474, 153, 326, 94, 72, "center"), "als")
+    add(text("", 474, 159, 326, 82, 60, "center"), "torquePercent")
     add(text("", 474, 278, 326, 94, 72, "center"), "limit")
   elseif adjustmentTitles[page] then
     add(text(adjustmentTitles[page], 0, 2, 800, 64, 50, "center"))
@@ -207,7 +207,7 @@ local function drawPending(pending, tag)
       elseif d.page == "launch" then
         f.panel.color = d.lit and red or black
         f.preset.text = "LC " .. d.preset
-        f.als.text = d.als < 0 and "" or d.als == 0 and "ALS OFF" or "ALS " .. d.als
+        f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)
         f.limit.text = tostring(d.limit)
       elseif d.page == "map" then
         f.value.text = "MAP " .. d.map

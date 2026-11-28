@@ -17,7 +17,7 @@
 		["Astral_door_foam_R", ["Astral_door_R"]],
 	],
 	"sounds": {
-		"$+cabinFilterCoef": 0.05
+		"$+cabinFilterCoef": 0.1
 	},
 	"controller": [
 		["fileName"],

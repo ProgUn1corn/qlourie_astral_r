@@ -466,29 +466,29 @@
 		"sampleName": "H4DPA",
 		"intakeMuffling": 0.50,
 
-		"mainGain": -9,
+		"mainGain": 0,
 		"onLoadGain": 1,
 		"offLoadGain": 0.36,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": 3,
-		"lowShelfFreq": 160,
+		"lowShelfGain": -3,
+		"lowShelfFreq": 500,
 
 		"highShelfGain": 6,
-		"highShelfFreq": 2500,
+		"highShelfFreq": 5000,
 
-		"eqLowFreq": 450,
+		"eqLowFreq": 250,
  		"eqLowGain": -6,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-  		"eqHighGain": 3,
-  		"eqHighWidth": 0.27,
+		"eqHighGain": 0,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
-		"eqFundamentalGain": 3,
+		"eqFundamentalGain": 0,
 	},
 },
 "Astral_block_rally2": {
@@ -553,29 +553,29 @@
 		"sampleName": "H4DPA",
 		"intakeMuffling": 0.50,
 
-		"mainGain": -9,
+		"mainGain": 0,
 		"onLoadGain": 1,
 		"offLoadGain": 0.36,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": 3,
-		"lowShelfFreq": 160,
+		"lowShelfGain": -3,
+		"lowShelfFreq": 500,
 
 		"highShelfGain": 6,
-		"highShelfFreq": 2500,
+		"highShelfFreq": 5000,
 
-		"eqLowFreq": 450,
- 		"eqLowGain": -3,
+		"eqLowFreq": 250,
+		"eqLowGain": -6,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-  		"eqHighGain": 3,
-  		"eqHighWidth": 0.27,
+		"eqHighGain": -1.5,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
-		"eqFundamentalGain": 6,
+		"eqFundamentalGain": 3,
 	},
 },
 "Astral_block_rx": {
@@ -640,26 +640,26 @@
 		"sampleName": "H4DPF",
 		"intakeMuffling": 0.50,
 
-		"mainGain": -9,
+		"mainGain": 0,
 		"onLoadGain": 1,
 		"offLoadGain": 0.36,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": 3,
-		"lowShelfFreq": 160,
+		"lowShelfGain": -3,
+		"lowShelfFreq": 500,
 
 		"highShelfGain": 6,
-		"highShelfFreq": 2500,
+		"highShelfFreq": 5000,
 
-		"eqLowFreq": 450,
- 		"eqLowGain": -3,
+		"eqLowFreq": 250,
+		"eqLowGain": -4.5,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-  		"eqHighGain": 3,
-  		"eqHighWidth": 0.27,
+		"eqHighGain": -1.5,
+		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
 		"eqFundamentalGain": 3,

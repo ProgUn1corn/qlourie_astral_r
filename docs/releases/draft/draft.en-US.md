@@ -16,6 +16,8 @@ Back on a new PC, I finally rebuilt the dashboard that came out of Automation. I
 
 - Fixed the 5 kg that disappeared when fitting the driver with animated hands. The driver reference node now weighs 12 kg in that configuration.
 
+- Moved the middle pair of nodes on both front guards 10 mm higher and closer to the centreline. The Rally Sump Guard also has stiffer, more heavily damped travel limiters and stiffer connections to the splitter.
+
 - Reduced the brake cooling coefficients on the front bumper ducts and rear intakes. For example, the WRC17 front duct options went from 1.48 and 1.40 to 1.25 and 1.15. The blanking plate uses 1.00.
 
 ### Aerodynamics
@@ -46,7 +48,7 @@ On tarmac the complete WRC Kit gains **280 N of downforce for 106 N of extra dra
 
 - The brakes page shows disc surface temperature (°C) at each wheel on the left and front and rear brake pressure bars on the right. Both bars use front circuit pressure at full pedal as 100%. The rear reading follows the balance bar setting and the two master cylinder sizes. On Rally2 Tarmac Balanced, full pedal fills the front bar and brings the rear to about 57%.
 
-- Selecting LC1, LC2 or LC3 brings up **LAUNCH CONTROL** and the new preset on the driver’s screen for 1.6 seconds, matching the MAP and BOOST adjustment pages. Pressing Start opens **LAUNCH READY** with the selected preset, ALS level and launch rpm limit. While the program is active, the left panel turns red at the launch light threshold.
+- Selecting LC1, LC2 or LC3 brings up **LAUNCH CONTROL** and the new preset on the driver’s screen for 1.6 seconds, matching the MAP and BOOST adjustment pages. Pressing Start opens **LAUNCH READY** with the selected preset, its torque limit as a percentage and its launch rpm limit. While the program is active, the left panel turns red at the launch light threshold.
 
 <details>
 <summary>Cockpit display previews</summary>
@@ -148,7 +150,11 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
   - The WRC16 signals its first upshift at 6,290 rpm on Type-A and 6,380 rpm on Type-B. The Kit’s four Type-A flashes are 6,440, 6,560, 6,500 and 6,350 rpm.
   - Both WRC16 gearsets use the Type-A full-throttle automatic shift points. The Rally2 WRC Kit uses its own 33 mm calibration. Neutral flashes at 3,000 rpm and top gear at each car’s limiter.
 
-- Brought the engine up 3 dB and revised the intake and exhaust EQ. All three turbos now use a shaft whine volume setting of 0.025. Reduced the straight-cut gear whine on both sequential gearboxes.
+- **Reworked the H4DPA and H4DPF engine and exhaust sounds.** Standing in front of the car, I could hear the intake hiss clearly. Walking round to the back made the same engine sound muffled, and it lost a lot of volume from the driver’s seat. Swapping in BeamNG’s generic I4 samples gave me the same result. Both used the old `Engine>default` sound event.
+  - The old event swept a low-pass filter across the whole engine sound as the listener moved around the car. BeamNG introduced separate events for mod engines and exhausts in 0.30. I kept the Astral recordings, switched the engines to `mod_engine` and the tailpipes to `mod_exhaust`, then balanced the engine gain and EQ by ear. Now the engine keeps its top end when you walk from the nose to the back of the car. [BeamNG 0.30 audio changes](https://www.beamng.com/game/news/patch/beamng-drive-v0-30/#audio)
+- One detail surprised me. With `mod_engine`, turning `intakeMuffling` all the way up mostly changes how far the engine carries. In an isolated FMOD test with a 4 kHz tone at a fixed angle, going from 0 to 1 took off only 0.2 dB at 2 m but about 9.5 dB at 40 m. I kept it at 0.5 and tuned the engine EQ and cabin filtering from the driver’s seat.
+
+- All three turbos now use a shaft whine volume setting of 0.025. Reduced the straight-cut gear whine on both sequential gearboxes.
 
 - Revised the RX3’s second throttle map and its curve in the throttle workbook. Fixed the throttle response when reversing in Arcade gearbox mode.
 
@@ -159,11 +165,13 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 - On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range. The middle click keeps the 26.11.11 digressive curve on tarmac, gravel and RX.
   - From full soft to full hard, the tarmac Linear knee moves from 0.54 to 0.28 m/s, and the gravel knee from 0.76 to 0.44 m/s. That lets the hard setting build support earlier without the old spread in force at landing speeds.
 
-- On the tarmac linear piston at −12c, going from full soft to full hard adds 660 N per damper at 0.5 m/s, down from 760 N in 26.11.11. At 2.0 m/s the same adjustment adds 3,408 N, down from 6,760 N. On gravel the spread at 1.0 m/s went from 1,520 to 1,296 N. The RX linear piston keeps its previous mid-click curve.
+- On the tarmac linear piston at −12c, going from full soft to full hard adds 924 N per damper at 0.5 m/s, up from 760 N in 26.11.11. At 2.0 m/s the same adjustment adds 4,012 N, down from 6,760 N. On gravel the spread at 1.0 m/s went from 1,520 to 1,328 N. Both axles use the new curves. At the middle click, the second knee adds 3,200 N·s/m to the compression slope on tarmac, 2,400 on gravel and 1,700 on RX.
 
-- Jump landings felt smoother in Finland. Comparing the final Finland setups with their 26.11.11 counterparts, the base compression force per front damper at 1.0 m/s is 118 N lower on Rally2 and 62 N lower on WRC17. At 2.0 m/s the difference grows to 1,081 N and 707 N respectively. These are calculated damper forces at the stated shaft speeds.
+- Jump landings felt smoother in Finland. Comparing the final Finland setups with their 26.11.11 counterparts, the base compression force per front damper at 1.0 m/s is about 69 N lower on Rally2 and 12 N lower on WRC17. At 2.0 m/s the difference grows to 932 N and 557 N respectively. These are calculated damper forces at the stated shaft speeds.
 
 - Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. I also softened the hydraulic rebound stops front and rear. WRC17 tarmac now uses 2,000 N·s/m, while WRC17 gravel, Rally1 gravel and RX1 use 1,000 N·s/m.
+
+- Softened rebound by two clicks at both ends on Rally2 Tarmac Balanced, to −24R at the front and −18R at the rear.
 
 - Revised the camber and toe offsets in the Rally2, WRC17 and Rally1 suspension geometry.
 
@@ -191,7 +199,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 - Updated the [gearing and shift-light workbook](../../gearing_shiftlights.xlsx) with the six rally engine exports and the per-gear shift points. The figures on the power curves are in hp. The WRC16 sheet now uses the ratios fitted to the car. Removed six separate engine curve JSON exports and cleared obsolete ALS throttle, brake and rpm thresholds from ten vehicle presets.
 
-- Updated the tarmac, gravel and RX damper workbooks. Select a piston and the calculator and sweep charts use its in-game valving.
+- Updated the piston selector in the three damper workbooks. The Linear Piston high-speed compression curves now match the in-game settings on both axles.
 
 - Updated the [aerodynamics workbook](../../aerodynamics.xlsx) with the component measurements and rear-wing crosswind tests. The Rally2 sheet now lets you select the standard car, the WRC16 wing swap or the WRC Kit. For the Kit, the parts gave an estimate of 1478 N of drag and 2050 N of downforce, within 3 N and 1 N of the complete car.
 

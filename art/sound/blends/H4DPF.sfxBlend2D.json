@@ -2,8 +2,8 @@
     "header" : {
         "version" : 1
     },
-    "eventName" : "event:>Engine>default",
-    "samples" : 
+    "eventName" : "event:>Engine>mod_engine",
+    "samples" :
     [
         [
             ["art/sound/engine/H4DPF/OFF/H4DPF_1000_OFF.flac", 1000],

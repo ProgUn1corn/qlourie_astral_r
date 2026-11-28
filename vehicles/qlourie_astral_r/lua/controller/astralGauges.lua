@@ -122,7 +122,7 @@ local function updateGFX()
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
     end
   elseif page == "launch" then
-    data.preset, data.als = e.launchPreset, e.engineMapALS
+    data.preset, data.torquePercent = e.launchPreset, e.launchTargetTorquePercent
     data.limit, data.lit = e.launchTargetRPM, e.launchLight == 1
   elseif page == "map" then
     data.map = map
