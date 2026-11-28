@@ -187,7 +187,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 3,
+		"eqHighGain": 6,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -210,20 +210,6 @@
 				"B":[3000, 7130, 7230, 7250, 7260, 7250, 8500], // Type-B
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"WRC+": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"eWasteGate": {
@@ -439,7 +425,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 3,
+		"eqHighGain": 6,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -462,20 +448,6 @@
 				"B":[3000, 7860, 7720, 7520, 7560, 8500], // Type-B
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"WRC+": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"eWasteGate": {
@@ -691,7 +663,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 3,
+		"eqHighGain": 6,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -714,20 +686,6 @@
 				"B":[3000, 8020, 7850, 7630, 7670, 8500], // Type-B
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"WRC+": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"eWasteGate": {
@@ -944,7 +902,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 1.5,
+		"eqHighGain": 4.5,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -968,20 +926,6 @@
 				"A33":[3000, 6440, 6560, 6500, 6350, 7500], // WRC Kit: Type-A, 33 mm
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"Rally2": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"eWasteGate": {
@@ -1197,7 +1141,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 1.5,
+		"eqHighGain": 4.5,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1220,20 +1164,6 @@
 				"B":[3000, 6380, 6470, 6500, 6510, 6520, 8500], // Type-B
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"WRC": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"eWasteGate": {
@@ -1433,7 +1363,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 3,
+		"eqHighGain": 6,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1454,20 +1384,6 @@
 			"shiftlights": {
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"RX": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 	"turbocharger": {
@@ -1642,7 +1558,7 @@
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 3,
+		"eqHighGain": 6,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1663,20 +1579,6 @@
 			"shiftlights": {
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
-		},
-		"soundConfigExhaustComponents": {
-			"RX": {
-				"addLowShelfGain":0,
-				"addHighShelfGain":0,
-				"addEqFundamentalGain":0,
-				"addEqHighGain":0,
-				"nodeAfterFireAudioCoef":0
-				"nodeAfterFireVisualCoef":0,
-				"nodeAfterFireVolumeCoef":0,
-				"nodeAfterFireMufflingCoef":0.0,
-				"nodeExhaustAudioMufflingCoef":0.00,
-				"nodeExhaustAudioGainChange":0
-			},
 		},
 	},
 }
