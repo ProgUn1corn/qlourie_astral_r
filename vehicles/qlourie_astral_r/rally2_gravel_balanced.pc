@@ -120,7 +120,7 @@
     "$camber_F":0,
     "$camber_R":0,
     "$caster_F":0,
-    "$hbLever":0.74,
+    "$hbLever":0.76,
     "$launchRPM1":5900,
     "$launchRPM2":6200,
     "$launchRPM3":6600,

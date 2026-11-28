@@ -183,11 +183,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -4.5,
+		"eqLowGain": 0,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 6,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -421,11 +421,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -4.5,
+		"eqLowGain": 0,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 6,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -659,11 +659,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -4.5,
+		"eqLowGain": 0,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 6,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -898,11 +898,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -3,
+		"eqLowGain": 1.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 4.5,
+		"eqHighGain": -1.5,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1137,11 +1137,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -3,
+		"eqLowGain": 1.5,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 4.5,
+		"eqHighGain": -1.5,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1359,11 +1359,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -3,
+		"eqLowGain": 0,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 6,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
@@ -1554,11 +1554,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -4.5,
+		"eqLowGain": 0,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 6,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,

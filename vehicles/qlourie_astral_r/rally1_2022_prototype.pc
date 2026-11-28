@@ -166,7 +166,7 @@
     "$steeringDist":0,
     "$toe_F":0,
     "$toe_R":0,
-    "$hbLever":0.74,
+    "$hbLever":0.76,
     "$armMount_F":0,
     "$armMount_R":0,
     "$bumpsteer_F":0,

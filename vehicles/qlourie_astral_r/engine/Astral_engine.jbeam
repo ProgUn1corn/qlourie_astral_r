@@ -473,14 +473,14 @@
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": -3,
+		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
 		"eqLowFreq": 250,
- 		"eqLowGain": -6,
+		"eqLowGain": 0,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -560,14 +560,14 @@
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": -3,
+		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -6,
+		"eqLowGain": 0,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -647,18 +647,18 @@
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
 
-		"lowShelfGain": -3,
+		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
 
-		"highShelfGain": 6,
+		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -4.5,
+		"eqLowGain": 0,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": -1.5,
+		"eqHighGain": 0,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,

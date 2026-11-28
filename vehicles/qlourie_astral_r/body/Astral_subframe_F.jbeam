@@ -182,6 +182,7 @@
 		{"breakGroup":""},
 
 		// --HUB AND WHEEL--
+		{"optional":true},
 		// hub shape
 		{"beamSpring":8501000,"beamDamp":180},
 		{"beamDeform":95000,"beamStrength":"FLT_MAX"},
@@ -230,7 +231,6 @@
 		{"beamSpring":6501000,"beamDamp":100},
 		{"beamDeform":80500,"beamStrength":285000},
 		{"breakGroup":"wheel_FR"},
-		{"optional":true},
 		["fh1r", "fw1r" , {"name":"axle_FR", "beamSpring":8501000,"beamDamp":180}],
 		["fh2r", "fw1r" ],
 		["fh3r", "fw1r" , {"beamSpring":10001000,"beamDamp":50}],
@@ -251,7 +251,6 @@
 		["fh5l", "fw1ll"],
 		["fs2l", "fw1ll"],
 		{"breakGroup":""},
-		{"optional":false},
 
 		// --CONTROL ARM AND STRUCTURE DAMPING--
 		// ARB link
@@ -282,7 +281,6 @@
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":3501000,"beamDamp":50},
 		{"beamDeform":45000,"beamStrength":225000},
-		{"optional":true}
 		{"breakGroup":"strut_FR"},
 		["fs1r", "a84"],
 		["fs1r", "a88"],
@@ -295,7 +293,6 @@
 		["fs1l", "br1r"],
 		["fs1l", "a81" , {"beamSpring":1501000,"beamDamp":50}],
 		{"breakGroup":""}
-		{"optional":false}
 		// piston flexbody help
 		{"beamSpring":201000,"beamDamp":20},
 		{"beamDeform":105000,"beamStrength":"FLT_MAX"},
@@ -317,13 +314,16 @@
 		["fh2r", "a23"],
 		["fh2l", "a19"],
 		["fh2l", "a20"],
+		{"beamDampVelocitySplit":"","beamDampFast":""},
 		{"beamSpring":0,"beamDamp":10,"dampCutoffHz":500},
 		["fcl1r", "a12"],
 		["fcl1r", "a23"],
 		["fcl1l", "a15"],
 		["fcl1l", "a20"],
-		{"beamDampVelocitySplit":"","beamDampFast":"","dampCutoffHz":""}
-		{"optional":true},
+		{"beamDamp":12.5},
+		["fhe1r", "a8"],
+		["fhe1l", "a11"],
+		{"dampCutoffHz":""}
 		{"beamSpring":0,"beamDamp":1},
 		["fmassr" , "a41"],
 		["fmassr" , "a19"],
@@ -337,14 +337,12 @@
 		["fps1r", "a12"],
 		["fps1l", "chsf"],
 		["fps1l", "a15"],
-		{"optional":false},
 
 		// --LIMITERS--
 		// wheel limiter
 		{"deformLimitExpansion":""},
 		{"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":2},
 		{"beamSpring":2501000,"beamDamp":500,"beamDeform":95000,"beamStrength":900000},
-		{"optional":true},
 		["fw1rr", "a16", {"beamPrecompression":0.86}],
 		["fw1rr", "a84", {"beamPrecompression":0.50}],
 		["fw1rr", "a53", {"beamPrecompression":0.50}],
@@ -367,6 +365,7 @@
 		// control arm limiter
 		["fh1r", "a21"],
 		["fh1l", "a22"],
+		{"optional":false},
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
 		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},

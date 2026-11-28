@@ -186,6 +186,7 @@
 		["rx1l", "a38"],
 
 		// --HUB AND WHEEL--
+		{"optional":true},
 		// pivots
 		{"beamSpring":8501000,"beamDamp":180},
 		{"beamDeform":95000,"beamStrength":"FLT_MAX"},
@@ -234,7 +235,6 @@
 		{"beamSpring":6501000,"beamDamp":100},
 		{"beamDeform":80500,"beamStrength":285000},
 		{"breakGroup":"wheel_RR"},
-		{"optional":true},
 		["rh1r", "rw1r" , {"name":"axle_RR", "beamSpring":8501000,"beamDamp":180}],
 		["rh2r", "rw1r"],
 		["rh3r", "rw1r" , {"beamSpring":10001000,"beamDamp":50}],
@@ -255,7 +255,6 @@
 		["rh5l", "rw1ll"],
 		["rs2l", "rw1ll"],
 		{"breakGroup":""},
-		{"optional":false},
 
 		// --CONTROL ARM AND STRUCTURE DAMPING--
 		// ARB link
@@ -319,13 +318,16 @@
 		["rh2r", "a11"],
 		["rh2l", "a19"],
 		["rh2l", "a8"],
+		{"beamDampVelocitySplit":"","beamDampFast":""},
 		{"beamSpring":0,"beamDamp":10,"dampCutoffHz":500},
 		["rcl1r", "a16"],
 		["rcl1r", "a11"],
 		["rcl1l", "a19"],
 		["rcl1l", "a8"],
-		{"beamDampVelocitySplit":"","beamDampFast":"","dampCutoffHz":""}
-		{"optional":true},
+		{"beamDamp":12.5},
+		["rhe1r", "a53"],
+		["rhe1l", "a54"],
+		{"dampCutoffHz":""}
 		{"beamSpring":0,"beamDamp":1},
 		["rmassr" , "a21"],
 		["rmassr" , "a15"],
@@ -339,7 +341,6 @@
 		["rps1r", "a32"],
 		["rps1l", "chs2r"],
 		["rps1l", "a35"],
-		{"optional":false},
 
 		// --LIMITERS--
 		// subframe limiter
@@ -377,7 +378,6 @@
 		["rh5l", "rx2l"],
 		// wheel limiter
 		{"beamPrecompression":0.4},
-		{"optional":true},
 		["rw1rr", "a12"],
 		["rw1r" , "a9"],
 		// *
@@ -388,6 +388,7 @@
 		{"beamSpring":1501000,"beamDamp":500},
 		["rh1r", "a9"],
 		["rh1l", "a10"],
+		{"optional":false},
 		{"beamPrecompression":1},
 		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
 		{"beamLimitSpring":false,"beamLimitDamp":false},

@@ -149,8 +149,8 @@
 		["rcl1r", "strut_RR", true, true, 0.0, 2001000, "FLT_MAX", "FLT_MAX"],
 		["rcl1l", "strut_RL", true, true, 0.0, 2001000, "FLT_MAX", "FLT_MAX"],
 		// spring collar
-		["rhe1r", "strut_RR", true, true, 0.0, 1201000, "FLT_MAX", "FLT_MAX"],
-		["rhe1l", "strut_RL", true, true, 0.0, 1201000, "FLT_MAX", "FLT_MAX"],
+		["rhe1r", "strut_RR", true, true, 0.0, 651000, "FLT_MAX", "FLT_MAX"],
+		["rhe1l", "strut_RL", true, true, 0.0, 651000, "FLT_MAX", "FLT_MAX"],
 		// piston
 		["rps1r", "strut_RR", true, true, 0.0, 100100, "FLT_MAX", "FLT_MAX"],
 		["rps1l", "strut_RL", true, true, 0.0, 100100, "FLT_MAX", "FLT_MAX"],
@@ -586,8 +586,8 @@
 		["rcl1r", "strut_RR", true, true, 0.0, 2001000, "FLT_MAX", "FLT_MAX"],
 		["rcl1l", "strut_RL", true, true, 0.0, 2001000, "FLT_MAX", "FLT_MAX"],
 		// spring collar
-		["rhe1r", "strut_RR", true, true, 0.0, 1201000, "FLT_MAX", "FLT_MAX"],
-		["rhe1l", "strut_RL", true, true, 0.0, 1201000, "FLT_MAX", "FLT_MAX"],
+		["rhe1r", "strut_RR", true, true, 0.0, 651000, "FLT_MAX", "FLT_MAX"],
+		["rhe1l", "strut_RL", true, true, 0.0, 651000, "FLT_MAX", "FLT_MAX"],
 		// piston
 		["rps1r", "strut_RR", true, true, 0.0, 100100, "FLT_MAX", "FLT_MAX"],
 		["rps1l", "strut_RL", true, true, 0.0, 100100, "FLT_MAX", "FLT_MAX"],
