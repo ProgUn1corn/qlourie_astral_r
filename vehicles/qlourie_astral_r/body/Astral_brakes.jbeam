@@ -41,7 +41,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.300},
-		{"brakeMass":"$=8.2*$brakeThickness_F"},
+		{"brakeMass":"$=7.8*$brakeThickness_F"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -89,7 +89,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.300},
-		{"brakeMass":"$=8.2*$brakeThickness_R"},
+		{"brakeMass":"$=7.8*$brakeThickness_R"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -140,7 +140,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.320},
-		{"brakeMass":"$=8.6*$brakeThickness_F"},
+		{"brakeMass":"$=8.2*$brakeThickness_F"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -188,7 +188,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.320},
-		{"brakeMass":"$=8.6*$brakeThickness_R"},
+		{"brakeMass":"$=8.2*$brakeThickness_R"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -239,7 +239,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.355},
-		{"brakeMass":"$=9.6*$brakeThickness_F"},
+		{"brakeMass":"$=8.8*$brakeThickness_F"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -287,7 +287,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.355},
-		{"brakeMass":"$=9.6*$brakeThickness_R"},
+		{"brakeMass":"$=8.8*$brakeThickness_R"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -338,7 +338,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.370},
-		{"brakeMass":"$=9.9*$brakeThickness_F"},
+		{"brakeMass":"$=9.2*$brakeThickness_F"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
@@ -386,7 +386,7 @@
 		// brake thermals
 		{"enableBrakeThermals":true},
 		{"brakeDiameter":0.370},
-		{"brakeMass":"$=9.9*$brakeThickness_R"},
+		{"brakeMass":"$=9.2*$brakeThickness_R"},
 		{"brakeType":"vented-disc"},
 		{"rotorMaterial":"steel"},
 		{"padMaterial":"semi-race", "padGlazingSusceptibility":0.1},
