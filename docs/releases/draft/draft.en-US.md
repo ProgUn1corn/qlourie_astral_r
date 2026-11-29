@@ -100,6 +100,8 @@ ALS percentages give the available anti-lag power.
 | 2 | Wet | Progressive | RX1 10% / RX3 not fitted | Wet or low-grip laps |
 | 3 | Race | Subtle Linear | RX1 60% / RX3 not fitted | Standard race setup |
 
+Both RX cars keep the Road icon. The Wet and Race buttons now have white circular faces with cutout lettering that shows WET in rally blue and RACE in red.
+
 RX3 Road and Wet share the Progressive pedal curve. Road caps combustion torque at 50% of the engine’s rated peak torque and Wet at 80%. Race allows full output (100%). While launch control is active, its preset sets the torque limit. Releasing the handbrake restores the current MAP’s limit.
 
 ### Electronic wastegate (eWasteGate)
@@ -152,6 +154,8 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 
 - Raised the fixed centre coupling’s torque limit from 4,000 to 8,000 Nm on Rally2, the WRC Kit, WRC16 and both Rally1 prototypes. It also re-engages faster when you release the handbrake.
 
+- On the RX1 preset, centre differential preload went from 20 to 40 Nm and rear preload from 40 to 45 Nm.
+
 - Lengthened the Rally1 five-speed Type-A gearset and the WRC17 six-speed Type-B gearset. The race flywheel’s added inertia went from **0.0200 to 0.0265 kg·m²**, and the shared 1.6-litre’s base engine braking torque went from 35 to 40 N·m.
 
 - Recalculated the rally shift lights from the new full-load exports, fitted gear ratios and heavier flywheel. Each upshift compares the acceleration available in the current and next gear at the same road speed. The WRC Kit keeps its own 33 mm light profile in the Rally2 ECU.
@@ -161,6 +165,8 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - **Reworked the H4DPA and H4DPF engine and exhaust sounds.** Standing in front of the car, I could hear the intake hiss clearly. Walking round to the back made the same engine sound muffled, and it lost a lot of volume from the driver’s seat. Swapping in BeamNG’s generic I4 samples gave me the same result. Both used the old `Engine>default` sound event.
   - The old event swept a low-pass filter across the whole engine sound as the listener moved around the car. BeamNG introduced separate events for mod engines and exhausts in 0.30. I kept the Astral recordings, switched the engines to `mod_engine` and the tailpipes to `mod_exhaust`, then balanced the engine gain and EQ by ear. Now the engine keeps its top end when you walk from the nose to the back of the car. [BeamNG 0.30 audio changes](https://www.beamng.com/game/news/patch/beamng-drive-v0-30/#audio)
 - One detail surprised me. With `mod_engine`, turning `intakeMuffling` all the way up mostly changes how far the engine carries. In an isolated FMOD test with a 4 kHz tone at a fixed angle, going from 0 to 1 took off only 0.2 dB at 2 m but about 9.5 dB at 40 m. I kept it at 0.5 and tuned the engine EQ and cabin filtering from the driver’s seat.
+
+- Cut the RX3 exhaust EQ by 3 dB at 250 Hz and 1.5 dB at 10 kHz.
 
 - All three turbos now use a shaft whine volume setting of 0.025. Reduced the straight-cut gear whine on both sequential gearboxes.
 
@@ -178,6 +184,8 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. I also softened the hydraulic rebound stops front and rear. WRC17 tarmac now uses 2,000 N·s/m, while WRC17 gravel, Rally1 gravel and RX1 use 1,000 N·s/m.
 
 - Softened rebound by two clicks at both ends on Rally2 Tarmac Balanced, to −24R at the front and −18R at the rear.
+
+- Softened RX1 rebound by two clicks at both ends, to −20R front and −26R rear. On RX3, front high-speed compression went from −5C to −7C and rear from −7C to −5C. Rear rebound went from −24R to −26R.
 
 - Revised the camber and toe offsets in the Rally2, WRC17 and Rally1 suspension geometry.
 

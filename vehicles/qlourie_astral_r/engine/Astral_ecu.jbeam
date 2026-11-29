@@ -1264,7 +1264,7 @@
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":1, "powerCoef":0.10}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_2","color":"00CCFF"}]
+					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_wet","color":"00CCFF"}]
 				]
 			},
 			"med": {
@@ -1277,7 +1277,7 @@
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.60}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
+					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_race","color":"FF2701"}]
 				]
 			},
 			"off": {
@@ -1471,7 +1471,7 @@
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_2","color":"00CCFF"}]
+					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_wet","color":"00CCFF"}]
 				]
 			},
 			"med": {
@@ -1484,7 +1484,7 @@
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
+					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_race","color":"FF2701"}]
 				]
 			},
 			"off": {
@@ -1552,11 +1552,11 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 0,
+		"eqLowGain": -3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": 0,
+		"eqHighGain": -1.5,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,

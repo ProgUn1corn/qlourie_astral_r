@@ -2,6 +2,7 @@ window.angular.module("astralMapIcons", []).run(function () {
   // The array index matches the ECU's mapId.
   const files = ["road", "stage1", "stage2", "stage3", "stage4"];
   const icons = files.map((name, mapId) => [`astral_map_${mapId}`, name]);
+  icons.push(["astral_map_wet", "wet"], ["astral_map_race", "race"]);
   for (const preset of [1, 2, 3, 4]) {
     icons.push([`astral_launch_${preset}`, `launch${preset}`]);
   }
