@@ -5,7 +5,7 @@
     "ui.astral.engineMap.notice.1": "{{map}} (ALS Soft)",
     "ui.astral.engineMap.notice.2": "{{map}} (ALS Medium)",
     "ui.astral.engineMap.notice.3": "{{map}} (ALS Aggressive)",
-    "ui.astral.engineMap.notice.none": "{{map}} (ALS not fitted)",
+    "ui.astral.engineMap.notice.none": "{{map}}",
     "ui.vehicleconfig.variables.title.Default Engine Map": "Engine MAP at Spawn",
     "ui.vehicleconfig.variables.description.defaultEngineMap": "Selects the engine MAP at spawn. The factory default is MAP 1 (Road).",
     "ui.inputActions.astral.previousLaunchPreset.title": "Previous Launch Control Mode",

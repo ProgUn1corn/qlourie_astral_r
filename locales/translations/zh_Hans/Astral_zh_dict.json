@@ -5,7 +5,7 @@
     "ui.astral.engineMap.notice.1": "{{map}}（ALS 柔和）",
     "ui.astral.engineMap.notice.2": "{{map}}（ALS 中等）",
     "ui.astral.engineMap.notice.3": "{{map}}（ALS 激进）",
-    "ui.astral.engineMap.notice.none": "{{map}}（ALS 未配备）",
+    "ui.astral.engineMap.notice.none": "{{map}}",
     "ui.vehicleconfig.variables.title.Default Engine Map": "生成时的发动机 MAP",
     "ui.vehicleconfig.variables.description.defaultEngineMap": "选择车辆生成时使用的 MAP。出厂默认 MAP 1（Road）。",
     "ui.inputActions.astral.previousLaunchPreset.title": "上一个发车控制档位",

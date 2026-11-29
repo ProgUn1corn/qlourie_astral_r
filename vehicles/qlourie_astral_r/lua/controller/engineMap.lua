@@ -78,6 +78,13 @@ local function applyDriveMode(mode)
         local maxRPM = setting.maxRPM or engine.maxRPM
         engine.idleAV = (setting.idleRPM or engine.idleRPM) * rpmToAV
         engine.revLimiterAV = maxRPM * rpmToAV
+        if mode.torquePercent or engine.astralMapTorqueLimit then
+          local percent = mode.torquePercent or 100
+          engine.astralMapTorqueLimit = percent < 100 and engine.maxTorque * percent / 100 or math.huge
+          if electrics.values.launchActive ~= 1 then
+            engine.maxTorqueLimit = engine.astralMapTorqueLimit
+          end
+        end
         if shiftPoints then
           local scale = roadGearbox and maxRPM / engine.maxRPM or 1
           for gear = 1, #stageShiftPoints do
@@ -272,6 +279,7 @@ local function init(jbeamData)
       mapId = id,
       key = key,
       name = mode.name,
+      torquePercent = mode.torquePercent and clamp(mode.torquePercent, 0, 100),
       label = string.format("MAP %d: %s", id + 1, mode.name),
       settings = deepcopy(defaultSettings)
     }

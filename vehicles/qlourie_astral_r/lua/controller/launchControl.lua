@@ -33,14 +33,16 @@ local function setState(nextState)
   local preset = presets[presetIndex]
   if active then
     engine:setTempRevLimiter(preset.rpm * rpmToAV)
-    if preset.torquePercent < 100 then
+    if engine.astralMapTorqueLimit or preset.torquePercent < 100 then
       previousTorqueLimit = engine.maxTorqueLimit
-      engine.maxTorqueLimit = math.min(previousTorqueLimit, engine.maxTorque * preset.torquePercent / 100)
+      local launchLimit = preset.torquePercent < 100 and engine.maxTorque * preset.torquePercent / 100 or math.huge
+      -- The launch preset replaces the driving MAP's limit until launch ends.
+      engine.maxTorqueLimit = engine.astralMapTorqueLimit and launchLimit or math.min(previousTorqueLimit, launchLimit)
     end
   elseif state == "active" then
     engine:resetTempRevLimiter()
     if previousTorqueLimit then
-      engine.maxTorqueLimit = previousTorqueLimit
+      engine.maxTorqueLimit = engine.astralMapTorqueLimit or previousTorqueLimit
       previousTorqueLimit = nil
     end
   end

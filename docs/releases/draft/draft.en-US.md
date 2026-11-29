@@ -94,11 +94,13 @@ ALS percentages give the available anti-lag power.
 
 **RX1 and RX3 engine MAPs**
 
-| MAP | Mode | RX1 pedal curve | RX3 pedal curve | RX1 ALS | Suggested use |
-|---|---|---|---|---|---|
-| 1 | Road | Intermediate Progressive | Progressive | Off | Paddock and transit, zero target boost on RX1 |
-| 2 | Wet | Progressive | Intermediate Progressive | 10% | Wet or low-grip laps |
-| 3 | Race | Subtle Linear | Subtle Linear | 60% | Standard race setup |
+| MAP | Mode | Pedal curve | ALS | Suggested use |
+|---|---|---|---|---|
+| 1 | Road | Progressive | RX1 off / RX3 not fitted | Paddock and transit, zero target boost on RX1 |
+| 2 | Wet | Progressive | RX1 10% / RX3 not fitted | Wet or low-grip laps |
+| 3 | Race | Subtle Linear | RX1 60% / RX3 not fitted | Standard race setup |
+
+RX3 Road and Wet share the Progressive pedal curve. Road caps combustion torque at 50% of the engine’s rated peak torque and Wet at 80%. Race allows full output (100%). While launch control is active, its preset sets the torque limit. Releasing the handbrake restores the current MAP’s limit.
 
 ### Electronic wastegate (eWasteGate)
 
@@ -116,7 +118,7 @@ The turbocharged rally cars and RX1 set a boost target from engine rpm and mappe
 - **BOOST rotary.** The driver can subtract 0, 20, 40 or 80 mbar on the move. Turbo A and B have a nominal Stage target of 1.50 bar at full load, so selecting −80 mbar brings it to about 1.42 bar. Road requests zero boost and remembers the trim for the return to Stage. Boost control also works in Stage Soft with ALS off.
 - **Free-revving.** At a standstill in neutral or with the clutch fully disengaged, the normal rally target is capped at 1.5 psi (about 0.10 bar). Engaging the clutch in gear or picking up road speed releases the cap progressively. During an active launch the ECU uses the same throttle and rpm curves with the free-rev cap and race BOOST trim suspended.
 
-In RX1 Wet and Race with zero BOOST trim, lifting fully at 6,500 rpm requests 0.98 bar. At 7,500 rpm it requests 1.33 bar. Road requests zero boost.
+RX1 Wet and Race now request 43% of base boost on a closed throttle at 6,500 rpm and 47% at 7,500 rpm. On the bench, braking from 6,600 rpm in fourth and shifting to third after 1.83 seconds raised measured boost from about 0.96 to 1.18 bar in Race. Wet peaked at 0.98 bar on the same downshift. Road requests zero boost.
 
 ### Anti-lag (dynamicAntiLag)
 
@@ -135,7 +137,7 @@ On rally cars, the wastegate controller looks up the shaft speed needed to produ
 
 ### Launch control (launchControl)
 
-Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning menu, set launch rpm in 100 rpm steps and the torque cap from 50% to 100% of peak engine torque in five-point steps. For example, WRC17 Finland ships with 6,100 / 6,500 / 7,000 rpm and Rally2 Finland with 5,900 / 6,200 / 6,600 rpm. All gravel and tarmac rally setups use 75% in LC1 and 100% in LC2 and LC3. The LC preset sets rpm and torque. The engine MAP determines the available ALS power.
+Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adjustable in 100 rpm steps. The torque cap ranges from 50% to 100% of peak engine torque on rally cars and from 40% to 100% on RX1 and RX3, in five-point steps. For example, WRC17 Finland ships with 6,100 / 6,500 / 7,000 rpm and Rally2 Finland with 5,900 / 6,200 / 6,600 rpm. All gravel and tarmac rally setups use 75% in LC1 and 100% in LC2 and LC3. The LC preset sets rpm and torque. The engine MAP determines the available ALS power. RX1 and RX3 default to 40% of peak engine torque in LC1, 60% in LC2 and 80% in LC3.
 
 1. **Select and arm.** Choose a preset with the LC icon or a bound input. The main dash briefly shows **LAUNCH CONTROL** and the preset. In Stage, at 1.8 km/h or less, press *Toggle Launch Control*. The button turns red and **LAUNCH READY** shows the selected rpm limit. While waiting for the handbrake, normal engine limits apply and ALS assist is zero.
 2. **Pull past 60% handbrake and apply throttle.** If the handbrake is already past 60% when you arm, the program starts immediately. The torque cap takes effect and the temporary limiter cuts as the engine reaches the preset rpm. On rally cars, a closed-throttle idle can produce launch pops with ALS enabled while requesting zero turbine assist. Opening the throttle raises the boost target. The selected ALS level helps build pressure, or exhaust alone does the work with ALS off.
