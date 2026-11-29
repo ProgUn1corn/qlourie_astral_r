@@ -144,6 +144,11 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 ### Transmission and sound
 
+- **Retuned the WRC17 active centre differential.** The throttle map requests little lock at small openings and builds more rapidly near full throttle. The brake map builds lock early. On Gravel Balanced, 60% brake pedal gives about 95% of the brake map’s maximum request, and 74.5% pedal gives the full request.
+  - Base preload is 20 Nm before final-drive multiplication. The brake preload multiplier is 30× on Gravel Balanced and Arctic, 25× in Finland and 35× in Kenya. On tarmac it is 25× on Balanced and Croatia, 10× on Circuit and 35× in Monte Carlo.
+
+- Raised the fixed centre coupling’s torque limit from 4,000 to 8,000 Nm on Rally2, the WRC Kit, WRC16 and both Rally1 prototypes. It also re-engages faster when you release the handbrake.
+
 - Lengthened the Rally1 five-speed Type-A gearset and the WRC17 six-speed Type-B gearset. The race flywheel’s added inertia went from **0.0200 to 0.0265 kg·m²**, and the shared 1.6-litre’s base engine braking torque went from 35 to 40 N·m.
 
 - Recalculated the rally shift lights from the new full-load exports, fitted gear ratios and heavier flywheel. Each upshift compares the acceleration available in the current and next gear at the same road speed. The WRC Kit keeps its own 33 mm light profile in the Rally2 ECU.
@@ -163,7 +168,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 - The old Type-A valving is now the **Linear Piston**, and Type-B is the **Digressive Piston**. I tried making the shim stacks interchangeable, but a stiff stack on the digressive piston could give much the same curve as the linear setup. Each piston now comes with its own stack.
 
 - On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range and keeps the original curve at the middle click.
-  - From full soft to full hard, the tarmac Linear knee moves from 0.54 to 0.28 m/s, and the gravel knee from 0.76 to 0.44 m/s.
+  - From full soft to full hard, the tarmac Linear knee moves from 0.54 to 0.28 m/s. On gravel, the soft, middle and hard settings are 0.78, 0.62 and 0.46 m/s.
 
 - I added high-speed compression to the Linear Piston on tarmac, gravel and RX. Tarmac changed the most. At the default tarmac settings (−12c and the middle HSC click), the second knee is still at 0.41 m/s. At 0.5 m/s each damper now makes 99 N more compression force. At 1.0 m/s it went from 4,499 to 5,148 N, a gain of 649 N. At 2.0 m/s the gain reaches 1,749 N.
 
@@ -189,7 +194,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 - Retuned the **Kenya** dampers on Rally2 and WRC17. Both run −18c front and −16c rear, with revised high-speed compression and rebound. I also adjusted front toe on WRC17 Kenya. On WRC16 Gravel Balanced, I lowered the spring height settings by 3 mm at both ends and revised rear compression and rebound.
 
-- Kenya now runs 70 Nm of rear differential preload on Rally2 and 80 Nm on WRC17. The WRC17 active centre diff uses a brake preload multiplier of 30× in Finland, 40× in Kenya and Croatia, and 25× on Circuit.
+- Kenya now runs 70 Nm of rear differential preload on Rally2 and 80 Nm on WRC17.
 
 - Raised the front and rear spring height settings by 3 mm on WRC17 Croatia. I also softened high-speed compression at both ends and set the hydraulic bump stops to −4 clicks at the front and −6 at the rear.
 
@@ -202,6 +207,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 - Updated the [aerodynamics workbook](../../aerodynamics.xlsx) with the component measurements and rear-wing crosswind tests. The Rally2 sheet now lets you select the standard car, the WRC16 wing swap or the WRC Kit. For the Kit, the parts gave an estimate of 1478 N of drag and 2050 N of downforce, within 3 N and 1 N of the complete car.
 
 - Added a 500 Hz CSV recorder for the two front dampers. In the vehicle Lua console, run `extensions.astralDamperCsv.start()` to load the recorder and begin sampling shaft speed and length on both sides. Run `extensions.astralDamperCsv.stop()` to finish the file.
+- Added a 100 Hz centre differential CSV recorder. It logs vehicle speed, pedal inputs and both shaft speeds, and accounts for the gearing when comparing front and rear speeds.
 
 - Standardized JBeam and Lua comment formatting and aligned the front and rear damper notes on total piston travel and effective damping travel.
 

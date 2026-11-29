@@ -218,8 +218,8 @@ local function init(jbeamData)
 		coastStart = jbeamData.lockMap.coastStart or 0.05
 		rearBias = jbeamData.lockMap.rearBias or 0.5
 		hbRelease = jbeamData.lockMap.hbRelease or 0.65
-		basePreload = jbeamData.lockMap.basePreload or (30 * transfercase.gearRatio)
-		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 47
+		basePreload = jbeamData.lockMap.basePreload or (20 * transfercase.gearRatio)
+		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 30
 		modeBlendTime = 0.02
 	end
 
