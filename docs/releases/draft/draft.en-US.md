@@ -67,7 +67,7 @@ The 800 × 480 previews below show sample readings. The driver’s numbers refre
 
 ## Engine and transmission
 
-- **Corrected the rally boost pressure.** I’d read 2.5 bar absolute as 2.5 bar on the boost gauge. Turbo A and B now target **1.5 bar gauge (21.75 psi)** in competition trim. The compressor pressure curve reaches that figure at about 162,500 turbo rpm and continues above it. The electronic wastegate controls boost. Both turbos use a pressure rise rate setting of 50 psi/s.
+- **Corrected the rally boost pressure.** I’d read 2.5 bar absolute as 2.5 bar on the boost gauge. Turbo A and B now target **1.5 bar gauge (21.75 psi)** in competition trim. The compressor pressure curve reaches that figure at about 162,500 turbo rpm and continues above it. The electronic wastegate controls boost. Both turbos use a pressure rise rate setting of 60 psi/s.
   - I folded the old Rally2 intake correction into the shared 1.6-litre engine, then refitted the ECU and restrictor curves to keep the power bands the cars had before. The 32 mm Rally2 makes **290 PS**, and the same engine and ECU with the Kit’s 33 mm restrictor makes **307 PS**.
   - Smoothed the dip around 2,000–2,500 rpm on the naturally aspirated curves and the step at 800–850 rpm on the rally ECUs.
 - **RX1 turbo and 45 mm restrictor.** The compressor reaches the **3.5 bar gauge (50.763 psi)** race target at 150,000 turbo rpm. With the 45 mm restrictor, the BeamNG engine curve gives 602 hp and 842 Nm. Removing the restrictor gives 1,024 hp and 1,134 Nm on the same Race MAP and boost setting.
@@ -87,7 +87,7 @@ The 800 × 480 previews below show sample readings. The driver’s numbers refre
 | 1 | Road | Progressive | Off | Road sections |
 | 2 | Stage Soft | Subtle Linear | Off | Ice, snow or very slippery stages |
 | 3 | Stage Low | Subtle Linear | Soft (14%) | Loose or slippery gravel |
-| 4 | Stage Med | Subtle Linear | Medium (30%) | Firm gravel or wet tarmac |
+| 4 | Stage Med | Subtle Linear | Medium (35%) | Firm gravel or wet tarmac |
 | 5 | Stage High | Subtle Linear | Aggressive (100%) | High-grip stages, including dry tarmac |
 
 ALS percentages give the available anti-lag power.
@@ -98,7 +98,7 @@ ALS percentages give the available anti-lag power.
 |---|---|---|---|---|
 | 1 | Road | Progressive | RX1 off / RX3 not fitted | Paddock and transit, zero target boost on RX1 |
 | 2 | Wet | Progressive | RX1 10% / RX3 not fitted | Wet or low-grip laps |
-| 3 | Race | Subtle Linear | RX1 30% / RX3 not fitted | Standard race setup |
+| 3 | Race | Subtle Linear | RX1 60% / RX3 not fitted | Standard race setup |
 
 ### Electronic wastegate (eWasteGate)
 
@@ -120,18 +120,18 @@ In RX1 Wet and Race with zero BOOST trim, lifting fully at 6,500 rpm requests 0.
 
 ### Anti-lag (dynamicAntiLag)
 
-On rally cars, the wastegate controller looks up the shaft speed needed to produce the requested pressure on the fitted turbo. ALS compares that speed with actual shaft rpm and adds turbine power while the shaft is short of target. The three ALS levels share the same target. Stage Low can request up to 14% of the available assist, Stage Med 30% and Stage High 100%. As the shaft catches up, the request falls. In Stage Soft the engine’s exhaust alone spins up the turbo.
+On rally cars, the wastegate controller looks up the shaft speed needed to produce the requested pressure on the fitted turbo. ALS compares that speed with actual shaft rpm and adds turbine power while the shaft is short of target. The three ALS levels share the same target. Stage Low can request up to 14% of the available assist, Stage Med 35% and Stage High 100%. As the shaft catches up, the request falls. In Stage Soft the engine’s exhaust alone spins up the turbo.
 
-**How much difference does the MAP make?** The Finland test used a 1.83-second lift with light braking in fourth gear followed by full throttle, with actual boost recorded at 60 Hz. Times below run from throttle reapplication until boost reached 1.0 bar.
+**How much difference does the MAP make?** On the BeamNG bench, the Finland setups lifted at 6,600 rpm in fourth gear, braked lightly for 1.83 seconds, then went back to full throttle. The times below are estimated from the 60 Hz pressure trace and run until boost reaches 1.0 bar.
 
 | Finland setup | MAP 2 / Off | MAP 3 / Soft | MAP 4 / Medium | MAP 5 / Aggressive |
 |---|---:|---:|---:|---:|
-| WRC17 | 0.65 s | 0.45 s | 0.37 s | 0.22 s |
-| Rally2 | 0.63 s | 0.45 s | 0.37 s | 0.20 s |
+| WRC17 | 0.68 s | 0.54 s | 0.42 s | 0.25 s |
+| Rally2 | 0.60 s | 0.33 s | 0.24 s | 0.12 s |
 
-**Exhaust pops.** On Stage, instant and sustained afterfire scale from ×1 at zero assist to ×20 at full assist. On WRC17 and Rally2 the base coefficients are 4.2 instant (as on the Vivace NGRC1) and 3 sustained. At maximum demand in Low, Med and High, that gives 15.37 / 28.14 / 84 instant and 10.98 / 20.10 / 60 sustained. WRC16 and both Rally1 ECUs keep their instant base of 60, reaching 1,200 in High. Turbo A and B also apply ×1.5 to sustained pop volume. Launch at idle has its own ignition behaviour, described below.
+**Exhaust pops.** On Stage, instant and sustained afterfire scale from ×1 at zero assist to ×20 at full assist. On WRC17 and Rally2 the base coefficients are 4.2 instant (as on the Vivace NGRC1) and 3 sustained. At maximum demand in Low, Med and High, that gives 15.37 / 32.13 / 84 instant and 10.98 / 22.95 / 60 sustained. WRC16 and both Rally1 ECUs keep their instant base of 60, reaching 1,200 in High. Turbo A and B also apply ×1.5 to sustained pop volume. Launch at idle has its own ignition behaviour, described below.
 
-**Rallycross.** RX1 Wet and Race use the shaft speed corresponding to the current boost request. Wet can use up to 10% of the available ALS assist and Race up to 30%. During an active launch, the shaft target follows engine rpm and mapped throttle with the normal BOOST trim suspended. The naturally aspirated RX3 uses launch rpm and torque limits.
+**Rallycross.** RX1 Wet and Race use the shaft speed corresponding to the current boost request. Wet can use up to 10% of the available ALS assist and Race up to 60%. The RX turbo uses a pressure rise rate of 80 psi/s. With the 45 mm restrictor, the same fourth-gear lift put both maps near 0.95 bar before reapplication. Half a second after full throttle, Wet reached 2.74 bar and Race reached 3.47 bar. During an active launch, the shaft target follows engine rpm and mapped throttle with the normal BOOST trim suspended. The naturally aspirated RX3 uses launch rpm and torque limits.
 
 ### Launch control (launchControl)
 

@@ -99,7 +99,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.35}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -234,7 +234,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":600
+		"maxAntilagPower":750
 	},
 },
 "Astral_enginemanagement_25R1": {
@@ -337,7 +337,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.35}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -472,7 +472,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":600
+		"maxAntilagPower":750
 	},
 },
 "Astral_enginemanagement_rally1": {
@@ -575,7 +575,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.35}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -710,7 +710,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":600
+		"maxAntilagPower":750
 	},
 },
 "Astral_enginemanagement_rally2": {
@@ -814,7 +814,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.35}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -950,7 +950,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":600
+		"maxAntilagPower":750
 	},
 },
 "Astral_enginemanagement_tribute": {
@@ -1053,7 +1053,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.35}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -1188,7 +1188,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":600
+		"maxAntilagPower":750
 	},
 },
 "Astral_enginemanagement_rx": {
@@ -1274,7 +1274,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.60}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
@@ -1395,7 +1395,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":555
+		"maxAntilagPower":800
 	},
 }
 "Astral_enginemanagement_rx3": {
