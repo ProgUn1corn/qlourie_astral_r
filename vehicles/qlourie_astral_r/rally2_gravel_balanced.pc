@@ -124,7 +124,7 @@
     "$launchRPM1":5900,
     "$launchRPM2":6200,
     "$launchRPM3":6600,
-    "$launchTorque1":100,
+    "$launchTorque1":75,
     "$launchTorque2":100,
     "$launchTorque3":100,
     "$lrsShim_F":0,

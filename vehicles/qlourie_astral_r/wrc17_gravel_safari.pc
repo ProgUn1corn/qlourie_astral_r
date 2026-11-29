@@ -162,7 +162,7 @@
     "$launchRPM1":6100,
     "$launchRPM2":6500,
     "$launchRPM3":7000,
-    "$launchTorque1":100,
+    "$launchTorque1":75,
     "$launchTorque2":100,
     "$launchTorque3":100,
     "$leftAStart_C":0.15,

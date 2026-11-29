@@ -69,7 +69,8 @@ The 800 × 480 previews below show sample readings. The driver’s numbers refre
 
 - **Corrected the rally boost pressure.** I’d read 2.5 bar absolute as 2.5 bar on the boost gauge. Turbo A and B now target **1.5 bar gauge (21.75 psi)** in competition trim. The compressor pressure curve reaches that figure at about 162,500 turbo rpm and continues above it. The electronic wastegate controls boost. Both turbos use a pressure rise rate setting of 50 psi/s.
   - I folded the old Rally2 intake correction into the shared 1.6-litre engine, then refitted the ECU and restrictor curves to keep the power bands the cars had before. The 32 mm Rally2 makes **290 PS**, and the same engine and ECU with the Kit’s 33 mm restrictor makes **307 PS**.
-  - Smoothed the dip around 2,000–2,500 rpm on the naturally aspirated curves and the step at 800–850 rpm on the rally ECUs. The RX turbo retains its separate 55.5 psi competition target.
+  - Smoothed the dip around 2,000–2,500 rpm on the naturally aspirated curves and the step at 800–850 rpm on the rally ECUs.
+- **RX1 turbo and 45 mm restrictor.** The compressor reaches the **3.5 bar gauge (50.763 psi)** race target at 150,000 turbo rpm. With the 45 mm restrictor, the BeamNG engine curve gives 602 hp and 842 Nm. Removing the restrictor gives 1,024 hp and 1,134 Nm on the same Race MAP and boost setting.
 
 - **WRC16 now limits engine speed to 6,500 rpm in Road and 8,500 rpm in Stage**, up from 5,500 and 7,650 rpm. In Stage, the WRC block allows 8,500 rpm and the Rally2 block allows 7,500 rpm, including in the WRC Kit. Both engines now share the same time-based cut settings across ECUs.
   - WRC16 and the Rally2 WRC Kit share one 33 mm restrictor calibration. The WRC16 ECU carries its high-rpm correction in `torqueModIntake`. Peak torque is 411 Nm at about 4,450 rpm, and peak power comes at about 6,000 rpm. Boosted torque falls to 271 Nm at 7,500 rpm, 238 Nm at 8,000 and 199 Nm just before the 8,500 rpm limiter. The Kit retains its existing power and torque curves through its 7,500 rpm limiter.
@@ -95,29 +96,27 @@ ALS percentages give the available anti-lag power.
 
 | MAP | Mode | Pedal curve | ALS | Suggested use |
 |---|---|---|---|---|
-| 1 | Road | Progressive | RX1 off / RX3 not fitted | Paddock and transit |
-| 2 | Stage Low | Progressive | RX1 soft, 45,000 rpm / RX3 not fitted | Loose surfaces or low-grip race starts |
-| 3 | Stage Med | Subtle Linear | RX1 medium, 65,000 rpm / RX3 not fitted | Mixed-surface laps |
-| 4 | Stage High | Subtle Linear | RX1 aggressive, 85,000 rpm / RX3 not fitted | High-grip race sections (RX1) |
-
-RX1 rpm values are turbine-speed targets on lift. RX3 uses the same pedal curve in Stage Med and Stage High.
+| 1 | Road | Progressive | RX1 off / RX3 not fitted | Paddock and transit, zero target boost on RX1 |
+| 2 | Wet | Progressive | RX1 10% / RX3 not fitted | Wet or low-grip laps |
+| 3 | Race | Subtle Linear | RX1 30% / RX3 not fitted | Standard race setup |
 
 ### Electronic wastegate (eWasteGate)
 
-The rally ECUs set a boost target from engine rpm and mapped throttle. At each engine speed there are two pressure targets, one with the throttle closed and one at full load. Opening the throttle progressively blends between them. For example, 50% mapped throttle takes the target 65% of the way from the closed-throttle value to the full-load value. All pressures below are gauge pressures.
+The turbocharged rally cars and RX1 set a boost target from engine rpm and mapped throttle. At each engine speed there are two pressure targets, one with the throttle closed and one at full load. Opening the throttle progressively blends between them. For example, 50% mapped throttle takes the target 65% of the way from the closed-throttle value to the full-load value. All pressures below are gauge pressures.
 
-| Rally calibration | Closed throttle requests zero boost up to | Full throttle first requests full boost at |
+| Car and turbo | Closed throttle requests zero boost up to | Full throttle first requests full boost at |
 |---|---:|---:|
 | WRC17 (Turbo A) | 4,800 rpm | 5,500 rpm |
 | Rally1 2022 (Turbo A) | 5,500 rpm | 6,000 rpm |
 | Rally1 2025 (Turbo A) | 5,200 rpm | 5,850 rpm |
 | Rally2, Rally2 WRC Kit and WRC16 (Turbo B) | 4,250 rpm | 5,100 rpm |
+| RX1 (Turbo RX) | 4,500 rpm | 2,200 rpm |
 
 - **Braking and downshifting.** In WRC17 Stage with zero BOOST trim, a closed-throttle downshift from 6,000 to 6,500 rpm raises the target from about 0.45 to 0.87 bar. The brake pedal has no separate trigger. With left-foot braking, the ECU still reads how much throttle you are holding. The shaft takes time to accelerate, so the gauge and turbo whine can lag behind the target.
 - **BOOST rotary.** The driver can subtract 0, 20, 40 or 80 mbar on the move. Turbo A and B have a nominal Stage target of 1.50 bar at full load, so selecting −80 mbar brings it to about 1.42 bar. Road requests zero boost and remembers the trim for the return to Stage. Boost control also works in Stage Soft with ALS off.
 - **Free-revving.** At a standstill in neutral or with the clutch fully disengaged, the normal rally target is capped at 1.5 psi (about 0.10 bar). Engaging the clutch in gear or picking up road speed releases the cap progressively. During an active launch the ECU uses the same throttle and rpm curves with the free-rev cap and race BOOST trim suspended.
 
-RX1 has a 55.5 psi (about 3.83 bar) race turbo. Its normal target follows throttle opening and BOOST trim. During a lift, the wastegate allows enough pressure for the shaft speed requested by RX1 anti-lag, up to the driver's trimmed boost ceiling.
+In RX1 Wet and Race with zero BOOST trim, lifting fully at 6,500 rpm requests 0.98 bar. At 7,500 rpm it requests 1.33 bar. Road requests zero boost.
 
 ### Anti-lag (dynamicAntiLag)
 
@@ -132,11 +131,11 @@ On rally cars, the wastegate controller looks up the shaft speed needed to produ
 
 **Exhaust pops.** On Stage, instant and sustained afterfire scale from ×1 at zero assist to ×20 at full assist. On WRC17 and Rally2 the base coefficients are 4.2 instant (as on the Vivace NGRC1) and 3 sustained. At maximum demand in Low, Med and High, that gives 15.37 / 28.14 / 84 instant and 10.98 / 20.10 / 60 sustained. WRC16 and both Rally1 ECUs keep their instant base of 60, reaching 1,200 in High. Turbo A and B also apply ×1.5 to sustained pop volume. Launch at idle has its own ignition behaviour, described below.
 
-**Rallycross.** RX1 arms its hold above idle once throttle reaches 5%. Lifting to 2% or less then holds up to 45,000, 65,000 or 85,000 shaft rpm, capped at the speed the turbo had at lift. The hold tapers near idle and lasts up to 10 seconds per lift. During an active launch, RX1 uses a separate 135,100 rpm shaft target with ALS enabled. The naturally aspirated RX3 uses launch rpm and torque limits without turbo or ALS controls.
+**Rallycross.** RX1 Wet and Race use the shaft speed corresponding to the current boost request. Wet can use up to 10% of the available ALS assist and Race up to 30%. During an active launch, the shaft target follows engine rpm and mapped throttle with the normal BOOST trim suspended. The naturally aspirated RX3 uses launch rpm and torque limits.
 
 ### Launch control (launchControl)
 
-Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning menu, set launch rpm in 100 rpm steps and the torque cap from 50% to 100% of peak engine torque in five-point steps. For example, WRC17 Finland ships with 6,100 / 6,500 / 7,000 rpm and Rally2 Finland with 5,900 / 6,200 / 6,600 rpm. Both use 100% torque in all three presets. The LC preset sets rpm and torque. The engine MAP determines the available ALS power.
+Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning menu, set launch rpm in 100 rpm steps and the torque cap from 50% to 100% of peak engine torque in five-point steps. For example, WRC17 Finland ships with 6,100 / 6,500 / 7,000 rpm and Rally2 Finland with 5,900 / 6,200 / 6,600 rpm. All gravel and tarmac rally setups use 75% in LC1 and 100% in LC2 and LC3. The LC preset sets rpm and torque. The engine MAP determines the available ALS power.
 
 1. **Select and arm.** Choose a preset with the LC icon or a bound input. The main dash briefly shows **LAUNCH CONTROL** and the preset. In Stage, at 1.8 km/h or less, press *Toggle Launch Control*. The button turns red and **LAUNCH READY** shows the selected rpm limit. While waiting for the handbrake, normal engine limits apply and ALS assist is zero.
 2. **Pull past 60% handbrake and apply throttle.** If the handbrake is already past 60% when you arm, the program starts immediately. The torque cap takes effect and the temporary limiter cuts as the engine reaches the preset rpm. On rally cars, a closed-throttle idle can produce launch pops with ALS enabled while requesting zero turbine assist. Opening the throttle raises the boost target. The selected ALS level helps build pressure, or exhaust alone does the work with ALS off.

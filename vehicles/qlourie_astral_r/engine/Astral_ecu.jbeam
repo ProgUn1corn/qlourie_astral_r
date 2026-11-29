@@ -1246,7 +1246,6 @@
 		["selectEngineMap1"],
 		["selectEngineMap2"],
 		["selectEngineMap3"],
-		["selectEngineMap4"],
 	],
 	"engineMap": {
 		"defaultMode": 0,
@@ -1256,42 +1255,29 @@
 		],
 		"modes": {
 			"low": {
-				"name": "Stage Low",
+				"name": "Wet",
 				"mapId": 1,
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":1, "minTurboRPM":45000}],
-					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}]
-					["controller", {"controllerName":"gauge", "modeName": "Stage Low", "modeColor": "00CCFF"}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":1, "powerCoef":0.10}],
+					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
+					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_2","color":"00CCFF"}]
 				]
 			},
 			"med": {
-				"name": "Stage Med",
+				"name": "Race",
 				"mapId": 2,
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "minTurboRPM":65000}],
-					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}]
-					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.30}],
+					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
+					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
-				]
-			},
-			"high": {
-				"name": "Stage High",
-				"mapId": 3,
-				"settings": [
-					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
-					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "minTurboRPM":85000}],
-					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}]
-					["controller", {"controllerName":"gauge", "modeName": "Stage High", "modeColor": "FF2701"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_4","color":"FF2701"}]
 				]
 			},
 			"off": {
@@ -1303,7 +1289,7 @@
 					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":6500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
-					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": "$=-$components.turbo.boostPSI"}]
+					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": "$=-$components.turbo.boostPSI"}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -1386,6 +1372,28 @@
 			}
 		},
 	},
+	"eWasteGate": {
+		"manualOrder":99999,
+		"supplyALSTargetRPM":true,
+		"freeRevBoostPsi":1.5,
+		// Engine RPM, fraction of the RX competition boost target.
+		"closedThrottleBoostByRPM":[
+			[4500, 0.00],
+			[5000, 0.04],
+			[5500, 0.10],
+			[6000, 0.19],
+			[6500, 0.28],
+			[7500, 0.38],
+			[8500, 0.40],
+		],
+		"fullThrottleBoostByRPM":[
+			[0, 0.00],
+			[1000, 0.10],
+			[1500, 0.60],
+			[2000, 0.97],
+			[2200, 1.00],
+		],
+	},
 	"turbocharger": {
 		"maxAntilagPower":555
 	},
@@ -1445,7 +1453,6 @@
 		["selectEngineMap1"],
 		["selectEngineMap2"],
 		["selectEngineMap3"],
-		["selectEngineMap4"],
 	],
 	"engineMap": {
 		"defaultMode": 0,
@@ -1455,39 +1462,27 @@
 		],
 		"modes": {
 			"low": {
-				"name": "Stage Low",
+				"name": "Wet",
 				"mapId": 1,
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
-					["controller", {"controllerName":"gauge", "modeName": "Stage Low", "modeColor": "00CCFF"}],
+					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_2","color":"00CCFF"}]
 				]
 			},
 			"med": {
-				"name": "Stage Med",
+				"name": "Race",
 				"mapId": 2,
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
-					["controller", {"controllerName":"gauge", "modeName": "Stage Med", "modeColor": "FFF68F"}],
+					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_3","color":"FFF68F"}]
-				]
-			},
-			"high": {
-				"name": "Stage High",
-				"mapId": 3,
-				"settings": [
-					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
-					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
-					["controller", {"controllerName":"gauge", "modeName": "Stage High", "modeColor": "FF2701"}],
-					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_4","color":"FF2701"}]
 				]
 			},
 			"off": {

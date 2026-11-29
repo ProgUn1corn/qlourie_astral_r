@@ -41,7 +41,7 @@ local function updateGFX()
       local full = interpolate(fullThrottleBoostByRPM, rpm)
       fraction = closed + fraction * (full - closed)
     end
-    -- Rally launch uses the same pedal/RPM surfaces, independently of the race BOOST dial.
+    -- Pressure-based launch uses the pedal/RPM maps independently of the race BOOST dial.
     local trimPsi = (launchActive and turboPressureCurve) and 0 or boostTrimStepsMbar[trimIndex] * mbarToPsi
     targetPsi = math.max(0, basePsi * fraction - trimPsi)
     if freeRevBoostPsi and not launchActive and targetPsi > freeRevBoostPsi then

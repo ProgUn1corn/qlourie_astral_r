@@ -81,7 +81,7 @@ local function updateGFX(dt)
 	end
 	local antilagCoef = targetAV > 0 and turboAVPIDController:get(turbo.turboAV, targetAV, dt) * stagePowerCoef or 0
 	electrics.values.alsActive = antilagCoef > 0
-	-- RX1's fixed-speed ALS uses the afterfire calibration supplied by its engine.
+	-- Pressure-based maps scale afterfire with turbine assist.
 	if boostTargetRPM ~= nil then
 		local afterFireDemand = antilagCoef
 		if state == "launch" and engine.requestedThrottle == 0 and engine.outputAV1 <= engine.maxIdleAV then
