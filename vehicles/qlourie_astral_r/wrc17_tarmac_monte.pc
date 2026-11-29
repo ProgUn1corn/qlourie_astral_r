@@ -175,7 +175,7 @@
     "$maxPressure":0.82,
     "$minLock_C":0.2,
     "$pedalRatio":6,
-    "$preloadMultiplier_C":50,
+    "$preloadMultiplier_C":45,
     "$pwrStrMul":1,
     "$rearPSI":29,
     "$rideHeightOffset_F":0.03,

@@ -19,7 +19,7 @@ local lockRange
 local hbRelease
 local basePreload
 local rearBias
-local clutchRatioSmoother = newTemporalSmoothingNonLinear(24, 16)
+local clutchRatioSmoother
 
 -- active values
 local preloadMultiplier
@@ -58,10 +58,9 @@ local function steerLock(steer, speed)
     return contributionSteer * speedFactor
 end
 
-local function pedalLock(input, start, travel, exponent, xLockCoef)
+local function normalizePedal(input, start, travel)
     local span = (1 - start) * travel
-    local normalized = clamp((input - start) / span, 0, 1)
-    return clamp(minLockCoef + lockRange * normalized ^ exponent - xLockCoef, 0, 1)
+    return clamp((input - start) / span, 0, 1)
 end
 
 local function applyLeftFoot(gain, preloadAdj, lbInput, lbGain)
@@ -128,9 +127,11 @@ local function updateFixedStep(dt)
 
 		local coastGain = minLockCoef
 		local small = basePreload * (1 - xLockCoef)
-		local throttleGain = pedalLock(throttle, throttleStart, throttleTravel, 1.59, xLockCoef)
+		local throttlePosition = normalizePedal(throttle, throttleStart, throttleTravel)
+		local throttleGain = clamp(minLockCoef + lockRange * throttlePosition ^ 2 - xLockCoef, 0, 1)
 		local throttlePreload = small
-		local brakeGain = pedalLock(brake, brakeStart, brakeTravel, 0.67, xLockCoef)
+		local brakePosition = normalizePedal(brake, brakeStart, brakeTravel)
+		local brakeGain = clamp(minLockCoef + lockRange * (1 - (1 - brakePosition) ^ 2) - xLockCoef, 0, 1)
 		local brakePreload = basePreload * preloadMultiplier * brakeGain
 
 		-- Apply each candidate's left-foot modifier before blending modes
@@ -197,6 +198,7 @@ local function init(jbeamData)
 	transfercaseName = jbeamData.transfercaseName
 	transfercase = powertrain.getDevice(transfercaseName) or nil
 	transferType = jbeamData.transferType or 0
+	clutchRatioSmoother = newTemporalSmoothingNonLinear(24, jbeamData.handbrakeReengageRate or 16)
 
 	reset()
 
@@ -207,17 +209,17 @@ local function init(jbeamData)
 		steeringLockCut = jbeamData.lockMap.steeringLockCut or 0.4
 		speedMapFactor = jbeamData.lockMap.speedMapFactor or 0.54
 		throttleStart = jbeamData.lockMap.throttleStart or 0.3
-		throttleTravel = jbeamData.lockMap.throttleTravel or (6 / 7)
+		throttleTravel = jbeamData.lockMap.throttleTravel or 0.85
 		brakeStart = jbeamData.lockMap.brakeStart or 0.15
-		brakeTravel = jbeamData.lockMap.brakeTravel or (12 / 17)
+		brakeTravel = jbeamData.lockMap.brakeTravel or 0.70
 		lbThreshold = jbeamData.lockMap.lbThreshold or 0.10
 		lbThrottleGain = jbeamData.lockMap.lbThrottleGain or 1
 		lbBrakeGain = jbeamData.lockMap.lbBrakeGain or 1
 		coastStart = jbeamData.lockMap.coastStart or 0.05
 		rearBias = jbeamData.lockMap.rearBias or 0.5
 		hbRelease = jbeamData.lockMap.hbRelease or 0.65
-		basePreload = jbeamData.lockMap.basePreload or 80
-		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 40
+		basePreload = jbeamData.lockMap.basePreload or (30 * transfercase.gearRatio)
+		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 47
 		modeBlendTime = 0.02
 	end
 

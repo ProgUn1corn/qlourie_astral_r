@@ -267,7 +267,7 @@
 			// stop active
 			"longBoundRange":1,"shortBoundRange":"$=0.180-$dampPos_F","boundZone":"$dampPos_F",
 			"beamLimitSpring":875000,
-			"beamLimitDamp":7950,
+			"beamLimitDamp":2950,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
@@ -283,7 +283,7 @@
 			// stop active
 			"longBoundRange":1,"shortBoundRange":"$=0.180-$dampPos_F","boundZone":"$dampPos_F",
 			"beamLimitSpring":875000,
-			"beamLimitDamp":7950,
+			"beamLimitDamp":2950,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],

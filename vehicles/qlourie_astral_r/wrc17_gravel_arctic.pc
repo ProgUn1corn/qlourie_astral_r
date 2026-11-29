@@ -179,7 +179,7 @@
     "$toe_F":0,
     "$toe_R":0,
     "$torquesplit":0.63,
-    "$preloadMultiplier_C":35,
+    "$preloadMultiplier_C":30,
     "$steeringLockCut_C":0.2
   }
 }

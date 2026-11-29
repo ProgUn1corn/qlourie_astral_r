@@ -258,14 +258,14 @@
 		],
 		["fs2r","fs1r", { // hard bump
 			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.015, // 15mm hard stop for protection
-			"beamLimitSpring":654100
+			"beamLimitSpring":754100
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["fs2l","fs1l", {
 			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.015,
-			"beamLimitSpring":654100
+			"beamLimitSpring":754100
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}

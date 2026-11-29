@@ -253,14 +253,14 @@
 		],
 		["rs2r","rs1r", { // hard bump
 			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.015, // 15mm hard stop for protection
-			"beamLimitSpring":551000
+			"beamLimitSpring":531000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
 			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.015,
-			"beamLimitSpring":551000
+			"beamLimitSpring":531000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
