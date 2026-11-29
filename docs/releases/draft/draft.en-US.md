@@ -94,11 +94,11 @@ ALS percentages give the available anti-lag power.
 
 **RX1 and RX3 engine MAPs**
 
-| MAP | Mode | Pedal curve | ALS | Suggested use |
-|---|---|---|---|---|
-| 1 | Road | Progressive | RX1 off / RX3 not fitted | Paddock and transit, zero target boost on RX1 |
-| 2 | Wet | Progressive | RX1 10% / RX3 not fitted | Wet or low-grip laps |
-| 3 | Race | Subtle Linear | RX1 60% / RX3 not fitted | Standard race setup |
+| MAP | Mode | RX1 pedal curve | RX3 pedal curve | RX1 ALS | Suggested use |
+|---|---|---|---|---|---|
+| 1 | Road | Intermediate Progressive | Progressive | Off | Paddock and transit, zero target boost on RX1 |
+| 2 | Wet | Progressive | Intermediate Progressive | 10% | Wet or low-grip laps |
+| 3 | Race | Subtle Linear | Subtle Linear | 60% | Standard race setup |
 
 ### Electronic wastegate (eWasteGate)
 

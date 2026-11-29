@@ -1220,7 +1220,8 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.97},
-				{"name":"Subtle Linear", "a":0.15, "k":-0.65}
+				{"name":"Subtle Linear", "a":0.15, "k":-0.65},
+				{"name":"Intermediate Progressive", "a":0.10, "k":-0.88}
 			]
 		}]
 	],
@@ -1285,7 +1286,7 @@
 				"mapId": 0,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":1}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":6500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
@@ -1427,7 +1428,8 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.95},
-				{"name":"Subtle Linear", "a":0.25, "k":-0.75}
+				{"name":"Subtle Linear", "a":0.25, "k":-0.75},
+				{"name":"Intermediate Progressive", "a":0.10, "k":-0.88}
 			]
 		}]
 	],
@@ -1466,7 +1468,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":1}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],

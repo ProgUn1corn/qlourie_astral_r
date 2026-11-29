@@ -94,11 +94,11 @@ ALS 百分比表示该档可用的补能功率。
 
 **RX1 与 RX3 发动机 MAP**
 
-| MAP | 模式 | 油门曲线 | ALS | 适用场景 |
-|---|---|---|---|---|
-| 1 | Road | Progressive | RX1 关闭 / RX3 未配备 | 维修区、转场，RX1 目标表压为零 |
-| 2 | Wet | Progressive | RX1 10% / RX3 未配备 | 湿地或低抓地比赛 |
-| 3 | Race | Subtle Linear | RX1 60% / RX3 未配备 | 常规比赛 |
+| MAP | 模式 | RX1 油门曲线 | RX3 油门曲线 | RX1 ALS | 适用场景 |
+|---|---|---|---|---|---|
+| 1 | Road | Intermediate Progressive | Progressive | 关闭 | 维修区、转场，RX1 目标表压为零 |
+| 2 | Wet | Progressive | Intermediate Progressive | 10% | 湿地或低抓地比赛 |
+| 3 | Race | Subtle Linear | Subtle Linear | 60% | 常规比赛 |
 
 ### 电子废气旁通阀（eWasteGate）
 
