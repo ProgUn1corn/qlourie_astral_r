@@ -144,7 +144,9 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. In the tuning men
 
 ### Transmission and sound
 
-- **Retuned the WRC17 active centre differential.** The throttle map requests little lock at small openings and builds more rapidly near full throttle. The brake map builds lock early. On Gravel Balanced, 60% brake pedal gives about 95% of the brake map’s maximum request, and 74.5% pedal gives the full request.
+- **Retuned the WRC17 active centre differential.** I tried 10, 20, 30 and 40 Nm of base preload and brake multipliers from 20× to 40×. I used the fixed-coupling Rally2 as a reference because even that car showed some front-to-rear shaft speed difference in the logs. Under hard braking I wanted the WRC17 to behave much like the Rally2. The part I paid closest attention to was what happened as I eased off the brake into a corner. On tarmac, I also found it easier to spin on the throttle out of a hairpin at 30 Nm than at 40 Nm.
+  - The biggest difference in how I could use the pedals came from the shape of the maps. Halfway through each pedal’s **configured travel**, the old brake curve (`x^0.67`) had added 63% of the available increase in lock. The new curve (`1 − (1 − x)²`) has added 75% there. On throttle, `x^1.59` gave 33% at the midpoint, and `x²` gives 25%. That leaves more room to meter the throttle on exit while building most of the brake lock by mid-stroke.
+  - I settled on a lighter base preload for coasting and used the brake multiplier to bring the axles together under braking. On Gravel Balanced, braking in a straight line with 60% pedal gives about 95% of the brake map’s maximum request. The map reaches its maximum at 74.5% pedal.
   - Base preload is 20 Nm before final-drive multiplication. The brake preload multiplier is 30× on Gravel Balanced and Arctic, 25× in Finland and 35× in Kenya. On tarmac it is 25× on Balanced and Croatia, 10× on Circuit and 35× in Monte Carlo.
 
 - Raised the fixed centre coupling’s torque limit from 4,000 to 8,000 Nm on Rally2, the WRC Kit, WRC16 and both Rally1 prototypes. It also re-engages faster when you release the handbrake.
