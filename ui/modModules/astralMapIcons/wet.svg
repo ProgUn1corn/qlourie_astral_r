@@ -3,10 +3,10 @@
   <defs>
     <mask id="letter-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
       <rect width="36" height="36" fill="white"/>
-      <text x="18" y="21.51" text-anchor="middle" font-family="Arial, sans-serif"
-            font-size="9.8" font-weight="bold" fill="black">WET</text>
+      <text x="18" y="21.4" text-anchor="middle" font-family="Arial, sans-serif"
+            font-size="9.5" font-weight="bold" fill="black">WET</text>
     </mask>
   </defs>
   <circle cx="18" cy="18" r="15.6" fill="none" stroke="#343434" stroke-width="1.8"/>
-  <circle cx="18" cy="18" r="14.75" fill="white" mask="url(#letter-cutout)"/>
+  <circle cx="18" cy="18" r="15.625" fill="white" mask="url(#letter-cutout)"/>
 </svg>
