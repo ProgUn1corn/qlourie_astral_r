@@ -953,9 +953,8 @@
 	],
 	"sequentialLever": {
 		"shiftSoundNode:":["chsc2"],
-		"shiftSoundEventSequentialGearUp": "file:>art>sound>shift>shift_up.flac",
-		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift_down.flac",
-		"shiftSoundVolumeSequentialGearUp": 1,
+		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
+		"shiftSoundVolumeSequentialGearUp": 0,
 		"shiftSoundVolumeSequentialGearDown": 1
 	}
 	"props": [
@@ -990,9 +989,8 @@
 	],
 	"sequentialLever": {
 		"shiftSoundNode:":["chsc2"],
-		"shiftSoundEventSequentialGearUp": "file:>art>sound>shift>shift_up.flac",
-		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift_down.flac",
-		"shiftSoundVolumeSequentialGearUp": 1,
+		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
+		"shiftSoundVolumeSequentialGearUp": 0,
 		"shiftSoundVolumeSequentialGearDown": 1
 	}
 	"props": [
