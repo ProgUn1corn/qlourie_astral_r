@@ -160,6 +160,10 @@
 		"value":150,
 	},
 	"slotType" : "Astral_driveshaft",
+	"controller": [
+		["fileName"],
+		["peal"],
+	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_shaft", ["Astral_transfercase","Astral_chassis"]],
@@ -167,7 +171,7 @@
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
 		["torsionReactor", "torsionReactorR", "transfercase", 1, {}],
-        ["shaft", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction": 0.0003}],
+		["peal", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"PEAL Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction":0.0003, "shaftInertia":0.12, "clutchTorque":"$=8000*13/34"}],
 	],
 	"torsionReactorR": {
 		"torqueReactionNodes:":["eg0","eg3","eg5"],

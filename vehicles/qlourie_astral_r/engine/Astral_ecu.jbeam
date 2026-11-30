@@ -12,7 +12,6 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$defaultEngineMap", "range", "MAP", "Engine and ECU", 0, 0, 4, "Default Engine Map", "defaultEngineMap", {"minDis": 1, "maxDis": 5, "stepDis": 1}], // Default stage mode: Stage Med (MAP 4)
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6500, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6900, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 7200, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
@@ -60,7 +59,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"defaultMode": "$defaultEngineMap",
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2300, "idleRPMRoughness":600}]
@@ -250,7 +248,6 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$defaultEngineMap", "range", "MAP", "Engine and ECU", 0, 0, 4, "Default Engine Map", "defaultEngineMap", {"minDis": 1, "maxDis": 5, "stepDis": 1}], // Default stage mode: Stage Med (MAP 4)
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6800, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 7200, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 7500, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
@@ -298,7 +295,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"defaultMode": "$defaultEngineMap",
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2300, "idleRPMRoughness":600}]
@@ -488,7 +484,6 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$defaultEngineMap", "range", "MAP", "Engine and ECU", 0, 0, 4, "Default Engine Map", "defaultEngineMap", {"minDis": 1, "maxDis": 5, "stepDis": 1}], // Default stage mode: Stage Med (MAP 4)
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6100, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 7000, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
@@ -536,7 +531,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"defaultMode": "$defaultEngineMap",
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2300, "idleRPMRoughness":600}]
@@ -726,7 +720,6 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$defaultEngineMap", "range", "MAP", "Engine and ECU", 0, 0, 4, "Default Engine Map", "defaultEngineMap", {"minDis": 1, "maxDis": 5, "stepDis": 1}], // Default stage mode: Stage Med (MAP 4)
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6000, 4500, 7500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 4500, 7500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6900, 4500, 7500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
@@ -775,7 +768,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"defaultMode": "$defaultEngineMap",
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":1800, "idleRPMRoughness":400}]
@@ -966,7 +958,6 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$defaultEngineMap", "range", "MAP", "Engine and ECU", 0, 0, 4, "Default Engine Map", "defaultEngineMap", {"minDis": 1, "maxDis": 5, "stepDis": 1}], // Default stage mode: Stage Med (MAP 4)
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6000, 4500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 4500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6900, 4500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
@@ -1014,7 +1005,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"defaultMode": "$defaultEngineMap",
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2100, "idleRPMRoughness":600}]
@@ -1248,7 +1238,6 @@
 		["selectEngineMap3"],
 	],
 	"engineMap": {
-		"defaultMode": 0,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2200, "idleRPMRoughness":600}]
@@ -1455,7 +1444,6 @@
 		["selectEngineMap3"],
 	],
 	"engineMap": {
-		"defaultMode": 0,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":1400, "idleRPMRoughness":600}]

@@ -16,7 +16,6 @@ local mapsByKey = {}
 local firstMapId, lastMapId
 
 local activeDriveMode = nil
-local defaultDriveModeKey = nil
 local roadGearbox
 local shiftPoints, stageShiftPoints
 
@@ -35,10 +34,9 @@ local function setTurbochargerWastegateOffset(engineName, wastegateOffset)
 end
 
 local function updateSimpleControlButton(buttonData)
-  -- Treat any non-default mode as engaged
   local active = nil
   if not buttonData.color then
-    active = activeDriveMode ~= nil and activeDriveMode.key ~= defaultDriveModeKey
+    active = activeDriveMode ~= nil and activeDriveMode.mapId ~= firstMapId
   end
   extensions.ui_simplePowertrainControl.setButton(buttonData.id, buttonData.uiName, buttonData.icon, buttonData.currentColor, nil, buttonData.onClick, nil, active)
 end
@@ -295,15 +293,11 @@ local function init(jbeamData)
   end
 end
 
-local function initLastStage(jbeamData)
+local function initLastStage()
   local gearbox = powertrain.getDevice("gearbox")
   shiftPoints = gearbox and gearbox.arcadeShiftPoints
   stageShiftPoints = shiftPoints and deepcopy(shiftPoints)
-  local mode = getDriveModeData(jbeamData.defaultMode) or mapsById[firstMapId]
-  if mode then
-    defaultDriveModeKey = mode.key
-    setDriveMode(mode.mapId)
-  end
+  setDriveMode(firstMapId)
 end
 
 M.init = init

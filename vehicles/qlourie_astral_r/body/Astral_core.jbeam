@@ -5,6 +5,10 @@
 		"value":1
 	},
 	"slotType" : "main",
+	"controller": [
+		["fileName"],
+		["handbrakeRelease", {"threshold":"$=$hbRelease or 0.4"}],
+	],
 	"slots2":[
 		["name"       , "allowTypes"   , "denyTypes", "default"             , "description"],
 		["Camso_Trim" , ["Camso_Trim"] , []         , "Astral_trim"         , "Body Trim"                                                     , {"coreSlot":true}],

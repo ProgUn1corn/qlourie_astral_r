@@ -12,6 +12,7 @@
 
 !/vehicles/qlourie_astral_r/**/*.jbeam
 !/vehicles/qlourie_astral_r/lua/controller/*.lua
+!/vehicles/qlourie_astral_r/lua/powertrain/peal.lua
 !/lua/ge/extensions/astralNativeDash.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua

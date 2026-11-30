@@ -7,7 +7,6 @@ M.type = "auxiliary"
 
 local rpmToAV = 0.104719755
 local exitSpeed = 10 / 3.6 -- m/s
-local handbrakeThreshold = 0.6
 local engine, presets, electricsName
 local previousTorqueLimit
 local presetIndex = 1
@@ -21,10 +20,6 @@ local function updateSimpleControlButtons()
     "astralLaunchPreset", label, "astral_launch_" .. presetIndex, state ~= "off" and "FF2701" or "343434", nil,
     "controller.getControllerSafe('launchControl').nextPreset()"
   )
-end
-
-local function handbrakePulled()
-  return (electrics.values.parkingbrake_input or 0) > handbrakeThreshold
 end
 
 local function setState(nextState)
@@ -56,7 +51,8 @@ local function setState(nextState)
   if active then
     guihooks.message({txt = "vehicle.astral.launch.active", context = {preset = presetIndex, rpm = preset.rpm, torque = preset.torquePercent}}, 2, "vehicle.astral.launch")
   elseif armed then
-    guihooks.message({txt = "vehicle.astral.launch.armed", context = {preset = presetIndex, threshold = handbrakeThreshold * 100}}, 2, "vehicle.astral.launch")
+    local threshold = controller.getController("handbrakeRelease").threshold
+    guihooks.message({txt = "vehicle.astral.launch.armed", context = {preset = presetIndex, threshold = string.format("%g", threshold * 100)}}, 2, "vehicle.astral.launch")
   end
 end
 
@@ -76,7 +72,7 @@ local function toggleLaunch()
     return
   end
 
-  setState(handbrakePulled() and "active" or "armed")
+  setState(electrics.values.handbrakeRelease == 1 and "active" or "armed")
 end
 
 local function selectPreset(index)
@@ -93,15 +89,14 @@ local function selectPreset(index)
   guihooks.message({txt = "vehicle.astral.launch.preset", context = {preset = index, rpm = preset.rpm, torque = preset.torquePercent}}, 2, "vehicle.astral.launch")
 end
 
-local function updateGFX()
+local function updateFixedStep()
   if state == "off" then return end
   if math.abs(obj:getGroundSpeed()) >= exitSpeed then
     setState("off")
-  elseif state == "armed" and handbrakePulled() then
-    setState("active")
-  elseif state == "active" and not handbrakePulled() then
-    setState("armed")
+    return
   end
+  local nextState = electrics.values.handbrakeRelease == 1 and "active" or "armed"
+  if state ~= nextState then setState(nextState) end
 end
 
 local function setParameters(parameters)
@@ -153,7 +148,7 @@ end
 
 M.init = init
 M.reset = reset
-M.updateGFX = updateGFX
+M.updateFixedStep = updateFixedStep
 M.setParameters = setParameters
 M.toggleLaunch = toggleLaunch
 M.nextPreset = function() selectPreset(presetIndex % #presets + 1) end

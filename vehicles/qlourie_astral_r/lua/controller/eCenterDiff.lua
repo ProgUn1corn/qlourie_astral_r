@@ -10,17 +10,13 @@ local abs = math.abs
 local min = math.min
 
 local transfercase = nil
-local transfercaseName
 local transferType
 
 -- common values
 local minLockCoef
 local lockRange
-local hbRelease
 local basePreload
-local rearBias
 local clutchRatioSmoother
-local rearSplitSmoother
 
 -- active values
 local preloadMultiplier
@@ -44,11 +40,6 @@ local mapBlendElapsed = 0
 local throttleMidpoints, brakeMidpoints
 local throttleMap, brakeMap
 local throttleCurve, brakeCurve = {}, {}
-
--- passive values
-local maxLockCoef
-
--- PEAL values
 
 local function clamp(value, min, max)
 	return math.min(math.max(value, min), max)
@@ -150,23 +141,7 @@ local function updateMapWeights(activeMap, dt)
 	end
 end
 
-local function updateTorqueSplit(clutchTarget, dt)
-	-- BeamNG also uses the split to weight shaft speeds. Drop the braked rear axle immediately.
-	local rearSplit = 0
-	if clutchTarget == 0 then
-		rearSplitSmoother:set(0)
-	else
-		rearSplit = rearBias * rearSplitSmoother:get(1, dt)
-	end
-	transfercase.diffTorqueSplitA = rearSplit
-	transfercase.diffTorqueSplitB = 1 - rearSplit
-end
-
 local function updateFixedStep(dt)
-	-- print("THICC")
-	-- common detecion variables
-	local handbrake = electrics.values['parkingbrake_input'] or 0
-
 	if transfercase and transferType == "active" then
 		-- Get input value
 		local throttle = electrics.values['throttle_input'] or 0
@@ -210,15 +185,9 @@ local function updateFixedStep(dt)
 		newLockCoef = clamp(newLockCoef, 0, 1)
 		newPreload = clamp(newPreload, 0, basePreload * preloadMultiplier)
 
-		transfercase.speedLimitCoef = 0 -- Why is this not 0 by default?
-		local clutchTarget = (handbrake >= hbRelease) and 0 or 1
-		local clutchRatio = clutchRatioSmoother:get(clutchTarget, dt)
-		clutchRatio = clamp(clutchRatio, 0, 1)
-
-		transfercase.lsdLockCoef = newLockCoef * 0.499 * clutchRatio
+		transfercase.lsdLockCoef = newLockCoef * 0.499
 		transfercase.lsdRevLockCoef = transfercase.lsdLockCoef
-		updateTorqueSplit(clutchTarget, dt)
-		transfercase.lsdPreload = newPreload * clutchRatio
+		transfercase.lsdPreload = newPreload
 		local e = electrics.values
 		e.centerDiffThrottleExponent, e.centerDiffBrakeExponent = throttleExponent, brakeExponent
 		e.centerDiffThrottlePosition, e.centerDiffBrakePosition = throttlePosition, brakePosition
@@ -226,9 +195,8 @@ local function updateFixedStep(dt)
 		e.centerDiffMapTarget, e.centerDiffGain = activeMap, newLockCoef
 
 	elseif transfercase and transferType == "passive" then
-		transfercase.speedLimitCoef = 0 -- Why is this not 0 by default?
-		local clutchTarget = (handbrake >= hbRelease) and 0 or 1
-		local clutchRatio = clutchRatioSmoother:get(clutchTarget, dt)
+		-- RX1 also disengages the engine clutch unless the driver operates it.
+		local clutchRatio = clutchRatioSmoother:get(1 - electrics.values.handbrakeRelease, dt)
 		local clutchOverride = clamp(1 - clutchRatio ^ 1.2, 0, 1)
 
 		local clutchInput = electrics.values['clutch_input'] or 0
@@ -238,39 +206,18 @@ local function updateFixedStep(dt)
 		else
 			electrics.values.clutchOverride = nil
 		end
-
-		transfercase.lsdLockCoef = maxLockCoef * clutchRatio
-		transfercase.lsdRevLockCoef = minLockCoef * clutchRatio
-		updateTorqueSplit(clutchTarget, dt)
-		transfercase.lsdPreload = basePreload * clutchRatio
-		-- print(electrics.values.clutch)
-
-	elseif transfercase and transferType == "peal" then
-		local clutchTarget = (handbrake >= hbRelease) and 0 or 1
-		local clutchRatio = clutchRatioSmoother:get(clutchTarget, dt)
-		clutchRatio = clamp(clutchRatio, 0, 1)
-		transfercase.clutchRatio = clutchRatio
-		-- print(transfercase.clutchRatio)
 	end
 end
 
 local function reset()
-	if rearSplitSmoother then rearSplitSmoother:reset() end
 	mapTarget = nil
 	mapBlendElapsed = 0
 	if throttleMap then applyMaps(throttleMap, brakeMap, true) end
 end
 
 local function init(jbeamData)
-	-- print("TWICE?")
-	transfercaseName = jbeamData.transfercaseName
-	transfercase = powertrain.getDevice(transfercaseName) or nil
-	transferType = jbeamData.transferType or 0
-	local reengageRate = jbeamData.handbrakeReengageRate or 16
-	clutchRatioSmoother = newTemporalSmoothingNonLinear(24, reengageRate)
-	if transferType == "active" or transferType == "passive" then
-		rearSplitSmoother = newTemporalSmoothingNonLinear(reengageRate)
-	end
+	transfercase = powertrain.getDevice(jbeamData.transfercaseName)
+	transferType = jbeamData.transferType
 
 	-- Get tuning data for active
 	if transfercase and transferType == "active" then
@@ -286,8 +233,6 @@ local function init(jbeamData)
 		lbThrottleGain = jbeamData.lockMap.lbThrottleGain or 1
 		lbBrakeGain = jbeamData.lockMap.lbBrakeGain or 1
 		coastStart = jbeamData.lockMap.coastStart or 0.05
-		rearBias = jbeamData.lockMap.rearBias or 0.5
-		hbRelease = jbeamData.lockMap.hbRelease or 0.65
 		basePreload = jbeamData.lockMap.basePreload or (20 * transfercase.gearRatio)
 		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 25
 		local lockMap = jbeamData.lockMap
@@ -303,18 +248,8 @@ local function init(jbeamData)
 		end
 	end
 
-	-- Get tuning data for passive
-	if transfercase and transferType == "passive" then
-		maxLockCoef = jbeamData.lockMap.maxLockCoef or 0.25
-		minLockCoef = jbeamData.lockMap.minLockCoef or 0.25
-		basePreload = jbeamData.lockMap.basePreload or 0
-		rearBias = jbeamData.lockMap.rearBias or 0.5
-		hbRelease = jbeamData.lockMap.hbRelease or 0.65
-	end
-
-	-- Get tuning data for PEAL
-	if transfercase and transferType == "peal" then
-		hbRelease = jbeamData.hbRelease or 0.65
+	if transferType == "passive" then
+		clutchRatioSmoother = newTemporalSmoothingNonLinear(24, 16, 1)
 	end
 	reset()
 end
