@@ -84,7 +84,6 @@
     "ui.inputActions.astral.selectEngineMap5.description": "Selects MAP 5 directly.",
 
     "vehiclesData.vehicleSelectorSubGroup.Astral.Rally2": "Rally2",
-    "vehiclesData.vehicleSelectorSubGroup.Astral.WRC": "WRC",
     "vehiclesData.vehicleSelectorSubGroup.Astral.WRC+": "WRC+",
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Prototype / Testing",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
@@ -151,9 +150,6 @@
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_monte": "WRC+ - Monte Carlo",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_monte": "Tarmac kit tuned for snow and ice at the legendary Rally Monte-Carlo. The setup is equipped with special winter tyres, soft suspension, and a more locked differential to extract as much grip as possible from frozen roads.",
-
-    "vehiclesData.configuration.qlourie_astral_r.wrc_gravel_balanced": "WRC - Gravel",
-    "vehiclesData.description.qlourie_astral_r.wrc_gravel_balanced": "The top-class WRC following the 2011-2016 regulations. A 2016-style tribute based on Rally2, equipped with a special 33 mm turbo restrictor, a 6-speed sequential paddle-shift transmission, and a hydraulic shaft-disengage mechanism. Gravel spec provides about 300 mm of suspension travel and 355 mm brake discs.",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc_tarmac_balanced": "WRC - Tarmac",
     "vehiclesData.description.qlourie_astral_r.wrc_tarmac_balanced": "The top-class WRC following the 2011-2016 regulations. A 2016-style tribute based on Rally2, equipped with a special 33 mm turbo restrictor, a 6-speed sequential paddle-shift transmission, and a hydraulic shaft-disengage mechanism. Tarmac spec provides about 200 mm of suspension travel and 355 mm brake discs.",

@@ -8,7 +8,7 @@ Back on a new PC, I finally rebuilt the dashboard that came out of Automation. I
 
 - **Rebuilt the dashboard mesh.** The original Automation export had rough topology all across the dash. I redid the mesh and split out the centre console so it has its own flexbody attached to the chassis.
 
-- Reworked the lower edge of the windscreen to go with the new wiper, adapted from *EA SPORTS WRC*.
+- Reshaped the A-pillars and roof. Reworked the lower edge of the windscreen to go with the new wiper, adapted from *EA SPORTS WRC*.
 
 - Moved both onboard camera meshes from the body nodes to the front chassis nodes, keeping their roll cage attachments to reduce mesh jitter in replays.
 
@@ -40,7 +40,7 @@ On tarmac the complete WRC Kit gains **280 N of downforce for 106 N of extra dra
 
 ### Cockpit instruments
 
-- Rebuilt the instrument cluster mesh and repaired its topology. All 21 rally presets use **TypeA** (`Astral_gauge_rally`) with the WRC17 mount. RX1 and RX3 use **TypeB** (`Astral_gauge_rx`), which includes the rear-view mirror, extra brake light and stall warning. Both clusters share the 800 × 480 Skia display and use the shift-light calibration from the fitted ECU.
+- Rebuilt the instrument cluster mesh and repaired its topology. All 20 rally presets use **TypeA** (`Astral_gauge_rally`) with the WRC17 mount. RX1 and RX3 use **TypeB** (`Astral_gauge_rx`), which includes the rear-view mirror, extra brake light and stall warning. Both clusters share the 800 × 480 Skia display and use the shift-light calibration from the fitted ECU.
 
 - Road puts speed first and shows gear, engine rpm, coolant temperature and fuel. Green turn arrows flash in sync with the exterior indicators. The header also shows low beam in green and high beam in blue. Stage puts the gear and rpm in the centre. The cyan, yellow and red bands follow the same per-gear thresholds and flash signal as the physical shift lights.
 
@@ -73,7 +73,7 @@ The 800 × 480 previews below show sample readings. The driver’s numbers refre
 - **RX1 turbo and 45 mm restrictor.** The compressor reaches the **3.5 bar gauge (50.763 psi)** race target at 150,000 turbo rpm. With the 45 mm restrictor, the BeamNG engine curve gives 602 hp and 842 Nm. Removing the restrictor gives 1,024 hp and 1,134 Nm on the same Race MAP and boost setting.
 
 - **WRC16 now limits engine speed to 6,500 rpm in Road and 8,500 rpm in Stage**, up from 5,500 and 7,650 rpm. In Stage, the WRC block allows 8,500 rpm and the Rally2 block allows 7,500 rpm, including in the WRC Kit. Both engines now share the same time-based cut settings across ECUs.
-  - WRC16 and the Rally2 WRC Kit share one 33 mm restrictor calibration. The WRC16 ECU carries its high-rpm correction in `torqueModIntake`. Peak torque is 411 Nm at about 4,450 rpm, and peak power comes at about 6,000 rpm. Boosted torque falls to 271 Nm at 7,500 rpm, 238 Nm at 8,000 and 199 Nm just before the 8,500 rpm limiter. The Kit retains its existing power and torque curves through its 7,500 rpm limiter.
+  - WRC16 and the Rally2 WRC Kit share one 33 mm restrictor calibration. The WRC16 ECU carries its high-rpm correction in `torqueModIntake`. Peak torque stays at 411 Nm near 4,450 rpm. Peak power now reaches 310.3 hp at 6,740 rpm, up from 6,000 rpm on the previous curve. Boosted torque falls to 267 Nm at 7,500 rpm, 238 Nm at 8,000 and 199 Nm just before the 8,500 rpm limiter. The Kit retains its existing power and torque curves through its 7,500 rpm limiter.
   - The sixth-gear shift light on both gearsets now flashes at 8,500 rpm. Each of the three WRC16 launch presets can be set from 4,500 to 8,500 rpm in 100 rpm steps.
 
 - **Every car spawns in MAP 1 (Road).** Press `Ctrl+Q` or click the icon beside the tach to advance one map. Each position can also be bound directly to a wheel rotary.
@@ -170,8 +170,8 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - Lengthened the Rally1 five-speed Type-A gearset and the WRC17 six-speed Type-B gearset. The race flywheel’s added inertia went from **0.0200 to 0.0265 kg·m²**, and the shared 1.6-litre’s base engine braking torque went from 35 to 40 N·m.
 
 - Recalculated the rally shift lights from the new full-load exports, fitted gear ratios and heavier flywheel. Each upshift compares the acceleration available in the current and next gear at the same road speed. The WRC Kit keeps its own 33 mm light profile in the Rally2 ECU.
-  - The WRC16 signals its first upshift at 6,290 rpm on Type-A and 6,380 rpm on Type-B. The Kit’s four Type-A flashes are 6,440, 6,560, 6,500 and 6,350 rpm.
-  - Both WRC16 gearsets use the Type-A full-throttle automatic shift points. The Rally2 WRC Kit uses its own 33 mm calibration. Neutral flashes at 3,000 rpm and top gear at each car’s limiter.
+  - The WRC16 signals its first upshift at 6,800 rpm on Type-A and 6,840 rpm on Type-B. The remaining four upshifts fall between 6,870 and 6,910 rpm. The Kit’s four Type-A flashes are 6,440, 6,560, 6,500 and 6,350 rpm.
+  - Full-throttle automatic upshifts on WRC16 follow the shift-light calibration for the fitted gearset. The Rally2 WRC Kit uses its own 33 mm calibration. Neutral flashes at 3,000 rpm and top gear at each car’s limiter.
 
 - **Reworked the H4DPA and H4DPF engine and exhaust sounds.** Standing in front of the car, I could hear the intake hiss clearly. Walking round to the back made the same engine sound muffled, and it lost a lot of volume from the driver’s seat. Swapping in BeamNG’s generic I4 samples gave me the same result. Both used the old `Engine>default` sound event.
   - The old event swept a low-pass filter across the whole engine sound as the listener moved around the car. BeamNG introduced separate events for mod engines and exhausts in 0.30. I kept the Astral recordings, switched the engines to `mod_engine` and the tailpipes to `mod_exhaust`, then balanced the engine gain and EQ by ear. Now the engine keeps its top end when you walk from the nose to the back of the car. [BeamNG 0.30 audio changes](https://www.beamng.com/game/news/patch/beamng-drive-v0-30/#audio)
@@ -210,19 +210,21 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 
 ## Misc
 
+- Removed the WRC16 Gravel preset. WRC16 Tarmac now appears under **Prototype / Testing** and loads without a livery.
+
 - Both **Finland** setups now have stiffer springs. Rally2 runs 28.5 N/mm front and 26 rear, and WRC17 runs 27.5 front and 25 rear. Both use a 22.7 mm rear anti-roll bar in the first mounting hole. Up front, Rally2 uses the middle hole and WRC17 uses the first. I revised the damping on both cars, raised the Rally2 spring height settings by 3 mm at both ends and softened the WRC17 rear hydraulic bump stop by two clicks.
 
 - Revised the front and rear differential setups across the rally presets. Rally2 and WRC17 now use a 50° front drive ramp on gravel, with 5+5 friction faces on Balanced and Arctic, 4+4 in Finland and 6+6 in Kenya. Both Finland cars run 45 Nm front and 75 Nm rear preload. On tarmac, both Croatia cars run 45/60 Nm and both Monte Carlo cars use 5+5 up front. WRC16, Rally1 and the WRC Kit also got revised preload settings.
 
 - Updated the **Circuit, Croatia and Monte Carlo** alignments for Rally2 and WRC17. Both Circuit setups now run 27 psi front and rear, down from 29. Rally2 Croatia now carries 10 kg of ballast at the front and 25 kg at the rear. Both Croatia setups also have revised rebound clicks.
 
-- Retuned the **Kenya** dampers on Rally2 and WRC17. Both run −18c front and −16c rear, with revised high-speed compression and rebound. I also adjusted front toe on WRC17 Kenya. On WRC16 Gravel Balanced, I lowered the spring height settings by 3 mm at both ends and revised rear compression and rebound.
+- Retuned the **Kenya** dampers on Rally2 and WRC17. Both run −18c front and −16c rear, with revised high-speed compression and rebound. I also adjusted front toe on WRC17 Kenya.
 
 - Kenya now runs 70 Nm of rear differential preload on Rally2 and 80 Nm on WRC17.
 
 - Raised the front and rear spring height settings by 3 mm on WRC17 Croatia. I also softened high-speed compression at both ends and set the hydraulic bump stops to −4 clicks at the front and −6 at the rear.
 
-- Raised the handbrake lever setting from 0.74 to 0.76 on the Finland, Kenya, Circuit, Croatia and Monte Carlo setups for both Rally2 and WRC17, and on WRC16 Gravel Balanced.
+- Raised the handbrake lever setting from 0.74 to 0.76 on the Finland, Kenya, Circuit, Croatia and Monte Carlo setups for both Rally2 and WRC17.
 
 - Updated the [gearing and shift-light workbook](../../gearing_shiftlights.xlsx) with the six rally engine exports and the per-gear shift points. The figures on the power curves are in hp. The WRC16 sheet now uses the ratios fitted to the car. Removed six separate engine curve JSON exports and cleared obsolete ALS throttle, brake and rpm thresholds from ten vehicle presets.
 
@@ -235,6 +237,6 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 
 - Standardized JBeam and Lua comment formatting and aligned the front and rear damper notes on total piston travel and effective damping travel.
 
-- Retook the vehicle preview and all 23 preset thumbnails at higher graphics settings.
+- Retook the vehicle preview and the preset thumbnails at higher graphics settings.
 
 [Compare 26.11.11 with main on GitHub](https://github.com/ProgUn1corn/qlourie_astral_r/compare/26.11.11...main)

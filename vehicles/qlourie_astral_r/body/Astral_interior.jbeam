@@ -955,7 +955,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 1
+		"shiftSoundVolumeSequentialGearDown": 1.6
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
@@ -991,7 +991,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 1
+		"shiftSoundVolumeSequentialGearDown": 1.6
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
