@@ -151,8 +151,8 @@
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_monte": "WRC+ - 蒙特卡洛",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_monte": "针对传奇的蒙特卡洛拉力赛冰雪路况调校的柏油套件。配备专用冬季轮胎、较软的悬挂和更高的差速器锁止程度，尽可能发挥结冰路面上的抓地力。",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc_tarmac_balanced": "WRC - 柏油",
-    "vehiclesData.description.qlourie_astral_r.wrc_tarmac_balanced": "遵循 2011–2016 年规则的顶级 WRC 赛车。以 Rally2 为基础打造的 2016 风格致敬版本，配备专用 33 mm 涡轮进气限流器、六挡拨片换挡序列式变速箱，以及液压传动轴断开机构。柏油规格提供约 200 mm 悬挂行程，配备 355 mm 制动盘。",
+    "vehiclesData.configuration.qlourie_astral_r.rally2_wrc_tribute": "Rally2 WRC Tribute",
+    "vehiclesData.description.qlourie_astral_r.rally2_wrc_tribute": "遵循 2011–2016 年规则的顶级 WRC 赛车。以 Rally2 为基础打造的 2016 风格致敬版本，配备专用 33 mm 涡轮进气限流器、六挡拨片换挡序列式变速箱，以及液压传动轴断开机构。柏油规格提供约 200 mm 悬挂行程，配备 355 mm 制动盘。",
 
     "ui.vehicleconfig.slot.description.Astral.Chassis": "车架",
     "ui.vehicleconfig.slot.description.Astral.Front Left Mud Flap": "左前挡泥片",

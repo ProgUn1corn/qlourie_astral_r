@@ -151,8 +151,8 @@
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_monte": "WRC+ - Monte Carlo",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_monte": "Tarmac kit tuned for snow and ice at the legendary Rally Monte-Carlo. The setup is equipped with special winter tyres, soft suspension, and a more locked differential to extract as much grip as possible from frozen roads.",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc_tarmac_balanced": "WRC - Tarmac",
-    "vehiclesData.description.qlourie_astral_r.wrc_tarmac_balanced": "The top-class WRC following the 2011-2016 regulations. A 2016-style tribute based on Rally2, equipped with a special 33 mm turbo restrictor, a 6-speed sequential paddle-shift transmission, and a hydraulic shaft-disengage mechanism. Tarmac spec provides about 200 mm of suspension travel and 355 mm brake discs.",
+    "vehiclesData.configuration.qlourie_astral_r.rally2_wrc_tribute": "Rally2 WRC Tribute",
+    "vehiclesData.description.qlourie_astral_r.rally2_wrc_tribute": "The top-class WRC following the 2011-2016 regulations. A 2016-style tribute based on Rally2, equipped with a special 33 mm turbo restrictor, a 6-speed sequential paddle-shift transmission, and a hydraulic shaft-disengage mechanism. Tarmac spec provides about 200 mm of suspension travel and 355 mm brake discs.",
 
     "ui.vehicleconfig.slot.description.Astral.Chassis": "Chassis",
     "ui.vehicleconfig.slot.description.Astral.Front Left Mud Flap": "Front Left Mud Flap",
