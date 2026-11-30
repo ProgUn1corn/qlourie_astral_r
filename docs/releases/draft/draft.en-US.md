@@ -102,6 +102,8 @@ ALS percentages give the available anti-lag power.
 
 Both RX cars keep the Road icon. The Wet and Race buttons now have white circular faces with cutout lettering that shows WET in rally blue and RACE in red.
 
+The upper-left corner of the driver display reads `ROAD`, `WET` or `RACE` according to the selected mode. The MAP indicators on both cockpit displays match the HUD buttons, with MAP 2 in blue and MAP 3 in red.
+
 RX3 Road and Wet share the Progressive pedal curve. Road caps combustion torque at 50% of the engine’s rated peak torque and Wet at 80%. Race allows full output (100%). While launch control is active, its preset sets the torque limit. Releasing the handbrake restores the current MAP’s limit.
 
 ### Electronic wastegate (eWasteGate)

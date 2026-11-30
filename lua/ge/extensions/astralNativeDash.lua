@@ -44,7 +44,7 @@ local function build(page)
     add(box(0, 394, 800, 86, cyan), "bottom")
     add(box(32, 24, 118, 39, black, 8))
     add(box(656, 24, 112, 39, black, 8))
-    add(text("STAGE", 32, 26, 118, 41, 33, "center"))
+    add(text("", 32, 26, 118, 41, 33, "center"), "modeTitle")
     add(text("", 656, 29, 112, 38, 27, "center"), "map")
     -- Center the visible glyphs in their bands, accounting for Overpass's baseline.
     add(text("GEAR", 0, 103, 800, 61, 43, "center", label), "gearLabel")
@@ -181,6 +181,7 @@ local function drawPending(pending, tag)
         f.gear.text = d.gear < 0 and "R" or d.gear == 0 and "N" or tostring(d.gear)
         f.rpm.text = tostring(d.rpm)
         if d.page == "stage" then
+          f.modeTitle.text = d.modeTitle
           f.top.color = d.blue and cyan or "#00000000"
           f.bottom.color = f.top.color
           f.upper.color = d.yellow and yellow or "#00000000"

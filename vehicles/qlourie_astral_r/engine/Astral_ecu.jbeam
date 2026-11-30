@@ -1276,7 +1276,7 @@
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.60}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
-					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
+					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FF2701"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_race","color":"FF2701"}]
 				]
 			},
@@ -1483,7 +1483,7 @@
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
-					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FFF68F"}],
+					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FF2701"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_race","color":"FF2701"}]
 				]
 			},

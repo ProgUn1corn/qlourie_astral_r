@@ -1,7 +1,7 @@
 -- Sends the visible Astral dash readings after multiShiftLights has updated the lamps.
 local M = {type = "auxiliary"}
 
-local modeColor = "BBBBBB"
+local modeTitle, modeColor = "STAGE", "BBBBBB"
 local overlay, overlayUntil
 local imperial, hasCodriverDisplay
 local codriverPage
@@ -69,6 +69,10 @@ local function displayPopupMessage(name, icon, duration)
 end
 
 local function setParameters(parameters)
+  if parameters.modeName then
+    -- Rally maps share the STAGE header; RX maps use their own names.
+    modeTitle = parameters.modeName:match("^Stage ") and "STAGE" or parameters.modeName:upper()
+  end
   if parameters.modeColor then modeColor = parameters.modeColor end
 end
 
@@ -119,6 +123,7 @@ local function updateGFX()
     data.map, data.color = map, modeColor
     -- Keep lamp transitions on the 60 Hz tick even between numeric updates.
     if page == "stage" then
+      data.modeTitle = modeTitle
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
     end
   elseif page == "launch" then
