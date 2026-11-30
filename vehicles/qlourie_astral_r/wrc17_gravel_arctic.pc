@@ -162,6 +162,8 @@
     "$launchTorque1":75,
     "$launchTorque2":100,
     "$launchTorque3":100,
+    "$lockBrakeTravel_C":0.7,
+    "$lockThrottleStart_C":0.2,
     "$lrsShim_F":0,
     "$lrsShim_R":0,
     "$lsdpreload_F":45,

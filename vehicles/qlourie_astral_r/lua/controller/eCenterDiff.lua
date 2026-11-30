@@ -20,6 +20,7 @@ local hbRelease
 local basePreload
 local rearBias
 local clutchRatioSmoother
+local rearSplitSmoother
 
 -- active values
 local preloadMultiplier
@@ -34,12 +35,15 @@ local lbThrottleGain
 local lbBrakeGain
 local coastStart
 
-local modeBlendTime
+local blendDuration = 0.020
 local mapNames = {"coast", "throttle", "brake"}
 local mapWeights = {coast = 0, throttle = 0, brake = 0}
 local mapBlendFrom = {coast = 0, throttle = 0, brake = 0}
 local mapTarget
 local mapBlendElapsed = 0
+local throttleMidpoints, brakeMidpoints
+local throttleMap, brakeMap
+local throttleCurve, brakeCurve = {}, {}
 
 -- passive values
 local maxLockCoef
@@ -70,10 +74,57 @@ local function applyLeftFoot(gain, preloadAdj, lbInput, lbGain)
 	return clamp(gain, 0, 1), clamp(preloadAdj, 0, basePreload * preloadMultiplier)
 end
 
+local function blendWeight(elapsed)
+	local t = elapsed / blendDuration
+	return t * t * (3 - 2 * t)
+end
+
+local function setExponent(curve, target, immediate)
+	if immediate then
+		curve.value = target
+		curve.elapsed = blendDuration
+	elseif target ~= curve.target then
+		curve.from = curve.value
+		curve.elapsed = 0
+	end
+	curve.target = target
+end
+
+local function updateExponent(curve, dt)
+	if curve.elapsed < blendDuration then
+		curve.elapsed = min(curve.elapsed + dt, blendDuration)
+		curve.value = lerp(curve.from, curve.target, blendWeight(curve.elapsed))
+	end
+	return curve.value
+end
+
+local function applyMaps(throttle, brake, immediate)
+	throttleMap = clamp(throttle, 1, #throttleMidpoints)
+	brakeMap = clamp(brake, 1, #brakeMidpoints)
+	-- The JBeam values specify the curve output at half pedal travel.
+	setExponent(throttleCurve, math.log(throttleMidpoints[throttleMap]) / math.log(0.5), immediate)
+	setExponent(brakeCurve, math.log(1 - brakeMidpoints[brakeMap]) / math.log(0.5), immediate)
+
+	local e = electrics.values
+	e.centerDiffThrottleMap, e.centerDiffBrakeMap = throttleMap, brakeMap
+	e.centerDiffThrottleExponent, e.centerDiffBrakeExponent = throttleCurve.value, brakeCurve.value
+end
+
+local function setParameters(parameters)
+	local oldThrottle, oldBrake = throttleMap, brakeMap
+	applyMaps(parameters.throttleMap or throttleMap + (parameters.throttleStep or 0),
+		parameters.brakeMap or brakeMap + (parameters.brakeStep or 0))
+	if throttleMap == oldThrottle and brakeMap == oldBrake then return end
+
+	local side = throttleMap ~= oldThrottle and "throttle" or "brake"
+	controller.getControllerSafe("gauge").displayPopupMessage("centerDiff", side, 1.6)
+	guihooks.message({txt = "vehicle.astral.centerDiff.map", context = {throttle = throttleMap, brake = brakeMap}}, 1.6, "vehicle.astral.centerDiff")
+end
+
 local function updateMapWeights(activeMap, dt)
-	if not mapTarget or modeBlendTime <= 0 then
+	if not mapTarget then
 		mapTarget = activeMap
-		mapBlendElapsed = modeBlendTime
+		mapBlendElapsed = blendDuration
 		for _, name in ipairs(mapNames) do
 			mapWeights[name] = name == activeMap and 1 or 0
 			mapBlendFrom[name] = mapWeights[name]
@@ -89,15 +140,26 @@ local function updateMapWeights(activeMap, dt)
 		end
 	end
 
-	if mapBlendElapsed < modeBlendTime then
-		mapBlendElapsed = min(mapBlendElapsed + dt, modeBlendTime)
-		local t = mapBlendElapsed / modeBlendTime
-		local blend = t * t * (3 - 2 * t)
+	if mapBlendElapsed < blendDuration then
+		mapBlendElapsed = min(mapBlendElapsed + dt, blendDuration)
+		local blend = blendWeight(mapBlendElapsed)
 		for _, name in ipairs(mapNames) do
 			local target = name == mapTarget and 1 or 0
 			mapWeights[name] = lerp(mapBlendFrom[name], target, blend)
 		end
 	end
+end
+
+local function updateTorqueSplit(clutchTarget, dt)
+	-- BeamNG also uses the split to weight shaft speeds. Drop the braked rear axle immediately.
+	local rearSplit = 0
+	if clutchTarget == 0 then
+		rearSplitSmoother:set(0)
+	else
+		rearSplit = rearBias * rearSplitSmoother:get(1, dt)
+	end
+	transfercase.diffTorqueSplitA = rearSplit
+	transfercase.diffTorqueSplitB = 1 - rearSplit
 end
 
 local function updateFixedStep(dt)
@@ -127,11 +189,13 @@ local function updateFixedStep(dt)
 
 		local coastGain = minLockCoef
 		local small = basePreload * (1 - xLockCoef)
+		local throttleExponent = updateExponent(throttleCurve, dt)
+		local brakeExponent = updateExponent(brakeCurve, dt)
 		local throttlePosition = normalizePedal(throttle, throttleStart, throttleTravel)
-		local throttleGain = clamp(minLockCoef + lockRange * throttlePosition ^ 2 - xLockCoef, 0, 1)
+		local throttleGain = clamp(minLockCoef + lockRange * throttlePosition ^ throttleExponent - xLockCoef, 0, 1)
 		local throttlePreload = small
 		local brakePosition = normalizePedal(brake, brakeStart, brakeTravel)
-		local brakeGain = clamp(minLockCoef + lockRange * (1 - (1 - brakePosition) ^ 2) - xLockCoef, 0, 1)
+		local brakeGain = clamp(minLockCoef + lockRange * (1 - (1 - brakePosition) ^ brakeExponent) - xLockCoef, 0, 1)
 		local brakePreload = basePreload * preloadMultiplier * brakeGain
 
 		-- Apply each candidate's left-foot modifier before blending modes
@@ -153,10 +217,13 @@ local function updateFixedStep(dt)
 
 		transfercase.lsdLockCoef = newLockCoef * 0.499 * clutchRatio
 		transfercase.lsdRevLockCoef = transfercase.lsdLockCoef
-		transfercase.diffTorqueSplitA = lerp(0, rearBias, clutchRatio)
-		transfercase.diffTorqueSplitB = lerp(1, 1 - rearBias, clutchRatio)
+		updateTorqueSplit(clutchTarget, dt)
 		transfercase.lsdPreload = newPreload * clutchRatio
-		-- print(transfercase.lsdPreload)
+		local e = electrics.values
+		e.centerDiffThrottleExponent, e.centerDiffBrakeExponent = throttleExponent, brakeExponent
+		e.centerDiffThrottlePosition, e.centerDiffBrakePosition = throttlePosition, brakePosition
+		e.centerDiffSteeringCut = xLockCoef
+		e.centerDiffMapTarget, e.centerDiffGain = activeMap, newLockCoef
 
 	elseif transfercase and transferType == "passive" then
 		transfercase.speedLimitCoef = 0 -- Why is this not 0 by default?
@@ -174,8 +241,7 @@ local function updateFixedStep(dt)
 
 		transfercase.lsdLockCoef = maxLockCoef * clutchRatio
 		transfercase.lsdRevLockCoef = minLockCoef * clutchRatio
-		transfercase.diffTorqueSplitA = lerp(0, rearBias, clutchRatio)
-		transfercase.diffTorqueSplitB = lerp(1, 1 - rearBias, clutchRatio)
+		updateTorqueSplit(clutchTarget, dt)
 		transfercase.lsdPreload = basePreload * clutchRatio
 		-- print(electrics.values.clutch)
 
@@ -189,8 +255,10 @@ local function updateFixedStep(dt)
 end
 
 local function reset()
+	if rearSplitSmoother then rearSplitSmoother:reset() end
 	mapTarget = nil
 	mapBlendElapsed = 0
+	if throttleMap then applyMaps(throttleMap, brakeMap, true) end
 end
 
 local function init(jbeamData)
@@ -198,9 +266,11 @@ local function init(jbeamData)
 	transfercaseName = jbeamData.transfercaseName
 	transfercase = powertrain.getDevice(transfercaseName) or nil
 	transferType = jbeamData.transferType or 0
-	clutchRatioSmoother = newTemporalSmoothingNonLinear(24, jbeamData.handbrakeReengageRate or 16)
-
-	reset()
+	local reengageRate = jbeamData.handbrakeReengageRate or 16
+	clutchRatioSmoother = newTemporalSmoothingNonLinear(24, reengageRate)
+	if transferType == "active" or transferType == "passive" then
+		rearSplitSmoother = newTemporalSmoothingNonLinear(reengageRate)
+	end
 
 	-- Get tuning data for active
 	if transfercase and transferType == "active" then
@@ -208,10 +278,10 @@ local function init(jbeamData)
 		lockRange = 1 - minLockCoef
 		steeringLockCut = jbeamData.lockMap.steeringLockCut or 0.4
 		speedMapFactor = jbeamData.lockMap.speedMapFactor or 0.54
-		throttleStart = jbeamData.lockMap.throttleStart or 0.3
-		throttleTravel = jbeamData.lockMap.throttleTravel or 0.85
+		throttleStart = jbeamData.lockMap.throttleStart or 0.15
+		throttleTravel = jbeamData.lockMap.throttleTravel or 0.80
 		brakeStart = jbeamData.lockMap.brakeStart or 0.15
-		brakeTravel = jbeamData.lockMap.brakeTravel or 0.70
+		brakeTravel = jbeamData.lockMap.brakeTravel or 0.80
 		lbThreshold = jbeamData.lockMap.lbThreshold or 0.10
 		lbThrottleGain = jbeamData.lockMap.lbThrottleGain or 1
 		lbBrakeGain = jbeamData.lockMap.lbBrakeGain or 1
@@ -219,8 +289,18 @@ local function init(jbeamData)
 		rearBias = jbeamData.lockMap.rearBias or 0.5
 		hbRelease = jbeamData.lockMap.hbRelease or 0.65
 		basePreload = jbeamData.lockMap.basePreload or (20 * transfercase.gearRatio)
-		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 30
-		modeBlendTime = 0.02
+		preloadMultiplier = jbeamData.lockMap.preloadMultiplier or 25
+		local lockMap = jbeamData.lockMap
+		throttleMidpoints, brakeMidpoints = lockMap.throttleMidpoints, lockMap.brakeMidpoints
+		throttleMap, brakeMap = lockMap.defaultThrottleMap, lockMap.defaultBrakeMap
+
+		M.setParameters = setParameters
+		M.serialize = function()
+			return {throttleMap = throttleMap, brakeMap = brakeMap}
+		end
+		M.deserialize = function(data)
+			applyMaps(data.throttleMap or throttleMap, data.brakeMap or brakeMap, true)
+		end
 	end
 
 	-- Get tuning data for passive
@@ -236,20 +316,11 @@ local function init(jbeamData)
 	if transfercase and transferType == "peal" then
 		hbRelease = jbeamData.hbRelease or 0.65
 	end
+	reset()
 end
-
--- local function setParameters(parameters)
-	-- print(parameters.tMap)
-	-- if parameters.minLockCoef then
-		-- minLockCoef = parameters.minLockCoef
-	-- else
-		-- tMap = 2
-	-- end
--- end
 
 M.init = init
 M.reset = reset
-M.setParameters = setParameters
 M.updateFixedStep = updateFixedStep
 
 return M

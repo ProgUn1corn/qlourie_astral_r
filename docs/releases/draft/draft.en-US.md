@@ -152,7 +152,14 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - **Retuned the WRC17 active centre differential.** I tried 10, 20, 30 and 40 Nm of base preload and brake multipliers from 20× to 40×. I used the fixed-coupling Rally2 as a reference because even that car showed some front-to-rear shaft speed difference in the logs. Under hard braking I wanted the WRC17 to behave much like the Rally2. The part I paid closest attention to was what happened as I eased off the brake into a corner. On tarmac, I also found it easier to spin on the throttle out of a hairpin at 30 Nm than at 40 Nm.
   - The biggest difference in how I could use the pedals came from the shape of the maps. Halfway through each pedal’s **configured travel**, the old brake curve (`x^0.67`) had added 63% of the available increase in lock. The new curve (`1 − (1 − x)²`) has added 75% there. On throttle, `x^1.59` gave 33% at the midpoint, and `x²` gives 25%. That leaves more room to meter the throttle on exit while building most of the brake lock by mid-stroke.
   - I settled on a lighter base preload for coasting and used the brake multiplier to bring the axles together under braking. On Gravel Balanced, braking in a straight line with 60% pedal gives about 95% of the brake map’s maximum request. The map reaches its maximum at 74.5% pedal.
-  - Base preload is 20 Nm before final-drive multiplication. The brake preload multiplier is 30× on Gravel Balanced and Arctic, 25× in Finland and 35× in Kenya. On tarmac it is 25× on Balanced and Croatia, 10× on Circuit and 35× in Monte Carlo.
+  - Base preload is 20 Nm before final-drive multiplication. All four gravel presets use the Gravel Balanced calibration with a 30× brake preload multiplier. All four tarmac presets use Tarmac Balanced with a 25× multiplier.
+
+- **The WRC17 now has separate five-position throttle (THR) and brake (BRAKE) centre diff controls.** Both start at 3, which reproduces the calibration above. At half the configured throttle travel, positions 1–5 request 15%, 20%, 25%, 30% and 35% of the available increase in lock. The corresponding brake values are 65%, 70%, 75%, 80% and 85%. A higher THR setting adds more lock as you feed in throttle on exit. A higher BRAKE setting retains more lock as you ease off the brake on entry. All five curves meet at the ends of their effective travel.
+  - Use `Ctrl+Left/Right` to lower or raise THR and `Ctrl+Down/Up` to lower or raise BRAKE. Each position can also be bound directly. The driver display shows both settings under `CENTER DIFF` and highlights the one you changed in cyan. The driving page returns 1.6 seconds after the last change. Launch Ready takes priority.
+  - The [centre diff workbook](../../center_diff_rotary.xlsx) shows how each selector position changes lock through the pedal travel.
+
+- Fixed a brief front-wheel slowdown when pulling the handbrake on the WRC17. Its active centre diff and the RX1’s mechanical centre LSD now drop the rear axle from the input-speed calculation as soon as the handbrake reaches the configured threshold (40% by default). Lock and preload still ease off, and releasing the lever smoothly restores the setup’s front/rear split, even after a quick tap.
+  - In a straight-line test at about 69 km/h in third gear, the WRC17 Tarmac Balanced front wheels fell behind vehicle speed by up to 4.6 km/h before the change and 0.5 km/h after it. On the lower-grip test surface the same gap fell from 9.0 to 1.2 km/h.
 
 - Raised the fixed centre coupling’s torque limit from 4,000 to 8,000 Nm on Rally2, the WRC Kit, WRC16 and both Rally1 prototypes. It also re-engages faster when you release the handbrake.
 
@@ -169,6 +176,8 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - One detail surprised me. With `mod_engine`, turning `intakeMuffling` all the way up mostly changes how far the engine carries. In an isolated FMOD test with a 4 kHz tone at a fixed angle, going from 0 to 1 took off only 0.2 dB at 2 m but about 9.5 dB at 40 m. I kept it at 0.5 and tuned the engine EQ and cabin filtering from the driver’s seat.
 
 - Cut the RX3 exhaust EQ by 3 dB at 250 Hz and 1.5 dB at 10 kHz.
+
+- Fixed the double click on sequential shifts in the cockpit. The shifter used to play a second sound as it returned to centre, about a tenth of a second after the first. The paddles and stick now share one sample that plays once as the gear changes, on both upshifts and downshifts.
 
 - All three turbos now use a shaft whine volume setting of 0.025. Reduced the straight-cut gear whine on both sequential gearboxes.
 
@@ -220,7 +229,7 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 - Updated the [aerodynamics workbook](../../aerodynamics.xlsx) with the component measurements and rear-wing crosswind tests. The Rally2 sheet now lets you select the standard car, the WRC16 wing swap or the WRC Kit. For the Kit, the parts gave an estimate of 1478 N of drag and 2050 N of downforce, within 3 N and 1 N of the complete car.
 
 - Added a 500 Hz CSV recorder for the two front dampers. In the vehicle Lua console, run `extensions.astralDamperCsv.start()` to load the recorder and begin sampling shaft speed and length on both sides. Run `extensions.astralDamperCsv.stop()` to finish the file.
-- Added a 100 Hz centre differential CSV recorder. It logs vehicle speed, pedal inputs and both shaft speeds, and accounts for the gearing when comparing front and rear speeds.
+- Added a 100 Hz centre differential CSV recorder. It logs vehicle speed, pedal inputs and both shaft speeds, and accounts for the gearing when comparing front and rear speeds. On the WRC17 it also records both selector positions, effective curve exponents and pedal positions, steering reduction, target phase, blended lock request and preload after handbrake modulation.
 
 - Standardized JBeam and Lua comment formatting and aligned the front and rear damper notes on total piston travel and effective damping travel.
 

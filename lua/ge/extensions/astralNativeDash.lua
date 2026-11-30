@@ -108,6 +108,13 @@ local function build(page)
     add(text("", 0, 170, 472, 195, 152, "center"), "preset")
     add(text("", 474, 159, 326, 82, 60, "center"), "torquePercent")
     add(text("", 474, 278, 326, 94, 72, "center"), "limit")
+  elseif page == "centerDiff" then
+    add(text("CENTER DIFF", 0, 2, 800, 64, 50, "center"))
+    add(box(399, 134, 2, 264, line))
+    add(text("THR", 32, 136, 336, 62, 43, "center"), "throttleLabel")
+    add(text("BRAKE", 432, 136, 336, 62, 43, "center"), "brakeLabel")
+    add(text("", 32, 194, 336, 186, 152, "center"), "throttle")
+    add(text("", 432, 194, 336, 186, 152, "center"), "brake")
   elseif adjustmentTitles[page] then
     add(text(adjustmentTitles[page], 0, 2, 800, 64, 50, "center"))
     local value = text("", 8, 147, 784, 186, 152, "center")
@@ -216,6 +223,11 @@ local function drawPending(pending, tag)
         f.value.text = string.format("%d mBar", -d.trim)
       elseif d.page == "launchPreset" then
         f.value.text = "LC " .. d.preset
+      elseif d.page == "centerDiff" then
+        f.throttle.text, f.brake.text = tostring(d.throttle), tostring(d.brake)
+        f.throttle.color = d.side == "throttle" and cyan or white
+        f.brake.color = d.side == "brake" and cyan or white
+        f.throttleLabel.color, f.brakeLabel.color = f.throttle.color, f.brake.color
       end
       local probe = latencyTest
       if probe and id == probe.id and tag == "astraldash" and d.sampledAt then

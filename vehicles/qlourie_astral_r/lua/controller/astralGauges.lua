@@ -2,7 +2,7 @@
 local M = {type = "auxiliary"}
 
 local modeTitle, modeColor = "STAGE", "BBBBBB"
-local overlay, overlayUntil
+local overlay, overlayUntil, centerDiffSide
 local imperial, hasCodriverDisplay
 local codriverPage
 local driverReadingsHz, codriverHz = 30, 15
@@ -14,7 +14,7 @@ local lastTick, lastFrame, lastCodriverFrame
 local testClock, mapPressedAt
 
 local function reset()
-  overlay, overlayUntil = nil, 0
+  overlay, overlayUntil, centerDiffSide = nil, 0, nil
   codriverPage = "codriver"
   driverData, lastDriverReadingsTick = {}, -1
   lastCodriverTick, lastCodriverPage = -1, nil
@@ -59,10 +59,11 @@ local function init(jbeamData)
   reset()
 end
 
-local function displayPopupMessage(name, icon, duration)
-  if name == "map" or name == "boost" or name == "launchPreset" then
+local function displayPopupMessage(name, detail, duration)
+  if name == "map" or name == "boost" or name == "launchPreset" or name == "centerDiff" then
     -- serialize() keeps ten significant digits for numbers, which rounds Unix time to seconds.
     mapPressedAt = name == "map" and testClock and string.format("%.6f", testClock()) or nil
+    centerDiffSide = name == "centerDiff" and detail or nil
     overlay, overlayUntil = name, os.clockhp() + duration
     return name
   end
@@ -136,6 +137,9 @@ local function updateGFX()
     data.trim = e.boostTrimMbar
   elseif page == "launchPreset" then
     data.preset = e.launchPreset
+  elseif page == "centerDiff" then
+    data.throttle, data.brake = e.centerDiffThrottleMap, e.centerDiffBrakeMap
+    data.side = centerDiffSide
   end
 
   local sample = serialize(data)

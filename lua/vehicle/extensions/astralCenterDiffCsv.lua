@@ -27,7 +27,8 @@ function M.start()
   end
   local header = "time_s,speed_kmh,throttle_input,brake_input,throttle_output,brake_output,steering_input,handbrake_input,"
     .. "torsion_f_rpm,torsion_r_rpm,rear_front_ratio,sync_rear_front_ratio,rear_minus_front_center_rpm,"
-    .. "center_input_nm,coupling_nm,coupling_limit_nm\n"
+    .. "center_input_nm,coupling_nm,coupling_limit_nm,"
+    .. "thr_map,brake_map,thr_exponent,brake_exponent,thr_position,brake_position,steering_cut,target_phase,blended_gain,applied_preload_nm\n"
   if not writeFile(path, header) then
     print("Could not create " .. path)
     return
@@ -59,11 +60,18 @@ function M.onPhysicsStep(dt)
   end
 
   local e = electrics.values
+  local rotary = ",,,,,,,,,"
+  if e.centerDiffMapTarget then
+    rotary = string.format("%d,%d,%.6f,%.6f,%.5f,%.5f,%.5f,%s,%.5f,%.2f",
+      e.centerDiffThrottleMap, e.centerDiffBrakeMap, e.centerDiffThrottleExponent, e.centerDiffBrakeExponent,
+      e.centerDiffThrottlePosition, e.centerDiffBrakePosition, e.centerDiffSteeringCut,
+      e.centerDiffMapTarget, e.centerDiffGain, center.lsdPreload)
+  end
   run.count = run.count + 1
-  run.rows[#run.rows + 1] = string.format("%.4f,%.3f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.3f,%.3f,%s,%.6f,%.3f,%s\n",
+  run.rows[#run.rows + 1] = string.format("%.4f,%.3f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.3f,%.3f,%s,%.6f,%.3f,%s,%s\n",
     run.elapsed, obj:getVelocity():length() * 3.6, e.throttle_input or 0, e.brake_input or 0,
     e.throttle or 0, e.brake or 0, e.steering_input or 0, e.parkingbrake_input or 0,
-    frontRPM, rearRPM, ratio, front.gearRatio / rear.gearRatio, centerDeltaRPM, torques)
+    frontRPM, rearRPM, ratio, front.gearRatio / rear.gearRatio, centerDeltaRPM, torques, rotary)
 end
 
 local function flushRows()

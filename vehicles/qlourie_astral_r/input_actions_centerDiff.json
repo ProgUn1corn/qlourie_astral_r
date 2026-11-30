@@ -1,0 +1,100 @@
+{
+    "nextCenterDiffThrottleMap": {
+        "order": 23,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleStep = 1})",
+        "title": "ui.inputActions.astral.nextCenterDiffThrottleMap.title",
+        "desc": "ui.inputActions.astral.nextCenterDiffThrottleMap.description"
+    },
+    "previousCenterDiffThrottleMap": {
+        "order": 23.1,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleStep = -1})",
+        "title": "ui.inputActions.astral.previousCenterDiffThrottleMap.title",
+        "desc": "ui.inputActions.astral.previousCenterDiffThrottleMap.description"
+    },
+    "selectCenterDiffThrottleMap1": {
+        "order": 23.2,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap = 1})",
+        "title": "ui.inputActions.astral.selectCenterDiffThrottleMap1.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffThrottleMap1.description"
+    },
+    "selectCenterDiffThrottleMap2": {
+        "order": 23.3,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap = 2})",
+        "title": "ui.inputActions.astral.selectCenterDiffThrottleMap2.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffThrottleMap2.description"
+    },
+    "selectCenterDiffThrottleMap3": {
+        "order": 23.4,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap = 3})",
+        "title": "ui.inputActions.astral.selectCenterDiffThrottleMap3.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffThrottleMap3.description"
+    },
+    "selectCenterDiffThrottleMap4": {
+        "order": 23.5,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap = 4})",
+        "title": "ui.inputActions.astral.selectCenterDiffThrottleMap4.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffThrottleMap4.description"
+    },
+    "selectCenterDiffThrottleMap5": {
+        "order": 23.6,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap = 5})",
+        "title": "ui.inputActions.astral.selectCenterDiffThrottleMap5.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffThrottleMap5.description"
+    },
+    "nextCenterDiffBrakeMap": {
+        "order": 24,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeStep = 1})",
+        "title": "ui.inputActions.astral.nextCenterDiffBrakeMap.title",
+        "desc": "ui.inputActions.astral.nextCenterDiffBrakeMap.description"
+    },
+    "previousCenterDiffBrakeMap": {
+        "order": 24.1,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeStep = -1})",
+        "title": "ui.inputActions.astral.previousCenterDiffBrakeMap.title",
+        "desc": "ui.inputActions.astral.previousCenterDiffBrakeMap.description"
+    },
+    "selectCenterDiffBrakeMap1": {
+        "order": 24.2,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap = 1})",
+        "title": "ui.inputActions.astral.selectCenterDiffBrakeMap1.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffBrakeMap1.description"
+    },
+    "selectCenterDiffBrakeMap2": {
+        "order": 24.3,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap = 2})",
+        "title": "ui.inputActions.astral.selectCenterDiffBrakeMap2.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffBrakeMap2.description"
+    },
+    "selectCenterDiffBrakeMap3": {
+        "order": 24.4,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap = 3})",
+        "title": "ui.inputActions.astral.selectCenterDiffBrakeMap3.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffBrakeMap3.description"
+    },
+    "selectCenterDiffBrakeMap4": {
+        "order": 24.5,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap = 4})",
+        "title": "ui.inputActions.astral.selectCenterDiffBrakeMap4.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffBrakeMap4.description"
+    },
+    "selectCenterDiffBrakeMap5": {
+        "order": 24.6,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap = 5})",
+        "title": "ui.inputActions.astral.selectCenterDiffBrakeMap5.title",
+        "desc": "ui.inputActions.astral.selectCenterDiffBrakeMap5.description"
+    }
+}
