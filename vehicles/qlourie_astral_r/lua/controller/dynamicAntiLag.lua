@@ -62,7 +62,7 @@ local function updateGFX(dt)
 	local stageTargetAV = 0
 	local targetAV = 0
 	local state = "off"
-	if alsEnabled and electrics.values.launchArmed ~= 1 then
+	if alsEnabled and not launchActive and electrics.values.launchState ~= "standby" then
 		if boostTargetRPM ~= nil then
 			stageTargetAV = boostTargetRPM * rpmToAV
 			state = stageTargetAV > 0 and "armed" or "idle"

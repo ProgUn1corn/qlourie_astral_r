@@ -102,7 +102,7 @@ local function build(page)
       add(box(400, y + 80, 0, 34, cyan), axle)
     end
   elseif page == "launch" then
-    add(text("LAUNCH READY", 0, 2, 800, 64, 50, "center"))
+    add(text("", 0, 2, 800, 64, 50, "center"), "launchTitle")
     add(box(0, 134, 472, 264, black), "panel")
     add(box(472, 134, 2, 264, line))
     add(text("", 0, 170, 472, 195, 152, "center"), "preset")
@@ -213,6 +213,7 @@ local function drawPending(pending, tag)
         f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
         f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
       elseif d.page == "launch" then
+        f.launchTitle.text = d.state == "ready" and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
         f.panel.color = d.lit and red or black
         f.preset.text = "LC " .. d.preset
         f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)

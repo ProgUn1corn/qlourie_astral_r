@@ -79,7 +79,7 @@ local function applyDriveMode(mode)
         if mode.torquePercent or engine.astralMapTorqueLimit then
           local percent = mode.torquePercent or 100
           engine.astralMapTorqueLimit = percent < 100 and engine.maxTorque * percent / 100 or math.huge
-          if electrics.values.launchActive ~= 1 then
+          if electrics.values.launchTorqueActive ~= 1 then
             engine.maxTorqueLimit = engine.astralMapTorqueLimit
           end
         end

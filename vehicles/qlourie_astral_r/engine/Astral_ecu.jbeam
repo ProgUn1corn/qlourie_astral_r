@@ -926,23 +926,23 @@
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.
 		"closedThrottleBoostByRPM":[
-			[4250, 0.00],
-			[4450, 0.035],
-			[4950, 0.12],
-			[5450, 0.30],
-			[5950, 0.58],
-			[6450, 0.85],
-			[7450, 0.87],
+			[5050, 0.00],
+			[5250, 0.035],
+			[5750, 0.12],
+			[6250, 0.30],
+			[6750, 0.58],
+			[7250, 0.85],
+			[7500, 0.87],
 		],
 		"fullThrottleBoostByRPM":[
 			[0, 0.00],
-			[2500, 0.65],
-			[4000, 0.92],
+			[2825, 0.65],
+			[4500, 0.92],
 			[5100, 1.00],
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":750
+		"maxAntilagPower":700
 	},
 },
 "Astral_enginemanagement_tribute": {
@@ -958,9 +958,9 @@
 	},
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$launchRPM1", "range", "RPM", "Engine and ECU", 6000, 4500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 4500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Engine and ECU", 6900, 4500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Engine and ECU", 6500, 4500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Engine and ECU", 7000, 4500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Engine and ECU", 7500, 4500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Engine and ECU", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Engine and ECU", 90, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Engine and ECU", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -1163,19 +1163,19 @@
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.
 		"closedThrottleBoostByRPM":[
-			[4250, 0.00],
-			[4450, 0.035],
-			[4950, 0.12],
-			[5450, 0.30],
-			[5950, 0.58],
-			[6450, 0.85],
-			[7450, 0.87],
+			[4550, 0.00],
+			[4750, 0.035],
+			[5250, 0.12],
+			[5750, 0.30],
+			[6250, 0.58],
+			[6750, 0.85],
+			[7750, 0.87],
 		],
 		"fullThrottleBoostByRPM":[
 			[0, 0.00],
 			[2500, 0.65],
 			[4000, 0.92],
-			[5100, 1.00],
+			[5300, 1.00],
 		],
 	},
 	"turbocharger": {

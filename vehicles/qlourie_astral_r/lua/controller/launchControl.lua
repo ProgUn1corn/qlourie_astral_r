@@ -6,7 +6,11 @@ local M = {}
 M.type = "auxiliary"
 
 local rpmToAV = 0.104719755
+local stoppedSpeed = 0.5 -- m/s
 local exitSpeed = 10 / 3.6 -- m/s
+local readyGrace = 0.25 -- s since the last limiter cut
+local stoppedTimeout = 1 -- s after releasing a ready launch
+local timeBelowLimit, timeStopped = 0, 0
 local engine, presets, electricsName
 local previousTorqueLimit
 local presetIndex = 1
@@ -23,36 +27,44 @@ local function updateSimpleControlButtons()
 end
 
 local function setState(nextState)
-  local armed = nextState ~= "off"
-  local active = nextState == "active"
+  local selected = nextState ~= "off"
+  local armed = nextState == "armed" or nextState == "ready"
+  local wasArmed = state == "armed" or state == "ready"
+  local limitTorque = armed or nextState == "launching"
   local preset = presets[presetIndex]
-  if active then
+  if armed and not wasArmed then
     engine:setTempRevLimiter(preset.rpm * rpmToAV)
+  elseif wasArmed and not armed then
+    engine:resetTempRevLimiter()
+  end
+  if limitTorque and not previousTorqueLimit then
     if engine.astralMapTorqueLimit or preset.torquePercent < 100 then
       previousTorqueLimit = engine.maxTorqueLimit
       local launchLimit = preset.torquePercent < 100 and engine.maxTorque * preset.torquePercent / 100 or math.huge
       -- The launch preset replaces the driving MAP's limit until launch ends.
       engine.maxTorqueLimit = engine.astralMapTorqueLimit and launchLimit or math.min(previousTorqueLimit, launchLimit)
     end
-  elseif state == "active" then
-    engine:resetTempRevLimiter()
-    if previousTorqueLimit then
-      engine.maxTorqueLimit = engine.astralMapTorqueLimit or previousTorqueLimit
-      previousTorqueLimit = nil
-    end
+  elseif not limitTorque and previousTorqueLimit then
+    engine.maxTorqueLimit = engine.astralMapTorqueLimit or previousTorqueLimit
+    previousTorqueLimit = nil
   end
   state = nextState
+  timeBelowLimit, timeStopped = 0, 0
+  electrics.values.launchState = state
   electrics.values.launchArmed = armed and 1 or 0
-  electrics.values.launchActive = active and 1 or 0
-  electrics.values.launchTargetRPM = armed and preset.rpm or 0
-  electrics.values.launchTargetTorquePercent = armed and preset.torquePercent or 0
-  electrics.values[electricsName] = active and 1 or 0
+  electrics.values.launchActive = armed and 1 or 0
+  electrics.values.launchTorqueActive = limitTorque and 1 or 0
+  electrics.values.launchTargetRPM = selected and preset.rpm or 0
+  electrics.values.launchTargetTorquePercent = selected and preset.torquePercent or 0
+  electrics.values[electricsName] = armed and 1 or 0
   updateSimpleControlButtons()
-  if active then
+  if state == "armed" then
     guihooks.message({txt = "vehicle.astral.launch.active", context = {preset = presetIndex, rpm = preset.rpm, torque = preset.torquePercent}}, 2, "vehicle.astral.launch")
-  elseif armed then
+  elseif state == "standby" then
     local threshold = controller.getController("handbrakeRelease").threshold
-    guihooks.message({txt = "vehicle.astral.launch.armed", context = {preset = presetIndex, threshold = string.format("%g", threshold * 100)}}, 2, "vehicle.astral.launch")
+    guihooks.message({txt = "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", threshold * 100)}}, 2, "vehicle.astral.launch")
+  elseif state == "ready" or state == "launching" then
+    guihooks.message({txt = "vehicle.astral.launch." .. state, context = {preset = presetIndex}}, 2, "vehicle.astral.launch")
   end
 end
 
@@ -67,12 +79,12 @@ local function toggleLaunch()
     guihooks.message("vehicle.astral.launch.unavailable", 2, "vehicle.astral.launch")
     return
   end
-  if math.abs(obj:getGroundSpeed()) > 0.5 then
+  if math.abs(obj:getGroundSpeed()) > stoppedSpeed then
     guihooks.message("vehicle.astral.launch.stopVehicle", 2, "vehicle.astral.launch")
     return
   end
 
-  setState(electrics.values.handbrakeRelease == 1 and "active" or "armed")
+  setState(electrics.values.handbrakeRelease == 1 and "armed" or "standby")
 end
 
 local function selectPreset(index)
@@ -89,14 +101,32 @@ local function selectPreset(index)
   guihooks.message({txt = "vehicle.astral.launch.preset", context = {preset = index, rpm = preset.rpm, torque = preset.torquePercent}}, 2, "vehicle.astral.launch")
 end
 
-local function updateFixedStep()
+local function updateFixedStep(dt)
   if state == "off" then return end
-  if math.abs(obj:getGroundSpeed()) >= exitSpeed then
+  local speed = math.abs(obj:getGroundSpeed())
+  if speed >= exitSpeed then
     setState("off")
     return
   end
-  local nextState = electrics.values.handbrakeRelease == 1 and "active" or "armed"
-  if state ~= nextState then setState(nextState) end
+  local handbrake = electrics.values.handbrakeRelease == 1
+  if state == "standby" then
+    if handbrake then setState("armed") end
+  elseif state == "launching" then
+    if handbrake then
+      setState("armed")
+    else
+      timeStopped = speed <= stoppedSpeed and timeStopped + dt or 0
+      if timeStopped >= stoppedTimeout then setState("off") end
+    end
+  elseif not handbrake then
+    setState(state == "ready" and "launching" or "standby")
+  elseif engine.outputAV1 >= engine.tempRevLimiterAV or (engine.revLimiterActive and engine.tempRevLimiterAV <= engine.revLimiterAV) then
+    timeBelowLimit = 0
+    if state ~= "ready" then setState("ready") end
+  elseif state == "ready" then
+    timeBelowLimit = timeBelowLimit + dt
+    if timeBelowLimit >= readyGrace then setState("armed") end
+  end
 end
 
 local function setParameters(parameters)

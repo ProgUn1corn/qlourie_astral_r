@@ -100,7 +100,7 @@ local function updateGFX()
   local powered = (e.ignitionLevel or 0) > 0
   local active = powered and map > 0
   local rpm = math.floor((e.rpm or 0) + 0.5)
-  local launch = e.launchArmed == 1
+  local launch = e.launchState == "standby" or e.launchArmed == 1
   if not active or launch or now >= overlayUntil then overlay = nil end
   local page = not active and "off" or launch and "launch" or overlay or (map == 1 and "road" or "stage")
   if driverData.page ~= page then
@@ -128,6 +128,7 @@ local function updateGFX()
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
     end
   elseif page == "launch" then
+    data.state = e.launchState
     data.preset, data.torquePercent = e.launchPreset, e.launchTargetTorquePercent
     data.limit, data.lit = e.launchTargetRPM, e.launchLight == 1
   elseif page == "map" then
