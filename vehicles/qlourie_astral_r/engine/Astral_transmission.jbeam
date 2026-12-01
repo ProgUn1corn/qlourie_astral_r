@@ -248,7 +248,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"Rally2",
-				"name":"ui.vehicleconfig.information.name.Type-A",
+				"name":"ui.vehicleconfig.information.name.TypeA",
 			},
 		},
 	}
@@ -267,7 +267,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"Rally2",
-				"name":"ui.vehicleconfig.information.name.Type-B",
+				"name":"ui.vehicleconfig.information.name.TypeB",
 			},
 		},
 	}
@@ -296,7 +296,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"Rally1",
-				"name":"ui.vehicleconfig.information.name.Type-A",
+				"name":"ui.vehicleconfig.information.name.TypeA",
 			},
 		},
 	}
@@ -315,7 +315,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"Rally1",
-				"name":"ui.vehicleconfig.information.name.Type-B",
+				"name":"ui.vehicleconfig.information.name.TypeB",
 			},
 		},
 	}
@@ -334,7 +334,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"WRC+",
-				"name":"ui.vehicleconfig.information.name.Type-A",
+				"name":"ui.vehicleconfig.information.name.TypeA",
 			},
 		},
 	}
@@ -353,7 +353,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"WRC+",
-				"name":"ui.vehicleconfig.information.name.Type-B",
+				"name":"ui.vehicleconfig.information.name.TypeB",
 			},
 		},
 	}
@@ -372,7 +372,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"WRC",
-				"name":"ui.vehicleconfig.information.name.Type-A",
+				"name":"ui.vehicleconfig.information.name.TypeA",
 			},
 		},
 	}
@@ -391,7 +391,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"WRC",
-				"name":"ui.vehicleconfig.information.name.Type-B",
+				"name":"ui.vehicleconfig.information.name.TypeB",
 			},
 		},
 	}

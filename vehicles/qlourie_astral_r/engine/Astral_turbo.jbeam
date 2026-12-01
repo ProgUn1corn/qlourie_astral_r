@@ -1,7 +1,7 @@
 {
 "Astral_turboA": {
 	"information":{
-		"name":"turboA",
+		"name":"TR25A",
 		"value":150000,
 	},
 	"slotType": "Astral_turbo",
@@ -276,7 +276,7 @@
 },
 "Astral_turboB": {
 	"information":{
-		"name":"turboB",
+		"name":"TR25B",
 		"value":150000,
 	},
 	"slotType": "Astral_turbo",
@@ -551,7 +551,7 @@
 },
 "Astral_turboRX": {
 	"information":{
-		"name":"turboRX",
+		"name":"TR45A",
 		"value":150000,
 	},
 	"slotType": "Astral_turbo",

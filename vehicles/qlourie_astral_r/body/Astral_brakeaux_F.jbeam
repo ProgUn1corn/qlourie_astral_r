@@ -41,7 +41,7 @@
 "Astral_brake_pad_F_tarmac": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"Type-A",
+		"name":"TypeA",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",
@@ -54,7 +54,7 @@
 "Astral_brake_pad_F_support": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"Type-B",
+		"name":"TypeB",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",
@@ -67,7 +67,7 @@
 "Astral_brake_pad_F_gravel": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"Type-C",
+		"name":"TypeC",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",

@@ -150,7 +150,6 @@
     "$dampGas_R":125,
     "$dampPos_hystop_F":0.045,
     "$dampPos_hystop_R":0.045,
-    "$defaultEngineMap":0,
     "$driver":80,
     "$ffbTune":1,
     "$frictionFace_F":6,

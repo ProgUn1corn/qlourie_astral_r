@@ -69,7 +69,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -108,7 +108,7 @@
 				"mapId": 4,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -205,7 +205,7 @@
 		"ECU": {
 			"shiftlights": {
 				"A":[3000, 7010, 7180, 7250, 7290, 7280, 8500], // N, 1, 2, 3, 4, 5, 6
-				"B":[3000, 7130, 7230, 7250, 7260, 7250, 8500], // Type-B
+				"B":[3000, 7130, 7230, 7250, 7260, 7250, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},
@@ -305,7 +305,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -344,7 +344,7 @@
 				"mapId": 4,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -394,7 +394,7 @@
 			[9000, 18],
 		],
 		// exhaust
-		"$*instantAfterFireCoef": 20,
+		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.25,
 		"$*sustainedAfterFireVolumeCoef":0.25,
@@ -441,7 +441,7 @@
 		"ECU": {
 			"shiftlights": {
 				"A":[3000, 7550, 7750, 7520, 7760, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 7860, 7720, 7520, 7560, 8500], // Type-B
+				"B":[3000, 7860, 7720, 7520, 7560, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -541,7 +541,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -580,7 +580,7 @@
 				"mapId": 4,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -630,7 +630,7 @@
 			[9000, 20],
 		],
 		// exhaust
-		"$*instantAfterFireCoef": 20,
+		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.25,
 		"$*sustainedAfterFireVolumeCoef":0.25,
@@ -677,7 +677,7 @@
 		"ECU": {
 			"shiftlights": {
 				"A":[3000, 7740, 7890, 7620, 7880, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 8020, 7850, 7630, 7670, 8500], // Type-B
+				"B":[3000, 8020, 7850, 7630, 7670, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -778,7 +778,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -817,7 +817,7 @@
 				"mapId": 4,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -914,8 +914,8 @@
 		"ECU": {
 			"shiftlights": {
 				"A":[3000, 6180, 6340, 6280, 6120, 7500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 6480, 6200, 6150, 6080, 7500], // Type-B
-				"A33":[3000, 6440, 6560, 6500, 6350, 7500], // WRC Kit: Type-A, 33 mm
+				"B":[3000, 6480, 6200, 6150, 6080, 7500], // TypeB
+				"A33":[3000, 6440, 6560, 6500, 6350, 7500], // WRC Kit: TypeA, 33 mm
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -1015,7 +1015,7 @@
 				"mapId": 1,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":0}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -1054,7 +1054,7 @@
 				"mapId": 4,
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
+					["controller", {"controllerName":"throttleMap", "tMap":3}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
@@ -1105,7 +1105,7 @@
 			[9000, 27],
 		],
 		// exhaust
-		"$*instantAfterFireCoef": 20,
+		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.25,
 		"$*sustainedAfterFireVolumeCoef":0.25,
@@ -1152,7 +1152,7 @@
 		"ECU": {
 			"shiftlights": {
 				"A":[3000, 6800, 6870, 6890, 6900, 6910, 8500], // N, 1, 2, 3, 4, 5, 6
-				"B":[3000, 6840, 6880, 6890, 6900, 6900, 8500], // Type-B
+				"B":[3000, 6840, 6880, 6890, 6900, 6900, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},
@@ -1198,9 +1198,9 @@
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 5700, 4000, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 5900, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6200, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
-		["$launchTorque1", "range", "%", "Engine and ECU", 40, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
-		["$launchTorque2", "range", "%", "Engine and ECU", 60, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
-		["$launchTorque3", "range", "%", "Engine and ECU", 80, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
+		["$launchTorque1", "range", "%", "Engine and ECU", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
+		["$launchTorque2", "range", "%", "Engine and ECU", 60, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
+		["$launchTorque3", "range", "%", "Engine and ECU", 80, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
 	],
 	"slotType" : "Astral_enginemanagement_2",
 	"controller": [
@@ -1264,7 +1264,7 @@
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
-					["controller", {"controllerName":"dynamicAntiLag", "ALS":2, "powerCoef":0.60}],
+					["controller", {"controllerName":"dynamicAntiLag", "ALS":3, "powerCoef":1.00}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": 0}],
 					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FF2701"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_race","color":"FF2701"}]
@@ -1385,7 +1385,7 @@
 		],
 	},
 	"turbocharger": {
-		"maxAntilagPower":800
+		"maxAntilagPower":600
 	},
 }
 "Astral_enginemanagement_rx3": {
@@ -1404,9 +1404,9 @@
 		["$launchRPM1", "range", "RPM", "Engine and ECU", 6000, 4000, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6900, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
-		["$launchTorque1", "range", "%", "Engine and ECU", 40, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
-		["$launchTorque2", "range", "%", "Engine and ECU", 60, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
-		["$launchTorque3", "range", "%", "Engine and ECU", 80, 40, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
+		["$launchTorque1", "range", "%", "Engine and ECU", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
+		["$launchTorque2", "range", "%", "Engine and ECU", 60, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
+		["$launchTorque3", "range", "%", "Engine and ECU", 80, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
 	],
 	"slotType" : "Astral_enginemanagement_1",
 	"controller": [
