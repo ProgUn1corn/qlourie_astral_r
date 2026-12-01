@@ -49,6 +49,8 @@
   - Stage puts gear and rpm in the centre. The coloured bands follow the physical shift lights, including the flash point for each gear. RX uses the Wet and Race labels on its competition pages.
   - The co-driver can press `\` (**Cycle Pages**) to switch between speed, boost, temperatures, fuel and the active MAP, or four disc surface temperatures and the two brake circuit pressures.
   - Changing MAP, BOOST or the launch preset brings up the selection for 1.6 seconds. The launch page takes priority and shows the selected rpm and torque limit. Its red lamp and **RELEASE OK** message mark two different points in the start procedure.
+  - Both cockpit screens now work in BeamNG replays. Scrub the timeline to check gear, engine rpm, speed and boost at that point in the run. Older replays can also show the Road, Stage and launch pages when they contain the corresponding vehicle data.
+  - Replays recorded with this version also remember which pages were on screen. You can see the MAP, BOOST, launch preset and WRC17 centre diff selections as they appeared, and when the co-driver switched from the powertrain page to the brake page.
 
 <details>
 <summary>Cockpit display previews</summary>
@@ -226,20 +228,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
   - Removed the separate 5 kg rear ballast from the 2022 Rally1 gravel preset.
   - All 22 presets save three launch speeds and torque caps. The rally presets use 75% / 90% / 100% torque and RX1 and RX3 use 50% / 60% / 80%. The WRC Tribute launches at 6,500 / 7,000 / 7,500 rpm with LC1 / LC2 / LC3.
   - Revised springs, dampers and alignment across the presets. Both Finland cars have stiffer springs. The front/rear rates are 28.5/26 N/mm on Rally2 and 27.5/25 N/mm on WRC17.
-  - Rally2 and WRC17 use a 50° front drive ramp on gravel. The following are the front / rear axle differential preloads saved in the presets, in Nm.
-
-  | Preset | Rally2 front / rear | WRC17 front / rear |
-  |---|---:|---:|
-  | Gravel Balanced | 45 / 50 | 45 / 65 |
-  | Gravel Arctic | 45 / 50 | 45 / 65 |
-  | Gravel Finland | 45 / 75 | 45 / 80 |
-  | Gravel Safari | 60 / 70 | 60 / 85 |
-  | Tarmac Balanced | 45 / 50 | 45 / 60 |
-  | Tarmac Circuit | 40 / 120 | 40 / 120 |
-  | Tarmac Croatia | 45 / 60 | 45 / 60 |
-  | Tarmac Monte Carlo | 60 / 60 | 60 / 60 |
-
-  - The WRC Kit runs 35 / 40 Nm, the WRC Tribute 35 / 50, Rally1 2022 45 / 50 and Rally1 2025 45 / 60. RX1 runs 60 / 45 Nm with a separate 40 Nm centre setting. The front-wheel-drive RX3 has 80 Nm at the front.
+  - Rally2 and WRC17 share a front drive ramp on gravel. Axle differential preloads vary by preset.
   - The WRC17’s brake preload multiplier is 30× across the gravel presets and 25× on tarmac. Tarmac Balanced, Tarmac Circuit and Gravel Finland send 63% of the torque to the rear. Croatia, Monte Carlo and the other gravel presets send 57%.
   - Cleaned out obsolete ALS and startup MAP overrides and retook the vehicle and preset thumbnails at higher graphics settings.
 
