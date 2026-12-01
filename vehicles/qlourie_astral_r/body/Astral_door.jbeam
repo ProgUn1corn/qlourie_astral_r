@@ -365,6 +365,7 @@
 		["d0l" , "a22"],
 		["dh2l", "a22"],
 		["dh3l", "a21"],
+		["dh3l", "chsc2"],
 		["dh3l", "a19"],
 		// latch
 		{"beamSpring":251000,"beamDamp":50},
@@ -988,6 +989,7 @@
 		["d0l" , "a22"],
 		["dh2l", "a22"],
 		["dh3l", "a21"],
+		["dh3l", "chsc2"],
 		["dh3l", "a19"],
 		// latch
 		{"beamSpring":251000,"beamDamp":50},

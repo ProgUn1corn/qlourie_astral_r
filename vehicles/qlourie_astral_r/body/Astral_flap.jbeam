@@ -23,7 +23,7 @@
 		{"nodeWeight":0.06},
 		{"group":["Astral_flap_FR"]},
 		["ff1r", -0.680, -0.933, 0.415, {"selfCollision":false}],
-		["ff2r", -0.900, -0.923, 0.315, {"selfCollision":false}],
+		["ff2r", -0.928, -0.923, 0.315, {"selfCollision":false}],
 		["ff3r", -0.628, -0.922, 0.104],
 		["ff4r", -0.928, -0.922, 0.104],
 		["ff5r", -0.628, -0.922, 0],

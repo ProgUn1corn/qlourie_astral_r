@@ -1,5 +1,6 @@
 -- The driver and co-driver screens use separate per-vehicle Skia textures.
 local M = {}
+local readings = require("astralDashReadings")
 local black, white, label, line = "#080a0c", "#f6f8fa", "#bcc5ca", "#596169"
 local cyan, yellow, red = "#00ccff", "#fff68f", "#ff2701"
 local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
@@ -149,6 +150,7 @@ function M.setLatencyTest(enabled)
 end
 
 function M.update(id, driver, codriver, sampledAt)
+  if core_replay.getState() == "playback" then return end
   if driver then
     driver.sampledAt = sampledAt
     if driver.mapPressedAt then driver.mapPressedAt = tonumber(driver.mapPressedAt) end
@@ -159,6 +161,71 @@ function M.update(id, driver, codriver, sampledAt)
     end
   end
   if codriver then pendingCodriver[id] = codriver end
+end
+
+local legacyColors = {["Stage Low"] = "00CCFF", ["Stage Med"] = "FFF68F", ["Stage High"] = "FF2701",
+  Wet = "00CCFF", Race = "FF2701"}
+local replayVehicleId, lastDriverReplay, lastCodriverReplay
+local nextReplayCodriverDraw = 0
+
+function M.updateReplay(filename, json)
+  if core_replay.getState() ~= "playback" or core_replay.getLoadedFile() ~= filename then return false end
+  local vehicle = be:getPlayerVehicle(0)
+  if not vehicle or vehicle:getJBeamFilename() ~= "qlourie_astral_r" then
+    -- A replay can expose the recorded player stream without assigning a player vehicle.
+    vehicle = nil
+    for i = 0, be:getObjectCount() - 1 do
+      local candidate = be:getObject(i)
+      if candidate:getJBeamFilename() == "qlourie_astral_r" then
+        if vehicle then return false end
+        vehicle = candidate
+      end
+    end
+  end
+  if not vehicle then return false end
+  local id = vehicle:getID()
+  if replayVehicleId ~= id then
+    replayVehicleId, lastDriverReplay, lastCodriverReplay = id, nil, nil
+    log("D", "astralNativeDash", "Reading replay instruments for vehicle " .. id)
+  end
+
+  local e = jsonDecode(json)
+  local view = e.astralDashView
+  if not view or not view.page then
+    -- Old recordings contain the ECU readings but omit the display controller's local page selections.
+    local name = e.engineMapName or "Stage"
+    local powered = (e.ignitionLevel or 0) > 0
+    local launch = e.launchState == "standby" or e.launchArmed == 1
+    local model = core_vehicle_manager.getVehicleData(id)
+    local gauge = model and model.vdata and model.vdata.gauge
+    view = {
+      page = (not powered or e.engineMapNumber == 0) and "off" or launch and "launch" or e.engineMapNumber == 1 and "road" or "stage",
+      codriverPage = (not gauge or gauge.hasCodriverDisplay) and (powered and "codriver" or "off") or nil,
+      color = legacyColors[name] or "BBBBBB", modeTitle = name:match("^Stage") and "STAGE" or name:upper(),
+      imperial = settings.getValue("uiUnitLength") == "imperial"
+    }
+  end
+  local driver = readings.driver({page = view.page}, e, view, true)
+  local key = serialize(driver)
+  if key ~= lastDriverReplay then
+    pendingDriver[id], lastDriverReplay = driver, key
+  end
+  if view.codriverPage then
+    local codriver = readings.codriver(e, view)
+    key = serialize(codriver)
+    if key ~= lastCodriverReplay then
+      pendingCodriver[id], lastCodriverReplay = codriver, key
+    end
+  end
+  return true
+end
+
+function M.onReplayCoreEvent(event)
+  if event.event == "playbackStarted" or event.event == "playbackStopped" or event.event == "loadedFileChanged" then
+    pendingDriver, pendingCodriver = {}, {}
+    replayVehicleId, lastDriverReplay, lastCodriverReplay = nil, nil, nil
+    nextReplayCodriverDraw = 0
+  end
 end
 
 local function drawPending(pending, tag)
@@ -262,7 +329,12 @@ end
 
 function M.onPreRender()
   drawPending(pendingDriver, "astraldash")
-  drawPending(pendingCodriver, "astraldash2")
+  if not replayVehicleId then
+    drawPending(pendingCodriver, "astraldash2")
+  elseif next(pendingCodriver) and os.clockhp() >= nextReplayCodriverDraw then
+    drawPending(pendingCodriver, "astraldash2")
+    nextReplayCodriverDraw = os.clockhp() + 1 / 15
+  end
   if latencyTest then
     debugDrawer:drawTextAdvanced(latencyTest.pos, latencyTest.hud, latencyTest.fg, false, true, latencyTest.bg)
   end

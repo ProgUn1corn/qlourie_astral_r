@@ -317,7 +317,7 @@
 		["rp1l", "rp4l", "rp2l"],
 		["rp2l", "rp4l", "rp5l"],
 		["rp2l", "rp5l", "rp3l"],
-		["rp3l", "rp6l", "rp5l"],
+		["rp3l", "rp5l", "rp6l"],
 		{"dragCoef":0},
 		{"liftCoef":0,"stallAngle":0},
 

@@ -107,32 +107,32 @@
 		// Upper pair: wide beam
 		["highbeam", "SPOTLIGHT", "rly1l", "rly2l", "rly2r", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
 			"baseTranslationGlobal":{"x":0.186, "y":-2.020, "z":0.742}, "deformGroup":"rll",
-			"baseRotationGlobal":{"x":0, "y":0, "z":180},
-			"lightIntensityCd":160200, "lightRange":1600, "lightInnerAngle":60, "lightOuterAngle":75,
+			"baseRotationGlobal":{"x":0, "y":0, "z":176},
+			"lightIntensityCd":160200, "lightRange":1600, "lightInnerAngle":22, "lightOuterAngle":75,
 			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":512,
 			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
 		}],
 		["highbeam", "SPOTLIGHT", "rly1r", "rly2r", "rly2l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
 			"baseTranslationGlobal":{"x":-0.186, "y":-2.020, "z":0.742}, "deformGroup":"rlr",
-			"baseRotationGlobal":{"x":0, "y":0, "z":180},
-			"lightIntensityCd":160200, "lightRange":1600, "lightInnerAngle":60, "lightOuterAngle":75,
+			"baseRotationGlobal":{"x":0, "y":0, "z":184},
+			"lightIntensityCd":160200, "lightRange":1600, "lightInnerAngle":22, "lightOuterAngle":75,
 			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":512,
 			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
 		}],
 		// Lower pair: long-range beam
 		["highbeam", "SPOTLIGHT", "rly1l", "rly2l", "rly2r", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
 			"baseTranslationGlobal":{"x":0.186, "y":-2.020, "z":0.707}, "deformGroup":"rll",
-			"baseRotationGlobal":{"x":0, "y":0, "z":180},
-			"lightIntensityCd":410112, "lightRange":1600, "lightInnerAngle":32, "lightOuterAngle":40,
+			"baseRotationGlobal":{"x":0, "y":0, "z":176.5},
+			"lightIntensityCd":410112, "lightRange":1600, "lightInnerAngle":8, "lightOuterAngle":36,
 			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":512,
-			"cookieName":"art/special/BNG_light_cookie_high.color.png", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
 		}],
 		["highbeam", "SPOTLIGHT", "rly1r", "rly2r", "rly2l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
 			"baseTranslationGlobal":{"x":-0.186, "y":-2.020, "z":0.707}, "deformGroup":"rlr",
-			"baseRotationGlobal":{"x":0, "y":0, "z":180},
-			"lightIntensityCd":410112, "lightRange":1600, "lightInnerAngle":32, "lightOuterAngle":40,
+			"baseRotationGlobal":{"x":0, "y":0, "z":183.5},
+			"lightIntensityCd":410112, "lightRange":1600, "lightInnerAngle":8, "lightOuterAngle":36,
 			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":512,
-			"cookieName":"art/special/BNG_light_cookie_high.color.png", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.03,
 		}],
 		// Bumper corner lights
 		["highbeam", "SPOTLIGHT", "fb4l", "fb3l", "fb1l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {

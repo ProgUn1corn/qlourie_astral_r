@@ -258,6 +258,7 @@
 		["rb1l" , "chs1l"],
 		["rb5"  , "a38"],
 		["rb1"  , "a68"],
+		["rb1"  , "a34"],
 		{"breakGroup":""},
 		// limiters
 		{"beamPrecompression":0.98, "beamType":"|SUPPORT", "beamLongBound":1.5},

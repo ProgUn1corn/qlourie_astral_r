@@ -228,7 +228,7 @@
 		["fe2l", "fe6l"],
 		["fe3l", "fe5l"],
 		// rigids
-		{"beamDeform":1200},
+		{"beamDeform":1800},
 		["fe1l", "fe3l"],
 		["fe4l", "fe6l"],
 		["fe7l", "fe3l"],
@@ -501,7 +501,7 @@
 		{"selfCollision":false},
 		{"collision":false},
 		{"nodeWeight":0.5},
-		["rel", -0.553, 1.06, 0.551],
+		["rel",  0.553, 1.06, 0.551],
 		{"group":""},
 		{"selfCollision":true},
 		{"collision":true},

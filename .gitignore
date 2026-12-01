@@ -13,9 +13,11 @@
 !/vehicles/qlourie_astral_r/**/*.jbeam
 !/vehicles/qlourie_astral_r/lua/controller/*.lua
 !/vehicles/qlourie_astral_r/lua/powertrain/peal.lua
+!/lua/common/astralDashReadings.lua
 !/lua/ge/extensions/astralNativeDash.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua
+!/lua/vehicle/extensions/astralLandingCsv.lua
 !/vehicles/qlourie_astral_r/*.pc
 !/vehicles/qlourie_astral_r/info.json
 !/vehicles/qlourie_astral_r/info_*.json
@@ -34,6 +36,7 @@
 !/art/sound/blends/*.sfxBlend2D.json
 !/locales/translations/**/*.json
 !/ui/modModules/astralMapIcons/**
+!/ui/modModules/astralReplayDash/astralReplayDash.js
 /ui/modModules/astralMapIcons/**/*.afphoto
 
 !/vehicles/qlourie_astral_r/default.jpg

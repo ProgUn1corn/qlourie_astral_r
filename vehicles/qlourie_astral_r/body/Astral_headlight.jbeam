@@ -188,7 +188,7 @@
 		["hl2l", "hl4l"],
 		["hl4l", "hl1l"],
 		// clossing
-		{"beamdeform":10500},
+		{"beamDeform":10500},
 		["hl1l", "hl2l"],
 		["hl3l", "hl4l"],
 		// rigidifier
@@ -375,7 +375,7 @@
 		["hl2l", "hl4l"],
 		["hl4l", "hl1l"],
 		// clossing
-		{"beamdeform":10500},
+		{"beamDeform":10500},
 		["hl1l", "hl2l"],
 		["hl3l", "hl4l"],
 		// rigidifier

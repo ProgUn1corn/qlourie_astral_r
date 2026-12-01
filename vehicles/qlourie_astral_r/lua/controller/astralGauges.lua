@@ -1,5 +1,7 @@
 -- Sends the visible Astral dash readings after multiShiftLights has updated the lamps.
 local M = {type = "auxiliary"}
+local readings = require("astralDashReadings")
+local view = {}
 
 local modeTitle, modeColor = "STAGE", "BBBBBB"
 local overlay, overlayUntil, centerDiffSide
@@ -9,11 +11,12 @@ local driverReadingsHz, codriverHz = 30, 15
 local driverData, lastDriverReadingsTick
 local lastCodriverTick, lastCodriverPage
 local brakeSplit, brakeSlope, frontPressureGain, rearPressureGain
-local corners = {"FL", "FR", "RL", "RR"}
 local lastTick, lastFrame, lastCodriverFrame
 local testClock, mapPressedAt
 
 local function reset()
+  view = {}
+  electrics.values.astralDashView = view
   overlay, overlayUntil, centerDiffSide = nil, 0, nil
   codriverPage = "codriver"
   driverData, lastDriverReadingsTick = {}, -1
@@ -83,10 +86,6 @@ local function cyclePages()
   end
 end
 
-local function displaySpeed(wheelspeed)
-  return math.floor(math.abs(wheelspeed or 0) * (imperial and 2.236936 or 3.6) + 0.5)
-end
-
 local function updateGFX()
   if not playerInfo.anyPlayerSeated then return end
   local now = os.clockhp()
@@ -99,77 +98,37 @@ local function updateGFX()
   local map = e.engineMapNumber or 0
   local powered = (e.ignitionLevel or 0) > 0
   local active = powered and map > 0
-  local rpm = math.floor((e.rpm or 0) + 0.5)
   local launch = e.launchState == "standby" or e.launchArmed == 1
   if not active or launch or now >= overlayUntil then overlay = nil end
   local page = not active and "off" or launch and "launch" or overlay or (map == 1 and "road" or "stage")
   if driverData.page ~= page then
     driverData, lastDriverReadingsTick = {page = page}, -1
   end
-  local data = driverData
-  if page == "stage" or page == "road" then
-    local readingsTick = math.floor(now * driverReadingsHz)
-    if readingsTick ~= lastDriverReadingsTick then
-      lastDriverReadingsTick = readingsTick
-      data.gear, data.rpm = e.gearIndex or 0, rpm
-      if page == "road" then
-        data.speed = displaySpeed(e.wheelspeed)
-        data.imperial = imperial
-        data.coolant = math.floor((e.watertemp or 0) + 0.5)
-        data.fuel = string.format("%.1f", e.fuelVolume or 0)
-        data.signal_L, data.signal_R = e.signal_L == 1, e.signal_R == 1
-        data.lowbeam, data.highbeam = e.lowbeam == 1, e.highbeam == 1
-      end
-    end
-    data.map, data.color = map, modeColor
-    -- Keep lamp transitions on the 60 Hz tick even between numeric updates.
-    if page == "stage" then
-      data.modeTitle = modeTitle
-      data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
-    end
-  elseif page == "launch" then
-    data.state = e.launchState
-    data.preset, data.torquePercent = e.launchPreset, e.launchTargetTorquePercent
-    data.limit, data.lit = e.launchTargetRPM, e.launchLight == 1
-  elseif page == "map" then
-    data.map = map
-    data.mapPressedAt = mapPressedAt
-  elseif page == "boost" then
-    data.trim = e.boostTrimMbar
-  elseif page == "launchPreset" then
-    data.preset = e.launchPreset
-  elseif page == "centerDiff" then
-    data.throttle, data.brake = e.centerDiffThrottleMap, e.centerDiffBrakeMap
-    data.side = centerDiffSide
-  end
+  -- Record the visible pages alongside the telemetry so a replay seek restores the same screens.
+  view.page, view.modeTitle, view.color, view.imperial = page, modeTitle, modeColor, imperial
+  view.side = page == "centerDiff" and centerDiffSide or nil
+  view.codriverPage = hasCodriverDisplay and (powered and codriverPage or "off") or nil
 
-  local sample = serialize(data)
+  local readingsTick = math.floor(now * driverReadingsHz)
+  readings.driver(driverData, e, view, readingsTick ~= lastDriverReadingsTick)
+  lastDriverReadingsTick = readingsTick
+  if page == "map" then driverData.mapPressedAt = mapPressedAt end
+
+  local sample = serialize(driverData)
   local codriverSample = lastCodriverFrame
-  local displayPage = powered and codriverPage or "off"
+  local displayPage = view.codriverPage
   local codriverTick = math.floor(now * codriverHz)
   -- Page and ignition changes bypass the telemetry interval.
-  if hasCodriverDisplay and (codriverTick ~= lastCodriverTick or displayPage ~= lastCodriverPage) then
+  if displayPage and (codriverTick ~= lastCodriverTick or displayPage ~= lastCodriverPage) then
     lastCodriverTick, lastCodriverPage = codriverTick, displayPage
-    local readings = {page = displayPage}
-    if readings.page == "brakes" then
+    if displayPage == "brakes" then
       local pedal = e.brake or 0
       local force = math.min(pedal, brakeSplit) + math.max(0, pedal - brakeSplit) * brakeSlope
-      readings.frontPressure = force * frontPressureGain
-      readings.rearPressure = force * rearPressureGain
-      for _, corner in ipairs(corners) do
-        local thermal = e.wheelThermals[corner]
-        if thermal then readings[corner] = math.floor(thermal.brakeSurfaceTemperature + 0.5) end
-      end
-    elseif readings.page == "codriver" then
-      readings.map, readings.color = map, modeColor
-      readings.speed, readings.imperial = displaySpeed(e.wheelspeed), imperial
-      -- turboBoost is measured gauge pressure in PSI.
-      readings.boost = e.turboBoost and string.format("%.2f", e.turboBoost * 0.06894757) or "--"
-      readings.coolant = e.watertemp and math.floor(e.watertemp + 0.5)
-      readings.oil = e.oiltemp and math.floor(e.oiltemp + 0.5)
-      readings.fuel = e.fuelVolume and string.format("%.1f", e.fuelVolume)
+      view.frontPressure, view.rearPressure = force * frontPressureGain, force * rearPressureGain
+    else
+      view.frontPressure, view.rearPressure = nil, nil
     end
-    codriverSample = serialize(readings)
+    codriverSample = serialize(readings.codriver(e, view))
   end
 
   if sample == lastFrame and codriverSample == lastCodriverFrame then return end
