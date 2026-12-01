@@ -57,7 +57,6 @@
     "vehicle.astral.launch.stopVehicle": "请停车后再激活发车控制。",
     "vehicle.astral.launch.standby": "LC {{preset}} 已待命，将手刹拉到释放阈值（{{threshold}}%）。",
     "vehicle.astral.launch.ready": "LC {{preset}} 已到发车转速，松手刹即可起步。",
-    "vehicle.astral.launch.launching": "LC {{preset}} 已起步。",
     "vehicle.astral.launch.active": "LC {{preset}} 手刹已到位：{{rpm}} RPM / {{torque}}%",
     "vehicle.astral.launch.cancelToSelect": "请先取消本次发车，再切换档位。",
     "vehicle.astral.launch.preset": "发车控制 {{preset}}：{{rpm}} RPM / {{torque}}%",

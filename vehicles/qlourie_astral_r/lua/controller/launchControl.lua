@@ -63,8 +63,8 @@ local function setState(nextState)
   elseif state == "standby" then
     local threshold = controller.getController("handbrakeRelease").threshold
     guihooks.message({txt = "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", threshold * 100)}}, 2, "vehicle.astral.launch")
-  elseif state == "ready" or state == "launching" then
-    guihooks.message({txt = "vehicle.astral.launch." .. state, context = {preset = presetIndex}}, 2, "vehicle.astral.launch")
+  elseif state == "ready" then
+    guihooks.message({txt = "vehicle.astral.launch.ready", context = {preset = presetIndex}}, 2, "vehicle.astral.launch")
   end
 end
 
@@ -109,17 +109,23 @@ local function updateFixedStep(dt)
     return
   end
   local handbrake = electrics.values.handbrakeRelease == 1
-  if state == "standby" then
-    if handbrake then setState("armed") end
+  local stopped = speed <= stoppedSpeed
+  -- Accept a ready release even if the car starts moving in this same step.
+  if state == "ready" and not handbrake then
+    setState("launching")
   elseif state == "launching" then
-    if handbrake then
+    if stopped and handbrake then
       setState("armed")
     else
-      timeStopped = speed <= stoppedSpeed and timeStopped + dt or 0
+      timeStopped = stopped and timeStopped + dt or 0
       if timeStopped >= stoppedTimeout then setState("off") end
     end
+  elseif not stopped then
+    setState("off")
+  elseif state == "standby" then
+    if handbrake then setState("armed") end
   elseif not handbrake then
-    setState(state == "ready" and "launching" or "standby")
+    setState("standby")
   elseif engine.outputAV1 >= engine.tempRevLimiterAV or (engine.revLimiterActive and engine.tempRevLimiterAV <= engine.revLimiterAV) then
     timeBelowLimit = 0
     if state ~= "ready" then setState("ready") end

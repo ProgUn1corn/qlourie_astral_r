@@ -57,7 +57,6 @@
     "vehicle.astral.launch.stopVehicle": "Stop the vehicle to activate launch control.",
     "vehicle.astral.launch.standby": "LC {{preset}} standby. Apply the handbrake to the release threshold ({{threshold}}%).",
     "vehicle.astral.launch.ready": "LC {{preset}} ready. Release the handbrake to launch.",
-    "vehicle.astral.launch.launching": "LC {{preset}} launched.",
     "vehicle.astral.launch.active": "LC {{preset}} armed: {{rpm}} RPM / {{torque}}%",
     "vehicle.astral.launch.cancelToSelect": "Cancel launch control before changing modes.",
     "vehicle.astral.launch.preset": "Launch Control {{preset}}: {{rpm}} RPM / {{torque}}%",
