@@ -1224,6 +1224,30 @@
 		["Astral_skirt_L"     , ["Astral_skirt_L"]     , []         , "Astral_skirt_L_wrc17"  , "Left Side Skirt"],
 		["Astral_skirt_R"     , ["Astral_skirt_R"]     , []         , "Astral_skirt_R_wrc17"  , "Right Side Skirt"],
 		["Astral_tailgate"    , ["Astral_tailgate"]    , []         , "Astral_tailgate"       , "Tailgate"],
+		["Astral_outer_taillight_R_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Right Outer Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"a65", "$nodeX":"a32", "$nodeY":"a70",
+				"$posX":-0.641, "$posY":1.740, "$posZ":0.781,
+				"$rotX":20, "$rotY":-10, "$rotZ":-25, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_outer_taillight_R_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Right Outer Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"a65", "$nodeX":"a32", "$nodeY":"a70",
+				"$posX":-0.641, "$posY":1.740, "$posZ":0.781,
+				"$rotX":20, "$rotY":-10, "$rotZ":-25, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_outer_taillight_L_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Left Outer Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"a68", "$nodeX":"a35", "$nodeY":"a71",
+				"$posX":0.641, "$posY":1.740, "$posZ":0.781,
+				"$rotX":20, "$rotY":10, "$rotZ":25, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_outer_taillight_L_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Left Outer Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"a68", "$nodeX":"a35", "$nodeY":"a71",
+				"$posX":0.641, "$posY":1.740, "$posZ":0.781,
+				"$rotX":20, "$rotY":10, "$rotZ":25, "$deformGroup":"", "$shadowEnable":1
+			}}],
 		["Astral_fender_RL"   , ["Astral_fender_RL"]   , []         , "Astral_fender_RL_wrc17", "Rear Left Fender"],
 		["Astral_fender_RR"   , ["Astral_fender_RR"]   , []         , "Astral_fender_RR_wrc17", "Rear Right Fender"],
 		["Astral_door_L"      , ["Astral_door_L"]      , []         , "Astral_door_L"         , "Left Door"],

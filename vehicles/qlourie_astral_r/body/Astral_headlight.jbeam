@@ -27,29 +27,17 @@
 				"$rotX":0, "$rotY":0, "$rotZ":180,
 				"$deformGroup":"", "$shadowEnable":1
 			}}],
+		["Astral_headlight_R_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Right Front Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_R", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
+				"$posX":-0.650, "$posY":-1.782, "$posZ":0.640,
+				"$rotX":0, "$rotY":0, "$rotZ":198, "$deformGroup":"", "$shadowEnable":1
+			}}],
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_frontlight_R", ["Astral_headlight_R"]],
 		["Astral_frontlight_R_shell", ["Astral_headlight_R"]],
-	],
-	"props": [
-		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --SIGNAL--
-		{
-			"cookieName":"art/special/BNG_light_cookie_headlight.dds",
-			"texSize":512,
-			"shadowSoftness":0.5,
-			"lightInnerAngle":0,
-			"lightOuterAngle":100,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":200, "b":20, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// signal
-		["signal_R", "SPOTLIGHT", "hl4r", "hl1r", "hl3r", {"x":-40, "y":0, "z":170}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":-0.35, "y":0.5, "z":0.1},"lightRange":15,"lightBrightness":0.08,"flareScale":0.0}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -160,29 +148,17 @@
 				"$rotX":0, "$rotY":0, "$rotZ":180,
 				"$deformGroup":"", "$shadowEnable":1
 			}}],
+		["Astral_headlight_L_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Left Front Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_L", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
+				"$posX":0.650, "$posY":-1.782, "$posZ":0.640,
+				"$rotX":0, "$rotY":0, "$rotZ":162, "$deformGroup":"", "$shadowEnable":1
+			}}],
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_frontlight_L", ["Astral_headlight_L"]],
 		["Astral_frontlight_L_shell", ["Astral_headlight_L"]],
-	],
-	"props": [
-		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --SIGNAL--
-		{
-			"cookieName":"art/special/BNG_light_cookie_headlight.dds",
-			"texSize":512,
-			"shadowSoftness":0.5,
-			"lightInnerAngle":0,
-			"lightOuterAngle":100,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":200, "b":20, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// signal
-		["signal_L", "SPOTLIGHT", "hl4l", "hl1l", "hl3l", {"x":-40, "y":0, "z":10}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":-0.35, "y":0.5, "z":-0.1},"lightRange":15,"lightBrightness":0.08,"flareScale":0.0}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

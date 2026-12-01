@@ -9,47 +9,55 @@
 	"slots2":[
 		["name"          , "allowTypes"      , "denyTypes", "default"              , "description"],
 		["Astral_wing"   , ["Astral_wing"]   , []         , "Astral_wing_wrc17"    , "Rear Wing"],
-		["Astral_license", ["Astral_license"], []         , "Astral_licenseplate_R", "License Plate", {"coreSlot":true}]
-	],
-	"props": [
-		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --TAIL LIGHT--
-		{
-			"lightInnerAngle":0,
-			"lightOuterAngle":120,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":10, "b":0, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":-5, "y":0, "z":45}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.59, "y":-0.35, "z":-0.09}, "lightRange":20, "lightBrightness":0.15,"flareScale":0.02}],
-		// brake light
-		["brakelights", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":0, "y":0, "z":55}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.3, "y":-0.4, "z":-0.03}, "lightBrightness":0.08,"flareScale":0.02}],
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":-5, "y":0, "z":135}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.59, "y":-0.35, "z":0.09}, "lightRange":20, "lightBrightness":0.15,"flareScale":0.02}],
-		// brake light
-		["brakelights", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":0, "y":0, "z":125}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.3, "y":-0.4, "z":0.03}, "lightBrightness":0.08,"flareScale":0.02}],
-		// reverse
-		["reverse", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":0, "y":0, "z":50}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":-0.2, "z":-0.1}, "lightColor":{"r":235, "g":235, "b":255, "a":255}, "lightRange":20, "lightBrightness":0.1,"flareScale":0.05, "lightOuterAngle":80}],
-		// reverse
-		["reverse", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":0, "y":0, "z":120}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":-0.2, "z":0.1}, "lightColor":{"r":235, "g":235, "b":255, "a":255}, "lightRange":20, "lightBrightness":0.1,"flareScale":0.05, "lightOuterAngle":80}],
-
-		// --SIGNAL--
-		{
-			"lightInnerAngle":0,
-			"lightOuterAngle":120,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":200, "b":20, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// signal
-		["signal_R", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":-5, "y":15, "z":65}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.5 "y":-0.6, "z":-0.1}, "lightRange":12, "lightBrightness":0.05,"flareScale":0.02}],
-		// signal
-		["signal_L", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":-5, "y":15, "z":115}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.5 "y":-0.6, "z":0.1}, "lightRange":12, "lightBrightness":0.05,"flareScale":0.02}],
+		["Astral_license", ["Astral_license"], []         , "Astral_licenseplate_R", "License Plate", {"coreSlot":true}],
+		["Astral_tailgate_R_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Right Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.487, "$posY":1.800, "$posZ":0.826,
+				"$rotX":-3.43, "$rotY":0, "$rotZ":-15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
+			}}],
+		["Astral_tailgate_R_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Right Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.365, "$posY":1.827, "$posZ":0.808,
+				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_R_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Right Reverse LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"reverse", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.338, "$posY":1.842, "$posZ":0.863,
+				"$rotX":0, "$rotY":0, "$rotZ":0, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_R_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Right Rear Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_R", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.560, "$posY":1.806, "$posZ":0.808,
+				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Left Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.487, "$posY":1.800, "$posZ":0.826,
+				"$rotX":-3.43, "$rotY":0, "$rotZ":15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
+			}}],
+		["Astral_tailgate_L_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Left Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.365, "$posY":1.827, "$posZ":0.808,
+				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Left Reverse LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"reverse", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.338, "$posY":1.842, "$posZ":0.863,
+				"$rotX":0, "$rotY":0, "$rotZ":0, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Left Rear Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_L", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.560, "$posY":1.806, "$posZ":0.808,
+				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
+			}}],
 	],
 	"controller": [
 		["fileName"],
@@ -375,47 +383,55 @@
 	"slots2":[
 		["name"          , "allowTypes"      , "denyTypes", "default"              , "description"],
 		["Astral_wing"   , ["Astral_wing"]   , []         , "Astral_wing_wrc17"    , "Rear Wing"],
-		["Astral_license", ["Astral_license"], []         , "Astral_licenseplate_R", "License Plate", {"coreSlot":true}]
-	],
-	"props": [
-		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --TAIL LIGHT--
-		{
-			"lightInnerAngle":0,
-			"lightOuterAngle":120,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":10, "b":0, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":-5, "y":0, "z":45}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.59, "y":-0.35, "z":-0.09}, "lightRange":20, "lightBrightness":0.15,"flareScale":0.02}],
-		// brake light
-		["brakelights", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":0, "y":0, "z":55}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.3, "y":-0.4, "z":-0.03}, "lightBrightness":0.08,"flareScale":0.02}],
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":-5, "y":0, "z":135}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.59, "y":-0.35, "z":0.09}, "lightRange":20, "lightBrightness":0.15,"flareScale":0.02}],
-		// brake light
-		["brakelights", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":0, "y":0, "z":125}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.3, "y":-0.4, "z":0.03}, "lightBrightness":0.08,"flareScale":0.02}],
-		// reverse
-		["reverse", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":0, "y":0, "z":50}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":-0.2, "z":-0.1}, "lightColor":{"r":235, "g":235, "b":255, "a":255}, "lightRange":20, "lightBrightness":0.1,"flareScale":0.05, "lightOuterAngle":80}],
-		// reverse
-		["reverse", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":0, "y":0, "z":120}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":-0.2, "z":0.1}, "lightColor":{"r":235, "g":235, "b":255, "a":255}, "lightRange":20, "lightBrightness":0.1,"flareScale":0.05, "lightOuterAngle":80}],
-
-		// --SIGNAL--
-		{
-			"lightInnerAngle":0,
-			"lightOuterAngle":120,
-			"lightRange":8,
-			"lightColor":{"r":255, "g":200, "b":20, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":false,
-			"flareName":"vehicleBrakeLightFlare",
-		},
-		// signal
-		["signal_R", "SPOTLIGHT", "t3r", "rl1r", "t3l", {"x":-5, "y":15, "z":65}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.5 "y":-0.6, "z":-0.1}, "lightRange":12, "lightBrightness":0.05,"flareScale":0.02}],
-		// signal
-		["signal_L", "SPOTLIGHT", "t3l", "rl1l", "t3r", {"x":-5, "y":15, "z":115}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.5 "y":-0.6, "z":0.1}, "lightRange":12, "lightBrightness":0.05,"flareScale":0.02}],
+		["Astral_license", ["Astral_license"], []         , "Astral_licenseplate_R", "License Plate", {"coreSlot":true}],
+		["Astral_tailgate_R_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Right Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.487, "$posY":1.800, "$posZ":0.826,
+				"$rotX":-3.43, "$rotY":0, "$rotZ":-15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
+			}}],
+		["Astral_tailgate_R_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Right Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.365, "$posY":1.827, "$posZ":0.808,
+				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_R_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Right Reverse LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"reverse", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.338, "$posY":1.842, "$posZ":0.863,
+				"$rotX":0, "$rotY":0, "$rotZ":0, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_R_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Right Rear Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_R", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
+				"$posX":-0.560, "$posY":1.806, "$posZ":0.808,
+				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Left Tail LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.487, "$posY":1.800, "$posZ":0.826,
+				"$rotX":-3.43, "$rotY":0, "$rotZ":15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
+			}}],
+		["Astral_tailgate_L_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Left Brake LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.365, "$posY":1.827, "$posZ":0.808,
+				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Left Reverse LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"reverse", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.338, "$posY":1.842, "$posZ":0.863,
+				"$rotX":0, "$rotY":0, "$rotZ":0, "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_tailgate_L_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Left Rear Signal LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"signal_L", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
+				"$posX":0.560, "$posY":1.806, "$posZ":0.808,
+				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
+			}}],
 	],
 	"controller": [
 		["fileName"],
