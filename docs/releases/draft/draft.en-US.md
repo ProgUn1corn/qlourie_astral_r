@@ -10,6 +10,10 @@ Back on a new PC, I finally rebuilt the dashboard that came out of Automation. I
 
 - Reshaped the A-pillars and roof. Reworked the lower edge of the windscreen to go with the new wiper, adapted from *EA SPORTS WRC*.
 
+- **Reworked the headlamps.** Low and high beam use the same 25 W and 30 W white LED units as the Vivace. Switching to high beam keeps the low beams on to light the road immediately ahead.
+
+- The four bonnet lamps now work in pairs. The upper pair spreads light across the road and the lower pair projects two spots straight ahead. Bumpers with corner lamps add a wide beam on each side, aimed 25° outwards and 0.7° down to light the inside of bends and the verge. All fitted auxiliary lamps come on with high beam. Dipping the lights switches off both their beams and their visible glow.
+
 - Moved both onboard camera meshes from the body nodes to the front chassis nodes, keeping their roll cage attachments to reduce mesh jitter in replays.
 
 - Retopologized all front lip meshes.
@@ -210,17 +214,19 @@ Each setup saves three pairs of settings for LC1, LC2 and LC3. Launch rpm is adj
 
 ## Misc
 
-- Removed the WRC16 Gravel preset. WRC16 Tarmac now appears under **Prototype / Testing** and loads without a livery.
+- Removed the WRC16 Gravel preset. The tarmac car now appears as **Rally2 WRC Tribute** under **Prototype / Testing** and loads without a livery.
 
 - Both **Finland** setups now have stiffer springs. Rally2 runs 28.5 N/mm front and 26 rear, and WRC17 runs 27.5 front and 25 rear. Both use a 22.7 mm rear anti-roll bar in the first mounting hole. Up front, Rally2 uses the middle hole and WRC17 uses the first. I revised the damping on both cars, raised the Rally2 spring height settings by 3 mm at both ends and softened the WRC17 rear hydraulic bump stop by two clicks.
 
-- Revised the front and rear differential setups across the rally presets. Rally2 and WRC17 now use a 50° front drive ramp on gravel, with 5+5 friction faces on Balanced and Arctic, 4+4 in Finland and 6+6 in Kenya. Both Finland cars run 45 Nm front and 75 Nm rear preload. On tarmac, both Croatia cars run 45/60 Nm and both Monte Carlo cars use 5+5 up front. WRC16, Rally1 and the WRC Kit also got revised preload settings.
+- Revised the front and rear differential setups across the rally presets. Rally2 and WRC17 now use a 50° front drive ramp on gravel, with 5+5 friction faces on Balanced and Arctic, 4+4 in Finland and 6+6 in Kenya. Both Finland cars run 45 Nm of front preload, with 75 Nm at the rear on Rally2 and 80 Nm on WRC17. On tarmac, both Croatia cars run 45/60 Nm and both Monte Carlo cars use 5+5 up front. WRC16 and Rally1 also got revised preload settings. The Rally2 WRC Kit now runs 35 Nm front and 40 Nm rear, with rear low-speed compression adjusted from −12c to −11c.
 
 - Updated the **Circuit, Croatia and Monte Carlo** alignments for Rally2 and WRC17. Both Circuit setups now run 27 psi front and rear, down from 29. Rally2 Croatia now carries 10 kg of ballast at the front and 25 kg at the rear. Both Croatia setups also have revised rebound clicks.
 
 - Retuned the **Kenya** dampers on Rally2 and WRC17. Both run −18c front and −16c rear, with revised high-speed compression and rebound. I also adjusted front toe on WRC17 Kenya.
 
-- Kenya now runs 70 Nm of rear differential preload on Rally2 and 80 Nm on WRC17.
+- Added 5 Nm of rear differential preload to all four WRC17 gravel setups. Balanced and Arctic now run 65 Nm, Finland 80 Nm and Kenya 85 Nm. Rally2 Kenya runs 70 Nm.
+
+- WRC17 rear torque split now depends on the setup. Tarmac Balanced, Tarmac Circuit and Gravel Finland send 63% to the rear. Croatia, Monte Carlo and the remaining gravel setups send 57%.
 
 - Raised the front and rear spring height settings by 3 mm on WRC17 Croatia. I also softened high-speed compression at both ends and set the hydraulic bump stops to −4 clicks at the front and −6 at the rear.
 

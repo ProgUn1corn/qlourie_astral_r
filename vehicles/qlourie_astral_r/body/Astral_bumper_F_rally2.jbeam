@@ -364,6 +364,7 @@
 		{"liftCoef":"","stallAngle":""}
 	],
 	"components": {
+		"lights":{"cornerLampMounts":true},
 		"guards":{
 			"sumpGuardMesh":"",
 		},
@@ -733,6 +734,7 @@
 		{"liftCoef":"","stallAngle":""}
 	],
 	"components": {
+		"lights":{"cornerLampMounts":true},
 		"guards":{
 			"sumpGuardMesh":"",
 		},

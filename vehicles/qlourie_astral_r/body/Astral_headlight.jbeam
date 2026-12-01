@@ -11,6 +11,23 @@
 		"value":250
 	},
 	"slotType" : "Astral_headlight_R",
+	"slots2": [
+		["name", "allowTypes", "denyTypes", "default", "description"],
+		["Astral_headlight_R_low_bulb", ["led_headlight_white_25W"], [], "led_headlight_white_25W", "Right Low Beam LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
+				"$posX":-0.427, "$posY":-1.898, "$posZ":0.608,
+				"$rotX":-0.57, "$rotY":0, "$rotZ":180,
+				"$lightPattern":"LHD", "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_headlight_R_high_bulb", ["led_headlight_white_30W"], [], "led_headlight_white_30W", "Right High Beam LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"highbeam", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
+				"$posX":-0.574, "$posY":-1.812, "$posZ":0.629,
+				"$rotX":0, "$rotY":0, "$rotZ":180,
+				"$deformGroup":"", "$shadowEnable":1
+			}}],
+	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_frontlight_R", ["Astral_headlight_R"]],
@@ -18,25 +35,11 @@
 	],
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --HEAD LIGHT--
-		{
-			"lightInnerAngle":5,
-			"lightOuterAngle":115,
-			"lightColor":{"r":235, "g":235, "b":255, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":true,
-			"flareName":"vehicleHeadLightFlare",
-			"cookieName":"art/special/BNG_light_cookie_headlight.dds"
-			"texSize":512,
-			"shadowSoftness":0.5,
-		},
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "hl4r", "hl1r", "hl3r", {"x":-50, "y":-15, "z":180}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":0.5, "z":0.1},"lightRange":50,"lightBrightness":0.6,"flareScale":0.04}],
-		// high beam
-		["highbeam", "SPOTLIGHT", "hl4r", "hl1r", "hl3r", {"x":-40, "y":0, "z":185}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":-0.15, "y":0.8, "z":0.1},"lightRange":80,"lightBrightness":0.8,"flareScale":0.06}],
-
 		// --SIGNAL--
 		{
+			"cookieName":"art/special/BNG_light_cookie_headlight.dds",
+			"texSize":512,
+			"shadowSoftness":0.5,
 			"lightInnerAngle":0,
 			"lightOuterAngle":100,
 			"lightRange":8,
@@ -141,6 +144,23 @@
 		"value":250
 	},
 	"slotType" : "Astral_headlight_L",
+	"slots2": [
+		["name", "allowTypes", "denyTypes", "default", "description"],
+		["Astral_headlight_L_low_bulb", ["led_headlight_white_25W"], [], "led_headlight_white_25W", "Left Low Beam LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"lowhighbeam", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
+				"$posX":0.427, "$posY":-1.898, "$posZ":0.608,
+				"$rotX":-0.57, "$rotY":0, "$rotZ":180,
+				"$lightPattern":"LHD", "$deformGroup":"", "$shadowEnable":1
+			}}],
+		["Astral_headlight_L_high_bulb", ["led_headlight_white_30W"], [], "led_headlight_white_30W", "Left High Beam LED Unit",
+			{"coreSlot":true, "variables":{
+				"$electric":"highbeam", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
+				"$posX":0.574, "$posY":-1.812, "$posZ":0.629,
+				"$rotX":0, "$rotY":0, "$rotZ":180,
+				"$deformGroup":"", "$shadowEnable":1
+			}}],
+	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_frontlight_L", ["Astral_headlight_L"]],
@@ -148,25 +168,11 @@
 	],
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-		// --HEAD LIGHT--
-		{
-			"lightInnerAngle":5,
-			"lightOuterAngle":115,
-			"lightColor":{"r":235, "g":235, "b":255, "a":255},
-			"lightAttenuation":{"x":0, "y":1, "z":1},
-			"lightCastShadows":true,
-			"flareName":"vehicleHeadLightFlare",
-			"cookieName":"art/special/BNG_light_cookie_headlight.dds"
-			"texSize":512,
-			"shadowSoftness":0.5,
-		},
-		// low beam
-		["lowhighbeam", "SPOTLIGHT", "hl4l", "hl1l", "hl3l", {"x":-50, "y":-15, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":0.35, "y":0.5, "z":-0.1},"lightRange":50,"lightBrightness":0.6,"flareScale":0.04}],
-		// high beam
-		["highbeam", "SPOTLIGHT", "hl4l", "hl1l", "hl3l", {"x":-40, "y":0, "z":-5}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslation":{"x":-0.15, "y":0.8, "z":-0.1},"lightRange":80,"lightBrightness":0.8,"flareScale":0.06}],
-
 		// --SIGNAL--
 		{
+			"cookieName":"art/special/BNG_light_cookie_headlight.dds",
+			"texSize":512,
+			"shadowSoftness":0.5,
 			"lightInnerAngle":0,
 			"lightOuterAngle":100,
 			"lightRange":8,
