@@ -7,7 +7,8 @@
 !/AGENTS.md
 !/LICENSE
 !/docs/**
-/docs/releases/draft/
+/docs/releases/draft/*
+!/docs/releases/draft/suspension-landings.md
 !/Astral_git.cmd
 !/Astral_release.cmd
 

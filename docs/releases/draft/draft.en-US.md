@@ -12,10 +12,12 @@
 
 - Repositioned the wiper and instrument cluster and resized the bonnet cut-out to improve the view from the driver’s seat.
 
-- **Reworked the headlamps.**
+- **Reworked the exterior lighting.**
   - After BeamNG switched to physically based lighting in 0.39, the Astral’s headlamps were too dim and projected the wrong beam pattern. Low and high beam now use BeamNG’s standard 25 W and 30 W white LED units. The low beams stay on with high beam to light the road close to the car. [BeamNG 0.39 lighting changes](https://www.beamng.com/game/news/patch/beamng-drive-v0-39/)
   - I used Lazer Lamps’ published figures for its four-lamp rally pod to set up the bonnet lights. The upper pair spreads light across the road and the lower pair throws two spots straight ahead. [Lazer Lamps four-lamp pod specifications](https://www.lazerlamps.com/eu/fiesta-mkii-4-lamp-rally-pod.html)
   - Bumpers with corner lamps add a wide beam on each side, aimed 25° outwards and 0.7° down to light the inside of bends and the verge. All fitted auxiliary lamps come on with high beam. Dipping the lights switches off both their beams and their visible glow.
+  - Softened the edges of the bonnet beams so they blend across the road and rock faces. Fixed the red light that spilled across the front of the car with the pod fitted.
+  - The tail and brake lights now project from four positions on the model. The outer pair stays on the body and the inner pair follows the steel or composite tailgate. The indicators and reversing lamps now use BeamNG’s amber and white LED units.
 
 - Moved both onboard camera meshes from the body nodes to the front chassis nodes, keeping their roll cage attachments to reduce mesh jitter in replays.
 
@@ -73,11 +75,11 @@ The previews use sample readings. The driver’s numbers refresh at up to 30 Hz,
 ## Engine and transmission (THIS IS EXTREMELY HUGE AGAIN!)
 
 - **Corrected the rally boost pressure.** I had read 2.5 bar absolute as 2.5 bar on the boost gauge. The TR25A and TR25B now target **1.5 bar gauge (21.75 psi)**. Their compressor curves reach that pressure at about 162,500 shaft rpm and extend above it. The electronic wastegate regulates the pressure and both turbos use a 60 psi/s pressure-rise setting.
-  - I folded the old Rally2 intake correction into the shared 1.6-litre engine, then refitted the ECU and restrictor curves to keep the power bands the cars had before. The 32 mm Rally2 makes **290 PS**, and the same engine and ECU with the Kit’s 33 mm restrictor makes **307 PS**.
+  - I folded the old Rally2 intake correction into the shared 1.6-litre engine, then refitted the ECU and restrictor curves to keep the power bands the cars had before. The 32 mm Rally2 makes **290 hp**, and the same engine and ECU with the Kit’s 33 mm restrictor makes **307 hp**.
   - Retuned shaft inertia and the exhaust drive curves separately for the two turbos. With ALS off, you can feel the delay when you pick up the throttle again.
   - Smoothed the dip around 2,000–2,500 rpm on the naturally aspirated curves and the step at 800–850 rpm on the rally ECUs.
 
-- **RX1’s TR45A** reaches its **3.5 bar gauge (50.763 psi)** race target at 150,000 shaft rpm. On the BeamNG bench the 45 mm restrictor gave about 600 hp and 842 Nm. Taking it out on the same Race MAP and boost setting gave over 1,000 hp and about 1,134 Nm.
+- **RX1’s TR45A** reaches its **3.5 bar gauge (50.763 psi)** Race MAP target at 150,000 shaft rpm. On the BeamNG bench the 45 mm restrictor gave about 600 hp and 842 Nm. Taking it out on the same Race MAP and boost setting gave over 1,000 hp and about 1,134 Nm.
 
 - Increased the time-based rev limiter’s cut setting from 0.015 to 0.10 s and set its maximum rpm drop to 100 rpm.
 
@@ -98,11 +100,11 @@ The previews use sample readings. The driver’s numbers refresh at up to 30 Hz,
 
     **RX engine maps**
 
-    | MAP | Mode | Pedal | RX1 ALS assist | RX3 torque limit | Suggested use |
-    |---|---|---|---:|---:|---|
-    | 1 | Road | Progressive | Off | 50% | Paddock and transit |
-    | 2 | Wet | Progressive | 10% | 80% | Wet or low-grip laps |
-    | 3 | Race | Subtle Linear | 100% | 100% | Standard race setup |
+    | MAP | Mode | Pedal | RX1 boost (gauge) | RX1 ALS assist | RX3 torque limit | Suggested use |
+    |---|---|---|---:|---:|---:|---|
+    | 1 | Road | Progressive | 0 bar | Off | 50% | Paddock and transit |
+    | 2 | Wet | Progressive | 3.00 bar | 10% | 80% | Wet or low-grip laps |
+    | 3 | Race | Subtle Linear | 3.50 bar | 100% | 100% | Standard race setup |
 
 Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside the tachometer to advance one MAP. You can also bind each position to a rotary switch. Resetting the vehicle keeps the chosen MAP and BOOST trim. A fresh spawn starts in Road with zero trim.
 
@@ -113,22 +115,25 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
   | WRC17 | 4,800 rpm | 5,500 rpm |
   | Rally1 2022 | 5,500 rpm | 6,000 rpm |
   | Rally1 2025 | 5,200 rpm | 5,850 rpm |
-  | Rally2 and WRC Kit | 5,050 rpm | 5,100 rpm |
+  | Rally2 and WRC Kit | 4,550 rpm | 5,100 rpm |
   | WRC16 Tribute | 4,550 rpm | 5,300 rpm |
   | RX1 | 4,500 rpm | 2,200 rpm |
 
   - On a closed-throttle WRC17 downshift from 6,000 to 6,500 rpm, the target rises from about 0.45 to 0.87 bar. The brake pedal has no separate trigger. Left-foot braking still allows the driver to hold some throttle, and the boost gauge follows the pressure the turbo actually builds.
+  - On Rally2 and the WRC Kit, the closed-throttle curve starts 500 rpm earlier, so a downshift can call for boost sooner.
   - The BOOST rotary trims 0, 20, 40 or 80 mbar off the target. On either TR25, −80 mbar brings 1.50 bar down to about 1.42 bar at full load. Road remembers the trim for the return to competition. The wastegate also works with ALS off.
+  - RX1 Wet scales its throttle and rpm targets to 3.00 bar. The BOOST dial keeps its position across MAP changes. At −80 mbar, full throttle requests 2.92 bar in Wet and 3.42 bar in Race. On the default keyboard, `;` lowers the boost level and `'` raises it.
   - Free-revving in neutral or with the clutch fully disengaged at a standstill caps the target at 1.5 psi (about 0.10 bar). Engaging the clutch in gear or gaining road speed progressively lifts the cap. With launch armed on the handbrake, the same rpm and throttle curves apply independently of the free-rev cap and the BOOST rotary.
 
 - **Anti-lag.** Low, Medium and High now give three distinct responses when you get back on the throttle. They aim for the same shaft speed but allow different amounts of turbine assist. Here’s how long the Finland setups took to regain **1.0 bar gauge** after lifting at 6,600 rpm in fourth, braking lightly for 1.83 s, then going back to full throttle. Times are rounded from the 60 Hz BeamNG bench trace.
 
   | Finland setup | Off | Low | Medium | High |
   |---|---:|---:|---:|---:|
-  | WRC17 | 0.81 s | 0.63 s | 0.47 s | 0.25 s |
-  | Rally2 | 0.91 s | 0.72 s | 0.55 s | 0.31 s |
+  | WRC17 | 0.82 s | 0.63 s | 0.48 s | 0.27 s |
+  | Rally2 | 0.93 s | 0.63 s | 0.48 s | 0.27 s |
 
-  - Instant and sustained exhaust afterfire now follow actual ALS demand. All rally ECUs use the same base coefficients, 4.2 instant and 3 sustained. At full assist they reach 84 and 60 respectively. Road suppresses afterfire, including the upshift pop. RX1’s Wet and Race maps have separate assist limits, so the turbo recovers more quickly in Race.
+  - Instant and sustained exhaust afterfire now follow actual ALS demand. All rally ECUs use the same base coefficients, 4.2 instant and 3 sustained. At full assist they reach 84 and 60 respectively. Road suppresses afterfire, including the upshift pop.
+  - On RX1, the same fourth-gear lift and reapplication took **0.55 s in Wet** to reach 2.70 bar and **0.45 s in Race** to reach 3.15 bar, each 90% of its own target. Both use the TR45A’s natural boost response. At a steady 5,500 rpm, reducing Wet from 3.50 to 3.00 bar brought full-throttle combustion torque down from about 771 to 697 Nm.
 
 - **Launch control.** Each preset sets launch rpm in 100 rpm steps and a cap of 50–100% of peak engine torque in five-percentage-point steps. The selected engine MAP supplies the ALS level.
 
@@ -148,6 +153,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 - **The WRC17 now has separate five-position throttle (THR) and brake (BRAKE) centre diff controls.**
   - Both start at 3, which reproduces the calibration above. A higher THR setting adds more lock as you feed in throttle on exit. A higher BRAKE setting retains more lock as you ease off the brake on entry. All five curves meet at the ends of their effective travel.
   - The dash shows both settings under `CENTER DIFF` and highlights the one you changed in cyan. The driving page returns after 1.6 seconds. The launch page takes priority.
+  - On the default keyboard, `Ctrl+Left` and `Ctrl+Right` change the throttle map. `Ctrl+Down` and `Ctrl+Up` change the brake map.
   - The [centre diff workbook](../../center_diff_rotary.xlsx) shows how each selector position changes lock through the pedal travel.
 
 - **Rally2, the WRC Kit, WRC16 and both Rally1 prototypes now use BeamNG’s locked differential model for their fixed 4WD transfer case.** Both axles take drive torque equally when the driveline first loads with no twist. As axle loads change, the lock transfers torque between them. The locking torque limit rises from 4,000 to 12,000 Nm. The handbrake opens the rear PEAL clutch while the transfer case stays locked.
@@ -187,6 +193,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 - On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range and keeps the original curve at the middle click.
   - At the soft, middle and hard clicks, the Linear Piston’s second knee now sits at 0.54 / 0.41 / 0.28 m/s on tarmac, 0.78 / 0.62 / 0.46 m/s on gravel and 0.57 / 0.42 / 0.27 m/s on RX.
+  - On gravel, each Linear Piston has 200 N·s/m less low-speed compression damping at the same click, front and rear.
   - The Digressive Piston’s first knee now spans 0.10–0.50 m/s on tarmac, 0.15–0.55 on gravel and 0.12–0.52 on RX. The middle settings are 0.30, 0.35 and 0.32 m/s respectively.
 
 - **What changed on a landing?** At the default tarmac clicks, the Linear Piston’s second knee moved from 0.30 to 0.41 m/s. Beyond the knee the added damping rose from 2,000 to 3,000 N·s/m. Compared with 26.11.11, each damper produces **130 N less** compression force at 0.5 m/s, **370 N more** at 1.0 m/s and **1,370 N more** at 2.0 m/s. The curves cross at 0.63 m/s. On gravel, the earlier knee at the harder HSC settings helped smooth out landings in testing.
@@ -194,6 +201,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 - Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. The final hydraulic rebound-stop settings are 4,000 N·s/m on WRC17 tarmac and 3,000 N·s/m on WRC17 gravel, Rally1 gravel and RX1, front and rear.
 
 - **Revised the camber and toe offsets in the Rally2, WRC17 and Rally1 suspension geometry.**
+  - After the camber check I made a final toe and bump-steer adjustment, including the RX. The affected outer tie-rod ends moved vertically by 0.5–2.2 mm, with separate corrections to the static toe offsets.
 
 - **Softened the spring collar guides on all four corners** of Rally2, WRC17, Rally1 and RX. The front `fhe1` and rear `rhe1` slide nodes went from 1,001,000 to **651,000 N/m**, about 35% softer. Each collar also gained a longitudinal damping beam set to 12.5 N·s/m.
 
@@ -207,6 +215,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 - **Revised brake cooling and disc response.**
   - The two WRC17 front duct coefficients went from 1.48 and 1.40 to 1.25 and 1.15. The rear intake went from 1.36 to 1.20 on WRC17 and from 1.28 to 1.10 on Rally2.
+  - Reduced front brake cooling through the Rally1 grille from 1.48 to 1.25, the standard Rally2 grille from 1.32 to 1.15 and the Rally2 VO1 grille from 1.05 to 1.00. The RX grille now uses a single 1.15 coefficient in place of the duplicate entries (previously 1.25 in effect).
   - At the default disc thickness, the mass used in the brake temperature calculation for the 300, 320, 355 and 370 mm discs fell from 8.2 / 8.6 / 9.6 / 9.9 kg per disc to 7.8 / 8.2 / 8.8 / 9.2 kg. The discs heat up faster for the same heat input.
   - Reduced `brakeSpring` on the 320 mm discs from 100 to 80, and on the 355 and 370 mm discs from 80 to 50, front and rear.
 
@@ -217,6 +226,8 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 ## Misc
 
+- Added all 499 in-game text entries in Traditional Chinese, Japanese, German, Spanish, Korean, French, Russian, Portuguese and Polish. Spanish has separate Spain and Latin America versions, and Portuguese has Brazilian and European versions. This covers part names, tuning help, vehicle descriptions, key bindings and dashboard messages. The English and Simplified Chinese dictionaries and the shared name templates now use BeamNG’s current translation filenames.
+
 - Updated the [gearing and shift-light workbook](../../gearing_shiftlights.xlsx) with the six rally engine exports and the per-gear shift points. The figures on the power curves are in hp. The WRC16 sheet now uses the ratios fitted to the car. Removed eight separate engine curve JSON exports, covering the six rally cars plus RX1 and RX3.
 
 - Updated the piston selector in all three damper workbooks and matched the Linear Piston curves to the in-game settings. The RAx0 workbook now plots shaft speeds up to 1.0 m/s.
@@ -225,17 +236,24 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 - Added a 500 Hz CSV recorder for the front dampers. In the **vehicle Lua** console, run `extensions.load('astralDamperCsv')`, then `extensions.astralDamperCsv.start()` to record left and right shaft speed and length. Run `extensions.astralDamperCsv.stop()` to finish the file.
 
+- Added a separate 500 Hz landing recorder for all four wheels. In vehicle Lua, load `astralLandingCsv` and call `extensions.astralLandingCsv.start()` before the jump and `extensions.astralLandingCsv.stop()` afterwards. The CSV separates tyre and rim deflection from movement at the hub, ball joint and arm mounts, alongside wheel speed, contact and damper travel.
+
 - Added a 100 Hz centre differential CSV recorder. It logs vehicle speed, pedal inputs and both shaft speeds, and accounts for the gearing when comparing front and rear speeds. Rear shaft speed is measured upstream of the disconnect clutch. On the WRC17 the recorder also logs both selector positions, effective curve exponents and pedal positions, steering reduction, target phase, blended lock request and applied centre preload.
 
 - Standardized JBeam and Lua comment formatting and aligned the front and rear damper notes on total piston travel and effective damping travel.
+
+- For anyone packaging the mod from source, `Astral_release.cmd` builds the ZIP from `art`, `locales`, `lua`, `ui` and `vehicles` and checks the archive before replacing the previous build.
 
 - **Vehicle presets (`.pc`).**
   - Removed the WRC16 Gravel preset. The tarmac car now appears as **Rally2 WRC Tribute** under **Prototype / Testing** and loads without a livery.
   - Removed the separate 5 kg rear ballast from the 2022 Rally1 gravel preset.
   - All 22 presets save three launch speeds and torque caps. The rally presets use 75% / 90% / 100% torque and RX1 and RX3 use 50% / 60% / 80%. The WRC Tribute launches at 6,500 / 7,000 / 7,500 rpm with LC1 / LC2 / LC3.
-  - Revised springs, dampers and alignment across the presets. Both Finland cars have stiffer springs. The front/rear rates are 28.5/26 N/mm on Rally2 and 27.5/25 N/mm on WRC17.
-  - Rally2 and WRC17 share a front drive ramp on gravel. Axle differential preloads vary by preset.
+  - Revised springs, dampers and alignment across the presets. Both Finland cars have stiffer springs. The front/rear rates are 28.5/26 N/mm on Rally2 and 27.5/25 N/mm on WRC17. Both Finland setups also move the front and rear anti-roll bar mounts down one position.
+  - Rally2 and WRC17 use a 50° front drive ramp on gravel. Axle differential preloads vary by preset.
   - The WRC17’s brake preload multiplier is 30× across the gravel presets and 25× on tarmac. Tarmac Balanced, Tarmac Circuit and Gravel Finland send 63% of the torque to the rear. Croatia, Monte Carlo and the other gravel presets send 57%.
+  - WRC17 Gravel Balanced and Arctic move the front anti-roll bar from H to M. Both tarmac Circuit presets drop from 29 to 27 psi front and rear. Rally2 Croatia changes its front/rear ballast from 20/20 to 10/25 kg.
+  - RX3 moves its balance bar from 62% to 65% front with the same master cylinders, pads and Max Pedal Force setting of 90. The calculated front share of service brake torque rises from about 67.0% to 69.8%.
+  - RX1’s mechanical centre diff base preload goes from 20 to 40 Nm before final-drive scaling. Rear diff preload goes from 40 to 45 Nm. The saved handbrake lever ratios now match the rod mounting points, 0.76 on the rally cars and 0.62 on RX (previously 0.74 and 0.60).
   - Cleaned out obsolete ALS and startup MAP overrides and retook the vehicle and preset thumbnails at higher graphics settings.
 
 ## RESERVED FOR THE NEXT UPDATE
