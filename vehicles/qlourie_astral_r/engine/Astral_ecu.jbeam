@@ -1199,8 +1199,8 @@
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 5900, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6200, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Engine and ECU", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
-		["$launchTorque2", "range", "%", "Engine and ECU", 60, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
-		["$launchTorque3", "range", "%", "Engine and ECU", 80, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
+		["$launchTorque2", "range", "%", "Engine and ECU", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
+		["$launchTorque3", "range", "%", "Engine and ECU", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
 	],
 	"slotType" : "Astral_enginemanagement_2",
 	"controller": [
@@ -1405,8 +1405,8 @@
 		["$launchRPM2", "range", "RPM", "Engine and ECU", 6500, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Engine and ECU", 6900, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Engine and ECU", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
-		["$launchTorque2", "range", "%", "Engine and ECU", 60, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
-		["$launchTorque3", "range", "%", "Engine and ECU", 80, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
+		["$launchTorque2", "range", "%", "Engine and ECU", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
+		["$launchTorque3", "range", "%", "Engine and ECU", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
 	],
 	"slotType" : "Astral_enginemanagement_1",
 	"controller": [

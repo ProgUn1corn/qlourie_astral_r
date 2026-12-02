@@ -249,12 +249,13 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 - **Vehicle presets (`.pc`).**
   - Removed the WRC16 Gravel preset. The tarmac car now appears as **Rally2 WRC Tribute** under **Prototype / Testing** and loads without a livery.
   - Removed the separate 5 kg rear ballast from the 2022 Rally1 gravel preset.
-  - All 22 presets save three launch speeds and torque caps. The rally presets use 75% / 90% / 100% torque and RX1 and RX3 use 50% / 60% / 80%. The WRC Tribute launches at 6,500 / 7,000 / 7,500 rpm with LC1 / LC2 / LC3.
+  - All 22 presets save three launch speeds and torque caps. The rally presets use 75% / 90% / 100% torque. On RX1 and RX3, LC1 stays at 50%, LC2 rises from 60% to 75%, and LC3 goes from 80% to full torque. The WRC Tribute launches at 6,500 / 7,000 / 7,500 rpm with LC1 / LC2 / LC3.
   - Revised springs, dampers and alignment across the presets. Both Finland cars have stiffer springs. The front/rear rates are 28.5/26 N/mm on Rally2 and 27.5/25 N/mm on WRC17. Both Finland setups also move the front and rear anti-roll bar mounts down one position.
   - Rally2 and WRC17 use a 50° front drive ramp on gravel. Axle differential preloads vary by preset.
   - The WRC17’s brake preload multiplier is 30× across the gravel presets and 25× on tarmac. Tarmac Balanced, Tarmac Circuit and Gravel Finland send 63% of the torque to the rear. Croatia, Monte Carlo and the other gravel presets send 57%.
   - WRC17 Gravel Balanced and Arctic move the front anti-roll bar from H to M. Both tarmac Circuit presets drop from 29 to 27 psi front and rear. Rally2 Croatia changes its front/rear ballast from 20/20 to 10/25 kg.
   - RX3 moves its balance bar from 62% to 65% front with the same master cylinders, pads and Max Pedal Force setting of 90. The calculated front share of service brake torque rises from about 67.0% to 69.8%.
+  - RX1 now pairs its 17.8 mm front master cylinder with a 19.7 mm rear cylinder (previously 21.5 mm). Moving the balance bar from 58% to 64% raises the calculated front share of brake torque from 66.8% to 68.5%. With Max Pedal Force still at 90, total brake torque at full pedal increases by 7.6%.
   - RX1’s mechanical centre diff base preload goes from 20 to 40 Nm before final-drive scaling. Rear diff preload goes from 40 to 45 Nm. The saved handbrake lever ratios now match the rod mounting points, 0.76 on the rally cars and 0.62 on RX (previously 0.74 and 0.60).
   - Cleaned out obsolete ALS and startup MAP overrides and retook the vehicle and preset thumbnails at higher graphics settings.
 
