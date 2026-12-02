@@ -78,8 +78,8 @@
 		["a41"  , -0.528, 0.882, 0.364, {"group":["Astral_chassis_R","Astral_spare"],"selfCollision":false}],
 		["a42"  ,  0.528, 0.882, 0.364, {"group":["Astral_chassis_R","Astral_spare"],"selfCollision":false}],
 		// Overriden by suspension
-		["rs1r", -0.55, 1.337, 0.797],
-		["rs1l",  0.55, 1.337, 0.797],
+		["rs1r", -0.580, 1.337, 0.797],
+		["rs1l",  0.580, 1.337, 0.797],
 		// rigidifier
 		{"nodeWeight":4.5},
 		{"group":[""]},

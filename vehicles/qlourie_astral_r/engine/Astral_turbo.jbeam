@@ -736,7 +736,7 @@
 		"hissVolumePerPSI": 0.008
 		"whineVolumePer10kRPM": 0.025,
 		"whinePitchPer10kRPM": 0.167
-		"frictionCoef":20.3,
+		"frictionCoef":48.72,
 		"inertia":0.35,
 		"damageThresholdTemperature": 900,
 		"pressurePSI":[
@@ -760,8 +760,8 @@
 		"turboSizeCoef":1,
 		"wastegateStart":"$=$components.turbo.boostPSI",
 		"wastegateLimit":"$=$components.turbo.boostPSI",
-		"maxExhaustPower":1015,
-		"backPressureCoef":0.0000005711,
+		"maxExhaustPower":2436,
+		"backPressureCoef":0.00000137064,
 		"pressureRatePSI":80,
 		"engineDef":[
 			[0, 0.000, 0.000],

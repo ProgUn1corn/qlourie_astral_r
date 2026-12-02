@@ -10,6 +10,8 @@
 
 - Reshaped the A-pillars and roof. Reworked the lower edge of the windscreen to go with the new wiper, adapted from **EA SPORTS WRC's Yaris Rally1 model.**
 
+- Repositioned the wiper and instrument cluster and resized the bonnet cut-out to improve the view from the driver’s seat.
+
 - **Reworked the headlamps.**
   - After BeamNG switched to physically based lighting in 0.39, the Astral’s headlamps were too dim and projected the wrong beam pattern. Low and high beam now use BeamNG’s standard 25 W and 30 W white LED units. The low beams stay on with high beam to light the road close to the car. [BeamNG 0.39 lighting changes](https://www.beamng.com/game/news/patch/beamng-drive-v0-39/)
   - I used Lazer Lamps’ published figures for its four-lamp rally pod to set up the bonnet lights. The upper pair spreads light across the road and the lower pair throws two spots straight ahead. [Lazer Lamps four-lamp pod specifications](https://www.lazerlamps.com/eu/fiesta-mkii-4-lamp-rally-pod.html)
@@ -84,23 +86,23 @@ The previews use sample readings. The driver’s numbers refresh at up to 30 Hz,
 
 - **Redesigned the engine maps.** Each MAP selects the pedal curve and competition settings. Road idles at 1,000 rpm and disables ALS and launch control. On turbocharged cars it requests zero boost.
 
-**Rally engine maps**
+    **Rally engine maps**
 
-| MAP | Mode | Pedal | ALS | Suggested use |
-|---|---|---|---|---|
-| 1 | Road | Progressive | Off | Road sections |
-| 2 | Stage Soft | Progressive | Off | Ice, snow or very slippery stages |
-| 3 | Stage Low | Subtle Linear | Soft (14%) | Loose or slippery gravel |
-| 4 | Stage Med | Subtle Linear | Medium (35%) | Regular gravel or tarmac |
-| 5 | Stage High | Aggressive | Aggressive (100%) | High-grip stages, including smooth dry tarmac |
+    | MAP | Mode | Pedal | ALS | Suggested use |
+    |---|---|---|---|---|
+    | 1 | Road | Progressive | Off | Road sections |
+    | 2 | Stage Soft | Progressive | Off | Ice, snow or very slippery stages |
+    | 3 | Stage Low | Subtle Linear | Soft (14%) | Loose or slippery gravel |
+    | 4 | Stage Med | Subtle Linear | Medium (35%) | Regular gravel or tarmac |
+    | 5 | Stage High | Aggressive | Aggressive (100%) | High-grip stages, including smooth dry tarmac |
 
-**RX engine maps**
+    **RX engine maps**
 
-| MAP | Mode | Pedal | RX1 ALS assist | RX3 torque limit | Suggested use |
-|---|---|---|---:|---:|---|
-| 1 | Road | Progressive | Off | 50% | Paddock and transit |
-| 2 | Wet | Progressive | 10% | 80% | Wet or low-grip laps |
-| 3 | Race | Subtle Linear | 100% | 100% | Standard race setup |
+    | MAP | Mode | Pedal | RX1 ALS assist | RX3 torque limit | Suggested use |
+    |---|---|---|---:|---:|---|
+    | 1 | Road | Progressive | Off | 50% | Paddock and transit |
+    | 2 | Wet | Progressive | 10% | 80% | Wet or low-grip laps |
+    | 3 | Race | Subtle Linear | 100% | 100% | Standard race setup |
 
 Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside the tachometer to advance one MAP. You can also bind each position to a rotary switch. Resetting the vehicle keeps the chosen MAP and BOOST trim. A fresh spawn starts in Road with zero trim.
 
@@ -133,8 +135,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
   1. **Select a preset and press Start.** Cycle LC1–LC3 with `O` and press `/` to start in a competition MAP at 1.8 km/h or less. **LAUNCH STANDBY** means the system is waiting for the handbrake. Revving here uses normal engine limits and gives no launch ALS.
   2. **Apply the handbrake and build revs.** At the default setting, **LAUNCH ARMED** appears at 40% handbrake input. Applying the handbrake before pressing Start takes you straight here. The launch limiter and torque cap engage. The left panel turns red at 3,000 rpm. At the selected launch rpm the title changes to **RELEASE OK**. It stays ready for up to 0.25 seconds after revs drop below the limiter, so you can briefly lift as you release the lever.
   3. **Release on RELEASE OK.** The handbrake signal switches off three percentage points below the pull threshold (37% or less at the default setting). Launch control and the AWD rear driveshaft disconnect share this signal, so small lever movements around 40% leave both stable. The two-step limiter and launch ALS switch off, and the driving page returns without a separate “LC launched” notification. Above 1.8 km/h, pulling the handbrake again during the getaway cannot re-arm LC. The launch torque cap holds even if you lift or change competition MAP. At 10 km/h the ECU restores the current MAP’s torque limit.
-
-  **Cancelling or retrying.** Releasing the handbrake early while stopped returns LC to standby. Rolling above 1.8 km/h before a ready release cancels preparation. Stop and press Start to try again. After a ready release, holding the car at or below 1.8 km/h for one second cancels LC. You can also cancel at any time by pressing Start again or selecting Road.
+  4. **Cancelling or retrying.** Releasing the handbrake early while stopped returns LC to standby. Rolling above 1.8 km/h before a ready release cancels preparation. Stop and press Start to try again. After a ready release, holding the car at or below 1.8 km/h for one second cancels LC. You can also cancel at any time by pressing Start again or selecting Road.
 
 - **Fixed automatic shifting and reverse in Arcade mode.**
   - Road has a lower limiter. The automatic gearbox now scales the high-load upshift and downshift points to that limit, so it can reach the next gear at full throttle. To prevent hunting during the 150 ms Road upshift cut, the downshift threshold in the new gear is capped at 95% of the rpm expected after that shift. Switching back to a competition MAP restores the fitted gearset’s shift schedule and its normal powered-upshift cut (52 ms for the six-speed, 58 ms for the five-speed).
@@ -177,6 +178,11 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 ## Suspension
 
+- **Reduced fore-and-aft wheel movement on landing.**
+  - It showed up most clearly on the RX1 jumping from gravel onto tarmac. On two full-throttle runs the right-front wheel centre moved 21–24 mm forward relative to the floor within 32 ms of touchdown. Repeating the landing with nearly matched wheel and road speeds produced a much smaller swing. The rear upright also twisted appreciably under the first hit.
+  - I doubled the damping in the longitudinal lower ball joint beams, revised the rear lower arm, moved both rear struts 30 mm outwards and added an internal torsion bar to each upright. In the same 118 km/h tarmac landing, the right-rear wheel centre’s fore-and-aft swing over the first 150 ms fell from 48.5 to 34.2 mm on the RX1 and from 42.5 to 33.9 mm on WRC17 Gravel Finland.
+  - I recalibrated the camber spacers for the new hardpoints. At their saved settings, all 22 presets came within 0.02° per wheel of their pre-rework camber in a straight 15 km/h coast. The full write-up covers the jump recordings, the parts I tried and how the suspension responded in bump. [Suspension development notes](./suspension-landings.md#english)
+
 - TypeA valving is now the **Linear Piston** and TypeB the **Digressive Piston**. I tried interchangeable shim stacks, but a stiff stack on the digressive piston gave much the same curve as the linear setup. Each piston now comes with its own stack.
 
 - On the **Linear Piston**, tightening high-speed compression (HSC) brings the second knee in earlier and steepens the curve beyond it. On the **Digressive Piston**, HSC moves the first knee over twice its previous range and keeps the original curve at the middle click.
@@ -185,7 +191,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
 - **What changed on a landing?** At the default tarmac clicks, the Linear Piston’s second knee moved from 0.30 to 0.41 m/s. Beyond the knee the added damping rose from 2,000 to 3,000 N·s/m. Compared with 26.11.11, each damper produces **130 N less** compression force at 0.5 m/s, **370 N more** at 1.0 m/s and **1,370 N more** at 2.0 m/s. The curves cross at 0.63 m/s. On gravel, the earlier knee at the harder HSC settings helped smooth out landings in testing.
 
-- Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. I also softened the hydraulic rebound stops front and rear. WRC17 tarmac now uses 2,000 N·s/m, while WRC17 gravel, Rally1 gravel and RX1 use 1,000 N·s/m.
+- Widened the rebound adjuster’s effect on the LRS damping multiplier from ±0.05 to ±0.15 around the midpoint. The final hydraulic rebound-stop settings are 4,000 N·s/m on WRC17 tarmac and 3,000 N·s/m on WRC17 gravel, Rally1 gravel and RX1, front and rear.
 
 - **Revised the camber and toe offsets in the Rally2, WRC17 and Rally1 suspension geometry.**
 

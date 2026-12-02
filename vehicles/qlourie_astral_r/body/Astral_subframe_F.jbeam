@@ -228,7 +228,7 @@
 		["fs3l", "fh3l"],
 		["fs3l", "fs2l"],
 		// hub to wheel axle nodes
-		{"beamSpring":6501000,"beamDamp":100},
+		{"beamSpring":6501000,"beamDamp":150},
 		{"beamDeform":80500,"beamStrength":285000},
 		{"breakGroup":"wheel_FR"},
 		["fh1r", "fw1r" , {"name":"axle_FR", "beamSpring":8501000,"beamDamp":180}],
@@ -269,7 +269,7 @@
 		["fx2r", "fh1r"],
 		["fx2l", "fh1l"],
 		// arm joint damping
-		{"beamSpring":0,"beamDamp":500},
+		{"beamSpring":0,"beamDamp":1000},
 		["fh1r", "a8"],
 		["fh1l", "a11"],
 		["fh1r", "a21"],
@@ -407,12 +407,12 @@
 	],
 	"torsionbars": [
 		["id1:", "id2:", "id3:", "id4:"],
-		// Rigidify subframe
-		{"spring":150000, "damp":1, "deform":25000, "strength":100000},
-		// ["fx1r", "fx2r", "fx2l", "fx3l"],
-		// ["fx1l", "fx2l", "fx2r", "fx3r"],
+		// Rigidify wheel hub
+		{"spring":15000, "damp":1, "deform":25000, "strength":100000},
+		["fw1r", "fh1r", "fh2r", "fw1rr"],
+		["fw1l", "fh1l", "fh2l", "fw1ll"],
 		// mount damper
-		{"spring":25000, "damp":1, "deform":38000, "strength":75000},
+		{"spring":25000},
 		["fh2r", "fs2r", "fh1r", "fh3r"],
 		["fh2l", "fs2l", "fh1l", "fh3l"],
 	]

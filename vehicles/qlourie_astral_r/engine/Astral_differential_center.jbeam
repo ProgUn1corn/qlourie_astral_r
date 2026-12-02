@@ -224,7 +224,7 @@
 	],
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
-		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"locked", "lockTorque":12000, "lockSpring":103910.4, "lockDampRatio":0.15, "speedLimitCoef":0, "friction":0.25, "dynamicFriction":0.00025, "torqueLossCoef": 0.015, "uiName":"Transfer Case","defaultVirtualInertia":0.1}],
+		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"locked", "lockTorque":12000, "lockSpring":104000, "lockDampRatio":0.15, "speedLimitCoef":0, "friction":0.25, "dynamicFriction":0.00025, "torqueLossCoef": 0.015, "uiName":"Transfer Case","defaultVirtualInertia":0.1}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

@@ -12,6 +12,8 @@ local engine
 local baseBoostPsi, mapOffsetPsi
 local targetFractions, closedThrottleBoostByRPM, fullThrottleBoostByRPM, turboPressurePSI
 local turboPressureCurve
+local pedalBoostRisePsiPerSecond
+local lastRequestPsi = 0
 local freeRevBoostPsi
 local boostTrimStepsMbar, trimIndex
 
@@ -26,7 +28,7 @@ local function interpolate(points, input)
   return points[#points][2]
 end
 
-local function updateGFX()
+local function updateGFX(dt)
   local values = electrics.values
   local launchActive = values.launchActive == true or values.launchActive == 1
   local basePsi = baseBoostPsi + mapOffsetPsi
@@ -35,15 +37,22 @@ local function updateGFX()
   if launchActive and not turboPressureCurve and values.launchBoostTargetPsi ~= nil then
     targetPsi = values.launchBoostTargetPsi
   else
+    -- Pressure-based launch uses the pedal/RPM maps independently of the race BOOST dial.
+    local trimPsi = (launchActive and turboPressureCurve) and 0 or boostTrimStepsMbar[trimIndex] * mbarToPsi
+    local requestPsi = basePsi * fraction
     if fullThrottleBoostByRPM then
       local rpm = engine.outputAV1 * avToRPM
       local closed = closedThrottleBoostByRPM and interpolate(closedThrottleBoostByRPM, rpm) or 0
       local full = interpolate(fullThrottleBoostByRPM, rpm)
-      fraction = closed + fraction * (full - closed)
+      requestPsi = basePsi * (closed + fraction * (full - closed))
+      if pedalBoostRisePsiPerSecond and not launchActive then
+        -- Keep residual boost on a short lift and let the closed-throttle target follow downshifts.
+        local availablePsi = math.max(lastRequestPsi, (values.turboBoost or 0) + trimPsi)
+        requestPsi = math.min(requestPsi, math.max(basePsi * closed, availablePsi + pedalBoostRisePsiPerSecond * dt))
+      end
     end
-    -- Pressure-based launch uses the pedal/RPM maps independently of the race BOOST dial.
-    local trimPsi = (launchActive and turboPressureCurve) and 0 or boostTrimStepsMbar[trimIndex] * mbarToPsi
-    targetPsi = math.max(0, basePsi * fraction - trimPsi)
+    lastRequestPsi = requestPsi
+    targetPsi = math.max(0, requestPsi - trimPsi)
     if freeRevBoostPsi and not launchActive and targetPsi > freeRevBoostPsi then
       local engagement = values.gearIndex == 0 and 0 or (values.clutchRatio or 1)
       local rolling = linearScale(math.abs(obj:getGroundSpeed()), 0.5, 4, 0, 1)
@@ -80,6 +89,7 @@ end
 
 local function setParameters(parameters)
   mapOffsetPsi = parameters.mapOffsetPsi
+  pedalBoostRisePsiPerSecond = parameters.pedalBoostRisePsiPerSecond
 end
 
 local function changeBoostTrim(direction)
@@ -89,6 +99,7 @@ local function changeBoostTrim(direction)
 end
 
 local function reset()
+  lastRequestPsi = 0
   engine = powertrain.getDevice("mainEngine")
   electrics.values.boostTargetTurboRPM = turboPressureCurve and 0 or nil
 end

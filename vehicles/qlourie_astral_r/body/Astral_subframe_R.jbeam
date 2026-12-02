@@ -44,8 +44,8 @@
 		// cross member
 		{"nodeWeight":4.6},
 		{"group":["Astral_sub_R", "Astral_arm_R", "Astral_rod_R","Astral_rarmg"]},
-		["rx1r", -0.232, 1.021, "$=0.128+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
-		["rx1l",  0.232, 1.021, "$=0.128+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
+		["rx1r", -0.232, 0.969, "$=0.131+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
+		["rx1l",  0.232, 0.969, "$=0.131+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
 		{"group":["Astral_sub_R", "Astral_arm_R", "Astral_rarmg"]},
 		["rx2r", -0.222, 1.333, "$=0.108+$armMount_R", {"selfCollision":false}],
 		["rx2l",  0.222, 1.333, "$=0.108+$armMount_R", {"selfCollision":false}],
@@ -162,7 +162,6 @@
 		{"beamSpring":4501000,"beamDamp":150},
 		{"beamDeform":75000,"beamStrength":"FLT_MAX"},
 		["rx1r", "a41"],
-		["rx1r", "a42"],
 		["rx1r", "a12"],
 		["rx1r", "a37"],
 		["rx2r", "a9"],
@@ -170,7 +169,6 @@
 		["rx2r", "a37"],
 		// *
 		["rx1l", "a42"],
-		["rx1l", "a41"],
 		["rx1l", "a15"],
 		["rx1l", "a38"],
 		["rx2l", "a10"],
@@ -232,7 +230,7 @@
 		["rs3l", "rh3l"],
 		["rs3l", "rs2l"],
 		// hub to wheel axle nodes
-		{"beamSpring":6501000,"beamDamp":100},
+		{"beamSpring":6501000,"beamDamp":150},
 		{"beamDeform":80500,"beamStrength":285000},
 		{"breakGroup":"wheel_RR"},
 		["rh1r", "rw1r" , {"name":"axle_RR", "beamSpring":8501000,"beamDamp":180}],
@@ -273,7 +271,7 @@
 		["rh1r", "rx2r"],
 		["rh1l", "rx2l"],
 		// arm joint damping
-		{"beamSpring":0,"beamDamp":500},
+		{"beamSpring":0,"beamDamp":1000},
 		["rh1r", "a20"],
 		["rh1r", "a9"],
 		["rh1l", "a23"],
@@ -441,6 +439,10 @@
 		{"spring":100100, "damp":0, "deform":45000, "strength":125000},
 		["rw1rr", "rh2r", "rh3r", "rh1r"],
 		["rw1ll", "rh2l", "rh3l", "rh1l"],
+		// rigidify hub
+		{"spring":50100, "damp":1, "deform":45000, "strength":125000},
+		["rh5r", "rh1r", "rs2r", "rh2r"],
+		["rh5l", "rh1l", "rs2l", "rh2l"],
 		// mount damper
 		{"spring":25000, "damp":1, "deform":38000, "strength":75000},
 		["rs2r", "rh2r", "rw1r", "rw1rr"],

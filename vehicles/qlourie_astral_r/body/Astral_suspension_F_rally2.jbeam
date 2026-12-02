@@ -64,8 +64,8 @@
 		// --FRONT LIP AERO NODES--
 		{"nodeWeight":0.5},
 		{"group":""},
-		["spl",  0.6, -1.958, 0.351, {"selfCollision":false, "collision":false}],
-		["spr", -0.6, -1.958, 0.351, {"selfCollision":false, "collision":false}],
+		["spl",  0.599, -1.953, 0.380, {"selfCollision":false, "collision":false}],
+		["spr", -0.599, -1.953, 0.380, {"selfCollision":false, "collision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -74,16 +74,16 @@
 		["fh1l",  0.752, -1.295, 0.021, {"group":["Astral_hub_FL","Astral_arm_F"]}],
 		// strut attach
 		{"nodeWeight":4.5},
-		["fh2r", -0.6018, -1.2985, 0.39, {"group":["Astral_hub_FR","Astral_damper_F"]}],
-		["fh2l",  0.6018, -1.2985, 0.39, {"group":["Astral_hub_FL","Astral_damper_F"]}],
+		["fh2r", -0.600, -1.293, 0.419, {"group":["Astral_hub_FR","Astral_damper_F"]}],
+		["fh2l",  0.600, -1.293, 0.419, {"group":["Astral_hub_FL","Astral_damper_F"]}],
 		// tie rod end
 		{"nodeWeight":5.0},
 		["fh3r", -0.747, -1.148, "$=0.0522+$bumpsteer_F", {"group":["Astral_hub_FR","Astral_rod_F"]}],
 		["fh3l",  0.747, -1.148, "$=0.0522+$bumpsteer_F", {"group":["Astral_hub_FL","Astral_rod_F"]}],
 		// brake caliper
 		{"nodeWeight":"$=4.25*$brakeThickness_F"},
-		["fh5r", -0.805, -1.448, 0.188, {"group":["Astral_hub_FR","Astral_duct_F"]}],
-		["fh5l",  0.805, -1.448, 0.188, {"group":["Astral_hub_FL","Astral_duct_F"]}],
+		["fh5r", -0.785, -1.448, 0.188, {"group":["Astral_hub_FR","Astral_duct_F"]}],
+		["fh5l",  0.785, -1.448, 0.188, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
 		// steering rack ends
@@ -110,8 +110,8 @@
 		{"group":["Astral_helper_F"]},
 		{"nodeWeight":0.4},
 		{"selfCollision":false},
-		["fcl1r", -0.6005, -1.2933, 0.418],
-		["fcl1l",  0.6005, -1.2933, 0.418],
+		["fcl1r", -0.600, -1.290, 0.438],
+		["fcl1l",  0.600, -1.290, 0.438],
 		// piston outer shell to mount LRS
 		{"group":["Astral_piston_F"]},
 		{"nodeWeight":0.05},
@@ -178,15 +178,15 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.72-0.0036","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.911-0.00433","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.72-0.0036","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.911-0.00433","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
 		// --CONTROL ARM--
 		// tie rods
-		{"beamSpring":12001000,"beamDamp":600},
+		{"beamSpring":15001000,"beamDamp":600},
 		{"beamDeform":235100,"beamStrength":625000},
 		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F-0.0006","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
 		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F-0.0006","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
@@ -456,8 +456,8 @@
 		// --FRONT LIP AERO NODES--
 		{"nodeWeight":0.5},
 		{"group":""},
-		["spl",  0.6, -1.958, 0.305, {"selfCollision":false, "collision":false}],
-		["spr", -0.6, -1.958, 0.305, {"selfCollision":false, "collision":false}],
+		["spl",  0.598, -1.953, 0.334, {"selfCollision":false, "collision":false}],
+		["spr", -0.598, -1.953, 0.334, {"selfCollision":false, "collision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -466,16 +466,16 @@
 		["fh1l",  0.747, -1.300, -0.053, {"group":["Astral_hub_FL","Astral_arm_F"]}],
 		// strut attach
 		{"nodeWeight":4.5},
-		["fh2r", -0.6126, -1.3254, 0.235, {"group":["Astral_hub_FR","Astral_damper_F"]}],
-		["fh2l",  0.6126, -1.3254, 0.235, {"group":["Astral_hub_FL","Astral_damper_F"]}],
+		["fh2r", -0.611, -1.320, 0.264, {"group":["Astral_hub_FR","Astral_damper_F"]}],
+		["fh2l",  0.611, -1.320, 0.264, {"group":["Astral_hub_FL","Astral_damper_F"]}],
 		// tie rod end
 		{"nodeWeight":5.0},
 		["fh3r", -0.747, -1.181, "$=-0.0136+$bumpsteer_F", {"group":["Astral_hub_FR","Astral_rod_F"]}],
 		["fh3l",  0.747, -1.181, "$=-0.0136+$bumpsteer_F", {"group":["Astral_hub_FL","Astral_rod_F"]}],
 		// brake caliper
 		{"nodeWeight":"$=3.25*$brakeThickness_F"},
-		["fh5r", -0.788, -1.428, 0.108, {"group":["Astral_hub_FR","Astral_duct_F"]}],
-		["fh5l",  0.788, -1.428, 0.108, {"group":["Astral_hub_FL","Astral_duct_F"]}],
+		["fh5r", -0.768, -1.428, 0.108, {"group":["Astral_hub_FR","Astral_duct_F"]}],
+		["fh5l",  0.768, -1.428, 0.108, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
 		// steering rack ends
@@ -502,8 +502,8 @@
 		{"group":["Astral_helper_F"]},
 		{"nodeWeight":0.4},
 		{"selfCollision":false},
-		["fcl1r", -0.6112, -1.3205, 0.262],
-		["fcl1l",  0.6112, -1.3205, 0.262],
+		["fcl1r", -0.610, -1.317, 0.282],
+		["fcl1l",  0.610, -1.317, 0.282],
 		// damper end
 		{"nodeWeight":3.3},
 		{"group":["Astral_damper_F"]},
@@ -569,15 +569,15 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.38+0.0056","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.512+0.00580","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.38+0.0056","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.512+0.00580","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
 		// --CONTROL ARM--
 		// tie rods
-		{"beamSpring":12001000,"beamDamp":600},
+		{"beamSpring":15001000,"beamDamp":600},
 		{"beamDeform":235100,"beamStrength":625000},
 		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F+0.0005","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
 		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F+0.0005","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
