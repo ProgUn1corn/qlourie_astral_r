@@ -171,7 +171,7 @@
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
 		["torsionReactor", "torsionReactorR", "transfercase", 1, {}],
-		["peal", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"PEAL Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction":0.0003, "shaftInertia":0.12, "clutchTorque":"$=8000*13/34"}],
+		["peal", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"PEAL Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction":0.0003, "shaftInertia":0.12, "clutchTorque":"$=12000*13/34"}],
 	],
 	"torsionReactorR": {
 		"torqueReactionNodes:":["eg0","eg3","eg5"],

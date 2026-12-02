@@ -149,10 +149,10 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
   - The dash shows both settings under `CENTER DIFF` and highlights the one you changed in cyan. The driving page returns after 1.6 seconds. The launch page takes priority.
   - The [centre diff workbook](../../center_diff_rotary.xlsx) shows how each selector position changes lock through the pedal travel.
 
-- Raised the fixed centre coupling’s torque limit from 4,000 to 8,000 Nm on Rally2, the WRC Kit, WRC16 and both Rally1 prototypes. The centre coupling stays engaged when the rear clutch opens.
+- **Rally2, the WRC Kit, WRC16 and both Rally1 prototypes now use BeamNG’s locked differential model for their fixed 4WD transfer case.** Both axles take drive torque equally when the driveline first loads with no twist. As axle loads change, the lock transfers torque between them. The locking torque limit rises from 4,000 to 12,000 Nm. The handbrake opens the rear PEAL clutch while the transfer case stays locked.
 
 - **Added the PEAL rear driveshaft disconnect on AWD cars.** The handbrake opens the clutch at the rear differential input. The centre transmission can keep turning the propshaft while the rear wheels lock. WRC17 retains its active centre maps and RX1 its mechanical centre LSD and engine-clutch assist.
-  - The clutch opens more quickly than it closes. Its fully engaged capacity is about 3,059 Nm at the propshaft, calculated from the Rally2 coupling’s 8,000 Nm calibration and the 13/34 output ratio.
+  - The clutch opens more quickly than it closes. Its fully engaged capacity is about 4,588 Nm at the propshaft, calculated from the Rally2 coupling’s 12,000 Nm calibration and the 13/34 output ratio.
 
 - Lengthened the Rally1 five-speed TypeA gearset and the WRC17 six-speed TypeB gearset.
 
