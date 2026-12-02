@@ -18,6 +18,7 @@
   - Bumpers with corner lamps add a wide beam on each side, aimed 25° outwards and 0.7° down to light the inside of bends and the verge. All fitted auxiliary lamps come on with high beam. Dipping the lights switches off both their beams and their visible glow.
   - Softened the edges of the bonnet beams so they blend across the road and rock faces. Fixed the red light that spilled across the front of the car with the pod fitted.
   - The tail and brake lights now project from four positions on the model. The outer pair stays on the body and the inner pair follows the steel or composite tailgate. The indicators and reversing lamps now use BeamNG’s amber and white LED units.
+  - On the RX1 and RX3, the high-mounted brake light inside the rear window now casts red light behind the car under braking. The three segments share a single 325 cd LED source at the centre of the strip.
 
 - Moved both onboard camera meshes from the body nodes to the front chassis nodes, keeping their roll cage attachments to reduce mesh jitter in replays.
 

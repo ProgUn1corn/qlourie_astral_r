@@ -1506,6 +1506,15 @@
 		"value":320
 	},
 	"slotType" : "Astral_gauge",
+	"slots2":[
+		["name", "allowTypes", "denyTypes", "default", "description"],
+		["Astral_rx_high_mount_brake_bulb", ["chmsl_LEDstrip_4W"], [], "chmsl_LEDstrip_4W", "Center High Mount Stop Lamp",
+			{"coreSlot":true, "variables":{
+				"$electric":"brakelights", "$nodeRef":"a73", "$nodeX":"a74", "$nodeY":"a77",
+				"$posX":0, "$posY":1.365, "$posZ":1.191,
+				"$rotX":0, "$rotY":0, "$rotZ":0, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":75
+			}}],
+	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_gauge_rx", ["Astral_dash"]],
