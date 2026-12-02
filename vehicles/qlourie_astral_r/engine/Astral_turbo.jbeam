@@ -762,7 +762,7 @@
 		"wastegateLimit":"$=$components.turbo.boostPSI",
 		"maxExhaustPower":1015,
 		"backPressureCoef":0.0000005711,
-		"pressureRatePSI":80,
+		"pressureRatePSI":65,
 		"engineDef":[
 			[0, 0.000, 0.000],
 			[500, "$=0.568 - $components.turbo.restrictor.rpm500", 0.060],

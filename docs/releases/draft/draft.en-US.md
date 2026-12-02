@@ -122,6 +122,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
 
   - On a closed-throttle WRC17 downshift from 6,000 to 6,500 rpm, the target rises from about 0.45 to 0.87 bar. The brake pedal has no separate trigger. Left-foot braking still allows the driver to hold some throttle, and the boost gauge follows the pressure the turbo actually builds.
   - On Rally2 and the WRC Kit, the closed-throttle curve starts 500 rpm earlier, so a downshift can call for boost sooner.
+  - RX1 now requests more boost at high rpm with the throttle closed. Braking in Race and downshifting from fourth at 5,250 rpm brought measured boost back from 1.60 to 2.01 bar. Wet’s lower ALS setting gave only a small rise on the same shift.
   - The BOOST rotary trims 0, 20, 40 or 80 mbar off the target. On either TR25, −80 mbar brings 1.50 bar down to about 1.42 bar at full load. Road remembers the trim for the return to competition. The wastegate also works with ALS off.
   - RX1 Wet scales its throttle and rpm targets to 3.00 bar. The BOOST dial keeps its position across MAP changes. At −80 mbar, full throttle requests 2.92 bar in Wet and 3.42 bar in Race. On the default keyboard, `;` lowers the boost level and `'` raises it.
   - Free-revving in neutral or with the clutch fully disengaged at a standstill caps the target at 1.5 psi (about 0.10 bar). Engaging the clutch in gear or gaining road speed progressively lifts the cap. With launch armed on the handbrake, the same rpm and throttle curves apply independently of the free-rev cap and the BOOST rotary.
@@ -134,7 +135,7 @@ Every car spawns in **MAP 1 (Road)**. Press `Ctrl+Q` or click the icon beside th
   | Rally2 | 0.93 s | 0.63 s | 0.48 s | 0.27 s |
 
   - Instant and sustained exhaust afterfire now follow actual ALS demand. All rally ECUs use the same base coefficients, 4.2 instant and 3 sustained. At full assist they reach 84 and 60 respectively. Road suppresses afterfire, including the upshift pop.
-  - On RX1, the same fourth-gear lift and reapplication took **0.55 s in Wet** to reach 2.70 bar and **0.45 s in Race** to reach 3.15 bar, each 90% of its own target. Both use the TR45A’s natural boost response. At a steady 5,500 rpm, reducing Wet from 3.50 to 3.00 bar brought full-throttle combustion torque down from about 771 to 697 Nm.
+  - The RX1’s TR45A builds boost a little more gradually in both maps. In the same fourth-gear test, Wet took **0.60 s** to reach 2.70 bar and Race took **0.53 s** to reach 3.15 bar, each 90% of its own target. At a steady 5,500 rpm, reducing Wet from 3.50 to 3.00 bar brought full-throttle combustion torque down from about 771 to 697 Nm.
 
 - **Launch control.** Each preset sets launch rpm in 100 rpm steps and a cap of 50–100% of peak engine torque in five-percentage-point steps. The selected engine MAP supplies the ALS level.
 
