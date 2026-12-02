@@ -6,7 +6,7 @@ My personal BeamNG mod project with some simple Lua codes.
 **The [vehicle manual](docs/manual/MANUAL.md) is still being written.** The rally and rallycross cars use different ECUs, transmissions and suspension setups. Documenting how their controls and adjustments work together takes time.
 
 - The [parameter workbooks](docs/) show the curves and calculations behind each setup, including [throttle response](docs/throttle_curve.xlsx), [gearing and shift lights](docs/gearing_shiftlights.xlsx) and [damper curves](docs/damping_curve_RAx0.xlsx).
-- The [release notes](docs/releases/) explain changes to the car and how to use the controls. The current development notes cover engine MAPs and launch control in [English](docs/releases/draft/draft.en-US.md) and [简体中文](docs/releases/draft/draft.zh-CN.md).
+- The [release notes](docs/releases/) explain changes to the car and how to use the controls. The 26.12.03 release notes cover engine MAPs and launch control in [English](docs/releases/26.12.03/26.12.03.en-US.md) and [简体中文](docs/releases/26.12.03/26.12.03.zh-CN.md).
 
 The project notes and specifications below are from an earlier version.
 

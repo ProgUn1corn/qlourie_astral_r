@@ -57,7 +57,7 @@ The new hardpoints changed both the camber at zero spacer and the angle gained p
 
 On a straight, level coast at 15 km/h, **all 22 presets recovered their previous camber to within 0.02° per wheel** at their saved spacer settings. RX1 now reads about −1.61° front and −1.51° rear. With another 60 mm of wheel compression, its rear gains 0.025° less negative camber than before. WRC17 Finland gains 0.071° less and WRC17 Tarmac Balanced 0.136° less. Those are changes to the camber curve through bump. Existing setups can keep their camber spacer settings.
 
-[Back to the release notes](./draft.en-US.md#suspension)
+[Back to the release notes](./26.12.03.en-US.md#suspension)
 
 ## 简体中文
 
@@ -114,4 +114,4 @@ On a straight, level coast at 15 km/h, **all 22 presets recovered their previous
 
 22 份正式预设沿用原有垫片值，在平地以 15 km/h 直线滑行，**每个轮子的外倾与改造前相差都不到 0.02°**。RX1 的轴均值约为前 −1.61°、后 −1.51°。轮心从静态位置再压缩 60 mm，RX1 后轮获得的负外倾增量比原来少 0.025°，WRC17 芬兰少 0.071°，WRC17 柏油均衡少 0.136°。这是悬挂在压缩过程中的曲线变化。原有调校可以继续使用原来的外倾垫片档位。
 
-[返回更新说明](./draft.zh-CN.md#悬挂)
+[返回更新说明](./26.12.03.zh-CN.md#悬挂)
