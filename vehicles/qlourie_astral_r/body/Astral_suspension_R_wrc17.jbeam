@@ -79,8 +79,8 @@
 		["rh2r", -0.592, 1.347, 0.360, {"group":["Astral_hub_RR","Astral_damper_R"]}],
 		["rh2l",  0.592, 1.347, 0.360, {"group":["Astral_hub_RL","Astral_damper_R"]}],
 		// toe link
-		["rh3r", -0.749, 1.166, "$=0.0191+$bumpsteer_R", {"group":["Astral_hub_RR","Astral_arm_R"]}],
-		["rh3l",  0.749, 1.166, "$=0.0191+$bumpsteer_R", {"group":["Astral_hub_RL","Astral_arm_R"]}],
+		["rh3r", -0.749, 1.166, "$=0.0181+$bumpsteer_R", {"group":["Astral_hub_RR","Astral_arm_R"]}],
+		["rh3l",  0.749, 1.166, "$=0.0181+$bumpsteer_R", {"group":["Astral_hub_RL","Astral_arm_R"]}],
 		// brake calipers
 		{"nodeWeight":"$=4.25*$brakeThickness_R"},
 		["rh5r", -0.805, 1.094, 0.188, {"group":["Astral_hub_RR","Astral_duct_RR"]}],

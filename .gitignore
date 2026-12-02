@@ -9,6 +9,7 @@
 !/docs/**
 /docs/releases/draft/
 !/Astral_git.cmd
+!/Astral_release.cmd
 
 !/vehicles/qlourie_astral_r/**/*.jbeam
 !/vehicles/qlourie_astral_r/lua/controller/*.lua

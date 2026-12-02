@@ -110,7 +110,7 @@
     "$arbPoint_R":3,
     "$armMount_F":0,
     "$armMount_R":0.01,
-    "$brakeBias":0.62,
+    "$brakeBias":0.65,
     "$brakeThickness_F":0.95,
     "$brakeThickness_R":0.95,
     "$bumpsteer_F":0,

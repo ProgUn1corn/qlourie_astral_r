@@ -175,8 +175,8 @@
 		// toe-link
 		{"beamSpring":15001000,"beamDamp":1500},
 		{"beamDeform":235100,"beamStrength":625000},
-		["rh3l", "rx1l", {"precompressionRange":"$=$toe_R-0.0002","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
-		["rh3r", "rx1r", {"precompressionRange":"$=$toe_R-0.0002","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
+		["rh3l", "rx1l", {"precompressionRange":"$=$toe_R-0.000","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
+		["rh3r", "rx1r", {"precompressionRange":"$=$toe_R-0.000","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
 		// zip tie
 		{"beamSpring":2500,"beamDamp":25},
 		{"beamDeform":1250,"beamStrength":1550},
@@ -460,8 +460,8 @@
 		["rh2r", -0.600, 1.351, 0.210, {"group":["Astral_hub_RR","Astral_damper_R"]}],
 		["rh2l",  0.600, 1.351, 0.210, {"group":["Astral_hub_RL","Astral_damper_R"]}],
 		// toe link
-		["rh3r", -0.747, 1.171, "$=-0.0538+$bumpsteer_R", {"group":["Astral_hub_RR","Astral_arm_R"]}],
-		["rh3l",  0.747, 1.171, "$=-0.0538+$bumpsteer_R", {"group":["Astral_hub_RL","Astral_arm_R"]}],
+		["rh3r", -0.747, 1.171, "$=-0.0516+$bumpsteer_R", {"group":["Astral_hub_RR","Astral_arm_R"]}],
+		["rh3l",  0.747, 1.171, "$=-0.0516+$bumpsteer_R", {"group":["Astral_hub_RL","Astral_arm_R"]}],
 		// brake caliper
 		{"nodeWeight":"$=3.25*$brakeThickness_R"},
 		["rh5r", -0.768, 1.111, 0.104, {"group":["Astral_hub_RR","Astral_duct_R"]}],
@@ -555,8 +555,8 @@
 		// toe-link
 		{"beamSpring":15001000,"beamDamp":1500},
 		{"beamDeform":235100,"beamStrength":625000},
-		["rh3l", "rx1l", {"precompressionRange":"$=$toe_R+0.0007","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
-		["rh3r", "rx1r", {"precompressionRange":"$=$toe_R+0.0007","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
+		["rh3l", "rx1l", {"precompressionRange":"$=$toe_R+0.001","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
+		["rh3r", "rx1r", {"precompressionRange":"$=$toe_R+0.001","beamPrecompressionTime":0.2, "dampCutoffHz":500}],
 		// zip tie
 		{"beamSpring":2500,"beamDamp":25},
 		{"beamDeform":1250,"beamStrength":1550},
