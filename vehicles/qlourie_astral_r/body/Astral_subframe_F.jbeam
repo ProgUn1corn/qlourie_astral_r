@@ -269,7 +269,7 @@
 		["fx2r", "fh1r"],
 		["fx2l", "fh1l"],
 		// arm joint damping
-		{"beamSpring":0,"beamDamp":1000},
+		{"beamSpring":0,"beamDamp":1250},
 		["fh1r", "a8"],
 		["fh1l", "a11"],
 		["fh1r", "a21"],

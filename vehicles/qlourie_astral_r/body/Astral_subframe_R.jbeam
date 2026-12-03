@@ -271,7 +271,7 @@
 		["rh1r", "rx2r"],
 		["rh1l", "rx2l"],
 		// arm joint damping
-		{"beamSpring":0,"beamDamp":1000},
+		{"beamSpring":0,"beamDamp":1250},
 		["rh1r", "a20"],
 		["rh1r", "a9"],
 		["rh1l", "a23"],

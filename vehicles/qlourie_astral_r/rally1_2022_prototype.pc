@@ -128,7 +128,7 @@
     "$rideHeightOffset_F":0.057,
     "$rideHeightOffset_R":0.057,
     "$arbPoint_F":2,
-    "$arbPoint_R":1,
+    "$arbPoint_R":2,
     "$brakeBias":0.60,
     "$brakeThickness_F":1,
     "$brakeThickness_R":1,
