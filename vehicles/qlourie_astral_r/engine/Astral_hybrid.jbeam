@@ -15,14 +15,14 @@
 		["astralHybrid"],
 	],
 	"astralHybrid": {
-		// Motor power
+		// Torque is at the rotor. All kW limits and kJ counters are at the battery DC terminals.
 		"motorLimits": [
-			["motorTorqueNm", "motorPowerKW", "maxMotorRPM", "driveEfficiency", "regenEfficiency"],
-			[180,             100,            12000,         0.90,              0.90],
+			["motorTorqueNm", "maxDischargeKW", "maxMotorRPM", "efficiency"],
+			[180,             100,              12000,         0.95],
 		],
 		"defaultMaps": [
 			["kit", "regen", "boost"],
-			[2,     3,       3],
+			[2,     3,       2],
 		],
 		// Road E-KIT 2 uses roadTorqueCoef to blend out regen as the pedal opens.
 		"roadMaps": [

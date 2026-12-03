@@ -4,6 +4,7 @@ local buttons = require("astralHybridButtons")
 local sequential = require("controller/vehicleController/shiftLogic/sequentialGearbox")
 local motor, battery, engine, clutch, gearbox
 local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLimits
+local maxShaftPowerW
 local stageMaps
 local maps = {}
 local validJ, budgetJ, deployedJ, releaseCount, regenReset, startBoost, startUsed, forceNeedsLift
@@ -112,7 +113,7 @@ local function countRegen(joules)
 end
 
 local function countDeploy(joules)
-  -- Count the first actual shaft work on each allowance, including the start allowance.
+  -- Count the first battery discharge on each allowance, including the start allowance.
   if deployedJ == 0 and joules > 0 then releaseCount = releaseCount + 1 end
   budgetJ = math.max(0, budgetJ - joules)
   deployedJ = deployedJ + joules
@@ -129,7 +130,7 @@ local function recover(av, dt, packW, stage, qualifies)
   battery:setStoredEnergy(math.min(ceiling, battery.storedEnergy + packW * dt))
   dcPower, state = -packW, "regen"
   if qualifies then countRegen(packW * dt) end
-  return -packW / (motorLimits.regenEfficiency * av)
+  return -packW / (motorLimits.efficiency * av)
 end
 
 local function propel(av, dt, requestedNm, direction, stage)
@@ -137,21 +138,21 @@ local function propel(av, dt, requestedNm, direction, stage)
   if battery.storedEnergy <= 0 or speed * rpmPerAV >= motorLimits.maxMotorRPM then return 0 end
   local roadEV = not stage and maps.kit == 1
   if not roadEV and av * direction < -1 then return 0 end
-  local powerLimit = math.min(motorLimits.motorPowerKW * 1000, battery.storedEnergy * motorLimits.driveEfficiency / dt)
-  if stage then powerLimit = math.min(powerLimit, budgetJ / dt) end
-  local torque = math.min(requestedNm, powerLimit / math.max(speed, 0.01)) * direction
+  local availableJ = stage and math.min(battery.storedEnergy, budgetJ) or battery.storedEnergy
+  local shaftLimitW = math.min(maxShaftPowerW, availableJ * motorLimits.efficiency / dt)
+  local torque = math.min(requestedNm, shaftLimitW / math.max(speed, 0.01)) * direction
   local shaftW = torque * av
   local driveW = math.max(0, shaftW)
   if roadEV and shaftW < 0 then
     -- Torque still points in the selected direction while the wheels roll against it.
-    dcPower = -math.min(-shaftW * motorLimits.regenEfficiency, roadMaps.roadBrakeKW * 1000, (battery.energyCapacity - battery.storedEnergy) / dt)
+    dcPower = -math.min(-shaftW * motorLimits.efficiency, roadMaps.roadBrakeKW * 1000, (battery.energyCapacity - battery.storedEnergy) / dt)
   else
-    dcPower = driveW / motorLimits.driveEfficiency
+    dcPower = driveW / motorLimits.efficiency
   end
   battery:setStoredEnergy(clamp(battery.storedEnergy - dcPower * dt, 0, battery.energyCapacity))
   if stage then
     state = startBoost and "start" or "boost"
-    countDeploy(driveW * dt)
+    countDeploy(dcPower * dt)
   end
   return torque
 end
@@ -203,7 +204,7 @@ local function requestMotorTorque(av, dt)
   local fade = rpm >= 30 and math.min(1, rpm / regenInputs.regenFadeMotorRPM) or 0
   local ceiling = battery.energyCapacity * (stage and stageLimits.stageMaxRegenSOC or 1)
   local chargeRoomW = math.max(0, (ceiling - battery.storedEnergy) / dt)
-  local wattsPerRegenNm = speed * motorLimits.regenEfficiency
+  local wattsPerRegenNm = speed * motorLimits.efficiency
   local liftOffW = math.min(targetKW * 1000, motorLimits.motorTorqueNm * wattsPerRegenNm) * fade
   local liftOffNm = speed > 0 and math.min(liftOffW, chargeRoomW) / wattsPerRegenNm or 0
   local gear = gearbox.gearIndex
@@ -211,7 +212,7 @@ local function requestMotorTorque(av, dt)
   local roadEV = not stage and maps.kit == 1
   local limit = roadEV and 1 or roadMaps.roadTorqueCoef
   if stage then limit = startBoost and 1 or stageMaps[maps.boost].boostTorqueCoef end
-  local fullDriveNm = math.min(motorLimits.motorTorqueNm * limit, motorLimits.motorPowerKW * 1000 / math.max(speed, 0.01))
+  local fullDriveNm = math.min(motorLimits.motorTorqueNm * limit, maxShaftPowerW / math.max(speed, 0.01))
   local driveNm, regenNm = throttle * fullDriveNm, (1 - throttle) * liftOffNm
   -- While rolling against the selected EV direction, both torques oppose the roll.
   local netNm = driveNm - regenNm
@@ -297,6 +298,7 @@ end
 
 function M.init(data)
   motorLimits = tableFromHeaderTable(data.motorLimits)[1]
+  maxShaftPowerW = motorLimits.maxDischargeKW * 1000 * motorLimits.efficiency
   roadMaps = tableFromHeaderTable(data.roadMaps)[1]
   regenInputs = tableFromHeaderTable(data.regenInputs)[1]
   energyCounters = tableFromHeaderTable(data.energyCounters)[1]

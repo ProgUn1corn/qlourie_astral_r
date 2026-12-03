@@ -51,7 +51,7 @@ local function initSounds(device, data)
   if sounds.usesOldCustomSounds then return end
   local hybrid = v.data.astralHybrid
   local limits = hybrid and hybrid.motorLimits and tableFromHeaderTable(hybrid.motorLimits)[1]
-  if not limits or (limits.motorTorqueNm or 0) <= 0 or (limits.motorPowerKW or 0) <= 0 then return end
+  if not limits or (limits.motorTorqueNm or 0) <= 0 or (limits.maxDischargeKW or 0) <= 0 then return end
   local cfg = v.data[data.soundConfig] or {}
   local roadCfg = v.data[data.roadEVSoundConfig]
   device.motorSoundID = initBlend(cfg, device.motorSoundID)
@@ -62,7 +62,7 @@ local function initSounds(device, data)
     device.roadEVFadeEndKmh = roadCfg.fadeEndKmh
   end
   device.soundTorqueNm = limits.motorTorqueNm
-  device.soundPowerW = limits.motorPowerKW * 1000
+  device.soundPowerW = limits.maxDischargeKW * 1000 * limits.efficiency
   device.soundRPMSmoother = newTemporalSmoothingNonLinear(cfg.rpmSmootherInRate or 15, cfg.rpmSmootherOutRate or 25)
   device.soundLoadSmoother = newTemporalSmoothingNonLinear(cfg.loadSmootherInRate or 20, cfg.loadSmootherOutRate or 20)
   device.updateSounds = updateSounds
