@@ -1,0 +1,11 @@
+{
+  "name": "ui.apps.astralHybrid.name",
+  "description": "ui.apps.astralHybrid.description",
+  "directive": "astralHybrid",
+  "domElement": "<astral-hybrid></astral-hybrid>",
+  "types": ["ui.apps.categories.telemetry"],
+  "css": {"width": "324px", "height": "154px", "min-width": "270px", "min-height": "128px", "top": "0px", "left": "0px"},
+  "author": "Un1corn",
+  "version": "1.0",
+  "interactive": "no"
+}

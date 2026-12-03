@@ -10,7 +10,7 @@ local avToRPM = 30 / math.pi
 
 local engine
 local baseBoostPsi, mapOffsetPsi
-local targetFractions, closedThrottleBoostByRPM, fullThrottleBoostByRPM, turboPressurePSI
+local targetBoostCoef, closedThrottleBoostByRPM, fullThrottleBoostByRPM, turboPressurePSI
 local turboPressureCurve
 local freeRevBoostPsi
 local boostTrimStepsMbar, trimIndex
@@ -30,7 +30,7 @@ local function updateGFX()
   local values = electrics.values
   local launchActive = values.launchActive == true or values.launchActive == 1
   local basePsi = baseBoostPsi + mapOffsetPsi
-  local fraction = interpolate(targetFractions, engine.requestedThrottle)
+  local boostCoef = interpolate(targetBoostCoef, engine.requestedThrottle)
   local targetPsi
   if launchActive and not turboPressureCurve and values.launchBoostTargetPsi ~= nil then
     targetPsi = values.launchBoostTargetPsi
@@ -39,11 +39,11 @@ local function updateGFX()
       local rpm = engine.outputAV1 * avToRPM
       local closed = closedThrottleBoostByRPM and interpolate(closedThrottleBoostByRPM, rpm) or 0
       local full = interpolate(fullThrottleBoostByRPM, rpm)
-      fraction = closed + fraction * (full - closed)
+      boostCoef = closed + boostCoef * (full - closed)
     end
     -- Pressure-based launch uses the pedal/RPM maps independently of the race BOOST dial.
     local trimPsi = (launchActive and turboPressureCurve) and 0 or boostTrimStepsMbar[trimIndex] * mbarToPsi
-    targetPsi = math.max(0, basePsi * fraction - trimPsi)
+    targetPsi = math.max(0, basePsi * boostCoef - trimPsi)
     if freeRevBoostPsi and not launchActive and targetPsi > freeRevBoostPsi then
       local engagement = values.gearIndex == 0 and 0 or (values.clutchRatio or 1)
       local rolling = linearScale(math.abs(obj:getGroundSpeed()), 0.5, 4, 0, 1)
@@ -96,7 +96,7 @@ end
 local function init(jbeamData)
   baseBoostPsi = jbeamData.baseBoostPsi
   mapOffsetPsi = 0
-  targetFractions = jbeamData.targetFractions
+  targetBoostCoef = jbeamData.targetBoostCoef
   closedThrottleBoostByRPM = jbeamData.closedThrottleBoostByRPM
   freeRevBoostPsi = jbeamData.freeRevBoostPsi
   fullThrottleBoostByRPM = jbeamData.fullThrottleBoostByRPM

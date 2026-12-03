@@ -1,0 +1,146 @@
+{
+"Astral_hybrid_rally1": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Rally1 Hybrid Unit",
+		"value":250,
+	},
+	"slotType" : "Astral_dummy",
+	"variables": [
+		["name",                "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
+		["$hybridStageBoostKJ", "range", "kJ",   "Engine and ECU", 180,       50,    500,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Rally1 Hybrid", "stepDis": 10}],
+	],
+	"controller": [
+		["fileName"],
+		["astralHybrid"],
+	],
+	"astralHybrid": {
+		// Motor power
+		"motorLimits": [
+			["motorTorqueNm", "motorPowerKW", "maxMotorRPM", "driveEfficiency", "regenEfficiency"],
+			[180,             100,            12000,         0.90,              0.90],
+		],
+		"defaultMaps": [
+			["kit", "regen", "boost"],
+			[2,     3,       3],
+		],
+		// E-KIT: EV, REGEN, ICE
+		"roadMaps": [
+			["roadTorqueCoef", "roadCoastKW", "roadBrakeKW"],
+			[0.45,             30,            30],
+		],
+		// E-KIT, E-REGEN and E-BOOST each use their own selected map.
+		"stageMaps": [
+			["map", "kitEnabled", "regenCoastKW", "regenBrakeKW", "boostTorqueCoef"],
+			[1,     0,            10,             0,              0.30],
+			[2,     1,            10,             20,             0.45],
+			[3,     1,            10,             30,             0.60],
+		],
+		// Regulations from FIA documents. 10% brake represents 5 bar at the front.
+		"regenInputs": [
+			["regenBrakeThreshold", "regenFadeMotorRPM"],
+			[0.10,                  850],
+		],
+		"energyCounters": [
+			["validRegenKJ", "cancelBoostRegenKJ", "resetRegenDeployKJ"],
+			[30,             3,                    0.5],
+		],
+		"releaseEnergy": [
+			["stageBoostBudgetKJ",  "startBoostBudgetKJ"],
+			["$hybridStageBoostKJ", 1000],
+		],
+		"stageLimits": [
+			// Reaching the Stage regen ceiling also enables a high-SOC boost allowance.
+			["stageMaxRegenSOC", "stageKitDisableSeconds"],
+			[0.80,               60],
+		],
+	},
+	"powertrain": [
+		["type",              "name",        "inputName",  "inputIndex"],
+		["rally1HybridMotor", "hybridMotor", "driveshaft", 1],
+	],
+	"differential_R": {
+		"inputName": "hybridMotor",
+	},
+	"hybridMotor": {
+		"uiName": "Rally1 MGU",
+		"motorGearRatio": 2.6,
+		"rotorInertia": 0.02,
+		"soundConfig": "rally1MGUSound",
+		"roadEVSoundConfig": "rally1RoadEVSound",
+	},
+	"rally1MGUSound": {
+		"soundNode:": ["hybrid1"],
+		"sampleName": "Astral_Rally1_MGU",
+		"mainGain": -30,
+		"offLoadGain": 0.14,
+		"onLoadGain": 1,
+	},
+	"rally1RoadEVSound": {
+		"soundNode:": ["hybrid1"],
+		"sampleName": "ElectricMotor_02",
+		"mainGain": -4.5,
+		"offLoadGain": 0.30,
+		"onLoadGain": 1,
+		"fadeStartKmh": 30,
+		"fadeEndKmh": 50,
+	},
+	"energyStorage": [
+		["type",            "name"],
+		["electricBattery", "astralHybridBattery"],
+	],
+	"astralHybridBattery": {
+		"batteryCapacity": 3.9,
+		"startingCapacity": 2.925,
+	},
+	"actionsEnabled":[
+		["id"],
+		["nextHybridKitMap"], ["previousHybridKitMap"], ["cycleHybridKitMap"],
+		["selectHybridKitMap1"], ["selectHybridKitMap2"], ["selectHybridKitMap3"],
+		["nextHybridRegenMap"], ["previousHybridRegenMap"], ["cycleHybridRegenMap"],
+		["selectHybridRegenMap1"], ["selectHybridRegenMap2"], ["selectHybridRegenMap3"],
+		["nextHybridBoostMap"], ["previousHybridBoostMap"], ["cycleHybridBoostMap"],
+		["selectHybridBoostMap1"], ["selectHybridBoostMap2"], ["selectHybridBoostMap3"],
+	],
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_hybridduct", ["Astral_carbody"]],
+		["Astral_hybrid_dummy", ["Astral_chassis"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":false},
+		{"selfCollision":false},
+		{"nodeMaterial":"|NM_METAL"},
+		// Hybrid pack and mounts
+		{"nodeWeight":40},
+		{"group":[""]},
+		["hybrid1", -0.297, 0.666, 0.289],
+		["hybrid2",  0.297, 0.666, 0.289],
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --HYBRID--
+		{"beamSpring":3501000,"beamDamp":250},
+		["hybrid1", "hybrid2"],
+		// rear link
+		["hybrid1", "a42"],
+		["hybrid1", "a41"],
+		["hybrid1", "a12"],
+		["hybrid1", "chs1r"],
+		["hybrid1", "chs1l"],
+		["hybrid1", "rcm"],
+		["hybrid1", "rs1r"],
+		// *
+		["hybrid2", "a41"],
+		["hybrid2", "a42"],
+		["hybrid2", "a15"],
+		["hybrid2", "chs1l"],
+		["hybrid2", "chs1r"],
+		["hybrid2", "rcm"],
+		["hybrid2", "rs1l"],
+	],
+}
+}

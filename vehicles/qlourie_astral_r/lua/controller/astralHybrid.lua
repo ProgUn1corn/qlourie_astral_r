@@ -1,0 +1,316 @@
+-- Rally1 P3 hybrid. Torque is in rotor Nm, work in J, pack power positive on discharge.
+local M = {type = "auxiliary"}
+local buttons = require("astralHybridButtons")
+local sequential = require("controller/vehicleController/shiftLogic/sequentialGearbox")
+local motor, battery, engine, clutch, gearbox
+local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLimits
+local stageMaps
+local maps = {}
+local validJ, budgetJ, deployedJ, releaseCount, regenReset, startBoost, startUsed, forceNeedsLift
+local lastLaunch, wasStage, stageMapsLocked, dcPower, state
+local kitLockRemaining = 0
+local evClutchSource, savedStarterDisabled, restartTimer
+local rpmPerAV = 30 / math.pi
+local roadStates = {"ev", "hybrid", "ice"}
+local pedalEpsilon = 1e-6 -- direct inputs arrive as floats; preserve strict threshold comparisons
+
+local function stageMode()
+  return (electrics.values.engineMapNumber or 1) > 1
+end
+
+local function highSOCBoostAvailable()
+  return not forceNeedsLift and battery.remainingRatio >= stageLimits.stageMaxRegenSOC
+end
+
+local function releaseStatus()
+  if not wasStage then return nil end
+  if not stageMaps[maps.kit].kitEnabled or state == "off" or battery.storedEnergy <= 0 then return "off" end
+  if dcPower > 0 and (state == "boost" or state == "start") then return state end
+  if budgetJ > 0 or highSOCBoostAvailable() then return "ready" end
+  return "wait"
+end
+
+local function publish()
+  local e = electrics.values
+  e.astralHybridFitted = motor and battery and 1 or 0
+  if e.astralHybridFitted == 0 then return end
+  e.astralHybridSOC = battery.remainingRatio
+  e.astralHybridEnergyKWh = battery.storedEnergy / 3600000
+  e.astralHybridCapacityKWh = battery.capacity
+  e.astralHybridPowerKW = dcPower / 1000
+  e.astralHybridState = state
+  e.astralHybridReleaseStatus = releaseStatus()
+  e.astralHybridReleaseCount = releaseCount
+  e.astralHybridKitLockSeconds = math.ceil(kitLockRemaining)
+  e.astralHybridValidRegenKJ = validJ / 1000
+  e.astralHybridRegenTargetKJ = energyCounters.validRegenKJ
+  e.astralHybridBudgetKJ = budgetJ / 1000
+  e.astralHybridBudgetLimitKJ = startBoost and releaseEnergy.startBoostBudgetKJ or releaseEnergy.stageBoostBudgetKJ
+  e.astralHybridDeployKJ = deployedJ / 1000
+  e.astralHybridKitMap = maps.kit
+  e.astralHybridRegenMap = maps.regen
+  e.astralHybridBoostMap = maps.boost
+end
+
+function M.setMap(kind, index)
+  if not maps[kind] or type(index) ~= "number" or index < 1 or index > 3 or index % 1 ~= 0 then return end
+  if maps[kind] == index then return end
+  if stageMode() then
+    if kind ~= "kit" and stageMapsLocked then return end
+    if kind == "kit" then
+      if stageMaps[index].kitEnabled and kitLockRemaining > 0 then return end
+      if stageMapsLocked and stageMaps[maps.kit].kitEnabled and not stageMaps[index].kitEnabled then
+        kitLockRemaining = stageLimits.stageKitDisableSeconds
+      end
+    end
+  end
+  maps[kind] = index
+  publish()
+  buttons.update()
+end
+
+function M.changeMap(kind, direction)
+  if maps[kind] then M.setMap(kind, clamp(maps[kind] + direction, 1, 3)) end
+end
+
+function M.cycleMap(kind)
+  if maps[kind] then M.setMap(kind, maps[kind] % 3 + 1) end
+end
+
+local function grant(kJ, firstAcceleration)
+  budgetJ, deployedJ, regenReset = kJ * 1000, 0, false
+  startBoost = firstAcceleration
+end
+
+local function clearStage()
+  validJ, budgetJ, deployedJ, releaseCount = 0, 0, 0, 0
+  startBoost, startUsed, forceNeedsLift, regenReset = false, false, false, false
+  lastLaunch, stageMapsLocked = nil, false
+end
+
+local function stageEvents(e, released)
+  if e.launchState == "launching" and lastLaunch ~= "launching" and not startUsed then
+    grant(releaseEnergy.startBoostBudgetKJ, true)
+    startUsed = true
+  end
+  lastLaunch = e.launchState
+  if startBoost and released then startBoost, budgetJ = false, 0 end
+  if budgetJ <= 0 and not released and highSOCBoostAvailable() then
+    grant(releaseEnergy.stageBoostBudgetKJ, false)
+  end
+end
+
+local function countRegen(joules)
+  local before = validJ
+  validJ = math.min(validJ + joules, energyCounters.validRegenKJ * 1000)
+  if before < energyCounters.cancelBoostRegenKJ * 1000 and validJ >= energyCounters.cancelBoostRegenKJ * 1000 then
+    budgetJ, startBoost = 0, false
+  end
+  if before < energyCounters.validRegenKJ * 1000 and validJ >= energyCounters.validRegenKJ * 1000 then
+    grant(releaseEnergy.stageBoostBudgetKJ, false)
+  end
+end
+
+local function countDeploy(joules)
+  -- Count the first actual shaft work on each allowance, including the start allowance.
+  if deployedJ == 0 and joules > 0 then releaseCount = releaseCount + 1 end
+  budgetJ = math.max(0, budgetJ - joules)
+  deployedJ = deployedJ + joules
+  if not regenReset and deployedJ > energyCounters.resetRegenDeployKJ * 1000 then
+    validJ, regenReset = 0, true
+  end
+  if budgetJ < 1e-6 then
+    budgetJ, startBoost, forceNeedsLift = 0, false, true
+  end
+end
+
+local function recover(av, dt, packW, stage, qualifies)
+  local ceiling = battery.energyCapacity * (stage and stageLimits.stageMaxRegenSOC or 1)
+  battery:setStoredEnergy(math.min(ceiling, battery.storedEnergy + packW * dt))
+  dcPower, state = -packW, "regen"
+  if qualifies then countRegen(packW * dt) end
+  return -packW / (motorLimits.regenEfficiency * av)
+end
+
+local function propel(av, dt, requestedNm, direction, stage)
+  local speed = math.abs(av)
+  if battery.storedEnergy <= 0 or speed * rpmPerAV >= motorLimits.maxMotorRPM then return 0 end
+  local roadEV = not stage and maps.kit == 1
+  if not roadEV and av * direction < -1 then return 0 end
+  local powerLimit = math.min(motorLimits.motorPowerKW * 1000, battery.storedEnergy * motorLimits.driveEfficiency / dt)
+  if stage then powerLimit = math.min(powerLimit, budgetJ / dt) end
+  local torque = math.min(requestedNm, powerLimit / math.max(speed, 0.01)) * direction
+  local shaftW = torque * av
+  local driveW = math.max(0, shaftW)
+  if roadEV and shaftW < 0 then
+    -- Torque still points in the selected direction while the wheels roll against it.
+    dcPower = -math.min(-shaftW * motorLimits.regenEfficiency, roadMaps.roadBrakeKW * 1000, (battery.energyCapacity - battery.storedEnergy) / dt)
+  else
+    dcPower = driveW / motorLimits.driveEfficiency
+  end
+  battery:setStoredEnergy(clamp(battery.storedEnergy - dcPower * dt, 0, battery.energyCapacity))
+  if stage then
+    state = startBoost and "start" or "boost"
+    countDeploy(driveW * dt)
+  end
+  return torque
+end
+
+local function requestMotorTorque(av, dt)
+  local e = electrics.values
+  local stage = stageMode()
+  if stage ~= wasStage then
+    clearStage()
+    wasStage = stage
+    -- A Road selection cannot re-enable the kit on early return to Stage.
+    if stage and kitLockRemaining > 0 and stageMaps[maps.kit].kitEnabled then
+      maps.kit = 1
+      publish()
+      buttons.update()
+    end
+  end
+  kitLockRemaining = math.max(0, kitLockRemaining - dt)
+  local throttle, brake = e.throttle_input or 0, e.brake_input or 0
+  if controller.mainController.isArcadeSwitched then throttle, brake = brake, throttle end
+  dcPower = 0
+  if stage then
+    local released = throttle <= 0 or brake > 0
+    if released then forceNeedsLift = false end
+    if e.launchState == "launching" or math.abs(e.wheelspeed or 0) > 1 then stageMapsLocked = true end
+    if not stageMaps[maps.kit].kitEnabled then
+      if budgetJ > 0 and not released then forceNeedsLift = true end
+      validJ, budgetJ, deployedJ = 0, 0, 0
+      startBoost, regenReset = false, false
+      if e.launchState == "launching" then startUsed = true end
+      lastLaunch, state = e.launchState, "off"
+      return 0
+    end
+    stageEvents(e, released)
+    state = budgetJ > 0 and "ready" or "standby"
+  else
+    state = roadStates[maps.kit]
+  end
+  if (e.ignitionLevel or 0) < 2 then state = "off"; return 0 end
+  if e.handbrakeRelease == 1 or (e.parkingbrake or 0) > 0.05 then return 0 end
+  if not stage and maps.kit == 3 then return 0 end
+
+  local coastKW = stage and stageMaps[maps.regen].regenCoastKW or roadMaps.roadCoastKW
+  local brakeKW = stage and stageMaps[maps.regen].regenBrakeKW or roadMaps.roadBrakeKW
+  local targetKW = coastKW + (brakeKW - coastKW) * brake
+  if brake > 0 and brakeKW == 0 then targetKW = 0 end
+  local speed = math.abs(av)
+  local rpm = speed * rpmPerAV
+  local fade = rpm >= 30 and math.min(1, rpm / regenInputs.regenFadeMotorRPM) or 0
+  local ceiling = battery.energyCapacity * (stage and stageLimits.stageMaxRegenSOC or 1)
+  local chargeRoomW = math.max(0, (ceiling - battery.storedEnergy) / dt)
+  local wattsPerRegenNm = speed * motorLimits.regenEfficiency
+  local liftOffW = math.min(targetKW * 1000, motorLimits.motorTorqueNm * wattsPerRegenNm) * fade
+  local liftOffNm = speed > 0 and math.min(liftOffW, chargeRoomW) / wattsPerRegenNm or 0
+  local gear = gearbox.gearIndex
+  local direction = gear < 0 and -1 or 1
+  local roadEV = not stage and maps.kit == 1
+  local limit = roadEV and 1 or roadMaps.roadTorqueCoef
+  if stage then limit = startBoost and 1 or stageMaps[maps.boost].boostTorqueCoef end
+  local fullDriveNm = math.min(motorLimits.motorTorqueNm * limit, motorLimits.motorPowerKW * 1000 / math.max(speed, 0.01))
+  local driveNm, regenNm = throttle * fullDriveNm, (1 - throttle) * liftOffNm
+  -- While rolling against the selected EV direction, both torques oppose the roll.
+  local netNm = driveNm - regenNm
+  if roadEV and av * direction < 0 and driveNm > 0 then netNm = driveNm + regenNm end
+  -- Keep float pedal round-off at cancellation out of the Stage deployment counter.
+  if driveNm > 0 and regenNm > 0 and math.abs(netNm) <= pedalEpsilon * (driveNm + regenNm) then return 0 end
+  if netNm < 0 then
+    return recover(av, dt, -netNm * wattsPerRegenNm, stage, stage and brake > regenInputs.regenBrakeThreshold + pedalEpsilon)
+  end
+  if netNm == 0 or (not roadEV and gear == 0) then return 0 end
+  if stage and (gear < 0 or budgetJ <= 0) then return 0 end
+  return propel(av, dt, netNm, direction, stage)
+end
+
+local function updateEngine(dt)
+  -- Only the EV selection owns the clutch input. Keep ignition and all vehicle electronics live.
+  local on = (electrics.values.ignitionLevel or 0) >= 2
+  if not stageMode() and maps.kit == 1 then
+    if not evClutchSource then
+      evClutchSource, savedStarterDisabled = clutch.electricsClutchRatioName, engine.starterDisabled
+      clutch.electricsClutchRatioName = "astralHybridClutch"
+      electrics.values.astralHybridClutch = 0
+      restartTimer = 0
+    end
+    engine.starterDisabled = true
+    -- Realistic shifting otherwise asks the driver to restart the intentionally stopped ICE.
+    if sequential.timer then sequential.timer.stalledEngineMessageTimer = 2 end
+    if engine.ignitionCoef ~= 0 or engine.starterEngagedCoef ~= 0 then engine:setIgnition(0) end
+  elseif evClutchSource then
+    clutch.electricsClutchRatioName, evClutchSource = evClutchSource, nil
+    if not engine.isDisabled then engine.starterDisabled = savedStarterDisabled end
+    if on and not engine.starterDisabled and not engine.isDisabled then
+      engine:setIgnition(1)
+      if engine.outputAV1 < engine.idleAV * 0.7 then
+        engine:activateStarter()
+        restartTimer = 2
+      end
+    end
+  elseif restartTimer > 0 then
+    restartTimer = math.max(0, restartTimer - dt)
+    if not on or engine.outputAV1 > engine.starterMaxAV * 1.1 or restartTimer == 0 then
+      if engine.starterEngagedCoef > 0 then engine:deactivateStarter() end
+      restartTimer = 0
+    end
+  end
+end
+
+function M.updateGFX(dt)
+  if not motor or not battery then return end
+  updateEngine(dt)
+  if motor.isBroken or motor.isPhysicallyDisconnected then dcPower, state = 0, "off" end
+  publish()
+end
+
+local function connect()
+  motor, battery = powertrain.getDevice("hybridMotor"), energyStorage.getStorage("astralHybridBattery")
+  engine, gearbox, clutch = powertrain.getDevice("mainEngine"), powertrain.getDevice("gearbox"), powertrain.getDevice("clutch")
+  if not motor or not battery or not engine or not gearbox or not clutch then
+    motor = nil
+    log("E", "astralHybrid", "Rally1 hybrid requires the MGU, battery, engine, gearbox and clutch")
+    publish()
+    return
+  end
+  -- Test Equipment is also available on cars without the rear driveline.
+  if not motor.isPropulsed or #powertrain.getChildWheels(motor) == 0 then
+    motor.requestMotorTorque = nil
+    motor = nil
+    publish()
+    return
+  end
+  -- A soft reset reuses the native device. Restore its normal clutch input first.
+  if evClutchSource then clutch.electricsClutchRatioName = evClutchSource end
+  evClutchSource, restartTimer = nil, 0
+  kitLockRemaining = 0
+  clearStage()
+  dcPower, state, wasStage = 0, "standby", stageMode()
+  motor.requestMotorTorque = requestMotorTorque
+  updateEngine(0)
+  publish()
+  buttons.update()
+end
+
+function M.init(data)
+  motorLimits = tableFromHeaderTable(data.motorLimits)[1]
+  roadMaps = tableFromHeaderTable(data.roadMaps)[1]
+  regenInputs = tableFromHeaderTable(data.regenInputs)[1]
+  energyCounters = tableFromHeaderTable(data.energyCounters)[1]
+  releaseEnergy = tableFromHeaderTable(data.releaseEnergy)[1]
+  stageLimits = tableFromHeaderTable(data.stageLimits)[1]
+  maps = tableFromHeaderTable(data.defaultMaps)[1]
+  stageMaps = {}
+  for _, row in ipairs(tableFromHeaderTable(data.stageMaps)) do
+    row.kitEnabled = row.kitEnabled == 1
+    stageMaps[row.map] = row
+  end
+end
+
+M.initLastStage = connect
+M.reset = nop
+M.resetLastStage = connect
+M.updateSimpleControlButtons = buttons.update
+return M

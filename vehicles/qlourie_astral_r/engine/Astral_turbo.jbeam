@@ -29,8 +29,8 @@
 	"eWasteGate": {
 		"baseBoostPsi":"$=$components.turbo.boostPSI",
 		"boostTrimStepsMbar":[0, 20, 40, 80],
-		// Mapped throttle request, fraction of boost
-		"targetFractions":[
+		// Mapped throttle request, target boost coefficient
+		"targetBoostCoef":[
 			[0.00, 0.00],
 			[0.25, 0.30],
 			[0.50, 0.65],
@@ -304,8 +304,8 @@
 	"eWasteGate": {
 		"baseBoostPsi":"$=$components.turbo.boostPSI",
 		"boostTrimStepsMbar":[0, 20, 40, 80],
-		// Mapped throttle request, fraction of boost
-		"targetFractions":[
+		// Mapped throttle request, target boost coefficient
+		"targetBoostCoef":[
 			[0.00, 0.00],
 			[0.25, 0.30],
 			[0.50, 0.65],
@@ -579,8 +579,8 @@
 	"eWasteGate": {
 		"baseBoostPsi":"$=$components.turbo.boostPSI",
 		"boostTrimStepsMbar":[0, 20, 40, 80],
-		// Mapped throttle request, fraction of boost
-		"targetFractions":[
+		// Mapped throttle request, target boost coefficient
+		"targetBoostCoef":[
 			[0.00, 0.00],
 			[0.25, 0.30],
 			[0.50, 0.65],

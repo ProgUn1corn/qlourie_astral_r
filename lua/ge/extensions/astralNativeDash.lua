@@ -3,6 +3,12 @@ local M = {}
 local readings = require("astralDashReadings")
 local black, white, label, line = "#080a0c", "#f6f8fa", "#bcc5ca", "#596169"
 local cyan, yellow, red = "#00ccff", "#fff68f", "#ff2701"
+local hybridLampColors = {regen = "#69D4F2", deploy = "#FFAB6C"}
+local hybridSelectors = {
+  {key = "hybridKit",   label = "E-KIT",   color = "#BDC8CD"},
+  {key = "hybridRegen", label = "E-REGEN", color = hybridLampColors.regen},
+  {key = "hybridBoost", label = "E-BOOST", color = hybridLampColors.deploy},
+}
 local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
 -- Glyphs from BeamNG's bngIcons font, in Road header order.
 local roadIndicators = {
@@ -28,7 +34,7 @@ local function text(value, x, y, w, h, size, align, fill)
     style = {position = "absolute", left = x, top = y, width = w, height = h}}
 end
 
-local function build(page)
+local function build(page, hybrid)
   local c = {box(0, 0, 800, 480, black)}
   local fields = {}
   local function add(node, key)
@@ -62,7 +68,9 @@ local function build(page)
     add(box(510, 83, 1, 264, "#465058"))
     add(box(32, 362, 736, 2, line))
     add(text("", 32, 98, 440, 34, 23, "left", label), "unit")
-    add(text("", 32, 122, 450, 180, 152, "left"), "speed")
+    local speed = text("", 32, 122, hybrid and 286 or 450, 180, 152, "left")
+    if hybrid then speed.fit = "shrink" end
+    add(speed, "speed")
     add(text("GEAR", 536, 101, 232, 33, 23, "left", label))
     add(text("", 536, 128, 232, 65, 52, "left"), "gear")
     add(text("RPM", 536, 232, 232, 33, 23, "left", label))
@@ -121,6 +129,24 @@ local function build(page)
     local value = text("", 8, 147, 784, 186, 152, "center")
     value.fit = "shrink"
     add(value, "value")
+  end
+  if hybrid then
+    for i, selector in ipairs(hybridSelectors) do
+      if page == "road" then
+        local y = 139 + (i - 1) * 62
+        add(text(selector.label, 334, y + 4, 122, 36, 25, "left", selector.color))
+        add(text("", 459, y, 31, 43, 33, "right", selector.color), selector.key)
+      else
+        local x = 136 + (i - 1) * 184
+        add(box(x, 417, 160, 39, black, 8))
+        add(text("", x, 422, 160, 38, 27, "center", selector.color), selector.key)
+      end
+    end
+  end
+  if page == "stage" or page == "launch" or page == "centerDiff" or adjustmentTitles[page] then
+    -- These edge strips sit above the shift bands, clear of the central readings.
+    add(box(0, 0, 24, 480, "#00000000"), "hybridLeft")
+    add(box(776, 0, 24, 480, "#00000000"), "hybridRight")
   end
   local template = {size = {800, 480}, maps = {"diffuse"}, root = {type = "group", children = c}}
   return {template = template, fields = fields}
@@ -233,12 +259,21 @@ local function drawPending(pending, tag)
     pending[id] = nil
     local vehicle = be:getObjectByID(id)
     if vehicle then
-      local page = pages[d.page]
+      local hybrid = d.hybridKit and d.hybridRegen and d.hybridBoost
+      local key = hybrid and d.page .. "_hybrid" or d.page
+      local page = pages[key]
       if not page then
-        page = build(d.page)
-        pages[d.page] = page
+        page = build(d.page, hybrid)
+        pages[key] = page
       end
       local f = page.fields
+      if f.hybridLeft then
+        local height = math.floor(480 * (d.hybridFill or 0) + 0.5)
+        f.hybridLeft.style.height, f.hybridRight.style.height = height, height
+        f.hybridLeft.style.top, f.hybridRight.style.top = 480 - height, 480 - height
+        f.hybridLeft.color = hybridLampColors[d.hybridLamp] or "#00000000"
+        f.hybridRight.color = f.hybridLeft.color
+      end
       if f.map then
         f.map.text = d.map > 0 and "MAP " .. d.map or ""
         if f.mapBadge then
@@ -254,6 +289,12 @@ local function drawPending(pending, tag)
       if d.page == "stage" or d.page == "road" then
         f.gear.text = d.gear < 0 and "R" or d.gear == 0 and "N" or tostring(d.gear)
         f.rpm.text = tostring(d.rpm)
+        if hybrid then
+          for _, selector in ipairs(hybridSelectors) do
+            local value = tostring(d[selector.key])
+            f[selector.key].text = d.page == "stage" and selector.label .. " " .. value or value
+          end
+        end
         if d.page == "stage" then
           f.modeTitle.text = d.modeTitle
           f.top.color = d.blue and cyan or "#00000000"

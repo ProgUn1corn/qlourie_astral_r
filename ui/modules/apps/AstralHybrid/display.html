@@ -1,0 +1,39 @@
+<div style="height:100%;width:100%;pointer-events:none">
+  <svg ng-if="pack" viewBox="0 0 324 154" width="100%" height="100%" style="display:block;font-family:Overpass,Arial,sans-serif;font-variant-numeric:tabular-nums" fill="#f5f8f9">
+    <rect width="324" height="154" rx="6" fill="#10181e" fill-opacity=".95"/>
+    <g ng-if="!stage" font-size="12" font-weight="bold" fill="#bdc8cd">
+      <text x="15" y="22">BATTERY</text>
+      <text x="310" y="22" text-anchor="end">{{pack.astralHybridState | uppercase}}</text>
+    </g>
+    <g ng-if="stage" font-size="11" font-weight="bold" ng-attr-opacity="{{pack.astralHybridReleaseStatus === 'off' ? 0.55 : 1}}">
+      <text x="15" y="17" fill="#69d4f2">REGEN</text>
+      <text x="154" y="17" text-anchor="end">{{regenKJ}} / {{pack.astralHybridRegenTargetKJ}} kJ</text>
+      <rect x="15" y="23" width="139" height="6" rx="3" fill="#39474f"/>
+      <rect x="15" y="23" ng-attr-width="{{139 * regenFill}}" height="6" rx="3" fill="#69d4f2"/>
+      <text x="168" y="17" fill="#ffab6c">{{releaseLabel}}</text>
+      <text x="309" y="17" text-anchor="end">{{remainingKJ}} / {{pack.astralHybridBudgetLimitKJ}} kJ</text>
+      <rect x="168" y="23" width="141" height="6" rx="3" fill="#39474f"/>
+      <rect x="168" y="23" ng-attr-width="{{141 * releaseFill}}" height="6" rx="3" fill="#ffab6c"/>
+    </g>
+    <text x="14" y="61" font-size="34" font-weight="bold" fill="#bdc8cd">{{soc}}%</text>
+    <text ng-if="stage" x="108" y="58" font-size="11" font-weight="bold" fill="#bdc8cd">{{stageCaption}}</text>
+    <text x="310" y="58" text-anchor="end" font-size="26" font-weight="bold" ng-attr-fill="{{flowColor}}">{{power}} kW</text>
+    <rect x="15" y="72" width="294" height="6" rx="3" fill="#39474f"/>
+    <rect x="15" y="72" ng-attr-width="{{294 * pack.astralHybridSOC}}" height="6" rx="3" fill="#bdc8cd"/>
+    <g font-size="13">
+      <text x="15" y="97" fill="#bdc8cd">{{pack.astralHybridEnergyKWh | number:2}} / {{pack.astralHybridCapacityKWh | number:2}} kWh</text>
+      <text x="310" y="97" text-anchor="end" ng-attr-fill="{{flowColor}}">{{flow}}</text>
+    </g>
+    <path d="M15 110h294" stroke="#526069"/>
+    <g font-weight="bold" font-size="12" fill="#bdc8cd">
+      <text x="15" y="137">E-KIT</text>
+      <text x="111" y="137" fill="#69d4f2">E-REGEN</text>
+      <text x="219" y="137" fill="#ffab6c">E-BOOST</text>
+    </g>
+    <g font-weight="bold" font-size="22" text-anchor="end">
+      <text x="84" y="139" fill="#bdc8cd">{{pack.astralHybridKitMap}}</text>
+      <text x="193" y="139" fill="#69d4f2">{{pack.astralHybridRegenMap}}</text>
+      <text x="310" y="139" fill="#ffab6c">{{pack.astralHybridBoostMap}}</text>
+    </g>
+  </svg>
+</div>

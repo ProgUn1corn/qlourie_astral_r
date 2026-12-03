@@ -1,0 +1,20 @@
+{
+    "header": {"version": 1},
+    "eventName": "event:>Engine>mod_engine",
+    "samples": [
+        [
+            ["art/sound/engine/astral_rally1/mgu_whine_750.wav", 750],
+            ["art/sound/engine/astral_rally1/mgu_whine_1500.wav", 1500],
+            ["art/sound/engine/astral_rally1/mgu_whine_3000.wav", 3000],
+            ["art/sound/engine/astral_rally1/mgu_whine_6000.wav", 6000],
+            ["art/sound/engine/astral_rally1/mgu_whine_12000.wav", 12000]
+        ],
+        [
+            ["art/sound/engine/astral_rally1/mgu_whine_750.wav", 750],
+            ["art/sound/engine/astral_rally1/mgu_whine_1500.wav", 1500],
+            ["art/sound/engine/astral_rally1/mgu_whine_3000.wav", 3000],
+            ["art/sound/engine/astral_rally1/mgu_whine_6000.wav", 6000],
+            ["art/sound/engine/astral_rally1/mgu_whine_12000.wav", 12000]
+        ]
+    ]
+}

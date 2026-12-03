@@ -11,7 +11,10 @@ window.angular.module("astralReplayDash", []);
     "engineMapNumber", "engineMapName", "ignitionLevel", "gearIndex", "rpm", "wheelspeed",
     "watertemp", "oiltemp", "fuelVolume", "turboBoost", "signal_L", "signal_R", "lowbeam", "highbeam",
     "led0", "led1", "led2", "launchState", "launchArmed", "launchLight", "launchPreset",
-    "launchTargetRPM", "launchTargetTorquePercent", "boostTrimMbar", "centerDiffThrottleMap", "centerDiffBrakeMap"
+    "launchTargetRPM", "launchTargetTorquePercent", "boostTrimMbar", "centerDiffThrottleMap", "centerDiffBrakeMap",
+    "astralHybridFitted", "astralHybridReleaseStatus", "astralHybridValidRegenKJ", "astralHybridRegenTargetKJ",
+    "astralHybridBudgetKJ", "astralHybridBudgetLimitKJ",
+    "astralHybridKitMap", "astralHybridRegenMap", "astralHybridBoostMap"
   ];
   const brakeFields = fields.concat("frontPressure", "rearPressure", "wheelThermals", "FL", "FR", "RL", "RR", "brakeSurfaceTemperature");
   let recording = false, recordingAstral = false, playback = null;

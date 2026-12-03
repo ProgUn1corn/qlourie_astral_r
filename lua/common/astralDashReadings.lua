@@ -5,9 +5,30 @@ local function displaySpeed(e, view)
   return math.floor(math.abs(e.wheelspeed or 0) * (view.imperial and 2.236936 or 3.6) + 0.5)
 end
 
+local function hybridBar(e, page)
+  if page == "off" or e.astralHybridFitted ~= 1 or (e.engineMapNumber or 0) <= 1 then return end
+  local status = e.astralHybridReleaseStatus
+  if not status or status == "off" then return end
+  local color, energy, limit
+  if status == "wait" then
+    color, energy, limit = "regen", e.astralHybridValidRegenKJ, e.astralHybridRegenTargetKJ
+  else
+    color = status == "ready" and "regen" or "deploy"
+    energy, limit = e.astralHybridBudgetKJ, e.astralHybridBudgetLimitKJ
+    -- The HUD shows a full allowance when high SOC arms the next release.
+    if status == "ready" and energy == 0 then energy = limit end
+  end
+  if energy and limit and limit > 0 then return color, math.min(1, math.max(0, energy / limit)) end
+end
+
 function M.driver(data, e, view, refreshNumbers)
   local page = data.page
+  data.hybridLamp, data.hybridFill = hybridBar(e, page)
   if page == "stage" or page == "road" then
+    local fitted = e.astralHybridFitted == 1
+    data.hybridKit = fitted and e.astralHybridKitMap or nil
+    data.hybridRegen = fitted and e.astralHybridRegenMap or nil
+    data.hybridBoost = fitted and e.astralHybridBoostMap or nil
     if refreshNumbers then
       data.gear, data.rpm = e.gearIndex or 0, math.floor((e.rpm or 0) + 0.5)
       if page == "road" then

@@ -11,9 +11,16 @@ window.angular.module("astralMapIcons", []).run(function () {
       <image href="/ui/modModules/astralMapIcons/${name}.svg" width="36" height="36" />
     </symbol>`).join("");
 
+  // One replaceable face per rotary, with the current map number on top.
+  const hybridSymbols = ["kit", "regen", "boost"].flatMap(kind => [1, 2, 3].map(index => `
+    <symbol id="astral_hybrid_${kind}_${index}" viewBox="0 0 36 36">
+      <image href="/ui/modModules/astralMapIcons/hybrid-${kind}.svg" width="36" height="36" />
+      <text x="18" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#fff">${index}</text>
+    </symbol>`)).join("");
+
   document.body.insertAdjacentHTML("beforeend", `
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
          style="position:absolute;pointer-events:none" aria-hidden="true">
-      <defs>${symbols}</defs>
+      <defs>${symbols}${hybridSymbols}</defs>
     </svg>`);
 });

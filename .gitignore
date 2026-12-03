@@ -15,7 +15,9 @@
 !/vehicles/qlourie_astral_r/**/*.jbeam
 !/vehicles/qlourie_astral_r/lua/controller/*.lua
 !/vehicles/qlourie_astral_r/lua/powertrain/peal.lua
+!/vehicles/qlourie_astral_r/lua/powertrain/rally1HybridMotor.lua
 !/lua/common/astralDashReadings.lua
+!/lua/common/astralHybridButtons.lua
 !/lua/ge/extensions/astralNativeDash.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua
@@ -28,6 +30,7 @@
 !/vehicles/qlourie_astral_r/input_actions_launchControl.json
 !/vehicles/qlourie_astral_r/input_actions_gauge.json
 !/vehicles/qlourie_astral_r/input_actions_centerDiff.json
+!/vehicles/qlourie_astral_r/input_actions_hybrid.json
 !/vehicles/qlourie_astral_r/inputmaps/*.json
 !/vehicles/qlourie_astral_r/main_materials.json
 !/vehicles/qlourie_astral_r/main_materials2.json
@@ -36,8 +39,10 @@
 !/vehicles/qlourie_astral_r/dash/shift-*.color.png
 !/vehicles/qlourie_astral_r/license.txt
 !/art/sound/blends/*.sfxBlend2D.json
+!/art/sound/engine/astral_rally1/mgu_whine_*.wav
 !/locales/translations/**/*.json
 !/ui/modModules/astralMapIcons/**
+!/ui/modules/apps/AstralHybrid/**
 !/ui/modModules/astralReplayDash/astralReplayDash.js
 /ui/modModules/astralMapIcons/**/*.afphoto
 
