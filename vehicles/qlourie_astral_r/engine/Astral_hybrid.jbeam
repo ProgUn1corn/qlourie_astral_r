@@ -24,7 +24,7 @@
 			["kit", "regen", "boost"],
 			[2,     3,       3],
 		],
-		// E-KIT: EV, REGEN, ICE
+		// Road E-KIT 2 uses roadTorqueCoef to blend out regen as the pedal opens.
 		"roadMaps": [
 			["roadTorqueCoef", "roadCoastKW", "roadBrakeKW"],
 			[0.45,             30,            30],

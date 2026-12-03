@@ -131,6 +131,7 @@ local function build(page, hybrid)
     add(value, "value")
   end
   if hybrid then
+    if page == "stage" then add(box(136, 417, 528, 39, black, 8)) end
     for i, selector in ipairs(hybridSelectors) do
       if page == "road" then
         local y = 139 + (i - 1) * 62
@@ -138,7 +139,6 @@ local function build(page, hybrid)
         add(text("", 459, y, 31, 43, 33, "right", selector.color), selector.key)
       else
         local x = 136 + (i - 1) * 184
-        add(box(x, 417, 160, 39, black, 8))
         add(text("", x, 422, 160, 38, 27, "center", selector.color), selector.key)
       end
     end

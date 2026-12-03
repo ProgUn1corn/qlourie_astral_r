@@ -6,6 +6,7 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
     templateUrl: "/ui/modules/apps/AstralHybrid/display.html",
     link: function (scope) {
       const streams = ["electrics"]
+      const roadModes = {1: "EV", 2: "HY", 3: "ICE"}
       StreamsManager.add(streams)
 
       function clear() {
@@ -42,8 +43,10 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           scope.regenFill = target > 0 ? Math.min(1, e.astralHybridValidRegenKJ / target) : 0
           scope.releaseFill = limit > 0 ? Math.min(1, available / limit) : 0
           scope.releaseLabel = status === "start" ? "LAUNCH" : armed ? "READY" : "RELEASE"
-          scope.stageCaption = status === "off" ? "HYBRID OFF" : "RELEASES " + e.astralHybridReleaseCount
+          scope.stageCaption = status === "off" ? "HY OFF" : ""
           if (e.astralHybridKitLockSeconds > 0) scope.stageCaption = "OFF " + e.astralHybridKitLockSeconds + " s"
+        } else {
+          scope.roadMode = e.astralHybridState === "off" ? "OFF" : roadModes[e.astralHybridKitMap]
         }
         scope.$evalAsync()
       })

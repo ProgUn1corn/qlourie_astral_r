@@ -221,8 +221,9 @@ local function requestMotorTorque(av, dt)
   if netNm < 0 then
     return recover(av, dt, -netNm * wattsPerRegenNm, stage, stage and brake > regenInputs.regenBrakeThreshold + pedalEpsilon)
   end
-  if netNm == 0 or (not roadEV and gear == 0) then return 0 end
-  if stage and (gear < 0 or budgetJ <= 0) then return 0 end
+  -- Road E-KIT 2 blends regen out with the pedal. The engine supplies all drive torque.
+  if netNm == 0 or (not stage and not roadEV) then return 0 end
+  if stage and (gear <= 0 or budgetJ <= 0) then return 0 end
   return propel(av, dt, netNm, direction, stage)
 end
 
