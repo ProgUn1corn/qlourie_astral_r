@@ -74,7 +74,7 @@
 		"sampleName": "Astral_Rally1_MGU",
 		"mainGain": 0,
 		"offLoadGain": 0.14,
-		"onLoadGain": 1,
+		"onLoadGain": 0.74,
 	},
 	"rally1RoadEVSound": {
 		"soundNode:": ["hybrid1"],
