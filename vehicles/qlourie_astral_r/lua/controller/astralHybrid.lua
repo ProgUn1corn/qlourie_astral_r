@@ -12,6 +12,7 @@ local lastLaunch, wasStage, stageMapsLocked, dcPower, state
 local kitLockRemaining = 0
 local evClutchSource, savedStarterDisabled, restartTimer
 local rpmPerAV = 30 / math.pi
+local boostFadeRPM = 200
 local roadStates = {"ev", "hybrid", "ice"}
 local pedalEpsilon = 1e-6 -- direct inputs arrive as floats; preserve strict threshold comparisons
 
@@ -78,7 +79,17 @@ function M.cycleMap(kind)
   if maps[kind] then M.setMap(kind, maps[kind] % 3 + 1) end
 end
 
+-- The recorder reads these at physics rate. Keep the original allowance after it closes.
+local allowanceId, allowanceKind, allowanceKJ = 0, nil, 0
+
+function M.getReleaseTelemetry()
+  return allowanceId, allowanceKind, allowanceKJ, deployedJ, budgetJ
+end
+
 local function grant(kJ, firstAcceleration)
+  allowanceId = allowanceId + 1
+  allowanceKind = firstAcceleration and "launch" or "stage"
+  allowanceKJ = kJ
   budgetJ, deployedJ, regenReset = kJ * 1000, 0, false
   startBoost = firstAcceleration
 end
@@ -145,7 +156,7 @@ local function propel(av, dt, requestedNm, direction, stage)
   local driveW = math.max(0, shaftW)
   if roadEV and shaftW < 0 then
     -- Torque still points in the selected direction while the wheels roll against it.
-    dcPower = -math.min(-shaftW * motorLimits.efficiency, roadMaps.roadBrakeKW * 1000, (battery.energyCapacity - battery.storedEnergy) / dt)
+    dcPower = -math.min(-shaftW * motorLimits.efficiency, math.min(roadMaps.roadBrakeKW, motorLimits.maxRegenKW) * 1000, (battery.energyCapacity - battery.storedEnergy) / dt)
   else
     dcPower = driveW / motorLimits.efficiency
   end
@@ -195,10 +206,13 @@ local function requestMotorTorque(av, dt)
   if e.handbrakeRelease == 1 or (e.parkingbrake or 0) > 0.05 then return 0 end
   if not stage and maps.kit == 3 then return 0 end
 
-  local coastKW = stage and stageMaps[maps.regen].regenCoastKW or roadMaps.roadCoastKW
-  local brakeKW = stage and stageMaps[maps.regen].regenBrakeKW or roadMaps.roadBrakeKW
-  local targetKW = coastKW + (brakeKW - coastKW) * brake
-  if brake > 0 and brakeKW == 0 then targetKW = 0 end
+  local targetKW
+  if stage then
+    targetKW = regenInputs.stageCoastKW + stageMaps[maps.regen].brakeAddKW * brake
+  else
+    targetKW = roadMaps.roadCoastKW + (roadMaps.roadBrakeKW - roadMaps.roadCoastKW) * brake
+  end
+  targetKW = math.min(targetKW, motorLimits.maxRegenKW)
   local speed = math.abs(av)
   local rpm = speed * rpmPerAV
   local fade = rpm >= 30 and math.min(1, rpm / regenInputs.regenFadeMotorRPM) or 0
@@ -224,7 +238,13 @@ local function requestMotorTorque(av, dt)
   end
   -- Road E-KIT 2 blends regen out with the pedal. The engine supplies all drive torque.
   if netNm == 0 or (not stage and not roadEV) then return 0 end
-  if stage and (gear <= 0 or budgetJ <= 0) then return 0 end
+  if stage then
+    local limitAV = math.min(engine.revLimiterAV, engine.tempRevLimiterAV)
+    local rpmToLimit = (limitAV - engine.outputAV1) * rpmPerAV
+    if gear <= 0 or budgetJ <= 0 or engine.revLimiterActive or rpmToLimit <= 0 then return 0 end
+    -- Fade positive assist before the cut so the MGU cannot keep driving the crank through it.
+    netNm = netNm * math.min(1, rpmToLimit / boostFadeRPM)
+  end
   return propel(av, dt, netNm, direction, stage)
 end
 

@@ -9,7 +9,7 @@
 		["name"               , "allowTypes"           , "denyTypes", "default"                  , "description"],
 		["Astral_driveshaft"  , ["Astral_driveshaft"]  , []         , "Astral_driveshaft"        , "Driveshaft"],
 		["Astral_halfshafts_R", ["Astral_halfshafts_R"], []         , "Astral_halfshafts_R"      , "Rear Halfshafts"],
-		["Astral_finaldrive_R", ["Astral_finaldrive_R"], []         , "Astral_finaldrive_R_13_34", "Rear Gear Ratio", {"coreSlot":true}],
+		["Astral_finaldrive_R", ["Astral_finaldrive_R"], []         , "Astral_finaldrive_R_12_32", "Rear Gear Ratio", {"coreSlot":true}],
 		["Astral_ramp_R"      , ["Astral_ramp_R"]      , []         , "Astral_ramp_R_4485"       , "Rear Ramp Set"   , {"coreSlot":true}]
 	],
 	"flexbodies": [
@@ -171,7 +171,7 @@
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
 		["torsionReactor", "torsionReactorR", "transfercase", 1, {}],
-		["peal", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"PEAL Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction":0.0003, "shaftInertia":0.12, "clutchTorque":"$=12000*13/34"}],
+		["peal", "driveshaft", "torsionReactorR", 1, {"breakTriggerBeam":"driveshaft", "uiName":"PEAL Rear Driveshaft", "electricsName":"driveshaft", "friction":0.25, "dynamicFriction":0.0003, "shaftInertia":0.12, "clutchTorque":"$=12000*12/32"}],
 	],
 	"torsionReactorR": {
 		"torqueReactionNodes:":["eg0","eg3","eg5"],

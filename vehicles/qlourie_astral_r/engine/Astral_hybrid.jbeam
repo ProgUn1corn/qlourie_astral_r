@@ -8,7 +8,13 @@
 	"slotType" : "Astral_dummy",
 	"variables": [
 		["name",                "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
-		["$hybridStageBoostKJ", "range", "kJ",   "Engine and ECU", 180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Rally1 Hybrid", "stepDis": 10}],
+		["$hybridStageBoostKJ", "range", "kJ",   "Hybrid Maps",     180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Hybrid Boost", "stepDis": 10}],
+		["$stageBoostCoef1",    "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeKW1", "range", "kW",   "Hybrid Maps",     0,         0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 1", "stepDis": 1}],
+		["$stageBoostCoef2",    "range", "%",    "Hybrid Maps",     0.57,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeKW2", "range", "kW",   "Hybrid Maps",     10,        0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 2", "stepDis": 1}],
+		["$stageBoostCoef3",    "range", "%",    "Hybrid Maps",     0.74,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeKW3", "range", "kW",   "Hybrid Maps",     20,        0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 3", "stepDis": 1}],
 	],
 	"controller": [
 		["fileName"],
@@ -17,8 +23,8 @@
 	"astralHybrid": {
 		// Torque is at the rotor. All kW limits and kJ counters are at the battery DC terminals.
 		"motorLimits": [
-			["motorTorqueNm", "maxDischargeKW", "maxMotorRPM", "efficiency"],
-			[180,             100,              12000,         0.95],
+			["motorTorqueNm", "maxDischargeKW", "maxRegenKW", "maxMotorRPM", "efficiency"],
+			[180,             100,              30,           12000,         0.95],
 		],
 		"defaultMaps": [
 			["kit", "regen", "boost"],
@@ -31,15 +37,15 @@
 		],
 		// E-KIT, E-REGEN and E-BOOST each use their own selected map.
 		"stageMaps": [
-			["map", "kitEnabled", "regenCoastKW", "regenBrakeKW", "boostTorqueCoef"],
-			[1,     0,            10,             0,              0.30],
-			[2,     1,            10,             20,             0.45],
-			[3,     1,            10,             30,             0.60],
+			["map", "kitEnabled", "brakeAddKW",          "boostTorqueCoef"],
+			[1,     0,            "$stageRegenBrakeKW1", "$stageBoostCoef1"],
+			[2,     1,            "$stageRegenBrakeKW2", "$stageBoostCoef2"],
+			[3,     1,            "$stageRegenBrakeKW3", "$stageBoostCoef3"],
 		],
 		// Regulations from FIA documents. 10% brake represents 5 bar at the front.
 		"regenInputs": [
-			["regenBrakeThreshold", "regenFadeMotorRPM"],
-			[0.10,                  850],
+			["regenBrakeThreshold", "regenFadeMotorRPM", "stageCoastKW"],
+			[0.10,                  850,                10],
 		],
 		"energyCounters": [
 			["validRegenKJ", "cancelBoostRegenKJ", "resetRegenDeployKJ"],
@@ -64,7 +70,7 @@
 	},
 	"hybridMotor": {
 		"uiName": "Rally1 MGU",
-		"motorGearRatio": 2.6,
+		"motorGearRatio": "$=32/12",
 		"rotorInertia": 0.02,
 		"soundConfig": "rally1MGUSound",
 		"roadEVSoundConfig": "rally1RoadEVSound",
@@ -74,7 +80,7 @@
 		"sampleName": "Astral_Rally1_MGU",
 		"mainGain": 0,
 		"offLoadGain": 0.14,
-		"onLoadGain": 0.74,
+		"onLoadGain": 0.76,
 	},
 	"rally1RoadEVSound": {
 		"soundNode:": ["hybrid1"],
@@ -91,7 +97,7 @@
 	],
 	"astralHybridBattery": {
 		"batteryCapacity": 3.9,
-		"startingCapacity": 2.925,
+		"startingCapacity": 3.12,
 	},
 	"actionsEnabled":[
 		["id"],

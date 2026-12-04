@@ -35,14 +35,14 @@
 		}
 	}
 },
-"Astral_finaldrive_R_13_34": {
+"Astral_finaldrive_R_12_32": {
 	"information":{
-		"name":"13x34",
+		"name":"12x32",
 		"value":1000
 	},
 	"slotType":"Astral_finaldrive_R",
 	"differential_R":{
-		"gearRatio":"$=34/13"
+		"gearRatio":"$=32/12"
 	}
 }
 }

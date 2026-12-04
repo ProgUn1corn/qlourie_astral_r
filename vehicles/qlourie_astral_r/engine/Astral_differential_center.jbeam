@@ -8,7 +8,7 @@
 	"slotType" : "Astral_transfercase",
 	"slots2": [
 		["name", "allowTypes", "denyTypes", "default", "description"],
-		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_34_13", "Rear Output Gears", {"coreSlot":true}]
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
@@ -117,7 +117,7 @@
 	"slots2": [
 		["name"         , "allowTypes"     , "denyTypes", "default"           , "description"],
 		["Astral_ramp_C", ["Astral_ramp_C"], []         , "Astral_ramp_C", "Center Ramp Set", {"coreSlot":true}],
-		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_34_13", "Rear Output Gears", {"coreSlot":true}]
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
@@ -216,7 +216,7 @@
 	"slotType" : "Astral_transfercase",
 	"slots2": [
 		["name", "allowTypes", "denyTypes", "default", "description"],
-		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_34_13", "Rear Output Gears", {"coreSlot":true}]
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
@@ -271,14 +271,14 @@
 		["shaft", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["gearbox"], "outputPortOverride":[2], "friction":0.18, "dynamicFriction":0.00020, "uiName":"Front Output Shaft"}],
 	],
 },
-"Astral_transfercase_output_34_13": {
+"Astral_transfercase_output_32_12": {
 	"information":{
-		"name":"34x13",
+		"name":"32x12",
 		"value":1000
 	},
 	"slotType":"Astral_transfercase_output",
 	"torsionReactorR": {
-		"gearRatio":"$=13/34"
+		"gearRatio":"$=12/32"
 	}
 },
 }
