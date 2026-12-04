@@ -114,7 +114,9 @@
 		{"beamSpring":10000,"beamDamp":25},
 		{"beamDeform":25000,"beamStrength":80000},
 		{"deformLimitExpansion":""},
-		["sp1m", "fb1r"],
+		["sp1m", "fbr1r", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fbr1l", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fb1", {"beamPrecompression":0.93,"beamSpring":10000}],
 		["sp1r", "fb1r"],
 		["sp1r", "fb4r"],
 		["sp2r", "fb4r"],
@@ -122,7 +124,6 @@
 		["sp3r", "fbe1r"],
 		["sp3r", "fbe2r"],
 		// *
-		["sp1m", "fb1l"],
 		["sp1l", "fb1l"],
 		["sp1l", "fb4l"],
 		["sp2l", "fb4l"],
@@ -287,7 +288,9 @@
 		{"beamSpring":10000,"beamDamp":25},
 		{"beamDeform":25000,"beamStrength":80000},
 		{"deformLimitExpansion":""},
-		["sp1m", "fb1r"],
+		["sp1m", "fbr1r", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fbr1l", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fb1", {"beamPrecompression":0.93,"beamSpring":10000}],
 		["sp1r", "fb1r"],
 		["sp1r", "fb4r"],
 		["sp2r", "fb4r"],
@@ -295,7 +298,6 @@
 		["sp3r", "fbe1r"],
 		["sp3r", "fbe2r"],
 		// *
-		["sp1m", "fb1l"],
 		["sp1l", "fb1l"],
 		["sp1l", "fb4l"],
 		["sp2l", "fb4l"],
@@ -407,7 +409,10 @@
 		["sp2l", "fb6l"],
 		["sp3l", "fb7l"],
 		["sp4l", "fbe3l"],
-		["sp1m", "fb5"],
+		["sp1m", "fb5", {
+			"beamType":"|BOUNDED","shortBoundRange":0.012,"longBoundRange":0.025,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":2500,"beamStrength":5000
+		}],
 		// crossing
 		{"beamDeform":850},
 		["sp1m", "fb5r"],
@@ -467,8 +472,14 @@
 		["sp4l", "fbe1l"],
 		["sp4l", "fbr1l"],
 		["sp1m", "fb1"],
-		["sp1m", "fbr1r"],
-		["sp1m", "fbr1l"],
+		["sp1m", "fbr1r", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
+		["sp1m", "fbr1l", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
 		{"breakGroup":""},
 		// limiter
 		{"beamPrecompression":0.99, "beamType":"|SUPPORT", "beamLongBound":2},
@@ -599,7 +610,10 @@
 		["sp2l", "fb6l"],
 		["sp3l", "fb7l"],
 		["sp4l", "fbe3l"],
-		["sp1m", "fb5"],
+		["sp1m", "fb5", {
+			"beamType":"|BOUNDED","shortBoundRange":0.012,"longBoundRange":0.025,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":2500,"beamStrength":5000
+		}],
 		// crossing
 		{"beamDeform":850},
 		["sp1m", "fb5r"],
@@ -659,8 +673,14 @@
 		["sp4l", "fbe1l"],
 		["sp4l", "fbr1l"],
 		["sp1m", "fb1"],
-		["sp1m", "fbr1r"],
-		["sp1m", "fbr1l"],
+		["sp1m", "fbr1r", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
+		["sp1m", "fbr1l", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
 		{"breakGroup":""},
 		// limiter
 		{"beamPrecompression":0.99, "beamType":"|SUPPORT", "beamLongBound":2},
@@ -792,7 +812,10 @@
 		["sp2l", "fb6l"],
 		["sp3l", "fb7l"],
 		["sp4l", "fbe3l"],
-		["sp1m", "fb5"],
+		["sp1m", "fb5", {
+			"beamType":"|BOUNDED","shortBoundRange":0.012,"longBoundRange":0.025,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":2500,"beamStrength":5000
+		}],
 		// crossing
 		{"beamDeform":850},
 		["sp1m", "fb5r"],
@@ -852,8 +875,14 @@
 		["sp4l", "fbe1l"],
 		["sp4l", "fbr1l"],
 		["sp1m", "fb1"],
-		["sp1m", "fbr1r"],
-		["sp1m", "fbr1l"],
+		["sp1m", "fbr1r", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
+		["sp1m", "fbr1l", {
+			"beamType":"|BOUNDED","shortBoundRange":0.024,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":48000,"beamLimitDamp":35,"beamDeform":5000,"beamStrength":10000
+		}],
 		{"breakGroup":""},
 		// limiter
 		{"beamPrecompression":0.99, "beamType":"|SUPPORT", "beamLongBound":2},
@@ -988,7 +1017,10 @@
 		["sp2l", "fb6l"],
 		["sp3l", "fb7l"],
 		["sp4l", "fbe3l"],
-		["sp1m", "fb5"],
+		["sp1m", "fb5", {
+			"beamType":"|BOUNDED","shortBoundRange":0.012,"longBoundRange":0.025,"boundZone":0.01,
+			"beamLimitSpring":24000,"beamLimitDamp":25,"beamDeform":2500,"beamStrength":5000
+		}],
 		// crossing
 		{"beamDeform":850},
 		["sp1m", "fb5r"],
@@ -1048,8 +1080,14 @@
 		["sp4l", "fbe1l"],
 		["sp4l", "fbr1l"],
 		["sp1m", "fb1"],
-		["sp1m", "fbr1r"],
-		["sp1m", "fbr1l"],
+		["sp1m", "fbr1r", {
+			"beamType":"|BOUNDED","shortBoundRange":0.027,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":24000,"beamLimitDamp":25,"beamDeform":5000,"beamStrength":10000
+		}],
+		["sp1m", "fbr1l", {
+			"beamType":"|BOUNDED","shortBoundRange":0.027,"longBoundRange":1,"boundZone":0.01,
+			"beamLimitSpring":24000,"beamLimitDamp":25,"beamDeform":5000,"beamStrength":10000
+		}],
 		{"breakGroup":""},
 		// limiter
 		{"beamPrecompression":0.93, "beamType":"|SUPPORT", "beamLongBound":2},
@@ -1234,7 +1272,9 @@
 		{"beamSpring":10000,"beamDamp":25},
 		{"beamDeform":25000,"beamStrength":80000},
 		{"deformLimitExpansion":""},
-		["sp1m", "fb1r"],
+		["sp1m", "fbr1r", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fbr1l", {"beamPrecompression":0.95,"beamSpring":24000}],
+		["sp1m", "fb1", {"beamPrecompression":0.93,"beamSpring":10000}],
 		["sp1r", "fb1r"],
 		["sp1r", "fb4r"],
 		["sp2r", "fb4r"],
@@ -1242,7 +1282,6 @@
 		["sp3r", "fbe1r"],
 		["sp3r", "fbe2r"],
 		// *
-		["sp1m", "fb1l"],
 		["sp1l", "fb1l"],
 		["sp1l", "fb4l"],
 		["sp2l", "fb4l"],
