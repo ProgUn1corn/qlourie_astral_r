@@ -240,7 +240,7 @@
 	"components": {
 		"springs":{
 			"kF":17200,
-			"lengthF":0.091,
+			"lengthF":0.097,
 		},
 	}
 },

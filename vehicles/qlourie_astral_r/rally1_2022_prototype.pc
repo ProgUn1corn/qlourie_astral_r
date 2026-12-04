@@ -89,7 +89,7 @@
     "Astral_skirt_R":"Astral_skirt_R_rally1",
     "Astral_spare":"Astral_spare_gravel",
     "Astral_spring_F_wrc17_gravel":"Astral_spring_F_wrc17_gravel_25",
-    "Astral_spring_R_wrc17_gravel":"Astral_spring_R_wrc17_gravel_225",
+    "Astral_spring_R_wrc17_gravel":"Astral_spring_R_wrc17_gravel_25",
     "Astral_steering":"Astral_steering_h",
     "Astral_strwheel":"Astral_strwheel",
     "Astral_strwheel_hub":"Astral_strwheel_hub",

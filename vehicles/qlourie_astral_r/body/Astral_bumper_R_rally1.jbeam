@@ -19,6 +19,7 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_bumper_R_rally1", ["Astral_bumper_R"]],
 		["Astral_bumper_R_rally1_louver", ["Astral_bumper_R"]],
+		["Astral_bumper_R_rally1_under", ["Astral_guard_R"]],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

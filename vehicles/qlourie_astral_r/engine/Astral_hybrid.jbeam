@@ -8,7 +8,7 @@
 	"slotType" : "Astral_dummy",
 	"variables": [
 		["name",                "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
-		["$hybridStageBoostKJ", "range", "kJ",   "Engine and ECU", 180,       50,    500,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Rally1 Hybrid", "stepDis": 10}],
+		["$hybridStageBoostKJ", "range", "kJ",   "Engine and ECU", 180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Rally1 Hybrid", "stepDis": 10}],
 	],
 	"controller": [
 		["fileName"],
