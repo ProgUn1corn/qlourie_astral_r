@@ -39,7 +39,6 @@
 !/vehicles/qlourie_astral_r/dash/shift-*.color.png
 !/vehicles/qlourie_astral_r/license.txt
 !/art/sound/blends/*.sfxBlend2D.json
-!/art/sound/engine/astral_rally1/mgu_whine_*.wav
 !/locales/translations/**/*.json
 !/ui/modModules/astralMapIcons/**
 !/ui/modules/apps/AstralHybrid/**
@@ -80,4 +79,15 @@
 /.tmp/
 **/*.tmp
 **/*~
+
+# Keep audio samples local, including under otherwise tracked directories.
+*.[wW][aA][vV]
+*.[oO][gG][gG]
+*.[fF][lL][aA][cC]
+*.[mM][pP]3
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[aA][aA][cC]
+*.[mM]4[aA]
+*.[oO][pP][uU][sS]
 
