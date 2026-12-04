@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "Wybiera mapę hamowania 4 aktywnego centralnego mechanizmu różnicowego.",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Wybierz mapę hamowania 5 centralnego mechanizmu różnicowego",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Wybiera mapę hamowania 5 aktywnego centralnego mechanizmu różnicowego.",
+    "ui.inputActions.astral.toggleDashTheme.title": "Przełącz jasny i ciemny motyw",
+    "ui.inputActions.astral.toggleDashTheme.description": "Zmienia jednocześnie motyw wyświetlaczy kierowcy i pilota.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Zmień stronę",
     "ui.inputActions.astral.cycleCodriverPages.description": "Przełącza wyświetlacz pilota między parametrami silnika a hamulcami.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS wyłączony)",

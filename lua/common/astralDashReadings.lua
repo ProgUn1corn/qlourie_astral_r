@@ -23,6 +23,7 @@ end
 
 function M.driver(data, e, view, refreshNumbers)
   local page = data.page
+  data.lightTheme = page ~= "off" and view.lightTheme or nil
   data.hybridLamp, data.hybridFill = hybridBar(e, page)
   if page == "stage" or page == "road" then
     local fitted = e.astralHybridFitted == 1
@@ -61,6 +62,7 @@ end
 
 function M.codriver(e, view)
   local data = {page = view.codriverPage}
+  data.lightTheme = data.page ~= "off" and view.lightTheme or nil
   if data.page == "brakes" then
     data.frontPressure, data.rearPressure = view.frontPressure, view.rearPressure
     for _, corner in ipairs({"FL", "FR", "RL", "RR"}) do

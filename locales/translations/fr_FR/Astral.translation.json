@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "Sélectionne la cartographie 4 du différentiel central actif au freinage.",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Sélectionner la cartographie 5 au freinage du différentiel central",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Sélectionne la cartographie 5 du différentiel central actif au freinage.",
+    "ui.inputActions.astral.toggleDashTheme.title": "Basculer entre affichage clair et sombre",
+    "ui.inputActions.astral.toggleDashTheme.description": "Change simultanément le thème des écrans du pilote et du copilote.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Changer de page",
     "ui.inputActions.astral.cycleCodriverPages.description": "Alterne entre les données moteur et les freins sur l’écran du copilote.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS désactivé)",

@@ -15,7 +15,7 @@ local lastTick, lastFrame, lastCodriverFrame
 local testClock, mapPressedAt
 
 local function reset()
-  view = {}
+  view = {lightTheme = view.lightTheme}
   electrics.values.astralDashView = view
   overlay, overlayUntil, centerDiffSide = nil, 0, nil
   codriverPage = "codriver"
@@ -141,6 +141,10 @@ end
 M.init = init
 M.reset = reset
 M.cyclePages = cyclePages
+function M.toggleTheme()
+  view.lightTheme = not view.lightTheme
+  lastCodriverTick = -1
+end
 M.displayPopupMessage = displayPopupMessage
 M.setParameters = setParameters
 M.updateGFX = updateGFX

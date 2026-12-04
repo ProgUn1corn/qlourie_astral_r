@@ -6,6 +6,7 @@
         {"control": "o", "action": "cycleLaunchControl"},
         {"control": "/", "action": "toggleLaunchControl"},
         {"control": "backslash", "action": "cycleCodriverPages"},
+        {"control": "shift backslash", "action": "toggleDashTheme"},
         {"control": "ctrl right", "action": "nextCenterDiffThrottleMap"},
         {"control": "ctrl left", "action": "previousCenterDiffThrottleMap"},
         {"control": "ctrl up", "action": "nextCenterDiffBrakeMap"},

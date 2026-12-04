@@ -55,6 +55,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Selecionar mapa de freio 5 do diferencial central",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Seleciona o mapa de freio 5 do diferencial central ativo.",
 
+    "ui.inputActions.astral.toggleDashTheme.title": "Alternar tema claro e escuro",
+    "ui.inputActions.astral.toggleDashTheme.description": "Altera ao mesmo tempo o tema das telas do piloto e do navegador.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Alternar páginas",
     "ui.inputActions.astral.cycleCodriverPages.description": "Alterna entre os dados do motor e dos freios na tela do navegador.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS desligado)",

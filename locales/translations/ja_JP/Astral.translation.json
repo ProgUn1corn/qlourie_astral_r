@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "アクティブセンターデフのブレーキマップ 4 を直接選択します。",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "センターデフのブレーキマップ 5 を選択",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "アクティブセンターデフのブレーキマップ 5 を直接選択します。",
+    "ui.inputActions.astral.toggleDashTheme.title": "メーターの白背景／黒背景を切替",
+    "ui.inputActions.astral.toggleDashTheme.description": "ドライバーとコ・ドライバーの画面の配色を同時に切り替えます。",
     "ui.inputActions.astral.cycleCodriverPages.title": "コ・ドライバーの表示ページ切替",
     "ui.inputActions.astral.cycleCodriverPages.description": "コ・ドライバーの画面をエンジン情報とブレーキ情報の間で切り替えます。",
     "ui.astral.engineMap.notice.0": "{{map}}（ALS オフ）",

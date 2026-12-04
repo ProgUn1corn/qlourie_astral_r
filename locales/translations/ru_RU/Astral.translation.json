@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "Включить карту тормоза 4 активного центрального дифференциала.",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Выбрать карту тормоза 5 центрального дифференциала",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Включить карту тормоза 5 активного центрального дифференциала.",
+    "ui.inputActions.astral.toggleDashTheme.title": "Переключить светлую и тёмную тему",
+    "ui.inputActions.astral.toggleDashTheme.description": "Одновременно меняет тему дисплеев пилота и штурмана.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Переключить страницу",
     "ui.inputActions.astral.cycleCodriverPages.description": "Переключить дисплей штурмана между показаниями двигателя и тормозов.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS выкл.)",

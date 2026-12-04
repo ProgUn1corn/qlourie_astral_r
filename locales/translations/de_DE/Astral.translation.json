@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "Wählt Bremskennfeld 4 für das aktive Mitteldifferenzial.",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Bremskennfeld 5 des Mitteldifferenzials wählen",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Wählt Bremskennfeld 5 für das aktive Mitteldifferenzial.",
+    "ui.inputActions.astral.toggleDashTheme.title": "Instrumentenanzeige hell/dunkel umschalten",
+    "ui.inputActions.astral.toggleDashTheme.description": "Schaltet die Anzeigen für Fahrer und Beifahrer gemeinsam zwischen heller und dunkler Darstellung um.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Anzeigeseite wechseln",
     "ui.inputActions.astral.cycleCodriverPages.description": "Schaltet das Beifahrerdisplay zwischen Motordaten und Bremsen um.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS aus)",

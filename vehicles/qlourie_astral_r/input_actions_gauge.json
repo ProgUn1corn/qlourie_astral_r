@@ -1,4 +1,11 @@
 {
+    "toggleDashTheme": {
+        "order": 22.7,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('gauge').toggleTheme()",
+        "title": "ui.inputActions.astral.toggleDashTheme.title",
+        "desc": "ui.inputActions.astral.toggleDashTheme.description"
+    },
     "cycleCodriverPages": {
         "order": 22.6,
         "ctx": "vlua",

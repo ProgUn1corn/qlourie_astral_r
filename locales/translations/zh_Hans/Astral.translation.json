@@ -55,6 +55,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "选择中差刹车图 5 档",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "直接选择主动中差的 5 档刹车图。",
 
+    "ui.inputActions.astral.toggleDashTheme.title": "切换仪表明暗配色",
+    "ui.inputActions.astral.toggleDashTheme.description": "同时切换驾驶员和领航员仪表的白底或黑底显示。",
     "ui.inputActions.astral.cycleCodriverPages.title": "循环切换领航员仪表页",
     "ui.inputActions.astral.cycleCodriverPages.description": "在领航员屏的动力读数和制动页之间切换。",
     "ui.astral.engineMap.notice.0": "{{map}}（ALS 关闭）",

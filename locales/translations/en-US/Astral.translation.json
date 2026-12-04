@@ -55,6 +55,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "Select Center Diff Brake Map 5",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "Selects brake map 5 for the active center differential.",
 
+    "ui.inputActions.astral.toggleDashTheme.title": "Toggle Dashboard Theme",
+    "ui.inputActions.astral.toggleDashTheme.description": "Switch the driver and co-driver displays between light and dark.",
     "ui.inputActions.astral.cycleCodriverPages.title": "Cycle Pages",
     "ui.inputActions.astral.cycleCodriverPages.description": "Switch the co-driver display between engine readings and brakes.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS Off)",

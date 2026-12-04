@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "액티브 센터 디퍼렌셜의 브레이크 맵 4번을 바로 선택합니다.",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "센터 디퍼렌셜 브레이크 맵 5 선택",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "액티브 센터 디퍼렌셜의 브레이크 맵 5번을 바로 선택합니다.",
+    "ui.inputActions.astral.toggleDashTheme.title": "계기판 밝은 테마/어두운 테마 전환",
+    "ui.inputActions.astral.toggleDashTheme.description": "드라이버와 코드라이버의 계기판 테마를 함께 전환합니다.",
     "ui.inputActions.astral.cycleCodriverPages.title": "코드라이버 화면 전환",
     "ui.inputActions.astral.cycleCodriverPages.description": "코드라이버 화면을 엔진 정보와 브레이크 정보 사이에서 전환합니다.",
     "ui.astral.engineMap.notice.0": "{{map}} (ALS 꺼짐)",

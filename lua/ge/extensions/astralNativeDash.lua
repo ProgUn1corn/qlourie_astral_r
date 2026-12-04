@@ -1,21 +1,25 @@
 -- The driver and co-driver screens use separate per-vehicle Skia textures.
 local M = {}
 local readings = require("astralDashReadings")
-local black, white, label, line = "#080a0c", "#f6f8fa", "#bcc5ca", "#596169"
+local black, white = "#080a0c", "#f6f8fa"
 local cyan, yellow, red = "#00ccff", "#fff68f", "#ff2701"
+local night = {background = black, ink = white, label = "#bcc5ca", line = "#596169", divider = "#465058",
+  accent = cyan, track = "#30383e", green = "#56df81", blue = "#559dff"}
+local day = {background = "#f5f5f1", ink = black, label = "#48545b", line = "#89959c", divider = "#89959c",
+  accent = "#006783", track = "#c6ced2", green = "#16703b", blue = "#215caf"}
 local hybridLampColors = {regen = "#69D4F2", deploy = "#FFAB6C"}
 local hybridSelectors = {
-  {key = "hybridKit",   label = "E-KIT",   color = "#BDC8CD"},
-  {key = "hybridRegen", label = "E-REGEN", color = hybridLampColors.regen},
-  {key = "hybridBoost", label = "E-BOOST", color = hybridLampColors.deploy},
+  {key = "hybridKit",   label = "E-KIT",   color = "#BDC8CD", dayColor = day.label},
+  {key = "hybridRegen", label = "E-REGEN", color = hybridLampColors.regen, dayColor = day.accent},
+  {key = "hybridBoost", label = "E-BOOST", color = hybridLampColors.deploy, dayColor = "#934300"},
 }
 local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
 -- Glyphs from BeamNG's bngIcons font, in Road header order.
 local roadIndicators = {
-  {signal = "signal_L", glyph = "\xEE\xAF\xBE", color = "#56df81"},
-  {signal = "lowbeam",  glyph = "\xEE\xB3\xA2", color = "#56df81"},
-  {signal = "highbeam", glyph = "\xEE\xB2\xAB", color = "#559dff"},
-  {signal = "signal_R", glyph = "\xEE\xAF\xBF", color = "#56df81"},
+  {signal = "signal_L", glyph = "\xEE\xAF\xBE", color = "green"},
+  {signal = "lowbeam",  glyph = "\xEE\xB3\xA2", color = "green"},
+  {signal = "highbeam", glyph = "\xEE\xB2\xAB", color = "blue"},
+  {signal = "signal_R", glyph = "\xEE\xAF\xBF", color = "green"},
 }
 local adjustmentTitles = {map = "ENGINE MAP", boost = "BOOST LEVEL", launchPreset = "LAUNCH CONTROL"}
 local discCorners = {"FL", "FR", "RL", "RR"}
@@ -30,14 +34,16 @@ local function box(x, y, w, h, fill, radius)
 end
 
 local function text(value, x, y, w, h, size, align, fill)
-  return {type = "text", text = value, font = font, fontSize = size, textAlign = align, color = fill or white,
+  return {type = "text", text = value, font = font, fontSize = size, textAlign = align, color = fill,
     style = {position = "absolute", left = x, top = y, width = w, height = h}}
 end
 
-local function build(page, hybrid)
-  local c = {box(0, 0, 800, 480, black)}
+local function build(page, hybrid, palette)
+  local label, line = palette.label, palette.line
+  local c = {box(0, 0, 800, 480, palette.background)}
   local fields = {}
   local function add(node, key)
+    node.color = node.color or palette.ink
     c[#c + 1] = node
     if key then fields[key] = node end
   end
@@ -51,7 +57,7 @@ local function build(page, hybrid)
     add(box(0, 394, 800, 86, cyan), "bottom")
     add(box(32, 24, 118, 39, black, 8))
     add(box(656, 24, 112, 39, black, 8))
-    add(text("", 32, 26, 118, 41, 33, "center"), "modeTitle")
+    add(text("", 32, 26, 118, 41, 33, "center", white), "modeTitle")
     add(text("", 656, 29, 112, 38, 27, "center"), "map")
     -- Center the visible glyphs in their bands, accounting for Overpass's baseline.
     add(text("GEAR", 0, 103, 800, 61, 43, "center", label), "gearLabel")
@@ -59,13 +65,18 @@ local function build(page, hybrid)
     add(text("", 0, 326, 800, 61, 43, "center"), "rpm")
   elseif page == "road" then
     add(text("ROAD", 32, 12, 300, 44, 33, "left"))
-    add(text("", 548, 15, 220, 38, 27, "right"), "map")
+    if palette == day then
+      add(box(650, 13, 118, 41, black, 6), "mapBadge")
+      add(text("", 650, 15, 118, 38, 27, "center", black), "map")
+    else
+      add(text("", 548, 15, 220, 38, 27, "right"), "map")
+    end
     for i, indicator in ipairs(roadIndicators) do
-      local icon = text("", 276 + (i - 1) * 64, 8, 56, 52, 48, "center", indicator.color)
+      local icon = text("", 276 + (i - 1) * 64, 8, 56, 52, 48, "center", palette[indicator.color])
       icon.font = "/ui/ui-vue/src/assets/fonts/bngIcons/bngIcons.ttf"
       add(icon, indicator.signal)
     end
-    add(box(510, 83, 1, 264, "#465058"))
+    add(box(510, 83, 1, 264, palette.divider))
     add(box(32, 362, 736, 2, line))
     add(text("", 32, 98, 440, 34, 23, "left", label), "unit")
     local speed = text("", 32, 122, hybrid and 286 or 450, 180, 152, "left")
@@ -87,7 +98,7 @@ local function build(page, hybrid)
     add(box(622, 35, 146, 48, black, 6), "mapBadge")
     add(text("", 622, 38, 146, 48, 36, "center", black), "map")
     add(text("", 28, 85, 354, 132, 108, "left"), "speed")
-    add(text("", 430, 85, 350, 132, 108, "left", cyan), "boost")
+    add(text("", 430, 85, 350, 132, 108, "left", palette.accent), "boost")
 
     add(text("COOLANT_°C", 32, 280, 245, 44, 29, "left", label))
     add(text("OIL_°C", 298, 280, 212, 44, 29, "left", label))
@@ -107,12 +118,12 @@ local function build(page, hybrid)
     for i, axle in ipairs({"front", "rear"}) do
       local y = i == 1 and 38 or 252
       add(text(string.upper(axle) .. " BRAKE PRESSURE", 400, y, pressureBarWidth, 44, 29, "left", label))
-      add(box(400, y + 80, pressureBarWidth, 34, "#30383e"))
-      add(box(400, y + 80, 0, 34, cyan), axle)
+      add(box(400, y + 80, pressureBarWidth, 34, palette.track))
+      add(box(400, y + 80, 0, 34, palette.accent), axle)
     end
   elseif page == "launch" then
     add(text("", 0, 2, 800, 64, 50, "center"), "launchTitle")
-    add(box(0, 134, 472, 264, black), "panel")
+    add(box(0, 134, 472, 264, palette.background), "panel")
     add(box(472, 134, 2, 264, line))
     add(text("", 0, 170, 472, 195, 152, "center"), "preset")
     add(text("", 474, 159, 326, 82, 60, "center"), "torquePercent")
@@ -135,8 +146,9 @@ local function build(page, hybrid)
     for i, selector in ipairs(hybridSelectors) do
       if page == "road" then
         local y = 139 + (i - 1) * 62
-        add(text(selector.label, 334, y + 4, 122, 36, 25, "left", selector.color))
-        add(text("", 459, y, 31, 43, 33, "right", selector.color), selector.key)
+        local ink = palette == day and selector.dayColor or selector.color
+        add(text(selector.label, 334, y + 4, 122, 36, 25, "left", ink))
+        add(text("", 459, y, 31, 43, 33, "right", ink), selector.key)
       else
         local x = 136 + (i - 1) * 184
         add(text("", x, 422, 160, 38, 27, "center", selector.color), selector.key)
@@ -261,9 +273,11 @@ local function drawPending(pending, tag)
     if vehicle then
       local hybrid = d.hybridKit and d.hybridRegen and d.hybridBoost
       local key = hybrid and d.page .. "_hybrid" or d.page
+      local palette = d.lightTheme and day or night
+      if d.lightTheme then key = key .. "_day" end
       local page = pages[key]
       if not page then
-        page = build(d.page, hybrid)
+        page = build(d.page, hybrid, palette)
         pages[key] = page
       end
       local f = page.fields
@@ -302,8 +316,8 @@ local function drawPending(pending, tag)
           f.upper.color = d.yellow and yellow or "#00000000"
           f.lower.color = f.upper.color
           f.center.color = d.red and red or "#00000000"
-          f.gearLabel.color = d.yellow and "#202428" or label
-          f.rpm.color = d.yellow and "#202428" or white
+          f.gearLabel.color = d.yellow and "#202428" or palette.label
+          f.rpm.color = d.yellow and "#202428" or palette.ink
         else
           for _, indicator in ipairs(roadIndicators) do
             f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""
@@ -322,7 +336,7 @@ local function drawPending(pending, tag)
         f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
       elseif d.page == "launch" then
         f.launchTitle.text = d.state == "ready" and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
-        f.panel.color = d.lit and red or black
+        f.panel.color = d.lit and red or palette.background
         f.preset.text = "LC " .. d.preset
         f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)
         f.limit.text = tostring(d.limit)
@@ -334,8 +348,8 @@ local function drawPending(pending, tag)
         f.value.text = "LC " .. d.preset
       elseif d.page == "centerDiff" then
         f.throttle.text, f.brake.text = tostring(d.throttle), tostring(d.brake)
-        f.throttle.color = d.side == "throttle" and cyan or white
-        f.brake.color = d.side == "brake" and cyan or white
+        f.throttle.color = d.side == "throttle" and palette.accent or palette.ink
+        f.brake.color = d.side == "brake" and palette.accent or palette.ink
         f.throttleLabel.color, f.brakeLabel.color = f.throttle.color, f.brake.color
       end
       local probe = latencyTest

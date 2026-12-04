@@ -1482,6 +1482,10 @@
 		["multiShiftLights"],
 		["astralGauges", {"name":"gauge", "manualOrder":100001}]
 	],
+	"actionsEnabled": [
+		["id"],
+		["toggleDashTheme"]
+	],
 	"multiShiftLights": {
 		"maxRPM":"$=$components.shiftLightMaxRPM",
 		"rpmRange":"$=$components.ECU.shiftlights.rpmRange",
@@ -1531,6 +1535,10 @@
 		["fileName"],
 		["multiShiftLights"],
 		["astralGauges", {"name":"gauge", "manualOrder":100001}]
+	],
+	"actionsEnabled": [
+		["id"],
+		["toggleDashTheme"]
 	],
 	"multiShiftLights": {
 		"maxRPM":"$=$components.shiftLightMaxRPM",

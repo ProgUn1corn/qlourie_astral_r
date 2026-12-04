@@ -54,6 +54,8 @@
     "ui.inputActions.astral.selectCenterDiffBrakeMap4.description": "直接選擇主動中差的 4 檔煞車圖。",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.title": "選擇中差煞車圖 5 檔",
     "ui.inputActions.astral.selectCenterDiffBrakeMap5.description": "直接選擇主動中差的 5 檔煞車圖。",
+    "ui.inputActions.astral.toggleDashTheme.title": "切換儀表明暗配色",
+    "ui.inputActions.astral.toggleDashTheme.description": "同時切換駕駛員與領航員儀表的淺色或深色顯示。",
     "ui.inputActions.astral.cycleCodriverPages.title": "切換領航員儀表頁面",
     "ui.inputActions.astral.cycleCodriverPages.description": "切換領航員顯示器的動力資訊頁與煞車頁。",
     "ui.astral.engineMap.notice.0": "{{map}}（ALS 關閉）",
