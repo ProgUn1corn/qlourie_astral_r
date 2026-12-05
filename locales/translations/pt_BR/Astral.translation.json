@@ -1,6 +1,6 @@
 {
     "vehicle.astral.hood.podLatch": "Travas dos faróis auxiliares",
-    "vehicle.astral.hood.releasePodFirst": "Solte as travas debaixo do suporte dos faróis auxiliares antes de abrir o capô.",
+    "vehicle.astral.hood.releasePodFirst": "Antes de abrir o capô, clique na frente do conjunto de faróis auxiliares para soltar as travas.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Fração do torque máximo do motor elétrico disponível neste mapa E-BOOST durante o impulso normal na especial. O valor 100% libera todo o torque.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Potência adicional de regeneração com o freio totalmente acionado. É somada aos 10 kW ao soltar o acelerador, em proporção ao curso do pedal de freio. Com 0, o alvo permanece em 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Sistema híbrido Rally1",

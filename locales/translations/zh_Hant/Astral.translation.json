@@ -1,6 +1,6 @@
 {
     "vehicle.astral.hood.podLatch": "拉力燈架快拆扣",
-    "vehicle.astral.hood.releasePodFirst": "請先鬆開拉力燈架下緣的快拆扣，再開啟引擎蓋。",
+    "vehicle.astral.hood.releasePodFirst": "點選拉力燈組正面，鬆開燈架快拆扣，再開引擎蓋。",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "一般賽段助推時，這檔 E-BOOST 可請求的最大馬達扭矩比例。設為 100% 可用全部扭矩。",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "全煞車時額外增加的回收功率。鬆油門以 10 kW 為基礎，隨煞車踏板行程按比例增加。設為 0 時，回收目標維持 10 kW。",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 油電混合系統",

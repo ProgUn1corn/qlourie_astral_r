@@ -130,13 +130,21 @@
 	},
 	"triggers":[
 		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["lampPod_R", "", "rly1r", "rly1l", "rly2r", "box", {"x":0.10,"y":0.10,"z":0.10}],
-		["lampPod_L", "", "rly1l", "rly1r", "rly2l", "box", {"x":0.10,"y":0.10,"z":0.10}],
+		// Follow the curved lamp face. All five hotspots operate the same pair of lower clips.
+		{"mesh":"Astral_rallylight"},
+		["lampPodOuterR", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":-0.300, "y":-2.004, "z":0.730}}],
+		["lampPodInnerR", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":-0.150, "y":-2.019, "z":0.730}}],
+		["lampPodCenter", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.000, "y":-2.026, "z":0.730}}],
+		["lampPodInnerL", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.150, "y":-2.019, "z":0.730}}],
+		["lampPodOuterL", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.300, "y":-2.004, "z":0.730}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
-		["lampPod_R", "action0", "rallyLampLatch"],
-		["lampPod_L", "action0", "rallyLampLatch"],
+		["lampPodOuterR", "action0", "rallyLampLatch"],
+		["lampPodInnerR", "action0", "rallyLampLatch"],
+		["lampPodCenter", "action0", "rallyLampLatch"],
+		["lampPodInnerL", "action0", "rallyLampLatch"],
+		["lampPodOuterL", "action0", "rallyLampLatch"],
 	],
 	"events":[
 		["id", "title", "desc"],

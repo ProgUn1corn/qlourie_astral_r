@@ -1,6 +1,6 @@
 {
     "vehicle.astral.hood.podLatch": "Attaches de la rampe de phares",
-    "vehicle.astral.hood.releasePodFirst": "Déverrouillez les attaches sous la rampe de phares avant d’ouvrir le capot.",
+    "vehicle.astral.hood.releasePodFirst": "Avant d’ouvrir le capot, cliquez sur l’avant de la rampe de phares pour libérer ses attaches.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Part du couple maximal du moteur électrique disponible avec cette cartographie E-BOOST lors des relances en spéciale. La valeur 100% autorise tout le couple.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Puissance de récupération supplémentaire à pleine pression de freinage. Elle s’ajoute aux 10 kW au lever de pied en proportion de la course de la pédale de frein. À 0, la cible reste à 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Système hybride Rally1",

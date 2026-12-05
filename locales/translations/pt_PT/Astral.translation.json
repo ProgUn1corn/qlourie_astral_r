@@ -1,6 +1,6 @@
 {
     "vehicle.astral.hood.podLatch": "Fechos da rampa de faróis",
-    "vehicle.astral.hood.releasePodFirst": "Solta os fechos por baixo da rampa de faróis antes de abrir o capô.",
+    "vehicle.astral.hood.releasePodFirst": "Antes de abrir o capô, clica na frente da rampa de faróis para soltar os fechos.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Fração do binário máximo do motor elétrico disponível neste mapa E-BOOST durante o impulso normal na classificativa. O valor 100% disponibiliza todo o binário.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Potência adicional de regeneração numa travagem a fundo. Soma-se aos 10 kW ao levantar o acelerador, em proporção ao curso do pedal do travão. Com 0, o objetivo mantém-se nos 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Sistema híbrido Rally1",

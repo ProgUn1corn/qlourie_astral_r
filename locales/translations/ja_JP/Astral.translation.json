@@ -1,6 +1,6 @@
 {
     "vehicle.astral.hood.podLatch": "ラリーポッドの固定クリップ",
-    "vehicle.astral.hood.releasePodFirst": "ボンネットを開ける前に、ラリーポッド下部の固定クリップを外してください。",
+    "vehicle.astral.hood.releasePodFirst": "ボンネットを開ける前に、ラリーポッドのライト正面をクリックして固定クリップを外してください。",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "通常のステージブーストで、この E-BOOST マップが要求できるモータートルクの上限を最大トルクに対する割合で指定します。100% で最大トルクになります。",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "フルブレーキ時の回生電力の加算量。アクセルオフ時の 10 kW を基準に、ブレーキの踏み込み量に比例して加算します。0 なら目標は 10 kW のままです。",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 ハイブリッド",

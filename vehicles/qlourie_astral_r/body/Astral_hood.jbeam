@@ -44,10 +44,10 @@
 		"closeForceDuration": 1.0,
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["hood_R", "", "hd5r","hd5l","hd4r", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":-0.08}],
-		["hood_L", "", "hd5l","hd5r","hd4l", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":0.03}]
-		["hood_int", "", "hd5r","hd5l","hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.22, "y":0, "z":0}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["hood_R", "", "hd5r", "hd5l", "hd4r", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x":-0.472, "y":-1.763, "z":0.748}}],
+		["hood_L", "", "hd5l", "hd5r", "hd4l", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x": 0.472, "y":-1.763, "z":0.748}}],
+		["hood_int", "", "hd5r", "hd5l", "hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"baseTranslation":{"x":0.22, "y":0, "z":0}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -289,10 +289,10 @@
 		"closeForceDuration": 1.0,
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["hood_R", "", "hd5r","hd5l","hd4r", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":-0.08}],
-		["hood_L", "", "hd5l","hd5r","hd4l", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":0.03}]
-		["hood_int", "", "hd5r","hd5l","hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.22, "y":0, "z":0}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["hood_R", "", "hd5r", "hd5l", "hd4r", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x":-0.472, "y":-1.763, "z":0.748}}],
+		["hood_L", "", "hd5l", "hd5r", "hd4l", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x": 0.472, "y":-1.763, "z":0.748}}],
+		["hood_int", "", "hd5r", "hd5l", "hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"baseTranslation":{"x":0.22, "y":0, "z":0}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -530,10 +530,10 @@
 		"closeForceDuration": 1.0,
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["hood_R", "", "hd5r","hd5l","hd4r", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":-0.08}],
-		["hood_L", "", "hd5l","hd5r","hd4l", "box", {"x":0.05, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.22, "y":0.18, "z":0.03}]
-		["hood_int", "", "hd5r","hd5l","hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.22, "y":0, "z":0}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["hood_R", "", "hd5r", "hd5l", "hd4r", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x":-0.472, "y":-1.763, "z":0.747}}],
+		["hood_L", "", "hd5l", "hd5r", "hd4l", "sphere", 0.056, {"baseTranslationGlobalRigid":{"x": 0.472, "y":-1.763, "z":0.747}}],
+		["hood_int", "", "hd5r", "hd5l", "hd4r", "box", {"x":0.15, "y":0.05, "z":0.05}, {"baseTranslation":{"x":0.22, "y":0, "z":0}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
