@@ -119,7 +119,7 @@
     "$camber_R":0,
     "$caster_F":0,
     "$coastRamp_F":63,
-    "$dampClicks_bump_F":-15,
+    "$dampClicks_bump_F":-16,
     "$dampClicks_bump_F_fast":0.3,
     "$dampClicks_bump_R":-14,
     "$dampClicks_bump_R_fast":0.5,
