@@ -17,11 +17,15 @@ local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
 -- Glyphs from BeamNG's bngIcons font, in Road header order.
 local roadIndicators = {
   {signal = "signal_L", glyph = "\xEE\xAF\xBE", color = "green"},
+  {signal = "signal_R", glyph = "\xEE\xAF\xBF", color = "green"},
   {signal = "lowbeam",  glyph = "\xEE\xB3\xA2", color = "green"},
   {signal = "highbeam", glyph = "\xEE\xB2\xAB", color = "blue"},
-  {signal = "signal_R", glyph = "\xEE\xAF\xBF", color = "green"},
 }
-local adjustmentTitles = {map = "ENGINE MAP", boost = "BOOST LEVEL", launchPreset = "LAUNCH CONTROL"}
+local adjustmentTitles = {map = "ENGINE MAP", boost = "BOOST LEVEL", launchPreset = "LAUNCH CONTROL", hybridKit = "E-KIT"}
+local pairedAdjustments = {
+  centerDiff = {title = "CENTER DIFF", left = "THR", right = "BRAKE", leftSide = "throttle", rightSide = "brake"},
+  hybridMaps = {title = "HYBRID MAPS", left = "E-BOOST", right = "E-REGEN", leftSide = "boost", rightSide = "regen"},
+}
 local discCorners = {"FL", "FR", "RL", "RR"}
 local pressureBarWidth = 368
 local pages = {}
@@ -65,12 +69,8 @@ local function build(page, hybrid, palette)
     add(text("", 0, 326, 800, 61, 43, "center"), "rpm")
   elseif page == "road" then
     add(text("ROAD", 32, 12, 300, 44, 33, "left"))
-    if palette == day then
-      add(box(650, 13, 118, 41, black, 6), "mapBadge")
-      add(text("", 650, 15, 118, 38, 27, "center", black), "map")
-    else
-      add(text("", 548, 15, 220, 38, 27, "right"), "map")
-    end
+    add(box(650, 13, 118, 41, black, 6), "mapBadge")
+    add(text("", 650, 15, 118, 38, 27, "center", black), "map")
     for i, indicator in ipairs(roadIndicators) do
       local icon = text("", 276 + (i - 1) * 64, 8, 56, 52, 48, "center", palette[indicator.color])
       icon.font = "/ui/ui-vue/src/assets/fonts/bngIcons/bngIcons.ttf"
@@ -128,13 +128,14 @@ local function build(page, hybrid, palette)
     add(text("", 0, 170, 472, 195, 152, "center"), "preset")
     add(text("", 474, 159, 326, 82, 60, "center"), "torquePercent")
     add(text("", 474, 278, 326, 94, 72, "center"), "limit")
-  elseif page == "centerDiff" then
-    add(text("CENTER DIFF", 0, 2, 800, 64, 50, "center"))
+  elseif pairedAdjustments[page] then
+    local pair = pairedAdjustments[page]
+    add(text(pair.title, 0, 2, 800, 64, 50, "center"))
     add(box(399, 134, 2, 264, line))
-    add(text("THR", 32, 136, 336, 62, 43, "center"), "throttleLabel")
-    add(text("BRAKE", 432, 136, 336, 62, 43, "center"), "brakeLabel")
-    add(text("", 32, 194, 336, 186, 152, "center"), "throttle")
-    add(text("", 432, 194, 336, 186, 152, "center"), "brake")
+    add(text(pair.left, 32, 136, 336, 62, 43, "center"), "leftLabel")
+    add(text(pair.right, 432, 136, 336, 62, 43, "center"), "rightLabel")
+    add(text("", 32, 194, 336, 186, 152, "center"), "left")
+    add(text("", 432, 194, 336, 186, 152, "center"), "right")
   elseif adjustmentTitles[page] then
     add(text(adjustmentTitles[page], 0, 2, 800, 64, 50, "center"))
     local value = text("", 8, 147, 784, 186, 152, "center")
@@ -155,7 +156,7 @@ local function build(page, hybrid, palette)
       end
     end
   end
-  if page == "stage" or page == "launch" or page == "centerDiff" or adjustmentTitles[page] then
+  if page == "stage" or page == "launch" or pairedAdjustments[page] or adjustmentTitles[page] then
     -- These edge strips sit above the shift bands, clear of the central readings.
     add(box(0, 0, 24, 480, "#00000000"), "hybridLeft")
     add(box(776, 0, 24, 480, "#00000000"), "hybridRight")
@@ -346,11 +347,14 @@ local function drawPending(pending, tag)
         f.value.text = string.format("%d mBar", -d.trim)
       elseif d.page == "launchPreset" then
         f.value.text = "LC " .. d.preset
-      elseif d.page == "centerDiff" then
-        f.throttle.text, f.brake.text = tostring(d.throttle), tostring(d.brake)
-        f.throttle.color = d.side == "throttle" and palette.accent or palette.ink
-        f.brake.color = d.side == "brake" and palette.accent or palette.ink
-        f.throttleLabel.color, f.brakeLabel.color = f.throttle.color, f.brake.color
+      elseif d.page == "hybridKit" then
+        f.value.text = tostring(d.kit)
+      elseif pairedAdjustments[d.page] then
+        local pair = pairedAdjustments[d.page]
+        f.left.text, f.right.text = tostring(d.left), tostring(d.right)
+        f.left.color = d.side == pair.leftSide and palette.accent or palette.ink
+        f.right.color = d.side == pair.rightSide and palette.accent or palette.ink
+        f.leftLabel.color, f.rightLabel.color = f.left.color, f.right.color
       end
       local probe = latencyTest
       if probe and id == probe.id and tag == "astraldash" and d.sampledAt then

@@ -101,6 +101,15 @@ local function applyMaps(throttle, brake, immediate)
 	e.centerDiffThrottleExponent, e.centerDiffBrakeExponent = throttleCurve.value, brakeCurve.value
 end
 
+local function updateSimpleControlButtons()
+	if not playerInfo.anyPlayerSeated then return end
+	local setButton = extensions.ui_simplePowertrainControl.setButton
+	setButton("astral_diff_throttle", "Center Diff THR " .. throttleMap, "astral_diff_throttle_" .. throttleMap,
+		"FFAB6C", nil, string.format("controller.getControllerSafe('activeCenterDiff').setParameters({throttleMap=%d})", throttleMap % #throttleMidpoints + 1))
+	setButton("astral_diff_brake", "Center Diff BRAKE " .. brakeMap, "astral_diff_brake_" .. brakeMap,
+		"69D4F2", nil, string.format("controller.getControllerSafe('activeCenterDiff').setParameters({brakeMap=%d})", brakeMap % #brakeMidpoints + 1))
+end
+
 local function setParameters(parameters)
 	local oldThrottle, oldBrake = throttleMap, brakeMap
 	applyMaps(parameters.throttleMap or throttleMap + (parameters.throttleStep or 0),
@@ -108,6 +117,7 @@ local function setParameters(parameters)
 	if throttleMap == oldThrottle and brakeMap == oldBrake then return end
 
 	local side = throttleMap ~= oldThrottle and "throttle" or "brake"
+	updateSimpleControlButtons()
 	controller.getControllerSafe("gauge").displayPopupMessage("centerDiff", side, 1.6)
 	guihooks.message({txt = "vehicle.astral.centerDiff.map", context = {throttle = throttleMap, brake = brakeMap}}, 1.6, "vehicle.astral.centerDiff")
 end
@@ -240,11 +250,13 @@ local function init(jbeamData)
 		throttleMap, brakeMap = lockMap.defaultThrottleMap, lockMap.defaultBrakeMap
 
 		M.setParameters = setParameters
+		M.updateSimpleControlButtons = updateSimpleControlButtons
 		M.serialize = function()
 			return {throttleMap = throttleMap, brakeMap = brakeMap}
 		end
 		M.deserialize = function(data)
 			applyMaps(data.throttleMap or throttleMap, data.brakeMap or brakeMap, true)
+			updateSimpleControlButtons()
 		end
 	end
 

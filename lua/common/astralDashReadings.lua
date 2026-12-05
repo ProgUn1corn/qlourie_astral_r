@@ -55,7 +55,11 @@ function M.driver(data, e, view, refreshNumbers)
   elseif page == "launchPreset" then
     data.preset = e.launchPreset
   elseif page == "centerDiff" then
-    data.throttle, data.brake, data.side = e.centerDiffThrottleMap, e.centerDiffBrakeMap, view.side
+    data.left, data.right, data.side = e.centerDiffThrottleMap, e.centerDiffBrakeMap, view.side
+  elseif page == "hybridMaps" then
+    data.left, data.right, data.side = e.astralHybridBoostMap, e.astralHybridRegenMap, view.side
+  elseif page == "hybridKit" then
+    data.kit = e.astralHybridKitMap
   end
   return data
 end

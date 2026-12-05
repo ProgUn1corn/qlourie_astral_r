@@ -6,13 +6,6 @@
         {"control": "o", "action": "cycleLaunchControl"},
         {"control": "/", "action": "toggleLaunchControl"},
         {"control": "backslash", "action": "cycleCodriverPages"},
-        {"control": "shift backslash", "action": "toggleDashTheme"},
-        {"control": "ctrl right", "action": "nextCenterDiffThrottleMap"},
-        {"control": "ctrl left", "action": "previousCenterDiffThrottleMap"},
-        {"control": "ctrl up", "action": "nextCenterDiffBrakeMap"},
-        {"control": "ctrl down", "action": "previousCenterDiffBrakeMap"},
-        {"control": "ctrl shift 1", "action": "cycleHybridKitMap"},
-        {"control": "ctrl shift 2", "action": "cycleHybridRegenMap"},
-        {"control": "ctrl shift 3", "action": "cycleHybridBoostMap"}
+        {"control": "shift backslash", "action": "toggleDashTheme"}
     ]
 }

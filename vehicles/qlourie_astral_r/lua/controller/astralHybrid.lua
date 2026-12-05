@@ -69,6 +69,9 @@ function M.setMap(kind, index)
   maps[kind] = index
   publish()
   buttons.update()
+  if electrics.values.astralHybridFitted == 1 then
+    controller.getControllerSafe("gauge").displayPopupMessage(kind == "kit" and "hybridKit" or "hybridMaps", kind, 1.6)
+  end
 end
 
 function M.changeMap(kind, direction)

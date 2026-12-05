@@ -4,7 +4,7 @@ local readings = require("astralDashReadings")
 local view = {}
 
 local modeTitle, modeColor = "STAGE", "BBBBBB"
-local overlay, overlayUntil, centerDiffSide
+local overlay, overlayUntil, overlaySide
 local imperial, hasCodriverDisplay
 local codriverPage
 local driverReadingsHz, codriverHz = 30, 15
@@ -17,7 +17,7 @@ local testClock, mapPressedAt
 local function reset()
   view = {lightTheme = view.lightTheme}
   electrics.values.astralDashView = view
-  overlay, overlayUntil, centerDiffSide = nil, 0, nil
+  overlay, overlayUntil, overlaySide = nil, 0, nil
   codriverPage = "codriver"
   driverData, lastDriverReadingsTick = {}, -1
   lastCodriverTick, lastCodriverPage = -1, nil
@@ -63,10 +63,10 @@ local function init(jbeamData)
 end
 
 local function displayPopupMessage(name, detail, duration)
-  if name == "map" or name == "boost" or name == "launchPreset" or name == "centerDiff" then
+  if name == "map" or name == "boost" or name == "launchPreset" or name == "centerDiff" or name == "hybridKit" or name == "hybridMaps" then
     -- serialize() keeps ten significant digits for numbers, which rounds Unix time to seconds.
     mapPressedAt = name == "map" and testClock and string.format("%.6f", testClock()) or nil
-    centerDiffSide = name == "centerDiff" and detail or nil
+    overlaySide = (name == "centerDiff" or name == "hybridMaps") and detail or nil
     overlay, overlayUntil = name, os.clockhp() + duration
     return name
   end
@@ -106,7 +106,7 @@ local function updateGFX()
   end
   -- Record the visible pages alongside the telemetry so a replay seek restores the same screens.
   view.page, view.modeTitle, view.color, view.imperial = page, modeTitle, modeColor, imperial
-  view.side = page == "centerDiff" and centerDiffSide or nil
+  view.side = page == overlay and overlaySide or nil
   view.codriverPage = hasCodriverDisplay and (powered and codriverPage or "off") or nil
 
   local readingsTick = math.floor(now * driverReadingsHz)

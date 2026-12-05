@@ -1,6 +1,14 @@
 {
     "bindings": [
-        {"control": "button7", "action": "toggleEngineMap"},
+        {"control": "button7", "action": "cycleHybridKitMap"},
+        {"control": "button10", "action": "previousHybridBoostMap"},
+        {"control": "button11", "action": "nextHybridBoostMap"},
+        {"control": "button8", "action": "nextHybridRegenMap"},
+        {"control": "button9", "action": "previousHybridRegenMap"},
+        {"control": "button10", "action": "previousCenterDiffThrottleMap"},
+        {"control": "button11", "action": "nextCenterDiffThrottleMap"},
+        {"control": "button8", "action": "nextCenterDiffBrakeMap"},
+        {"control": "button9", "action": "previousCenterDiffBrakeMap"},
         {"control": "button37", "action": "nextEngineMap"},
         {"control": "button36", "action": "previousEngineMap"},
         {"control": "button63", "action": "selectEngineMap1"},
