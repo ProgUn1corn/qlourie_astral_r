@@ -523,6 +523,7 @@
         {"enableTireSideReinfBeams":false},
         {"enableTreadReinfBeams":true},
         {"enableTirePeripheryReinfBeams":true},
+        {"triangleCollision":false},
 
         // general settings
         {"radius":0.325},
@@ -661,7 +662,7 @@
 
 		// advanced friction values
 		{"noLoadCoef":1.96},
-		{"loadSensitivitySlope":0.000251},
+		{"loadSensitivitySlope":0.000241},
 		{"fullLoadCoef":0.67},
 		{"softnessCoef":1},
 
@@ -724,23 +725,23 @@
 		{"tireWidth":0.220},
 
 		// tire options
-		{"wheelSideBeamSpring":"$=$frontPSI*947","wheelSideBeamDamp":95},
-		{"wheelSideBeamSpringExpansion":371000,"wheelSideBeamDampExpansion":75},
+		{"wheelSideBeamSpring":"$=$frontPSI*985","wheelSideBeamDamp":99},
+		{"wheelSideBeamSpringExpansion":386000,"wheelSideBeamDampExpansion":78},
 		{"wheelSideTransitionZone":0.06,"wheelSideBeamPrecompression":0.985},
 
-		{"wheelReinfBeamSpring":29500,"wheelReinfBeamDamp":215},
+		{"wheelReinfBeamSpring":28500,"wheelReinfBeamDamp":215},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":95000,"wheelTreadBeamDamp":75},
+		{"wheelTreadBeamSpring":84500,"wheelTreadBeamDamp":75},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
 
 		{"wheelTreadReinfBeamSpring":145000,"wheelTreadReinfBeamDamp":60},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
 
-		{"wheelPeripheryBeamSpring":55000,"wheelPeripheryBeamDamp":45},
+		{"wheelPeripheryBeamSpring":55500,"wheelPeripheryBeamDamp":45},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
 
-		{"wheelPeripheryReinfBeamSpring":65000,"wheelPeripheryReinfBeamDamp":45},
+		{"wheelPeripheryReinfBeamSpring":45500,"wheelPeripheryReinfBeamDamp":45},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
 
 		// general tire values
@@ -758,9 +759,9 @@
 		{"treadCoef":0.60},
 
 		// advanced friction values
-		{"noLoadCoef":1.94},
-		{"loadSensitivitySlope":0.000231},
-		{"fullLoadCoef":0.66},
+		{"noLoadCoef":1.96},
+		{"loadSensitivitySlope":0.000251},
+		{"fullLoadCoef":0.67},
 		{"softnessCoef":1},
 
 		// deform values

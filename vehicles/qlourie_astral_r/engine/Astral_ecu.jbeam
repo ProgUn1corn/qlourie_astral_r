@@ -1600,22 +1600,22 @@
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0.02,
 
-		"lowShelfGain": 0,
+		"lowShelfGain": -6,
 		"lowShelfFreq": 500,
 
 		"highShelfGain": 0.5,
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": -3,
+		"eqLowGain": -9,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
-		"eqHighGain": -1.5,
+		"eqHighGain": 3,
 		"eqHighWidth": 0.1,
 
 		"fundamentalFrequencyCylinderCount": 4,
-		"eqFundamentalGain": -3
+		"eqFundamentalGain": -6
 	},
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
