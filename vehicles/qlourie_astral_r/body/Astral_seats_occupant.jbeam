@@ -1,0 +1,71 @@
+{
+  "Astral_seat2_occupant":{
+    "information":{
+      "authors":"Un1corn",
+      "name":"(Occupant Test)",
+      "value":320,
+      "isAuxiliary":true
+    },
+    "slotType":"Astral_seat",
+    // Cockpit equipment stays attached to the roll cage when either crew member gets out.
+    "components":{
+      "cockpitAnchors":{"lowerL":"rc4l", "lowerR":"rc4r", "upperL":"rc3l", "upperR":"rc3r"}
+    },
+    "occupantSystem":{"enabled":true, "version":1},
+    "camerasInternal":[
+      ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
+      // A chassis-mounted view ahead of the visible passenger, available from the driver's seat.
+      ["copilot", -0.330, -0.020, 0.969, 46, "a8", "a9", "a20", "a21", "a80", "a83",
+        {"isInside":true, "collision":false, "selfCollision":false, "nodeWeight":1,
+         "beamSpring":2500, "beamDamp":250, "beamDeform":5001000, "beamStrength":"FLT_MAX"}]
+    ],
+    "slots2":[
+      ["name", "allowTypes", "denyTypes", "default", "description"],
+      ["seat_occupant_FL", ["seat_occupant"], [], "occupant_generic", "Driver Occupant", {
+        "coreSlot":true,
+        "nodeMove":{"x":0.330, "y":0.105, "z":0.345},
+        "nodeRotate1":{"x":-14, "y":0, "z":0},
+        "variables":{
+          "$seatID":"FL",
+          "$isDriver":"LHD",
+          "$TriggerHighlightMesh":"Astral_seat",
+          "$occupant_camPitch":14,
+          "$occupantDragCoef":1,
+          "$seatAttachmentStrength":"FLT_MAX",
+          "$occupant_attachnodeFL":"a19", "$occupant_attachnodeFR":"a54",
+          "$occupant_attachnodeRL":"a15", "$occupant_attachnodeRR":"a10",
+          "$occupant_attachnodeTL":"a47", "$occupant_attachnodeTR":"rcr",
+          "$occupant_attachnodeRigifier":"a42"
+        }
+      }],
+      ["seat_occupant_FR", ["seat_occupant"], [], "occupant_generic", "Co-Driver Occupant", {
+        "coreSlot":true,
+        "nodeMove":{"x":-0.330, "y":0.105, "z":0.295},
+        "nodeRotate1":{"x":-14, "y":0, "z":0},
+        "variables":{
+          "$seatID":"FR",
+          "$TriggerHighlightMesh":"Astral_copilotseat",
+          "$occupant_camPitch":14,
+          "$occupantDragCoef":1,
+          "$seatAttachmentStrength":"FLT_MAX",
+          "$occupant_attachnodeFL":"a53", "$occupant_attachnodeFR":"a16",
+          "$occupant_attachnodeRL":"a9", "$occupant_attachnodeRR":"a12",
+          "$occupant_attachnodeTL":"rcr", "$occupant_attachnodeTR":"a44",
+          "$occupant_attachnodeRigifier":"a41"
+        }
+      }]
+    ],
+    "flexbodies":[
+      ["mesh", "[group]:", "nonFlexMaterials"],
+      ["Astral_seat", ["Astral_seat","Astral_chassis"]],
+      ["Astral_copilotseat", ["Astral_copilot","Astral_chassis"]],
+      ["Astral_tools", ["Astral_copilot","Astral_chassis"]],
+      ["Astral_foot", ["Astral_chassis"]]
+    ],
+    "gauge":{"hasCodriverDisplay":true},
+    "actionsEnabled":[
+      ["id"],
+      ["cycleCodriverPages"]
+    ]
+  }
+}
