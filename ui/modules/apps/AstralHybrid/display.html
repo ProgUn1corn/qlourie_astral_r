@@ -6,7 +6,7 @@
       <text x="310" y="22" text-anchor="end">{{roadMode}}</text>
     </g>
     <g ng-if="stage" font-size="11" font-weight="bold" ng-attr-opacity="{{pack.astralHybridReleaseStatus === 'off' ? 0.55 : 1}}">
-      <text x="15" y="17" fill="#69d4f2">REGEN</text>
+      <text x="15" y="17" fill="#69d4f2">REG</text>
       <text x="154" y="17" text-anchor="end">{{regenKJ}} / {{pack.astralHybridRegenTargetKJ}} kJ</text>
       <rect x="15" y="23" width="139" height="6" rx="3" fill="#39474f"/>
       <rect x="15" y="23" ng-attr-width="{{139 * regenFill}}" height="6" rx="3" fill="#69d4f2"/>
@@ -26,9 +26,9 @@
     </g>
     <path d="M15 110h294" stroke="#526069"/>
     <g font-weight="bold" font-size="12" fill="#bdc8cd">
-      <text x="15" y="137">E-KIT</text>
-      <text x="111" y="137" fill="#69d4f2">E-REGEN</text>
-      <text x="219" y="137" fill="#ffab6c">E-BOOST</text>
+      <text x="15" y="137">KIT</text>
+      <text x="111" y="137" fill="#69d4f2">REG</text>
+      <text x="219" y="137" fill="#ffab6c">BST</text>
     </g>
     <g font-weight="bold" font-size="22" text-anchor="end">
       <text x="84" y="139" fill="#bdc8cd">{{pack.astralHybridKitMap}}</text>

@@ -57,10 +57,9 @@
 	],
 	"hydros":[
 		["id1:", "id2:"],
-		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
-		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
-		["a53", "hd4r"],
-		["a54", "hd4l"],
+		// Keep lift and break settings on the struts; other parts also contribute steering hydros.
+		["a53", "hd4r", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
+		["a54", "hd4l", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -302,10 +301,9 @@
 	],
 	"hydros":[
 		["id1:", "id2:"],
-		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
-		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
-		["a53", "hd4r"],
-		["a54", "hd4l"],
+		// Keep lift and break settings on the struts; other parts also contribute steering hydros.
+		["a53", "hd4r", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
+		["a54", "hd4l", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -543,10 +541,9 @@
 	],
 	"hydros":[
 		["id1:", "id2:"],
-		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
-		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
-		["a53", "hd4r"],
-		["a54", "hd4l"],
+		// Keep lift and break settings on the struts; other parts also contribute steering hydros.
+		["a53", "hd4r", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
+		["a54", "hd4l", {"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20, "beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

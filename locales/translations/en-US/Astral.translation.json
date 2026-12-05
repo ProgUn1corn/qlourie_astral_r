@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Maximum Release Energy",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Hybrid Boost",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "Maximum energy released per normal hybrid boost on a stage. All three E-BOOST maps share this limit. The start boost has a separate limit.",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "Battery charge, energy flow, power and the three HY maps.",
     "ui.inputActions.astral.hybridKitMap.description": "In Road mode, map 1 selects electric drive, map 2 selects engine drive with regeneration only, and map 3 selects engine drive alone. In Stage mode, map 1 disables the hybrid system and maps 2 and 3 enable it.",
     "ui.inputActions.astral.nextHybridKitMap.title": "Next E-KIT Map",

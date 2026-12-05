@@ -1,9 +1,9 @@
 -- The hybrid controller publishes its selected maps before refreshing these buttons.
 local M = {}
 local selectors = {
-  {kind = "kit", label = "E-KIT", reading = "astralHybridKitMap", color = "BDC8CD"},
-  {kind = "regen", label = "E-REGEN", reading = "astralHybridRegenMap", color = "69D4F2"},
-  {kind = "boost", label = "E-BOOST", reading = "astralHybridBoostMap", color = "FFAB6C"},
+  {kind = "kit", label = "KIT", reading = "astralHybridKitMap", color = "BDC8CD"},
+  {kind = "regen", label = "REG", reading = "astralHybridRegenMap", color = "69D4F2"},
+  {kind = "boost", label = "BST", reading = "astralHybridBoostMap", color = "FFAB6C"},
 }
 
 function M.update()

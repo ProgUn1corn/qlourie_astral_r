@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Maximale Boost-Energie",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Hybrid-Boost",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "Maximale Energie pro regulärem Hybrid-Boost auf der Wertungsprüfung. Dieses Limit gilt für alle drei E-BOOST-Kennfelder. Für den Start-Boost gilt ein eigenes Limit.",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "Zeigt Ladezustand, Energiefluss, Leistung und die drei HY-Kennfelder an.",
     "ui.inputActions.astral.hybridKitMap.description": "Im Road-Modus wählt Map 1 den Elektroantrieb, Map 2 den Verbrennerantrieb mit Rekuperation und Map 3 den reinen Verbrennerantrieb. Im Stage-Modus ist das Hybridsystem mit Map 1 aus und mit Map 2 oder 3 an.",
     "ui.inputActions.astral.nextHybridKitMap.title": "Nächstes E-KIT-Kennfeld",

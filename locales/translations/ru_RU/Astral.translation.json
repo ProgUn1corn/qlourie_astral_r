@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Максимальная энергия за активацию",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Гибридное ускорение",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "Максимальная энергия одного обычного включения гибридного ускорения на спецучастке. Лимит общий для всех трёх карт E-BOOST. Для ускорения на старте действует отдельный лимит.",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "Показывает заряд батареи, мощность зарядки или разрядки и три карты HY.",
     "ui.inputActions.astral.hybridKitMap.description": "В режиме Road карта 1 включает электротягу, карта 2 — тягу ДВС с рекуперацией, карта 3 — только тягу ДВС. В режиме Stage карта 1 отключает гибридную систему, а карты 2 и 3 включают её.",
     "ui.inputActions.astral.nextHybridKitMap.title": "Следующая карта E-KIT",

@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Energía máxima por activación",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Impulso híbrido",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "Energía máxima liberada en cada impulso híbrido normal durante el tramo. Los tres mapas E-BOOST comparten este límite. El impulso de largada tiene un límite propio.",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "Muestra la carga de la batería, la potencia de carga o descarga y los tres mapas HY.",
     "ui.inputActions.astral.hybridKitMap.description": "En modo Road, el mapa 1 selecciona la tracción eléctrica, el 2 la tracción de combustión con recuperación de energía y el 3 solo la tracción de combustión. En modo Stage, el mapa 1 desactiva el sistema híbrido y los mapas 2 y 3 lo activan.",
     "ui.inputActions.astral.nextHybridKitMap.title": "Siguiente mapa E-KIT",

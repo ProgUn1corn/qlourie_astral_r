@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Énergie maximale par activation",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Boost hybride",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "Énergie maximale libérée à chaque boost hybride normal en spéciale. Cette limite est commune aux trois cartographies E-BOOST. Le boost au départ a sa propre limite.",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "Affiche la charge de la batterie, la puissance de charge ou de décharge et les trois cartographies HY.",
     "ui.inputActions.astral.hybridKitMap.description": "En mode Road, la cartographie 1 sélectionne la propulsion électrique, la 2 la propulsion thermique avec récupération d’énergie et la 3 la propulsion thermique seule. En mode Stage, la cartographie 1 désactive le système hybride et les cartographies 2 et 3 l’activent.",
     "ui.inputActions.astral.nextHybridKitMap.title": "Cartographie E-KIT suivante",

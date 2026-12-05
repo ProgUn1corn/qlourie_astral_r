@@ -7,7 +7,7 @@
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "單次最大釋放能量",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "混合動力輔助",
     "ui.vehicleconfig.variables.description.hybridStageBoostKJ": "賽段中每次一般混合動力輔助可釋放的最大能量。三個 E-BOOST 檔位共用此上限，起步輔助另有上限。",
-    "ui.apps.astralHybrid.name": "Astral HY",
+    "ui.apps.astralHybrid.name": "Astral Hybrid",
     "ui.apps.astralHybrid.description": "顯示電池剩餘電量、充放電功率及三組 HY 設定。",
     "ui.inputActions.astral.hybridKitMap.description": "Road 模式下，1 檔純電驅動，2 檔引擎驅動、馬達僅回收能量，3 檔純引擎驅動。Stage 模式下，1 檔關閉油電系統，2、3 檔開啟。",
     "ui.inputActions.astral.nextHybridKitMap.title": "E-KIT 下一檔",
