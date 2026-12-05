@@ -117,9 +117,9 @@
 	"rallyLampLatch":{
 		"groupType":"autoCoupling",
 		"couplerNodes":[
-			["cid1", "cid2", "autoCouplingStrength", "autoCouplingRadius", "autoCouplingLockRadius", "autoCouplingSpeed", "couplingStartRadius"],
-			["rlpinr", "fb1r", 8500, 0.015, 0.005, 0.1, 0.015],
-			["rlpinl", "fb1l", 8500, 0.015, 0.005, 0.1, 0.015],
+			["cid1", "cid2", "autoCouplingStrength", "autoCouplingRadius", "autoCouplingLockRadius", "autoCouplingSpeed", "couplingStartRadius", "breakGroup"],
+			["rlpinr", "fb1r", 8500, 0.015, 0.005, 0.1, 0.015, "hooddetach"],
+			["rlpinl", "fb1l", 8500, 0.015, 0.005, 0.1, 0.015, "hooddetach"],
 		],
 		"soundNode:":["rly1r"],
 		"attachSoundVolume":1, "detachSoundVolume":1,
@@ -218,8 +218,8 @@
 		["rly2l",  0.331, -2.00, 0.808],
 		// Lower mounting pins seat in the bumper at fb1r/fb1l.
 		{"nodeWeight":0.35, "group":"", "collision":false, "selfCollision":false},
-		["rlpinr", -0.381, -1.901, 0.693],
-		["rlpinl",  0.381, -1.901, 0.693],
+		["rlpinr", -0.381, -1.901, 0.693, {"tag":"astralPodPinR", "breakGroup":["rlr","fbr"], "breakGroupType":1}],
+		["rlpinl",  0.381, -1.901, 0.693, {"tag":"astralPodPinL", "breakGroup":["rll","fbl"], "breakGroupType":1}],
 		{"collision":true},
 		{"selfCollision":true},
 	],
@@ -240,10 +240,10 @@
 		["rly1l", "rly2r"],
 		// rigidifier
 		{"beamDeform":3800},
-		["hd1", "rly1r"],
-		["hd1", "rly2r"],
-		["hd1", "rly1l"],
-		["hd1", "rly2l"],
+		["hd1", "rly1r", {"breakGroup":"rlr", "breakGroupType":1}],
+		["hd1", "rly2r", {"breakGroup":"rlr", "breakGroupType":1}],
+		["hd1", "rly1l", {"breakGroup":"rll", "breakGroupType":1}],
+		["hd1", "rly2l", {"breakGroup":"rll", "breakGroupType":1}],
 		// Pod brackets stay on the hood when the lower pins are released.
 		{"beamSpring":121000,"beamDamp":25},
 		{"beamDeform":2600,"beamStrength":8500},
