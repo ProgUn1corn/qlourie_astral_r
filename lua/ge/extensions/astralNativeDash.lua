@@ -336,7 +336,7 @@ local function drawPending(pending, tag)
         f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
         f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
       elseif d.page == "launch" then
-        f.launchTitle.text = d.state == "ready" and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
+        f.launchTitle.text = (d.state == "ready" or d.state == "releasing") and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
         f.panel.color = d.lit and red or palette.background
         f.preset.text = "LC " .. d.preset
         f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)

@@ -8,7 +8,7 @@ local maxShaftPowerW
 local stageMaps
 local maps = {}
 local validJ, budgetJ, deployedJ, releaseCount, regenReset, startBoost, startUsed, forceNeedsLift
-local lastLaunch, wasStage, stageMapsLocked, dcPower, state
+local wasStage, stageMapsLocked, dcPower, state
 local kitLockRemaining = 0
 local evClutchSource, savedStarterDisabled, restartTimer
 local rpmPerAV = 30 / math.pi
@@ -100,15 +100,14 @@ end
 local function clearStage()
   validJ, budgetJ, deployedJ, releaseCount = 0, 0, 0, 0
   startBoost, startUsed, forceNeedsLift, regenReset = false, false, false, false
-  lastLaunch, stageMapsLocked = nil, false
+  stageMapsLocked = false
 end
 
 local function stageEvents(e, released)
-  if e.launchState == "launching" and lastLaunch ~= "launching" and not startUsed then
+  if e.launchState == "launching" and not released and gearbox.gearIndex > 0 and not startUsed then
     grant(releaseEnergy.startBoostBudgetKJ, true)
     startUsed = true
   end
-  lastLaunch = e.launchState
   if startBoost and released then startBoost, budgetJ = false, 0 end
   if budgetJ <= 0 and not released and highSOCBoostAvailable() then
     grant(releaseEnergy.stageBoostBudgetKJ, false)
@@ -197,7 +196,12 @@ local function requestMotorTorque(av, dt)
       validJ, budgetJ, deployedJ = 0, 0, 0
       startBoost, regenReset = false, false
       if e.launchState == "launching" then startUsed = true end
-      lastLaunch, state = e.launchState, "off"
+      state = "off"
+      return 0
+    end
+    -- The start allowance belongs to the getaway, after the handbrake-to-clutch handoff.
+    if e.launchState == "standby" or e.launchState == "armed" or e.launchState == "ready" or e.launchState == "releasing" then
+      state = "standby"
       return 0
     end
     stageEvents(e, released)

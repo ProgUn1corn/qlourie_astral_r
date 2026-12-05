@@ -98,7 +98,7 @@ local function updateGFX()
   local map = e.engineMapNumber or 0
   local powered = (e.ignitionLevel or 0) > 0
   local active = powered and map > 0
-  local launch = e.launchState == "standby" or e.launchArmed == 1
+  local launch = e.launchState == "standby" or e.launchState == "releasing" or e.launchArmed == 1
   if not active or launch or now >= overlayUntil then overlay = nil end
   local page = not active and "off" or launch and "launch" or overlay or (map == 1 and "road" or "stage")
   if driverData.page ~= page then

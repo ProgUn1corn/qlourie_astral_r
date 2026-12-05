@@ -8,8 +8,7 @@ M.type = "auxiliary"
 local rpmToAV = 0.104719755
 local stoppedSpeed = 0.5 -- m/s
 local exitSpeed = 10 / 3.6 -- m/s
-local readyGrace = 0.25 -- s since the last limiter cut
-local stoppedTimeout = 1 -- s after releasing a ready launch
+local releaseWindow = 1 -- s to complete the pedal handoff
 local timeBelowLimit, timeStopped = 0, 0
 local engine, presets, electricsName
 local previousTorqueLimit
@@ -30,7 +29,7 @@ local function setState(nextState)
   local selected = nextState ~= "off"
   local armed = nextState == "armed" or nextState == "ready"
   local wasArmed = state == "armed" or state == "ready"
-  local limitTorque = armed or nextState == "launching"
+  local limitTorque = armed or nextState == "releasing" or nextState == "launching"
   local preset = presets[presetIndex]
   if armed and not wasArmed then
     engine:setTempRevLimiter(preset.rpm * rpmToAV)
@@ -112,13 +111,22 @@ local function updateFixedStep(dt)
   local stopped = speed <= stoppedSpeed
   -- Accept a ready release even if the car starts moving in this same step.
   if state == "ready" and not handbrake then
-    setState("launching")
+    setState(stopped and "releasing" or "launching")
+  elseif state == "releasing" then
+    if handbrake then
+      setState(stopped and "armed" or "off")
+    elseif not stopped then
+      setState("launching")
+    else
+      timeStopped = timeStopped + dt
+      if timeStopped >= releaseWindow then setState("off") end
+    end
   elseif state == "launching" then
     if stopped and handbrake then
       setState("armed")
     else
       timeStopped = stopped and timeStopped + dt or 0
-      if timeStopped >= stoppedTimeout then setState("off") end
+      if timeStopped >= releaseWindow then setState("off") end
     end
   elseif not stopped then
     setState("off")
@@ -131,7 +139,7 @@ local function updateFixedStep(dt)
     if state ~= "ready" then setState("ready") end
   elseif state == "ready" then
     timeBelowLimit = timeBelowLimit + dt
-    if timeBelowLimit >= readyGrace then setState("armed") end
+    if timeBelowLimit >= releaseWindow then setState("armed") end
   end
 end
 
