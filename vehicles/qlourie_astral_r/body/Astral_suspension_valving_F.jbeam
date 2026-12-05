@@ -142,15 +142,15 @@
 	],
 	"components":{
 		"dampers":{
-			"bump1_F":"$=3400+2400*$dampClicks_bump_F/$components.dampers.bumpClicks_F",
-			"bump2_F":"$=(3400+2400*$dampClicks_bump_F/$components.dampers.bumpClicks_F)*(0.9-0.1*$dampClicks_bump_F/$components.dampers.bumpClicks_F)",
-			"rebound_F":"$=2400+1800*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
-			"HSrebound_F":"$=(2400+1800*$dampClicks_rebound_F/$components.dampers.reboundClicks_F)*(0.8-0.16*$dampClicks_rebound_F/$components.dampers.reboundClicks_F)",
+			"bump1_F":"$=3500+2400*$dampClicks_bump_F/$components.dampers.bumpClicks_F",
+			"bump2_F":"$=(3500+2400*$dampClicks_bump_F/$components.dampers.bumpClicks_F)*(0.9-0.1*$dampClicks_bump_F/$components.dampers.bumpClicks_F)",
+			"rebound_F":"$=2500+1800*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
+			"HSrebound_F":"$=(2500+1800*$dampClicks_rebound_F/$components.dampers.reboundClicks_F)*(0.8-0.16*$dampClicks_rebound_F/$components.dampers.reboundClicks_F)",
 			"bumpKnee_F":0.12,
 			"HSbump_F":"$=1600+1600*$dampClicks_bump_F_fast",
 			"HSbumpKnee_F":"$=0.78-0.32*$dampClicks_bump_F_fast",
 			"reboundKnee_F":"$=0.40+0.1*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
-			"LRS_F":"$=0.851-0.15-0.30*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
+			"LRS_F":"$=0.838-0.10-0.20*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
 		},
 	},
 	"beams": [
@@ -215,7 +215,7 @@
 			"HSbump_F":500,
 			"HSbumpKnee_F":0.60,
 			"reboundKnee_F":"$=0.3+0.1*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
-			"LRS_F":"$=0.621-0.15-0.30*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
+			"LRS_F":"$=0.666-0.10-0.20*$dampClicks_rebound_F/$components.dampers.reboundClicks_F",
 		},
 	},
 	"beams": [
