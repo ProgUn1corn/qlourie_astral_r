@@ -113,7 +113,7 @@
     "tire_R_17x8":"Astral_wheels_R_225_640_17"
   },
   "vars":{
-    "$arbPoint_F":3,
+    "$arbPoint_F":2,
     "$arbPoint_R":3,
     "$armMount_F":0,
     "$armMount_R":0,
@@ -127,7 +127,7 @@
     "$camber_R":0,
     "$caster_F":0,
     "$coastRamp_C":30,
-    "$coastRamp_F":80,
+    "$coastRamp_F":70,
     "$dampClicks_bump_F":-12,
     "$dampClicks_bump_F_fast":0.55,
     "$dampClicks_bump_R":-11,
