@@ -26,6 +26,7 @@
 	]
 	"hoodCoupler":{
 		"groupType": "autoCoupling",
+		"unlatchTriggerElectricName":"hoodLift",
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
 			["hl3r",	  "hd5r",		10500,					 0.01,				   0.005,					  0.1,				 0.01,				  "hooddetach"]
@@ -54,9 +55,12 @@
 		["hood_L", "action0", "hoodLatch"],
 		["hood_int", "action0", "hoodLatch"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["hoodLatch", "Hood Latch", "Open hood", {"onDown":"controller.getControllerSafe('hoodCoupler').toggleGroup()"}],
+	"hydros":[
+		["id1:", "id2:"],
+		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
+		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
+		["a53", "hd4r"],
+		["a54", "hd4l"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -188,12 +192,6 @@
 		["hd2" , "a54"],
 		["hd2r", "a53"],
 		["hd2l", "a54"],
-		// hood strut
-		{"beamPrecompression":1, "beamType":"|PRESSURED"},
-		{"beamSpring":5,"beamDamp":50},
-		{"beamDeform":15500,"beamStrength":25500},
-		// ["hd4r", "a53", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
-		// ["hd4l", "a54", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
 		{"breakGroup":""},
 		// limiters
 		{"beamPrecompression":0.98, "beamType":"|SUPPORT", "beamLongBound":6},
@@ -273,6 +271,7 @@
 	]
 	"hoodCoupler":{
 		"groupType": "autoCoupling",
+		"unlatchTriggerElectricName":"hoodLift",
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
 			["hl3r",	  "hd5r",		10500,					 0.01,				   0.005,					  0.1,				 0.01,				  "hooddetach"]
@@ -301,9 +300,12 @@
 		["hood_L", "action0", "hoodLatch"],
 		["hood_int", "action0", "hoodLatch"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["hoodLatch", "Hood Latch", "Open hood", {"onDown":"controller.getControllerSafe('hoodCoupler').toggleGroup()"}],
+	"hydros":[
+		["id1:", "id2:"],
+		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
+		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
+		["a53", "hd4r"],
+		["a54", "hd4l"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -435,12 +437,6 @@
 		["hd2" , "a54"],
 		["hd2r", "a53"],
 		["hd2l", "a54"],
-		// hood strut
-		{"beamPrecompression":1, "beamType":"|PRESSURED"},
-		{"beamSpring":5,"beamDamp":50},
-		{"beamDeform":15500,"beamStrength":25500},
-		// ["hd4r", "a53", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
-		// ["hd4l", "a54", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
 		{"breakGroup":""},
 		// limiters
 		{"beamPrecompression":0.98, "beamType":"|SUPPORT", "beamLongBound":6},
@@ -516,6 +512,7 @@
 	]
 		"hoodCoupler":{
 		"groupType": "autoCoupling",
+		"unlatchTriggerElectricName":"hoodLift",
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"]
 			["hl3r",	  "hd5r",		10500,					 0.01,				   0.005,					  0.1,				 0.01,				  "hooddetach"]
@@ -544,9 +541,12 @@
 		["hood_L", "action0", "hoodLatch"],
 		["hood_int", "action0", "hoodLatch"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["hoodLatch", "Hood Latch", "Open hood", {"onDown":"controller.getControllerSafe('hoodCoupler').toggleGroup()"}],
+	"hydros":[
+		["id1:", "id2:"],
+		{"beamSpring":12000, "beamDamp":90, "beamPrecompression":1, "beamDeform":1500, "beamStrength":3000, "breakGroup":"hooddetach"},
+		{"inputSource":"hoodLift", "factor":0.31, "inRate":0.20, "outRate":0.20},
+		["a53", "hd4r"],
+		["a54", "hd4l"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -678,12 +678,6 @@
 		["hd2" , "a54"],
 		["hd2r", "a53"],
 		["hd2l", "a54"],
-		// hood strut
-		{"beamPrecompression":1, "beamType":"|PRESSURED"},
-		{"beamSpring":5,"beamDamp":50},
-		{"beamDeform":15500,"beamStrength":25500},
-		// ["hd4r", "a53", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
-		// ["hd4l", "a54", {"pressurePSI":90,"surface":0.00007854,"volumeCoef":0.01}],
 		{"breakGroup":""},
 		// limiters
 		{"beamPrecompression":0.98, "beamType":"|SUPPORT", "beamLongBound":6},

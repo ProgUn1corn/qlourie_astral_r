@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "Verschlüsse des Zusatzscheinwerferträgers",
+    "vehicle.astral.hood.releasePodFirst": "Vor dem Öffnen der Motorhaube die Verschlüsse unten am Zusatzscheinwerferträger lösen.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Anteil des maximalen Motordrehmoments für regulären E-BOOST auf der Wertungsprüfung. Bei 100% steht das volle Drehmoment zur Verfügung.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Zusätzliche Rekuperationsleistung bei Vollbremsung. Der Sollwert steigt proportional zum Bremspedalweg ausgehend von 10 kW im Schubbetrieb. Bei 0 bleibt er bei 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1-Hybridsystem",

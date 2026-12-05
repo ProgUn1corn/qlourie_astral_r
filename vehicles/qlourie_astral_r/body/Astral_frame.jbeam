@@ -6,6 +6,18 @@
 		"value":640
 	},
 	"slotType" : "Astral_frame",
+	"electrics":{
+		"customValues":[
+			["electricsName", "electricsDefault"],
+			["hoodLift", 0],
+		],
+	},
+	"events":[
+		["id", "title", "desc"],
+		["hoodLatch", "Hood Latch", "Open or close hood", {
+			"onDown":"local e = electrics.values; local pod = controller.getControllerSafe('rallyLampLatch').getGroupState(); if e.hoodLift == 1 then e.hoodLift = 0; controller.getControllerSafe('hoodCoupler').tryAttachGroupImpulse() elseif pod == 'attached' or pod == 'desyncedAttached' then guihooks.message('vehicle.astral.hood.releasePodFirst', 3) else e.hoodLift = 1 end"
+		}],
+	],
 	"slots2"	: [
 		["name"              , "allowTypes"          , "denyTypes", "default"               , "description"],
 		["Astral_bumper_F"   , ["Astral_bumper_F"]   , []         , "Astral_bumper_F_wrc17" , "Front Bumper"],
@@ -98,6 +110,38 @@
 		"value":1000
 	},
 	"slotType" : "Astral_rallylight",
+	"controller":[
+		["fileName"],
+		["advancedCouplerControl", {"name":"rallyLampLatch"}],
+	],
+	"rallyLampLatch":{
+		"groupType":"autoCoupling",
+		"couplerNodes":[
+			["cid1", "cid2", "autoCouplingStrength", "autoCouplingRadius", "autoCouplingLockRadius", "autoCouplingSpeed", "couplingStartRadius"],
+			["rlpinr", "fb1r", 8500, 0.015, 0.005, 0.1, 0.015],
+			["rlpinl", "fb1l", 8500, 0.015, 0.005, 0.1, 0.015],
+		],
+		"soundNode:":["rly1r"],
+		"attachSoundVolume":1, "detachSoundVolume":1,
+		"attachSoundEvent":"event:>Vehicle>Latches>Hood>modern_01_close",
+		"detachSoundEvent":"event:>Vehicle>Latches>Hood>modern_01_open_hood",
+		"openForceMagnitude":0, "openForceDuration":0,
+		"closeForceMagnitude":0, "closeForceDuration":0,
+	},
+	"triggers":[
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["lampPod_R", "", "rly1r", "rly1l", "rly2r", "box", {"x":0.10,"y":0.10,"z":0.10}],
+		["lampPod_L", "", "rly1l", "rly1r", "rly2l", "box", {"x":0.10,"y":0.10,"z":0.10}],
+	],
+	"triggerEventLinks":[
+		["triggerId:triggers", "action", "targetEventId:events"],
+		["lampPod_R", "action0", "rallyLampLatch"],
+		["lampPod_L", "action0", "rallyLampLatch"],
+	],
+	"events":[
+		["id", "title", "desc"],
+		["rallyLampLatch", "vehicle.astral.hood.podLatch", "vehicle.astral.hood.podLatch", {"onDown":"controller.getControllerSafe('rallyLampLatch').toggleGroup()"}],
+	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_rallylight", ["Astral_rlight"]]
@@ -160,10 +204,14 @@
 		// light
 		{"nodeWeight":0.9},
 		{"group":["Astral_rlight"]},
-		["rly1r", -0.331, -2.00, 0.696],
-		["rly1l",  0.331, -2.00, 0.696],
+		["rly1r", -0.331, -2.00, 0.696, {"nodeWeight":0.55}],
+		["rly1l",  0.331, -2.00, 0.696, {"nodeWeight":0.55}],
 		["rly2r", -0.331, -2.00, 0.808],
 		["rly2l",  0.331, -2.00, 0.808],
+		// Lower mounting pins seat in the bumper at fb1r/fb1l.
+		{"nodeWeight":0.35, "group":"", "collision":false, "selfCollision":false},
+		["rlpinr", -0.381, -1.901, 0.693],
+		["rlpinl",  0.381, -1.901, 0.693],
 		{"collision":true},
 		{"selfCollision":true},
 	],
@@ -188,7 +236,7 @@
 		["hd1", "rly2r"],
 		["hd1", "rly1l"],
 		["hd1", "rly2l"],
-		// Connect to hood locking it
+		// Pod brackets stay on the hood when the lower pins are released.
 		{"beamSpring":121000,"beamDamp":25},
 		{"beamDeform":2600,"beamStrength":8500},
 		{"breakGroup":"rlr"},
@@ -199,10 +247,9 @@
 		["rly1r", "hd3r"],
 		["rly1r", "hd1r"],
 		["rly1r", "hd1l"],
-		["rly2r", "a80"],
-		["rly2r", "a83"],
-		["rly1r", "a25", {"optional":true}],
-		["rly1r", "br1r"],
+		["rlpinr", "rly1r"],
+		["rlpinr", "rly2r"],
+		["rlpinr", "rly1l"],
 		// *
 		{"breakGroup":"rll"},
 		["rly2l", "hd5l"],
@@ -212,10 +259,9 @@
 		["rly1l", "hd3l"],
 		["rly1l", "hd1l"],
 		["rly1l", "hd1r"],
-		["rly2l", "a83"],
-		["rly2l", "a80"],
-		["rly1l", "a26", {"optional":true}],
-		["rly1l", "br1l"],
+		["rlpinl", "rly1l"],
+		["rlpinl", "rly2l"],
+		["rlpinl", "rly1r"],
 		{"breakGroup":""},
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},

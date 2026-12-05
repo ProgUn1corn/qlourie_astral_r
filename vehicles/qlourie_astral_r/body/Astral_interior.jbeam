@@ -492,7 +492,7 @@
 		["coref", "a76"],
 		["coref", "rcr"],
 		// connection damping
-		{"beamSpring":0,"beamDamp":550,"dampCutoffHz":500},
+		{"beamSpring":0,"beamDamp":800,"dampCutoffHz":500},
 		["a50"      , "a43"],
 		["a50"      , "rc3l"],
 		["a50"      , "rc4l"],
@@ -609,7 +609,7 @@
 		["coref", "a76"],
 		["coref", "rcr"],
 		// connection damping
-		{"beamSpring":0,"beamDamp":550,"dampCutoffHz":500},
+		{"beamSpring":0,"beamDamp":800,"dampCutoffHz":500},
 		["a49"      , "a50"],
 		["driverref", "coref"],
 		// *

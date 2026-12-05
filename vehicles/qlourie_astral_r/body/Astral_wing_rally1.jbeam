@@ -338,7 +338,7 @@
 		{"groundModel":"plastic"},
 		// --REAR WING--
 		{"dragCoef":180},
-		{"liftCoef":260,"stallAngle":0.52}
+		{"liftCoef":240,"stallAngle":0.52}
 		// top wing
 		{"group":["Astral_wing_high"]},
 		["w1r", "w4r", "w2r"],
@@ -352,7 +352,7 @@
 		["w2l", "w2m", "w4l"],
 		// bottom wing
 		{"group":["Astral_wing_low"]},
-		{"liftCoef":240,"stallAngle":0.35}
+		{"liftCoef":220,"stallAngle":0.35}
 		["w5r", "w8r", "w6r"],
 		["w5r", "w7r", "w8r"],
 		["w6r", "w4m", "w3m"],

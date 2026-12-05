@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "Cierres de la parrilla de faros",
+    "vehicle.astral.hood.releasePodFirst": "Suelta los cierres inferiores de la parrilla de faros antes de abrir el capó.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Fracción del par máximo del motor eléctrico que este mapa E-BOOST puede solicitar durante un impulso normal en tramo. El valor 100% permite usar todo el par.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Potencia adicional de recuperación al frenar a fondo. Se suma a los 10 kW de retención en proporción al recorrido del pedal de freno. Con 0, el objetivo se mantiene en 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Sistema híbrido Rally1",

@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "Zatrzaski dodatkowych reflektorów",
+    "vehicle.astral.hood.releasePodFirst": "Przed otwarciem maski odepnij zatrzaski u dołu zespołu dodatkowych reflektorów.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Ułamek maksymalnego momentu silnika elektrycznego dostępny na tej mapie E-BOOST podczas zwykłego doładowania na odcinku. Wartość 100% oznacza pełny moment.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Dodatkowa moc odzysku przy pełnym hamowaniu. Do bazowych 10 kW po odjęciu gazu dodawana jest moc proporcjonalna do wciśnięcia hamulca. Przy 0 cel pozostaje na poziomie 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Układ hybrydowy Rally1",

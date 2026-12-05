@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "Seguros de los faros auxiliares",
+    "vehicle.astral.hood.releasePodFirst": "Suelta los seguros debajo del soporte de los faros auxiliares antes de abrir el cofre.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Fracción del torque máximo del motor eléctrico que este mapa E-BOOST puede solicitar durante un impulso normal en el tramo. El valor 100% permite usar todo el torque.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Potencia adicional de recuperación al frenar a fondo. Se suma a los 10 kW al soltar el acelerador en proporción al recorrido del pedal de freno. Con 0, el objetivo se mantiene en 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Sistema híbrido Rally1",

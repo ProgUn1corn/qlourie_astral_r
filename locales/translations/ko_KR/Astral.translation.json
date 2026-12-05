@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "랠리 보조등 고정 클립",
+    "vehicle.astral.hood.releasePodFirst": "보닛을 열기 전에 랠리 보조등 아래쪽의 고정 클립을 풀어 주세요.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "일반 스테이지 부스트에서 이 E-BOOST 맵이 요청할 수 있는 최대 모터 토크의 비율입니다. 100%이면 최대 토크를 사용합니다.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "브레이크를 끝까지 밟을 때 추가되는 회생 전력입니다. 가속 페달을 놓았을 때의 10 kW에 브레이크 입력에 비례해 더합니다. 0이면 목표는 10 kW로 유지됩니다.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 하이브리드",

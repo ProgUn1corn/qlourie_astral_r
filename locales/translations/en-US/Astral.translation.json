@@ -1,4 +1,6 @@
 {
+    "vehicle.astral.hood.podLatch": "Rally lamp pod clips",
+    "vehicle.astral.hood.releasePodFirst": "Release the clips under the rally lamp pod before opening the hood.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Fraction of maximum motor torque requested by this E-BOOST map during a normal stage boost. A value of 100% gives full torque.",
     "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Extra recovery power at full brake, added to the 10 kW lift-off target in proportion to brake input. At 0, the target stays at 10 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 Hybrid",
