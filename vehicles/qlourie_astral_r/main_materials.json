@@ -4504,9 +4504,11 @@
 		"mapTo": "material_83_12b74",
 		"Stages": [
 			{
-				"diffuseColor": [ 0.717647, 0.717647, 0.717647, 0.34902 ],
+				"diffuseColor": [ 0.196, 0.176, 0.216, 0.196 ],
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0,
 				"roughnessFactor": 0,
-				"metallicFactor": 1,
+				"metallicFactor": 0,
 				"opacityFactor": 1,
 				"useAnisotropic": true
 			},
