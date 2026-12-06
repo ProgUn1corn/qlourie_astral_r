@@ -28,7 +28,7 @@
 	"differential_R": {
 		"friction": 3.01,
 		"dynamicFriction": 0.00124,
-		"torqueLossCoef": 0.0256,
+		"torqueLossCoef": 0.055,
 	},
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

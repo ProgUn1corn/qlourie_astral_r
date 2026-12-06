@@ -1496,7 +1496,7 @@
 		"keepLEDsActive": true,
 		"hasStallWarning": false,
 		"outputElectrics": ["led0", "led1", "led2"],
-		"flashDuration": 0.02,
+		"flashDuration": 0.017,
 		"flashingOutputElectrics": ["led0", "led1", "led2"],
 		"flashingAlternateOutputElectrics": []
 	},

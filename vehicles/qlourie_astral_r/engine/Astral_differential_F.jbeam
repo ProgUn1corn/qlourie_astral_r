@@ -23,7 +23,7 @@
 	"differential_F": {
 		"friction": 2.94,
 		"dynamicFriction": 0.000947,
-		"torqueLossCoef": 0.0196,
+		"torqueLossCoef": 0.050,
 	},
 	"torsionReactorF": {
 		"torqueReactionNodes:":["eg1","eg0","eg4"],
