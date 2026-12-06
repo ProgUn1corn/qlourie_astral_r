@@ -359,7 +359,7 @@
 		"Stages": [
 			{
 				"baseColorMap": "12b74_tyre3.color.png",
-				"normalMap": "12b74_tyre.normal.png",
+				"normalMap": "12b74_tyre3.normal.png",
 				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.7,
 				"metallicFactor": 0,
@@ -7744,8 +7744,42 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "camso_fujisaki_r_rbgmaska.dds",
+				"opacityMap": "terrastride_body_decal.dds",
 				"diffuseColor": [ 0.737255, 0, 0.109804, 1 ],
+				"roughnessFactor": 0.15,
+				"metallicFactor": 0,
+				"opacityFactor": 1,
+				"useAnisotropic": true
+			},
+			{
+			},
+			{
+			},
+			{
+			}
+		],
+		"alphaRef": 1,
+		"alphaTest": true,
+		"translucent": true,
+		"translucentBlendOp": "PreMulAlpha",
+		"translucentZWrite": false,
+		"castShadows": false,
+		"translucentRecvShadows": true,
+		"dynamicCubemap": true,
+		"activeLayers": 1,
+		"materialTag0": "beamng",
+		"order_simset": 0,
+		"version": 1.5
+	},
+	"astral_terrastride_white": {
+		"name": "astral_terrastride_white",
+		"class": "Material",
+		"mapTo": "astral_terrastride_white",
+		"Stages": [
+			{
+				"normalMap": "camso_col_0xff8080ff.dds",
+				"opacityMap": "terrastride_body_decal.dds",
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.15,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
@@ -8054,7 +8088,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "camso_fujisaki_r_rbgmaska.dds",
+				"opacityMap": "terrastride_body_decal.dds",
 				"diffuseColor": [ 0.737255, 0, 0.109804, 1 ],
 				"roughnessFactor": 0.15,
 				"metallicFactor": 0,
