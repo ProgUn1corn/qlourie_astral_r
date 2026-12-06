@@ -140,7 +140,7 @@
     "$armMount_F":0,
     "$armMount_R":0,
     "$ballastWeightF":5,
-    "$brakeBias":0.6,
+    "$brakeBias":0.58,
     "$brakeThickness_F":1,
     "$brakeThickness_R":1,
     "$bumpsteer_F":0,
