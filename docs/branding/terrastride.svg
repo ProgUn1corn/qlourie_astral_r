@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="18 114 1061 141" width="1061" height="141" role="img" aria-labelledby="title desc">
+  <title id="title">TERRASTRIDE</title>
+  <desc id="desc">Astral tyre wordmark. Each letter and the tread arc can be edited separately. Fill on the Wordmark group controls the ink. The companion TerraStride Display font sets the same logo when standard ligatures are enabled.</desc>
+  <defs>
+    <path id="shape-tread" d="M20 253 Q26 235 37 218 Q67 205 111 202 L92 241 Q50 244 20 253 Z M41 205 Q51 186 65 176 Q87 168 118 166 L96 192 Q62 196 41 205 Z M80 164 Q94 151 106 143 Q130 135 151 131 L127 158 Q99 160 80 164 Z M146 151 L170 126 Q194 121 221 119 L195 145 Q169 146 146 151 Z M211 145 L239 118 Q264 116 288 117 L263 140 Q234 142 211 145 Z M279 140 L303 117 Q326 117 348 118 L328 137 Z M342 137 L360 119 Q459 125 558 152 Q460 133 342 137 Z"/>
+    <path id="shape-initial-T" d="M121 188 Q131 171 144 158 H232 L220 182 H194 L166 249.5 H133 L160.5 182 Q139 181 121 188 Z"/>
+    <path id="shape-E" d="M240 158 H316 L306 180 H260 L255 191.5 H294 L284 213 H246.5 L240.5 227 H288.5 L277 249.5 H202.7 Z"/>
+    <path id="shape-R" d="M324 158 H386 Q405 158 399.5 180 L394 195.5 Q386 217 367 218.6 L380.5 249.5 H348.1 L334 218.8 H329 L316.7 249.5 H288.8 Z M343.8 179.2 L336.8 197.6 H356.2 Q364.6 197.6 367.4 190.4 L369.4 184.8 Q371.2 179.2 364.9 179.2 Z"/>
+    <path id="shape-A" d="M540 158.1 H567.2 L581.8 249.5 H552.8 L550.9 235.8 H518.4 L533.7 214.4 H548.5 L545.2 187.4 L500.0 249.5 H471.5 Z"/>
+    <path id="shape-S" d="M682 158 H622 Q605 158 596.6 176.6 Q588 193.7 590.8 203.6 Q593.5 213.2 608.3 213.2 H632.2 Q641.2 213.2 637.9 220.2 Q635.6 227.2 626.5 227.2 H585.6 L588.6 249.4 H632.2 Q650.4 249.4 659.1 233.5 Q671.4 212.9 668 201.7 Q665 191.0 649.8 191.0 H625.3 Q617.8 191.0 620.4 184.8 Q622.5 179.1 630.4 179.1 H670.6 Z"/>
+    <path id="shape-T" d="M690.6 158 H766.5 L757.6 180.2 H733.6 L709.3 249.4 H681.9 L705.6 180.2 H678 Z"/>
+    <path id="shape-I" d="M865.8 158.2 H895.7 L865.6 249.4 H835.7 Z"/>
+    <path id="shape-D" d="M906.7 158.4 H961.5 Q993.7 158.4 984.8 188.3 L974.1 225.3 Q967.2 249.4 944.5 249.4 H877.3 Z M925.6 181.5 L912.1 226.2 H938.7 Q946.4 226.2 949.4 216.1 L955.7 193 Q958.8 181.5 947.7 181.5 Z"/>
+    <path id="shape-terminal-E" d="M1001.5 158.3 H1076.5 L1070.1 179.7 H1024.2 L1021.0 191.2 H1062.8 L1055.4 212.9 H1014.6 L1010.8 226.6 H1061.6 L1053.1 249.4 H976.6 Z"/>
+  </defs>
+  <g id="Wordmark" fill="#171717" fill-rule="evenodd">
+    <use id="mark-tread" xlink:href="#shape-tread"/>
+    <use id="mark-T-1" xlink:href="#shape-initial-T"/>
+    <use id="mark-E-2" xlink:href="#shape-E"/>
+    <use id="mark-R-3" xlink:href="#shape-R"/>
+    <use id="mark-R-4" xlink:href="#shape-R" transform="matrix(1.025 0 0 1 86.3 0)"/>
+    <use id="mark-A-5" xlink:href="#shape-A"/>
+    <use id="mark-S-6" xlink:href="#shape-S"/>
+    <use id="mark-T-7" xlink:href="#shape-T"/>
+    <use id="mark-R-8" xlink:href="#shape-R" transform="matrix(.96 0 .025 1 459.45 0)"/>
+    <use id="mark-I-9" xlink:href="#shape-I"/>
+    <use id="mark-D-10" xlink:href="#shape-D"/>
+    <use id="mark-E-11" xlink:href="#shape-terminal-E"/>
+  </g>
+</svg>
