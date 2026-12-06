@@ -98,7 +98,7 @@
     "Astral_subframe_R":"Astral_subframe_R",
     "Astral_suspension_F":"Astral_strut_F",
     "Astral_suspension_R":"Astral_strut_R",
-    "Astral_swaybar_F":"Astral_swaybar_F_h",
+    "Astral_swaybar_F":"Astral_swaybar_F_m",
     "Astral_swaybar_R":"Astral_swaybar_R_h",
     "Astral_tailgate":"Astral_tailgate_steel",
     "Astral_tools":"",
@@ -116,7 +116,7 @@
     "tire_R_18x8":"Astral_wheels_R_235_40_18_rally2"
   },
   "vars":{
-    "$arbPoint_F":1,
+    "$arbPoint_F":3,
     "$arbPoint_R":2,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
@@ -158,7 +158,7 @@
     "$lrsShim_F":0,
     "$lrsShim_R":0,
     "$lsdpreload_F":45,
-    "$lsdpreload_R":60,
+    "$lsdpreload_R":40,
     "$maxPressure":0.85,
     "$pedalRatio":6,
     "$pwrStrMul":1,

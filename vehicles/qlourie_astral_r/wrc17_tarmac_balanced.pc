@@ -162,7 +162,7 @@
     "$launchTorque3":100,
     "$lrsShim_F":0,
     "$lrsShim_R":0,
-    "$lsdpreload_F":45,
+    "$lsdpreload_F":35,
     "$lsdpreload_R":60,
     "$maxPressure":0.85,
     "$pedalRatio":6,
