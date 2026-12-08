@@ -138,7 +138,7 @@
     "$dampClicks_bump_F":-15,
     "$dampClicks_bump_F_fast":0.45,
     "$dampClicks_bump_R":-15,
-    "$dampClicks_bump_R_fast":0.55,
+    "$dampClicks_bump_R_fast":0.6,
     "$dampClicks_rebound_F":-45,
     "$dampClicks_rebound_R":-42,
     "$dampClicks_stop_F":-8,

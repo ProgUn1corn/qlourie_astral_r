@@ -22,7 +22,7 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$dampClicks_stop_F", "range", "HBS", "Dampers and Springs", -4, -8, 0, "HBS Damping", "dampClicks_stop_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
-		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.03, 0.025, 0.035, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":25,"maxDis":35,"subCategory":"Front Damper Internal"}],
+		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.027, 0.020, 0.030, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":20,"maxDis":30,"subCategory":"Front Damper Internal"}],
 		["$dampGas_F", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Gas Internal Pressure", "dampGas_F", {"stepDis":25,"subCategory":"Front Damper Internal"}],
 		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.012, 0.0, 0.033, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-12,"maxDis":21,"subCategory":"Front Damper - 3+1-Way"}], // fg3 113mm at 15km/h neutral
 		["$dampClicks_bump_F", "range", "c", "Dampers and Springs", -12, -24, 0, "LS Bump", "dampClicks_bump_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
@@ -411,7 +411,7 @@
 			"limiter":0.208,
 		},
 		"dampers":{
-			"HBS_F":"$=14000+500*$dampClicks_stop_F",
+			"HBS_F":"$=12000+500*$dampClicks_stop_F",
 			"bumpClicks_F":24,
 			"reboundClicks_F":40,
 		},
