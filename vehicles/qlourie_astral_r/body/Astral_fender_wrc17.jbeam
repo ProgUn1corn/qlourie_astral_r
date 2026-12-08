@@ -19,7 +19,6 @@
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_fender_FR_wrc17", ["Astral_fender_FR"]],
-		["Astral_fender_FR_wrc17_duct", ["Astral_chassis_F"]],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -177,7 +176,6 @@
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_fender_FL_wrc17", ["Astral_fender_FL"]],
-		["Astral_fender_FL_wrc17_duct", ["Astral_chassis_F"]],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

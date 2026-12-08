@@ -41,9 +41,9 @@
 		"closeForceDuration": 2
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":-0.03}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6, "y":0.03, "z":0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
+		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -249,9 +249,9 @@
 		"closeForceDuration": 2
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0.03}],
-		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6, "y":0.03, "z":-0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":0.03}}],
+		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":-0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -458,9 +458,9 @@
 		"closeForceDuration": 2
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":-0.03}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6, "y":0.03, "z":0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
+		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -665,9 +665,9 @@
 		"closeForceDuration": 2
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":-0.03}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6, "y":0.03, "z":0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
+		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -873,9 +873,9 @@
 		"closeForceDuration": 2
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0.03}],
-		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.6, "y":0.03, "z":-0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":0.03}}],
+		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":-0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],

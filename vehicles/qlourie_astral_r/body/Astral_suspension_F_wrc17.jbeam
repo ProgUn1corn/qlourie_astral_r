@@ -208,7 +208,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.003","beamPrecompressionTime":0.3}
 		],
 		["fhe1l","fs1l", {
 			"name":"spring_FL",
@@ -219,7 +219,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.003","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},

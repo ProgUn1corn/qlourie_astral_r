@@ -3,48 +3,246 @@ local M = {}
 local sampleInterval = 1 / 500
 local run
 
-function M.start()
-  if run then
-    print("Already recording " .. run.path)
-    return
-  end
+local stopOrder = {"hbs", "bump_assist", "rubber_bump", "piston_end", "rubber_rebound", "hrs"}
+local floorOrder = {"fg1","fg2","fg3","cg1","cg2","cg3","rg1","rg2","rg3","tunnel","lip","bumper","skirt"}
 
-  local left, right
-  for _, beam in pairs(v.data.beams) do
-    if beam.name == "damper_FL" then left = beam.cid end
-    if beam.name == "damper_FR" then right = beam.cid end
+local function beamSetup(b)
+  local setup = {id = b.cid, part = b.partOrigin, node1 = v.data.nodes[b.id1].name,
+    node2 = v.data.nodes[b.id2].name, restLengthAtStart_m = obj:getBeamRestLength(b.cid)}
+  for _, k in ipairs({"shortBoundRange","longBoundRange","boundZone","precompressionRange","beamSpring","beamDamp",
+    "beamDampRebound","beamDampFast","beamDampReboundFast","beamDampVelocitySplit","beamDampVelocitySplitRebound",
+    "beamLimitSpring","beamLimitDamp","beamLimitDampRebound","dampCutoffHz"}) do
+    local x = b[k]
+    if type(x) == "number" and math.abs(x) < math.huge then setup[k] = x end
   end
-  if not left or not right then
-    print("Recording needs both damper_FL and damper_FR on the selected vehicle.")
-    return
-  end
+  return setup
+end
 
-  local stem = "front_dampers_" .. os.date("%Y%m%d_%H%M%S") .. "_" .. obj:getID()
-  local path = stem .. ".csv"
+local function cornerSetup(name, named, wheel)
+  local axle, side = name:sub(1,1):lower(), name:sub(2):lower()
+  local c = {name = name:lower(), damper = named["damper_"..name], hs = named["damper_"..name.."_HS"],
+    spring = named["spring_"..name], wheel = wheel, stops = {}}
+  if not c.damper then return end
+  local top, piston, hub = axle.."s1"..side, axle.."s2"..side, axle.."h2"..side
+  local roles, pistonBumps = {}, {}
+  for _, b in pairs(v.data.beams) do
+    local a, z = v.data.nodes[b.id1], v.data.nodes[b.id2]
+    if z.name == top then a,z = z,a end
+    if a.name == top then
+      c.top = a.cid
+      if b.shortBoundRange and b.longBoundRange then
+        if z.name == hub then
+          if b.name == "bumpstop_"..name then roles.hbs = b
+          elseif b.longBoundRange == 0 and (b.precompressionRange or 0) < 0 then roles.hrs = b end
+        elseif z.name == piston then
+          if b.name == "bumpstop_"..name then roles.rubber_bump = b
+          elseif b.longBoundRange == 0 then roles.rubber_rebound = b
+          elseif b.longBoundRange < b.shortBoundRange then roles.piston_end = b
+          else pistonBumps[#pistonBumps+1] = b end
+        end
+      end
+    end
+  end
+  -- On the HBS struts two parallel piston beams carry the rubber stop and a softer assist spring.
+  table.sort(pistonBumps,function(a,b) return a.beamLimitSpring > b.beamLimitSpring end)
+  for _, b in ipairs(pistonBumps) do
+    if not roles.rubber_bump then roles.rubber_bump = b else roles.bump_assist = b end
+  end
+  c.piston = roles.piston_end
+  local setup = {damper = beamSetup(c.damper), stops = {}}
+  if c.hs then setup.highSpeedValve = beamSetup(c.hs) end
+  if c.spring then setup.mainSpring = beamSetup(c.spring) end
+  for _, role in ipairs(stopOrder) do
+    local b = roles[role]
+    if b then
+      local rebound = role == "rubber_rebound" or role == "hrs"
+      c.stops[#c.stops+1] = {role=role, id=b.cid, direction=rebound and -1 or 1,
+        entry=rebound and b.longBoundRange or b.shortBoundRange}
+      setup.stops[role] = beamSetup(b)
+    end
+  end
+  return c, setup
+end
+
+-- Materials shared with bodywork (metal bridges, for example) cannot identify a road contact on their own.
+local roadNames = {"ASPHALT","ASPHALT_WET","SLIPPERY","ROCK","DIRT_DUSTY","DIRT","SAND","SANDY_ROAD",
+  "MUD","GRAVEL","GRASS","ICE","SNOW","RUMBLE_STRIP","COBBLESTONE"}
+local function contactChannels(r, header)
+  local members = {}
+  for i,n in pairs(v.data.nodes) do
+    local name, part = n.name or "", n.partOrigin or ""
+    local group = name:match("^([fcr]g[1-3])[lr]?$")
+    if name == "ugr" then group = "tunnel"
+    elseif part:match("^Astral_lip_") then group = "lip"
+    elseif part:match("^Astral_bumper_F_") then group = "bumper"
+    elseif part:match("^Astral_skirt_") then group = "skirt" end
+    if group then members[group] = members[group] or {}; table.insert(members[group],i) end
+  end
+  local byNode = {}
+  r.contacts = {}
+  local function add(key, nodes)
+    local g = {step=0, impulse=0, peak=0}
+    r.contacts[#r.contacts+1] = g
+    for _,i in ipairs(nodes) do byNode[i] = g end
+    header[#header+1] = key.."_mean_N"
+    header[#header+1] = key.."_peak_N"
+    return g
+  end
+  for _,key in ipairs(floorOrder) do
+    if members[key] then add(key,members[key]) end
+  end
+  local other = add("body_unclassified",{})
+  for _,c in ipairs(r.corners) do
+    if c.wheel and c.wheel.treadNodes then
+      local g = add(c.name.."_tire",c.wheel.treadNodes)
+      g.tire = true
+    end
+  end
+  local road = {}
+  local materials = particles.getMaterialsParticlesTable()
+  for id,m in pairs(materials) do
+    for _,name in ipairs(roadNames) do if m.name == name then road[id] = true; break end end
+  end
+  -- Vehicle Lua dispatches node collisions through wheels, including non-wheel nodes.
+  local previous = wheels.nodeCollision
+  local function record(p)
+    previous(p)
+    local g = byNode[p.id1]
+    if run ~= r or not g or p.normalForce <= 0 or p.normal.z <= 0 then return end
+    if not road[p.materialID1] and not road[p.materialID2] then
+      if g.tire then return end
+      g = other
+    end
+    g.step = g.step + p.normalForce
+  end
+  return function() wheels.nodeCollision = record end,
+    function() if wheels.nodeCollision == record then wheels.nodeCollision = previous end end
+end
+
+local function rowValue(row, x, format)
+  row[#row+1] = x == nil and "" or (x == 0 and "0" or string.format(format or "%.2f",x))
+end
+
+function M.start(label)
+  if run then print("Already recording " .. run.path); return end
+  local named, wheelsByName = {}, {}
+  for _,b in pairs(v.data.beams) do if b.name then named[b.name] = b end end
+  if not named.damper_FL or not named.damper_FR then
+    print("Recording needs both damper_FL and damper_FR on the selected vehicle."); return
+  end
+  for _,w in pairs(wheels.wheels) do wheelsByName[w.name] = w end
+  local r = {elapsed=0, nextSample=sampleInterval, window=0, count=0, rows={}, corners={}}
+  local header = {"time_s","fl_velocity_mps","fr_velocity_mps","fl_length_m","fr_length_m","speed_kmh",
+    "throttle","brake","world_x_m","world_y_m","window_s"}
+  local setup = {schema=2, sampleHz=1/sampleInterval, corners={}, tune=v.config.vars,
+    forceSign="signed axial N: compression negative, tension positive",
+    strokeZero="positive compression: shaft = h2-s1, piston = s2-s1, relative to each beam rest length; hub = assembled wheel center travel along chassis up",
+    velocitySign="positive extension in m/s",
+    limits="in_mm = distance inside that stop from its own nominal entry; piston_end force includes the extension failsafe beyond longBoundRange",
+    contact="upward-facing road normal forces, mean and peak summed per physics step; body_unclassified may include self-contact"}
+  r.ref = v.data.refNodes[0]
+  local function original(i) return vec3(v.data.nodes[i].pos) end
+  local ref = original(r.ref.ref)
+  local originalUp = (original(r.ref.left)-ref):cross(original(r.ref.back)-ref):normalized()
+  for _, name in ipairs({"FL","FR","RL","RR"}) do
+    local c, data = cornerSetup(name,named,wheelsByName[name])
+    if c then
+      setup.corners[name] = data
+      r.corners[#r.corners+1] = c
+      if c.wheel and c.top then
+        c.hubZero = ((original(c.wheel.node1)+original(c.wheel.node2))*.5-original(c.top)):dot(originalUp)
+      end
+      local function column(s) header[#header+1] = c.name.."_"..s end
+      if #r.corners > 2 then column("velocity_mps"); column("length_m") end
+      column("shaft_stroke_mm")
+      if c.piston then column("piston_stroke_mm"); column("piston_velocity_mps") end
+      column("hub_travel_mm"); column("main_spring_N"); column("damper_N")
+      for _,stop in ipairs(c.stops) do
+        column(stop.role.."_in_mm"); column(stop.role.."_elastic_N"); column(stop.role.."_damp_N")
+      end
+    end
+  end
+  local install
+  install, r.removeContact = contactChannels(r,header)
+  header[#header+1] = "setup_json"
+  r.setupCell = '"'..jsonEncode(setup):gsub('"','""')..'"'
+  local tag = tostring(label or ""):gsub("[^%w_-]","_"):sub(1,64)
+  local stem = "front_dampers_"..(tag ~= "" and tag.."_" or "")..os.date("%Y%m%d_%H%M%S").."_"..obj:getID()
+  r.path = stem..".csv"
   local suffix = 1
-  while FS:fileExists(path) do
-    suffix = suffix + 1
-    path = stem .. "_" .. suffix .. ".csv"
-  end
-  if not writeFile(path, "time_s,fl_velocity_mps,fr_velocity_mps,fl_length_m,fr_length_m\n") then
-    print("Could not create " .. path)
-    return
-  end
-
-  run = {path = path, left = left, right = right, elapsed = 0, nextSample = sampleInterval, count = 0, rows = {}}
+  while FS:fileExists(r.path) do suffix=suffix+1; r.path=stem.."_"..suffix..".csv" end
+  if not writeFile(r.path,table.concat(header,",").."\n") then print("Could not create "..r.path); return end
+  run = r
+  install()
   enablePhysicsStepHook()
-  print("Recording front dampers at 500 Hz to " .. path)
+  print("Recording suspension at 500 Hz to "..r.path)
+end
+
+local function axial(b)
+  if not b or obj:beamIsBroken(b.cid) then return nil end
+  local elastic, damping = obj:getBeamStressDamp(b.cid)
+  return elastic + damping
 end
 
 function M.onPhysicsStep(dt)
-  if not run then return end
-  run.elapsed = run.elapsed + dt
-  if run.elapsed + 1e-9 < run.nextSample then return end
-  run.nextSample = (math.floor((run.elapsed + 1e-9) / sampleInterval) + 1) * sampleInterval
-  run.count = run.count + 1
-  run.rows[#run.rows + 1] = string.format("%.6f,%.6f,%.6f,%.6f,%.6f\n", run.elapsed,
-    obj:getBeamVelocity(run.left), obj:getBeamVelocity(run.right),
-    obj:getBeamLength(run.left), obj:getBeamLength(run.right))
+  local r = run
+  if not r then return end
+  r.elapsed = r.elapsed + dt
+  r.window = r.window + dt
+  for _,g in ipairs(r.contacts) do
+    g.impulse = g.impulse + g.step*dt
+    g.peak = math.max(g.peak,g.step)
+    g.step = 0
+  end
+  if r.elapsed + 1e-9 < r.nextSample then return end
+  r.nextSample = (math.floor((r.elapsed+1e-9)/sampleInterval)+1)*sampleInterval
+  local left,right = r.corners[1].damper.cid,r.corners[2].damper.cid
+  local row = {string.format("%.6f,%.6f,%.6f,%.6f,%.6f",r.elapsed,obj:getBeamVelocity(left),
+    obj:getBeamVelocity(right),obj:getBeamLength(left),obj:getBeamLength(right))}
+  local origin = obj:getAbsNodePosition(r.ref.ref)
+  local up = obj:getNodesVector(r.ref.ref,r.ref.left):cross(obj:getNodesVector(r.ref.ref,r.ref.back)):normalized()
+  local e = electrics.values
+  rowValue(row,obj:getGroundSpeed()*3.6); rowValue(row,e.throttle_input,"%.4f"); rowValue(row,e.brake_input,"%.4f")
+  rowValue(row,origin.x); rowValue(row,origin.y); rowValue(row,r.window,"%.6f")
+  for i,c in ipairs(r.corners) do
+    local id = c.damper.cid
+    if i>2 then rowValue(row,obj:getBeamVelocity(id),"%.6f"); rowValue(row,obj:getBeamLength(id),"%.6f") end
+    rowValue(row,1000*(obj:getBeamRestLength(id)-obj:getBeamLength(id)))
+    if c.piston then
+      local p = c.piston.cid
+      rowValue(row,1000*(obj:getBeamRestLength(p)-obj:getBeamLength(p)))
+      rowValue(row,obj:getBeamVelocity(p),"%.6f")
+    end
+    local hub
+    if c.hubZero then
+      hub = (obj:getNodesVector(c.top,c.wheel.node1)+obj:getNodesVector(c.top,c.wheel.node2))*.5
+    end
+    rowValue(row,hub and 1000*(hub:dot(up)-c.hubZero))
+    rowValue(row,axial(c.spring))
+    local damper = axial(c.damper)
+    if damper and c.hs then
+      local highSpeed = axial(c.hs)
+      damper = highSpeed and damper + highSpeed
+    end
+    rowValue(row,damper)
+    for _,s in ipairs(c.stops) do
+      local depth,elastic,damping
+      if not obj:beamIsBroken(s.id) then
+        depth = (obj:getBeamRestLength(s.id)-obj:getBeamLength(s.id))*s.direction-s.entry
+        elastic,damping = obj:getBeamStressDamp(s.id)
+      end
+      rowValue(row,depth and math.max(0,1000*depth)); rowValue(row,elastic); rowValue(row,damping)
+    end
+  end
+  for _,g in ipairs(r.contacts) do
+    rowValue(row,g.impulse/r.window); rowValue(row,g.peak)
+    g.impulse,g.peak = 0,0
+  end
+  r.window = 0
+  row[#row+1] = r.setupCell or ""
+  r.setupCell = nil
+  r.rows[#r.rows+1] = table.concat(row,",").."\n"
+  r.count = r.count+1
 end
 
 local function flushRows()
@@ -57,6 +255,7 @@ local function flushRows()
   end
   if not file or err then
     print("Recording interrupted: " .. run.path .. " (" .. tostring(err) .. ")")
+    run.removeContact()
     run = nil
     return false
   end
@@ -70,6 +269,7 @@ end
 
 function M.stop()
   if not run or not flushRows() then return end
+  run.removeContact()
   print(string.format("Saved %d samples (%.3f s) to %s", run.count, run.elapsed, run.path))
   run = nil
 end

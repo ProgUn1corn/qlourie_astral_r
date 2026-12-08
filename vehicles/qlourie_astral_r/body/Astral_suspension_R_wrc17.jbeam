@@ -202,7 +202,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.003","beamPrecompressionTime":0.3}
 		],
 		["rhe1l","rs1l", {
 			"name":"spring_RL",
@@ -213,7 +213,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.003","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},

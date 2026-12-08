@@ -81,10 +81,10 @@
 		"closeForceDuration": 2.5,
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["tailgate_R", "", "t3r","t3l","t1r", "box", {"x":0.1, "y":0.01, "z":0.1}, {"x":30, "y":0, "z":-30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.278, "y":-0.25, "z":0.15}],
-		["tailgate_L", "", "t3l","t3r","t1l", "box", {"x":0.1, "y":0.01, "z":0.1}, {"x":-30, "y":0, "z":30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.278, "y":-0.25, "z":-0.15}],
-		["tailgate_int", "", "t3r","t3l","t1r", "box", {"x":0.25, "y":0.05, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.108, "y":0.15, "z":0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["tailgate_R", "", "t3r","t3l","t1r", "box", {"x":0.1, "y":0.01, "z":0.1}, {"baseRotation":{"x":30,"y":0,"z":-30},"baseTranslation":{"x":-0.278,"y":-0.25,"z":0.15}}],
+		["tailgate_L", "", "t3l","t3r","t1l", "box", {"x":0.1, "y":0.01, "z":0.1}, {"baseRotation":{"x":-30,"y":0,"z":30},"baseTranslation":{"x":-0.278,"y":-0.25,"z":-0.15}}],
+		["tailgate_int", "", "t3r","t3l","t1r", "box", {"x":0.25, "y":0.05, "z":0.1}, {"baseTranslation":{"x":0.108,"y":0.15,"z":0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
@@ -455,10 +455,10 @@
 		"closeForceDuration": 2.5,
 	},
 	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
-		["tailgate_R", "", "t3r","t3l","t1r", "box", {"x":0.1, "y":0.01, "z":0.1}, {"x":30, "y":0, "z":-30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.278, "y":-0.25, "z":0.15}],
-		["tailgate_L", "", "t3l","t3r","t1l", "box", {"x":0.1, "y":0.01, "z":0.1}, {"x":-30, "y":0, "z":30}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":-0.278, "y":-0.25, "z":-0.15}],
-		["tailgate_int", "", "t3r","t3l","t1r", "box", {"x":0.25, "y":0.05, "z":0.1}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0.108, "y":0.15, "z":0.05}],
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		["tailgate_R", "", "t3r","t3l","t1r", "box", {"x":0.1, "y":0.01, "z":0.1}, {"baseRotation":{"x":30,"y":0,"z":-30},"baseTranslation":{"x":-0.278,"y":-0.25,"z":0.15}}],
+		["tailgate_L", "", "t3l","t3r","t1l", "box", {"x":0.1, "y":0.01, "z":0.1}, {"baseRotation":{"x":-30,"y":0,"z":30},"baseTranslation":{"x":-0.278,"y":-0.25,"z":-0.15}}],
+		["tailgate_int", "", "t3r","t3l","t1r", "box", {"x":0.25, "y":0.05, "z":0.1}, {"baseTranslation":{"x":0.108,"y":0.15,"z":0.05}}],
 	],
 	"triggerEventLinks":[
 		["triggerId:triggers", "action", "targetEventId:events"],
