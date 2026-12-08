@@ -14,8 +14,8 @@
 	"slotType" : "Astral_group_R",
 	"slots2" : [
 		["name"                        , "allowTypes"                    , "denyTypes", "default"                        , "description"],
-		["Astral_hubs_R"               , ["wheel_R_5"]                   , []         , "Astral_wheels_R_18x8_c0"        , "Rear Wheels", {"nodeOffset":{"x":0.337, "y":1.301, "z":0.14}}],
-		["Astral_brake_R"              , ["Astral_brake_R"]              , []         , "Astral_brake_R_370"             , "Rear Brake Disc" , {"nodeOffset":{"x":0, "y":1.301, "z":0.14}}],
+		["Astral_hubs_R"               , ["wheel_R_5"]                   , []         , "Astral_wheels_R_18x8_c0"        , "Rear Wheels", {"nodeOffset":{"x":0.337, "y":1.301, "z":0.135}}],
+		["Astral_brake_R"              , ["Astral_brake_R"]              , []         , "Astral_brake_R_370"             , "Rear Brake Disc" , {"nodeOffset":{"x":0, "y":1.301, "z":0.135}}],
 		["Astral_brake_duct_R_rally2"  , ["Astral_brake_duct_R_rally2"]  , []         , "Astral_brake_duct_R_no_rally2"  , "Rear Brake Duct"  , {"coreSlot":true}],
 		["Astral_spring_R_wrc17_tarmac", ["Astral_spring_R_wrc17_tarmac"], []         , "Astral_spring_R_wrc17_tarmac_44", "Rear Springs"],
 		["Astral_valving_R_tarmac"  , ["Astral_valving_R_tarmac"]  , []         , "Astral_valving_R_tarmac_l"   , "Rear Valving", {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}]
@@ -724,9 +724,9 @@
 			"beamLimitSpring":18000}
 		],
 		["rh2r","rs1r", { // hydraulic rebound stop
-			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.02,
+			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,
 			// Leave rebound stop space
-			"precompressionRange":-0.02,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			// rebound stop active
 			"beamLimitSpring":100,
@@ -770,9 +770,9 @@
 			"beamLimitSpring":18000}
 		],
 		["rh2l","rs1l", { // hydraulic rebound stop
-			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.02,
+			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,
 			// Leave rebound stop space
-			"precompressionRange":-0.02,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			// rebound stop active
 			"beamLimitSpring":100,

@@ -14,8 +14,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                        , "allowTypes"                    , "denyTypes", "default"                        , "description"],
-		["Astral_hubs_F"               , ["wheel_F_5"]                   , []         , "Astral_wheels_F_18x8_c0"        , "Front Wheels", {"nodeOffset":{"x":0.341, "y":-1.3, "z":0.17}}],
-		["Astral_brake_F"              , ["Astral_brake_F"]              , []         , "Astral_brake_F_370"             , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.3, "z":0.17}}],
+		["Astral_hubs_F"               , ["wheel_F_5"]                   , []         , "Astral_wheels_F_18x8_c0"        , "Front Wheels", {"nodeOffset":{"x":0.341, "y":-1.3, "z":0.165}}],
+		["Astral_brake_F"              , ["Astral_brake_F"]              , []         , "Astral_brake_F_370"             , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.3, "z":0.165}}],
 		["Astral_spring_F_wrc17_tarmac", ["Astral_spring_F_wrc17_tarmac"], []         , "Astral_spring_F_wrc17_tarmac_49", "Front Springs"],
 		["Astral_valving_F_tarmac"  , ["Astral_valving_F_tarmac"]  , []         , "Astral_valving_F_tarmac_l"   , "Front Valving" , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}],
 	],
@@ -738,9 +738,9 @@
 			"beamLimitSpring":20500}
 		],
 		["fh2r","fs1r", { // hydraulic rebound stop
-			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.02,
+			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,
 			// Leave rebound stop space
-			"precompressionRange":-0.02,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			// rebound stop active
 			"beamLimitSpring":100,
@@ -784,9 +784,9 @@
 			"beamLimitSpring":20500}
 		],
 		["fh2l","fs1l", { // hydraulic rebound stop
-			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.02,
+			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,
 			// Leave rebound stop space
-			"precompressionRange":-0.02,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			// rebound stop active
 			"beamLimitSpring":100,

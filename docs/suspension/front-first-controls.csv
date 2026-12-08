@@ -1,0 +1,15 @@
+car,case,source,front_touch_s,rear_lag_ms,front_stop_1kN_ms,max_front_damper_stroke_mm,front_tower_rise_at_150ms_mm,front_tread_peak_mm,peak_time_ms,total_above_2mm_ms,longest_above_2mm_ms
+WRC17,reference,W_full_cold,0.448,45.0,61.5,177.9135,110.2627,4.4827,257.5,17.0,1.5
+WRC17,repeat,W_base_cold,0.448,45.0,61.5,177.9132,110.2805,4.7486,257.5,20.0,2.0
+WRC17,touchdown_matched_to_other,W_reverse_cold,0.438,43.5,62.0,177.8661,105.3196,5.3031,263.0,21.0,2.0
+WRC17,tires_from_other,W_tires_cold,0.448,45.0,61.5,177.9144,110.1262,4.7011,257.5,17.5,2.0
+WRC17,common_mass_cg_pitch_inertia,W_mass_cold,0.448,45.0,61.5,177.8805,115.6448,8.4903,262.0,56.5,38.5
+WRC17,late_relative_airflow_removed,W_windLate_cold,0.448,45.0,61.5,177.9135,110.7035,10.2664,270.5,76.5,60.0
+WRC17,common_mass_cg_pitch_inertia_and_late_airflow_removed,W_massLate_cold,0.448,45.0,61.5,177.8805,116.0732,14.8024,270.5,101.0,90.0
+Rally2,reference,A_full_cold,0.46,44.5,61.5,163.2792,127.5499,15.9502,274.0,113.0,98.0
+Rally2,repeat,A_base_cold,0.46,44.5,61.5,163.2792,127.5499,15.9502,274.0,113.0,98.0
+Rally2,touchdown_matched_to_other,A_matched_cold,0.4705,44.0,60.5,163.2442,133.7302,15.48,268.0,116.0,102.0
+Rally2,tires_from_other,A_tires_cold,0.46,44.5,61.5,163.2782,127.4881,16.1555,269.5,115.0,98.5
+Rally2,common_mass_cg_pitch_inertia,A_mass_cold,0.46,44.5,61.5,163.315,122.7896,14.8292,269.5,106.0,90.5
+Rally2,late_relative_airflow_removed,A_windLate_cold,0.46,44.5,61.5,163.2792,127.7572,18.4229,282.5,129.0,115.0
+Rally2,common_mass_cg_pitch_inertia_and_late_airflow_removed,A_massLate_cold,0.46,44.5,61.5,163.315,123.001,17.6158,278.0,122.0,110.0

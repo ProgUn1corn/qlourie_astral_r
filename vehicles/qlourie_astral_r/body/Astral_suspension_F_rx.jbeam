@@ -320,8 +320,8 @@
 		["fh2r", "fs1r", {
 			"longBoundRange":0,
 			"shortBoundRange":2,
-			"boundZone":0.02,
-			"precompressionRange":-0.02,
+			"boundZone":0.010,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			"beamLimitSpring":100,
 			"beamLimitDamp":50,
@@ -364,8 +364,8 @@
 		["fh2l", "fs1l", {
 			"longBoundRange":0,
 			"shortBoundRange":2,
-			"boundZone":0.02,
-			"precompressionRange":-0.02,
+			"boundZone":0.010,
+			"precompressionRange":-0.010,
 			"beamPrecompressionTime":0.1,
 			"beamLimitSpring":100,
 			"beamLimitDamp":50,

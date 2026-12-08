@@ -14,14 +14,14 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                         , "description"],
-		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeOffset":{"x":0.315, "y":-1.287, "z":0.186}}],
-		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.287, "z":0.186}}],
+		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeOffset":{"x":0.315, "y":-1.287, "z":0.181}}],
+		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.287, "z":0.181}}],
 		["Astral_spring_F_rally2_tarmac", ["Astral_spring_F_rally2_tarmac"], []         , "Astral_spring_F_rally2_tarmac_475", "Front Springs"],
 		["Astral_valving_F_tarmac"  , ["Astral_valving_F_tarmac"]  , []         , "Astral_valving_F_tarmac_l"   , "Front Valving" , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$dampPos_F", "range", "mm", "Dampers and Springs", 0.025, 0.021, 0.03, "Bump Stop Travel", "dampPos_F", {"stepDis":1,"minDis":21,"maxDis":30,"subCategory":"Front Damper Internal"}],
+		["$dampPos_F", "range", "mm", "Dampers and Springs", 0.030, 0.021, 0.03, "Bump Stop Travel", "dampPos_F", {"stepDis":1,"minDis":21,"maxDis":30,"subCategory":"Front Damper Internal"}],
 		["$dampGas_F", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Gas Internal Pressure", "dampGas_F", {"stepDis":25,"subCategory":"Front Damper Internal"}],
 		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.021, 0.003, 0.036, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-18,"maxDis":15,"subCategory":"Front Damper - 3-Way"}], // fg3 106mm at 15km/h neutral
 		["$dampClicks_bump_F", "range", "c", "Dampers and Springs", -12, -24, 0, "LS Bump", "dampClicks_bump_F", {"stepDis":1,"subCategory":"Front Damper - 3-Way"}],
@@ -242,14 +242,14 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		{"beamDeform":245000,"beamStrength":"FLT_MAX"},
 		["fs2r","fs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.180,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
+			"longBoundRange":0.01,"shortBoundRange":0.185,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
 			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
 			"dampCutoffHz":500}
 		],
 		["fs2l","fs1l", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.180,"boundZone":0.01,
+			"longBoundRange":0.01,"shortBoundRange":0.185,"boundZone":0.01,
 			"beamLimitSpring":1201000,
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,
@@ -265,7 +265,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.180-$dampPos_F","boundZone":"$dampPos_F",
+			"longBoundRange":1,"shortBoundRange":"$=0.185-$dampPos_F","boundZone":"$dampPos_F",
 			"beamLimitSpring":875000,
 			"beamLimitDamp":2950,
 			"beamLimitDampRebound":100,
@@ -281,7 +281,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.180-$dampPos_F","boundZone":"$dampPos_F",
+			"longBoundRange":1,"shortBoundRange":"$=0.185-$dampPos_F","boundZone":"$dampPos_F",
 			"beamLimitSpring":875000,
 			"beamLimitDamp":2950,
 			"beamLimitDampRebound":100,
