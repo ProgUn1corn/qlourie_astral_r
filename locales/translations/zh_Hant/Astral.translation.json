@@ -139,7 +139,7 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
     "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "面向 2022–2024 年 Rally1 規則開發的碎石原型車，搭載 380 馬力的 1.6 L 渦輪增壓引擎。100 kW 電動馬達搭配 3.9 kWh 電池，支援純電驅動、電動輔助與動能回收。為降低開發成本，沿用既有單體式車身、懸吊及引擎架構。最低重量為 1260 kg，軸距約 2600 mm，碎石避震器行程限制為 270 mm。",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "柏油設定，由配備 35 mm 進氣限流器的 1.6 L 渦輪增壓引擎單獨驅動。",
+    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "符合 2025–2026 年取消油電系統後的 Rally1 規格的柏油原型車。1.6 L 渦輪增壓引擎採用 35 mm 限流器，輸出 370 馬力，省去油電單元及其配重。為降低開發成本，沿用既有單體式車身、懸吊及引擎架構。最低重量為 1180 kg，軸距約 2600 mm，柏油避震器提供額外的伸展行程。",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - 北歐",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "針對冰雪拉力賽調校的 Arctic 套件。配備專用釘胎，並搭配為低溫環境設計的 VO 車身零件。",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - 碎石",

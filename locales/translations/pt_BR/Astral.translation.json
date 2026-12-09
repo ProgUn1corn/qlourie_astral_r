@@ -143,7 +143,7 @@
     "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Protótipo de desenvolvimento para terra conforme o regulamento Rally1 de 2022-2024, com motor turbo de 1,6 L e 380 hp. Um motor elétrico de 100 kW e uma bateria de 3,9 kWh permitem a tração elétrica, a assistência e a recuperação de energia. Mantém o chassi monobloco, a suspensão e a arquitetura do motor para reduzir os custos de desenvolvimento. O peso mínimo é de 1260 kg, o entre-eixos é de aproximadamente 2600 mm e o curso dos amortecedores de terra é limitado a 270 mm.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Acerto para asfalto com propulsão exclusivamente a combustão. O motor 1,6 litro turbo usa um restritor de admissão de 35 mm.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Protótipo de desenvolvimento para asfalto na especificação final do Rally1 sem sistema híbrido, de 2025-2026. O motor turbo de 1,6 L entrega 370 hp com restritor de admissão de 35 mm. Dispensa tanto a unidade híbrida quanto seu lastro. Mantém o chassi monobloco, a suspensão e a arquitetura do motor para reduzir os custos de desenvolvimento. O peso mínimo é de 1180 kg, o entre-eixos é de aproximadamente 2600 mm e os amortecedores de asfalto têm mais curso de extensão.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Ártico",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "Kit ártico para ralis na neve e no gelo. Combina pneus especiais com pregos e peças de carroceria VO projetadas para baixas temperaturas.",

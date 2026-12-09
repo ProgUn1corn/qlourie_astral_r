@@ -139,7 +139,7 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
     "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "2022～2024年のRally1規定に向けたグラベル用開発車。380 hpの1.6 Lターボエンジンを搭載。100 kWのモーターと3.9 kWhのバッテリーを搭載し、EV走行、モーターアシスト、回生が可能。開発コストを抑えるため、既存のモノコックシャシー、サスペンション、エンジンの基本設計を踏襲した。最低重量は1260 kg、ホイールベースは約2600 mm。グラベル用ダンパーのストロークは270 mmに制限される。",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "ターマック仕様。35 mmの吸気リストリクターを備えた1.6 Lターボエンジンのみで駆動する。",
+    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "2025～2026年の最終型にあたる非ハイブリッドのRally1規定を再現したターマック用開発車。35 mmリストリクター付きの1.6 Lターボエンジンは370 hpを発生する。ハイブリッドユニットもその代替バラストも搭載しない。開発コストを抑えるため、既存のモノコックシャシー、サスペンション、エンジンの基本設計を踏襲した。最低重量は1180 kg、ホイールベースは約2600 mm。ターマック用ダンパーは伸び側のストロークを拡大している。",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - アークティック",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "雪上や氷上でのラリーに合わせたアークティックキット。専用のスパイクタイヤと、低温環境向けのVOボディパーツを組み合わせている。",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - グラベル",

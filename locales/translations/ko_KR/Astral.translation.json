@@ -139,7 +139,7 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
     "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "2022~2024년 Rally1 규정에 맞춰 개발한 그래블 프로토타입. 380 hp의 1.6 L 터보 엔진을 탑재했다. 100 kW 전기모터와 3.9 kWh 배터리를 탑재해 전기 주행, 전기 부스트 및 에너지 회생이 가능하다. 개발비를 줄이기 위해 기존 모노코크 섀시와 서스펜션, 엔진의 기본 설계를 유지했다. 최저 중량은 1260 kg, 휠베이스는 약 2600 mm이며 그래블 댐퍼의 스트로크는 270 mm로 제한된다.",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "타막 세팅. 35mm 흡기 리스트릭터를 장착한 1.6L 터보 엔진만으로 구동한다.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "2025~2026년 Rally1 최종 비하이브리드 사양을 재현한 타막 프로토타입. 35 mm 리스트릭터를 장착한 1.6 L 터보 엔진이 370 hp를 내며 하이브리드 유닛과 대체 밸러스트는 모두 제외했다. 개발비를 줄이기 위해 기존 모노코크 섀시와 서스펜션, 엔진의 기본 설계를 유지했다. 최저 중량은 1180 kg, 휠베이스는 약 2600 mm이며 타막용 댐퍼는 신장 스트로크를 늘렸다.",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - 아틱",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "눈길과 빙판 랠리를 위한 아틱 키트. 전용 스터드 타이어와 저온 환경용 VO 차체 부품을 조합했다.",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - 그래블",
