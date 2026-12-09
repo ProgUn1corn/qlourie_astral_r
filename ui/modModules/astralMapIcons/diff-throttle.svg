@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
   <circle cx="18" cy="18" r="16.5" fill="#343434"/>
-  <path fill="#FFAB6C" d="M18 17.87C9.38 17.87 2.39 9.25 2.39 17.87C2.39 26.49 9.38 33.48 18 33.48C26.62 33.48 33.61 26.49 33.61 17.87C33.61 9.25 26.62 17.87 18 17.87Z"/>
+  <circle cx="18" cy="18" r="15.6" fill="#FFAB6C"/>
+  <path fill="#fff" d="M18 17.87C9.38 17.87 2.39 9.25 2.39 17.87C2.39 26.49 9.38 33.48 18 33.48C26.62 33.48 33.61 26.49 33.61 17.87C33.61 9.25 26.62 17.87 18 17.87Z"/>
   <text x="18" y="25.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="8" fill="#000">THR</text>
 </svg>
