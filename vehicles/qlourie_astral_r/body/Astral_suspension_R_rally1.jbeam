@@ -238,29 +238,29 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
 		["rs2r","rs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.210,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
+			"longBoundRange":0.01,"shortBoundRange":0.200,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
 			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
 			"dampCutoffHz":500}
 		],
 		["rs2l","rs1l", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.210,"boundZone":0.01,
+			"longBoundRange":0.01,"shortBoundRange":0.200,"boundZone":0.01,
 			"beamLimitSpring":1201000,
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,
 			"dampCutoffHz":500}
 		],
 		["rs2r","rs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.193,"boundZone":0.017, // fixed mechanical bump stop
-			"beamLimitSpring":551000
+			"longBoundRange":1,"shortBoundRange":0.190,"boundZone":0.01, // fixed mechanical bump stop
+			"beamLimitSpring":560000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":1,"shortBoundRange":0.193,"boundZone":0.017,
-			"beamLimitSpring":551000
+			"longBoundRange":1,"shortBoundRange":0.190,"boundZone":0.01,
+			"beamLimitSpring":560000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -304,7 +304,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.210-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=$components.dampers.HBS_R-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
@@ -312,7 +312,7 @@
 		],
 		["rs2r","rs1r", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":"$=0.210-$dampPos_hystop_R","boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":0.01,
 			"beamLimitSpring":22510}
 		],
 		{"breakGroup":"damper_RL"},
@@ -340,7 +340,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.210-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=$components.dampers.HBS_R-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
@@ -348,7 +348,7 @@
 		],
 		["rs2l","rs1l", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":"$=0.210-$dampPos_hystop_R","boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":0.01,
 			"beamLimitSpring":22510}
 		],
 		{"breakGroup":""},
@@ -403,7 +403,7 @@
 			"ductMeshRG":"Astral_chassis_R",
 		},
 		"dampers":{
-			"HBS_R":"$=12000+500*$dampClicks_stop_R",
+			"HBS_R":"$=10000+500*$dampClicks_stop_R",
 			"bumpClicks_R":24,
 			"reboundClicks_R":40,
 		},

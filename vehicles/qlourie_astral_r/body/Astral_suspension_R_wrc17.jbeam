@@ -254,14 +254,14 @@
 		],
 		["rs2r","rs1r", { // hard bump
 			"longBoundRange":1,"shortBoundRange":0.175,"boundZone":0.010, // 10mm hard stop co working with HBS
-			"beamLimitSpring":551000
+			"beamLimitSpring":560000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
 			"longBoundRange":1,"shortBoundRange":0.175,"boundZone":0.010,
-			"beamLimitSpring":551000
+			"beamLimitSpring":560000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -432,7 +432,7 @@
 			"ductRPosZ2":0.102,
 		},
 		"dampers":{
-			"HBS_R":"$=14000+250*$dampClicks_stop_R",
+			"HBS_R":"$=12000+250*$dampClicks_stop_R",
 			"bumpClicks_R":24,
 			"reboundClicks_R":60,
 		},
