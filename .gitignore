@@ -46,8 +46,8 @@
 /ui/modModules/astralMapIcons/**/*.afphoto
 
 !/vehicles/qlourie_astral_r/default.jpg
-!/vehicles/qlourie_astral_r/rally1_2022_prototype.jpg
-!/vehicles/qlourie_astral_r/rally1_2025_prototype.jpg
+!/vehicles/qlourie_astral_r/rally1_2022_hy.jpg
+!/vehicles/qlourie_astral_r/rally1_2025_ice.jpg
 !/vehicles/qlourie_astral_r/rally2_gravel_arctic.jpg
 !/vehicles/qlourie_astral_r/rally2_gravel_balanced.jpg
 !/vehicles/qlourie_astral_r/rally2_gravel_finland.jpg
