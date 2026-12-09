@@ -140,7 +140,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "砂石设定，搭载 1.6 L 涡轮增压发动机和混动单元，制动时回收能量，加速时提供电力助推。",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "面向 2022–2024 年 Rally1 规则开发的砂石原型车，搭载 380 马力的 1.6 L 涡轮增压发动机。100 kW 电机搭配 3.9 kWh 电池，支持纯电驱动、电机助推和动能回收。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1260 kg，轴距约 2600 mm，砂石避震器行程限制为 270 mm。",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "柏油设定，由配备 35 mm 进气限流器的 1.6 L 涡轮增压发动机单独驱动。",

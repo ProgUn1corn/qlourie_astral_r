@@ -137,7 +137,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Prototypes / Essais",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Réglage terre avec un moteur 1,6 litre turbo et un système hybride qui récupère de l’énergie au freinage et la restitue à l’accélération.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Prototype de développement sur terre pour le règlement Rally1 2022–2024, doté d’un moteur turbo de 1.6 L développant 380 hp. Un moteur électrique de 100 kW et une batterie de 3,9 kWh assurent la traction électrique, l’assistance et la récupération d’énergie. Le châssis monocoque, la suspension et l’architecture moteur existants ont été conservés pour réduire les coûts de développement. Le poids minimal est de 1260 kg, l’empattement avoisine 2600 mm et la course des amortisseurs terre est limitée à 270 mm.",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Réglage asphalte à motorisation exclusivement thermique, avec un moteur 1,6 litre turbo et une bride d’admission de 35 mm.",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Arctique",

@@ -140,7 +140,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Gravel setup with a 1.6 L turbo engine and a hybrid unit that recovers energy under braking and boosts acceleration.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "A gravel development prototype for the 2022-2024 Rally1 regulations, powered by a 380 hp 1.6 L turbocharged engine. A 100 kW electric motor and a 3.9 kWh battery provide electric drive, boost and energy recovery. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1260 kg, wheelbase is approximately 2600 mm, and gravel damper travel is limited to 270 mm.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Tarmac setup powered solely by a 1.6 L turbo engine with a 35 mm intake restrictor.",

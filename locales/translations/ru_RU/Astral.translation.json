@@ -137,7 +137,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Прототипы и испытания",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Гравийная настройка с турбомотором объёмом 1,6 л и гибридной системой, которая запасает энергию при торможении и помогает при разгоне.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Гравийный прототип по регламенту Rally1 2022–2024 годов с турбомотором объёмом 1,6 л мощностью 380 л. с. Электромотор мощностью 100 кВт и батарея ёмкостью 3,9 кВт⋅ч обеспечивают электрическую тягу, помощь при разгоне и рекуперацию. Для снижения затрат сохранены прежние несущий кузов, подвеска и конструкция двигателя. Минимальная масса — 1260 кг, колёсная база — около 2600 мм. Ход гравийных амортизаторов ограничен 270 мм.",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Асфальтовая настройка. Машину приводит в движение только турбомотор объёмом 1,6 л с впускным рестриктором диаметром 35 мм.",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO — Арктика",

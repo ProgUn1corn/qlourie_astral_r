@@ -140,7 +140,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Configuración para tierra con motor turbo de 1,6 litros y sistema híbrido que recupera energía al frenar y la aprovecha al acelerar.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Prototipo de desarrollo para tierra conforme al reglamento Rally1 de 2022-2024, con un motor turbo de 1,6 L y 380 hp. Un motor eléctrico de 100 kW y una batería de 3,9 kWh permiten la tracción eléctrica, la asistencia y la recuperación de energía. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costos de desarrollo. El peso mínimo es de 1260 kg, la distancia entre ejes ronda los 2600 mm y el recorrido de los amortiguadores de tierra está limitado a 270 mm.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Configuración para asfalto impulsada únicamente por un motor turbo de 1,6 litros con un restrictor de admisión de 35 mm.",

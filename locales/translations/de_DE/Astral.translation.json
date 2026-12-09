@@ -137,7 +137,7 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Prototypen / Erprobung",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Schotterabstimmung mit 1,6-Liter-Turbomotor und Hybridsystem, das beim Bremsen Energie zurückgewinnt und beim Beschleunigen unterstützt.",
+    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Schotterprototyp für das Rally1-Reglement 2022–2024 mit einem 1.6 L großen Turbomotor und 380 hp. Ein 100-kW-Elektromotor und ein 3,9-kWh-Akku ermöglichen elektrisches Fahren, Boost und Rekuperation. Um Entwicklungskosten zu sparen, wurden Monocoque, Aufhängung und Motorkonzept übernommen. Das Mindestgewicht beträgt 1260 kg, der Radstand rund 2600 mm. Der Hub der Schotterdämpfer ist auf 270 mm begrenzt.",
     "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Asphaltabstimmung mit reinem Verbrennerantrieb. Der 1,6-Liter-Turbomotor hat einen 35-mm-Luftmengenbegrenzer.",
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Arktis",
