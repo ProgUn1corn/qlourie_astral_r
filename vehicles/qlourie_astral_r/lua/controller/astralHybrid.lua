@@ -13,7 +13,7 @@ local kitLockRemaining = 0
 local evClutchSource, savedStarterDisabled, restartTimer
 local rpmPerAV = 30 / math.pi
 local boostFadeRPM = 200
-local roadStates = {"ev", "hybrid", "ice"}
+local roadStates = {"ice", "hybrid", "ev"}
 local pedalEpsilon = 1e-6 -- direct inputs arrive as floats; preserve strict threshold comparisons
 
 local function stageMode()
@@ -41,6 +41,7 @@ local function publish()
   e.astralHybridCapacityKWh = battery.capacity
   e.astralHybridPowerKW = dcPower / 1000
   e.astralHybridState = state
+  e.astralHybridDriveMode = wasStage and (stageMaps[maps.kit].kitEnabled and "hybrid" or "ice") or roadStates[maps.kit]
   e.astralHybridReleaseStatus = releaseStatus()
   e.astralHybridReleaseCount = releaseCount
   e.astralHybridKitLockSeconds = math.ceil(kitLockRemaining)
@@ -146,10 +147,9 @@ local function recover(av, dt, packW, stage, qualifies)
   return -packW / (motorLimits.efficiency * av)
 end
 
-local function propel(av, dt, requestedNm, direction, stage)
+local function propel(av, dt, requestedNm, direction, stage, roadEV)
   local speed = math.abs(av)
   if battery.storedEnergy <= 0 or speed * rpmPerAV >= motorLimits.maxMotorRPM then return 0 end
-  local roadEV = not stage and maps.kit == 1
   if not roadEV and av * direction < -1 then return 0 end
   local availableJ = stage and math.min(battery.storedEnergy, budgetJ) or battery.storedEnergy
   local shaftLimitW = math.min(maxShaftPowerW, availableJ * motorLimits.efficiency / dt)
@@ -211,7 +211,7 @@ local function requestMotorTorque(av, dt)
   end
   if (e.ignitionLevel or 0) < 2 then state = "off"; return 0 end
   if e.handbrakeRelease == 1 or (e.parkingbrake or 0) > 0.05 then return 0 end
-  if not stage and maps.kit == 3 then return 0 end
+  if state == "ice" then return 0 end
 
   local targetKW
   if stage then
@@ -230,7 +230,7 @@ local function requestMotorTorque(av, dt)
   local liftOffNm = speed > 0 and math.min(liftOffW, chargeRoomW) / wattsPerRegenNm or 0
   local gear = gearbox.gearIndex
   local direction = gear < 0 and -1 or 1
-  local roadEV = not stage and maps.kit == 1
+  local roadEV = state == "ev"
   local limit = roadEV and 1 or roadMaps.roadTorqueCoef
   if stage then limit = startBoost and 1 or stageMaps[maps.boost].boostTorqueCoef end
   local fullDriveNm = math.min(motorLimits.motorTorqueNm * limit, maxShaftPowerW / math.max(speed, 0.01))
@@ -252,13 +252,13 @@ local function requestMotorTorque(av, dt)
     -- Fade positive assist before the cut so the MGU cannot keep driving the crank through it.
     netNm = netNm * math.min(1, rpmToLimit / boostFadeRPM)
   end
-  return propel(av, dt, netNm, direction, stage)
+  return propel(av, dt, netNm, direction, stage, roadEV)
 end
 
 local function updateEngine(dt)
   -- Only the EV selection owns the clutch input. Keep ignition and all vehicle electronics live.
   local on = (electrics.values.ignitionLevel or 0) >= 2
-  if not stageMode() and maps.kit == 1 then
+  if not stageMode() and roadStates[maps.kit] == "ev" then
     if not evClutchSource then
       evClutchSource, savedStarterDisabled = clutch.electricsClutchRatioName, engine.starterDisabled
       clutch.electricsClutchRatioName = "astralHybridClutch"

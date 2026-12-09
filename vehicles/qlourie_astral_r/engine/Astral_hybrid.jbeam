@@ -28,7 +28,7 @@
 		],
 		"defaultMaps": [
 			["kit", "regen", "boost"],
-			[2,     3,       2],
+			[3,     3,       2],
 		],
 		// Road E-KIT 2 uses roadTorqueCoef to blend out regen as the pedal opens.
 		"roadMaps": [

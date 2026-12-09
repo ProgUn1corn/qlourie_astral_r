@@ -1,39 +1,36 @@
 <div style="height:100%;width:100%;pointer-events:none">
   <svg ng-if="pack" viewBox="0 0 324 154" width="100%" height="100%" style="display:block;font-family:Overpass,Arial,sans-serif;font-variant-numeric:tabular-nums" fill="#f5f8f9">
     <rect width="324" height="154" rx="6" fill="#10181e" fill-opacity=".95"/>
-    <g ng-if="!stage" font-size="12" font-weight="bold" fill="#bdc8cd">
-      <text x="15" y="22">BATTERY</text>
-      <text x="310" y="22" text-anchor="end">{{roadMode}}</text>
+    <g font-size="12" font-weight="bold" fill="#bdc8cd">
+      <text x="14" y="19">{{stage ? 'STAGE' : 'ROAD'}}</text>
+      <text x="70" y="19">{{driveMode}}</text>
+      <text ng-if="stage && pack.astralHybridKitLockSeconds > 0" x="252" y="19" text-anchor="end">OFF {{pack.astralHybridKitLockSeconds}} s</text>
+      <text x="310" y="19" text-anchor="end">KIT {{pack.astralHybridKitMap}}</text>
     </g>
-    <g ng-if="stage" font-size="11" font-weight="bold" ng-attr-opacity="{{pack.astralHybridReleaseStatus === 'off' ? 0.55 : 1}}">
-      <text x="15" y="17" fill="#69d4f2">REGEN</text>
-      <text x="154" y="17" text-anchor="end">{{regenKJ}} / {{pack.astralHybridRegenTargetKJ}} kJ</text>
-      <rect x="15" y="23" width="139" height="6" rx="3" fill="#39474f"/>
-      <rect x="15" y="23" ng-attr-width="{{139 * regenFill}}" height="6" rx="3" fill="#69d4f2"/>
-      <text x="168" y="17" fill="#ffab6c">{{releaseLabel}}</text>
-      <text x="309" y="17" text-anchor="end">{{remainingKJ}} / {{pack.astralHybridBudgetLimitKJ}} kJ</text>
-      <rect x="168" y="23" width="141" height="6" rx="3" fill="#39474f"/>
-      <rect x="168" y="23" ng-attr-width="{{141 * releaseFill}}" height="6" rx="3" fill="#ffab6c"/>
+    <path d="M14 28h296 M162 38v75 M14 123h296" stroke="#40505a"/>
+    <g transform="translate(14 0)">
+      <text y="50" font-size="15" font-weight="bold" fill="#ffab6c">BOOST {{pack.astralHybridBoostMap}}</text>
+      <text y="86" font-size="32" font-weight="bold" ng-attr-fill="{{boostKW > 0 ? '#ffab6c' : '#bdc8cd'}}">{{boostKW | number:1}}<tspan dx="4" font-size="14">kW</tspan></text>
+      <g ng-if="stage">
+        <text y="104" font-size="12">{{remainingKJ}} / {{pack.astralHybridBudgetLimitKJ}} kJ</text>
+        <rect y="111" width="134" height="5" rx="2" fill="#39474f"/>
+        <rect y="111" ng-attr-width="{{134 * releaseFill}}" height="5" rx="2" fill="#ffab6c"/>
+      </g>
     </g>
-    <text x="14" y="61" font-size="34" font-weight="bold" fill="#bdc8cd">{{soc}}%</text>
-    <text ng-if="stage && stageCaption" x="108" y="58" font-size="11" font-weight="bold" fill="#bdc8cd">{{stageCaption}}</text>
-    <text x="310" y="58" text-anchor="end" font-size="26" font-weight="bold" ng-attr-fill="{{flowColor}}">{{power}} kW</text>
-    <rect x="15" y="72" width="294" height="6" rx="3" fill="#39474f"/>
-    <rect x="15" y="72" ng-attr-width="{{294 * pack.astralHybridSOC}}" height="6" rx="3" fill="#bdc8cd"/>
-    <g font-size="13">
-      <text x="15" y="97" fill="#bdc8cd">{{pack.astralHybridEnergyKWh | number:2}} / {{pack.astralHybridCapacityKWh | number:2}} kWh</text>
-      <text x="310" y="97" text-anchor="end" ng-attr-fill="{{flowColor}}">{{flow}}</text>
+    <g transform="translate(176 0)">
+      <text y="50" font-size="15" font-weight="bold" fill="#69d4f2">REGEN {{pack.astralHybridRegenMap}}</text>
+      <text y="86" font-size="32" font-weight="bold" ng-attr-fill="{{regenKW > 0 ? '#69d4f2' : '#bdc8cd'}}">{{regenKW | number:1}}<tspan dx="4" font-size="14">kW</tspan></text>
+      <g ng-if="stage">
+        <text y="104" font-size="12">{{regenKJ}} / {{pack.astralHybridRegenTargetKJ}} kJ</text>
+        <rect y="111" width="134" height="5" rx="2" fill="#39474f"/>
+        <rect y="111" ng-attr-width="{{134 * regenFill}}" height="5" rx="2" fill="#69d4f2"/>
+      </g>
     </g>
-    <path d="M15 110h294" stroke="#526069"/>
-    <g font-weight="bold" font-size="12" fill="#bdc8cd">
-      <text x="15" y="137">KIT</text>
-      <text x="111" y="137" fill="#69d4f2">REGEN</text>
-      <text x="219" y="137" fill="#ffab6c">BOOST</text>
-    </g>
-    <g font-weight="bold" font-size="22" text-anchor="end">
-      <text x="84" y="139" fill="#bdc8cd">{{pack.astralHybridKitMap}}</text>
-      <text x="193" y="139" fill="#69d4f2">{{pack.astralHybridRegenMap}}</text>
-      <text x="310" y="139" fill="#ffab6c">{{pack.astralHybridBoostMap}}</text>
+    <g fill="#bdc8cd" font-size="12">
+      <text x="14" y="143" fill="#d0b4fa">SOC <tspan font-weight="bold">{{soc}}%</tspan></text>
+      <rect x="82" y="136" width="79" height="4" rx="2" fill="#39474f"/>
+      <rect x="82" y="136" ng-attr-width="{{79 * pack.astralHybridSOC}}" height="4" rx="2" fill="#d0b4fa"/>
+      <text x="310" y="143" text-anchor="end">{{pack.astralHybridEnergyKWh | number:2}} / {{pack.astralHybridCapacityKWh | number:2}} kWh</text>
     </g>
   </svg>
 </div>

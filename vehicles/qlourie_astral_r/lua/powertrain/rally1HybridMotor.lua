@@ -17,7 +17,7 @@ local function updateSounds(device, dt)
   if device.roadEVSoundID then
     local e = electrics.values
     local volume = 0
-    if active and (e.ignitionLevel or 0) >= 2 and e.engineMapNumber == 1 and e.astralHybridKitMap == 1 and e.astralHybridFitted == 1 then
+    if active and (e.ignitionLevel or 0) >= 2 and e.astralHybridDriveMode == "ev" and e.astralHybridFitted == 1 then
       local kmh = math.abs(e.wheelspeed or 0) * 3.6
       volume = math.min(1, kmh) * linearScale(kmh, device.roadEVFadeStartKmh, device.roadEVFadeEndKmh, 1, 0)
     end

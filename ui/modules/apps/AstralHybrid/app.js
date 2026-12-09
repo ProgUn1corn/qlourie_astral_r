@@ -6,7 +6,7 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
     templateUrl: "/ui/modules/apps/AstralHybrid/display.html",
     link: function (scope) {
       const streams = ["electrics"]
-      const roadModes = {1: "EV", 2: "HY", 3: "ICE"}
+      const driveModeLabels = {ev: "EV", hybrid: "HY", ice: "ICE"}
       StreamsManager.add(streams)
 
       function clear() {
@@ -24,12 +24,11 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           return
         }
         scope.pack = e
-        const power = Math.round(Math.abs(e.astralHybridPowerKW) * 10) / 10
-        const charging = e.astralHybridPowerKW < 0
-        scope.flow = power === 0 ? "IDLE" : charging ? "CHARGE" : "DISCHARGE"
-        scope.flowColor = power === 0 ? "#bdc8cd" : charging ? "#69d4f2" : "#ffab6c"
-        scope.power = (power === 0 ? "" : charging ? "-" : "+") + power.toFixed(1)
+        const power = Math.round(e.astralHybridPowerKW * 10) / 10
+        scope.boostKW = Math.max(0, power)
+        scope.regenKW = Math.max(0, -power)
         scope.soc = Math.round(e.astralHybridSOC * 100)
+        scope.driveMode = driveModeLabels[e.astralHybridDriveMode]
         const status = e.astralHybridReleaseStatus
         scope.stage = !!status
         if (scope.stage) {
@@ -42,11 +41,6 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           scope.remainingKJ = Math.ceil(available)
           scope.regenFill = target > 0 ? Math.min(1, e.astralHybridValidRegenKJ / target) : 0
           scope.releaseFill = limit > 0 ? Math.min(1, available / limit) : 0
-          scope.releaseLabel = status === "start" ? "LAUNCH" : armed ? "READY" : "RELEASE"
-          scope.stageCaption = status === "off" ? "HY OFF" : ""
-          if (e.astralHybridKitLockSeconds > 0) scope.stageCaption = "OFF " + e.astralHybridKitLockSeconds + " s"
-        } else {
-          scope.roadMode = e.astralHybridState === "off" ? "OFF" : roadModes[e.astralHybridKitMap]
         }
         scope.$evalAsync()
       })
