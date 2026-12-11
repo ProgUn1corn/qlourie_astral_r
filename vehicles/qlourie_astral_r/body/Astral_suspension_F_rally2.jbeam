@@ -14,8 +14,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                         , "description"],
-		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0.315, "y":-1.287, "z":0.181}}],
-		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0, "y":-1.287, "z":0.181}}],
+		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeOffset":{"x":0.315, "y":-1.287, "z":0.181}}],
+		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.287, "z":0.181}}],
 		["Astral_spring_F_rally2_tarmac", ["Astral_spring_F_rally2_tarmac"], []         , "Astral_spring_F_rally2_tarmac_475", "Front Springs"],
 		["Astral_valving_F_tarmac"  , ["Astral_valving_F_tarmac"]  , []         , "Astral_valving_F_tarmac_l"   , "Front Valving" , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
@@ -50,9 +50,9 @@
 		["Astral_arm_f4", ["Astral_arm_F"]],
 		["Astral_rod_f4", ["Astral_rod_F"]],
 		["Astral_arb_f4", ["Astral_arb2_F"]],
-		["Astral_hub_f4", ["Astral_hub_FR","Astral_hub_FL"], [], {"nodeRotate":"$=$components.casterRotation"}],
-		["Astral_damper_platform_f4", ["Astral_damper_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
-		["Astral_damper_piston_f4", ["Astral_piston_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_hub_f4", ["Astral_hub_FR","Astral_hub_FL"]],
+		["Astral_damper_platform_f4", ["Astral_damper_F"]],
+		["Astral_damper_piston_f4", ["Astral_piston_F"]],
 		["Astral_trans_f4", ["axf_L","axf_R","Astral_transmission","Astral_arm_F"]],
 	],
 	"nodes": [
@@ -69,7 +69,6 @@
 
 		// --HUB--
 		// hub mounting points for control arm
-		{"nodeRotate":"$=$components.casterRotation"},
 		{"nodeWeight":6.5},
 		["fh1r", -0.752, -1.295, 0.021, {"group":["Astral_hub_FR","Astral_arm_F"]}],
 		["fh1l",  0.752, -1.295, 0.021, {"group":["Astral_hub_FL","Astral_arm_F"]}],
@@ -88,7 +87,6 @@
 		["fh5l",  0.785, -1.448, 0.188, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
-		{"nodeRotate":""},
 		// steering rack ends
 		{"nodeWeight":4.5},
 		{"group":["Astral_rod_F"]},
@@ -104,7 +102,6 @@
 		{"selfCollision":true},
 
 		// --STRUT--
-		{"nodeRotate":"$=$components.casterRotation"},
 		// damper top point
 		{"group":["Astral_piston_F","Astral_spring_F","Astral_chassis_F"]},
 		{"nodeWeight":8.5},
@@ -382,11 +379,6 @@
 		{"brakeVentingCoef":false},
 	],
 	"components": {
-		// At fs1, dot and radii are the side-view dot product and product of radii to fx2 and fh1.
-		"casterArm":{
-			"length":582.972, "dot":545365, "radii":599014.116,
-			"lateralDot":"$=5625 + 794*(715-1000*$armMount_F)", "lateralCross":"$=-59550 + 75*(715-1000*$armMount_F)", "lateralLengthSq":"$=251001 + (79+1000*$armMount_F)^2"
-		},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f4",
 			"ductPosY":-1.287,
@@ -416,8 +408,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                          , "description"],
-		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_15x7_c0"          , "Front Wheels"     , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0.294,"y":-1.287,"z":0.076}}],
-		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_300"               , "Front Brake Disc" , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0,"y":-1.287,"z":0.076}}],
+		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_15x7_c0"          , "Front Wheels"     , {"nodeOffset":{"x":0.294,"y":-1.287,"z":0.076}}],
+		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_300"               , "Front Brake Disc" , {"nodeOffset":{"x":0,"y":-1.287,"z":0.076}}],
 		["Astral_spring_F_rally2_gravel", ["Astral_spring_F_rally2_gravel"], []         , "Astral_spring_F_rally2_gravel_21", "Front Springs"],
 		["Astral_valving_F_gravel"      , ["Astral_valving_F_gravel"]      , []         , "Astral_valving_F_gravel_l"        , "Front Valving"    , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
@@ -451,9 +443,9 @@
 		["Astral_arm_f3", ["Astral_arm_F"]],
 		["Astral_rod_f3", ["Astral_rod_F"]],
 		["Astral_arb_f3", ["Astral_arb2_F"]],
-		["Astral_hub_f3", ["Astral_hub_FR","Astral_hub_FL"], [], {"nodeRotate":"$=$components.casterRotation"}],
-		["Astral_damper_platform_f3", ["Astral_damper_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
-		["Astral_damper_piston_f3", ["Astral_piston_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_hub_f3", ["Astral_hub_FR","Astral_hub_FL"]],
+		["Astral_damper_platform_f3", ["Astral_damper_F"]],
+		["Astral_damper_piston_f3", ["Astral_piston_F"]],
 		["Astral_trans_f3", ["axf_L","axf_R","Astral_transmission","Astral_arm_F"]],
 	],
 	"nodes": [
@@ -470,7 +462,6 @@
 
 		// --HUB--
 		// hub mounting points for control arm
-		{"nodeRotate":"$=$components.casterRotation"},
 		{"nodeWeight":6.5},
 		["fh1r", -0.747, -1.300, -0.053, {"group":["Astral_hub_FR","Astral_arm_F"]}],
 		["fh1l",  0.747, -1.300, -0.053, {"group":["Astral_hub_FL","Astral_arm_F"]}],
@@ -489,7 +480,6 @@
 		["fh5l",  0.768, -1.428, 0.108, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
-		{"nodeRotate":""},
 		// steering rack ends
 		{"nodeWeight":4.5},
 		{"group":["Astral_rod_F"]},
@@ -505,7 +495,6 @@
 		{"selfCollision":true},
 
 		// --STRUT--
-		{"nodeRotate":"$=$components.casterRotation"},
 		// damper top point
 		{"group":["Astral_piston_F","Astral_spring_F","Astral_chassis_F"]},
 		{"nodeWeight":9.0},
@@ -806,11 +795,6 @@
 		{"brakeVentingCoef":false}
 	],
 	"components": {
-		// At fs1, dot and radii are the side-view dot product and product of radii to fx2 and fh1.
-		"casterArm":{
-			"length":596.837, "dot":596680, "radii":654702.768,
-			"lateralDot":"$=6000 + 868*(715-1000*$armMount_F)", "lateralCross":"$=-65100 + 80*(715-1000*$armMount_F)", "lateralLengthSq":"$=246041 + (153+1000*$armMount_F)^2"
-		},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f3",
 			"ductPosY":-1.287,
