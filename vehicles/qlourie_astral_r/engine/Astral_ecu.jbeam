@@ -204,7 +204,7 @@
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
 		"highShiftDownRPM":[0,0,0,4500,6200,6200,6200,6200],
-		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 7170, 7280, 7320, 7330, 7330, 8500} or {0, 0, 7030, 7220, 7310, 7370, 7360, 8500}",
+		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 7190, 7540, 7320, 7330, 7330, 8500} or {0, 0, 7030, 7220, 7310, 7370, 7360, 8500}",
 		"wheelSlipUpThreshold":20000,
 		"wheelSlipShiftUpSmoothingIn":12,
 		"wheelSlipDownThreshold":100000,
@@ -216,7 +216,7 @@
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": {
 				"A":[3000, 6910, 7100, 7190, 7250, 7240, 8500], // Flash 120 rpm before the upshift in gears 1-5.
-				"B":[3000, 7050, 7160, 7200, 7210, 7210, 8500], // TypeB
+				"B":[3000, 7070, 7420, 7200, 7210, 7210, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},
@@ -451,7 +451,7 @@
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
 		"highShiftDownRPM":[0,0,0,4500,6200,6200,6200,6200],
-		"highShiftUpRPM":[0, 0, 7550, 7750, 7520, 7760, 8500],
+		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 7730, 7750, 7760, 7760, 8500} or {0, 0, 7550, 7750, 7520, 7760, 8500}",
 		"wheelSlipUpThreshold":20000,
 		"wheelSlipShiftUpSmoothingIn":12,
 		"wheelSlipDownThreshold":100000,
@@ -463,7 +463,7 @@
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": {
 				"A":[3000, 7550, 7750, 7520, 7760, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 7860, 7720, 7520, 7560, 8500], // TypeB
+				"B":[3000, 7730, 7750, 7760, 7760, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -698,7 +698,7 @@
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
 		"highShiftDownRPM":[0,0,0,4500,6200,6200,6200,6200],
-		"highShiftUpRPM":[0, 0, 7740, 7890, 7620, 7880, 8500],
+		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 7920, 7890, 7880, 7880, 8500} or {0, 0, 7740, 7890, 7620, 7880, 8500}",
 		"wheelSlipUpThreshold":20000,
 		"wheelSlipShiftUpSmoothingIn":12,
 		"wheelSlipDownThreshold":100000,
@@ -710,7 +710,7 @@
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": {
 				"A":[3000, 7740, 7890, 7620, 7880, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 8020, 7850, 7630, 7670, 8500], // TypeB
+				"B":[3000, 7920, 7890, 7880, 7880, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -958,7 +958,7 @@
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": {
 				"A":[3000, 6180, 6340, 6280, 6120, 7500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 6480, 6200, 6150, 6080, 7500], // TypeB
+				"B":[3000, 6440, 6470, 6150, 6080, 7500], // TypeB
 				"A33":[3000, 6440, 6560, 6500, 6350, 7500], // WRC Kit: TypeA, 33 mm
 				"rpmRange":[0, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5
 			}
@@ -1195,7 +1195,7 @@
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
 		"highShiftDownRPM":[0,0,0,5000,5200,5200,5200,5200],
-		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 6840, 6880, 6890, 6900, 6900, 8500} or {0, 0, 6800, 6870, 6890, 6900, 6910, 8500}",
+		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 6800, 6900, 6890, 6900, 6900, 8500} or {0, 0, 6800, 6870, 6890, 6900, 6910, 8500}",
 		"wheelSlipUpThreshold":15000,
 		"wheelSlipShiftUpSmoothingIn":12,
 		"wheelSlipDownThreshold":100000,
@@ -1207,7 +1207,7 @@
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": {
 				"A":[3000, 6800, 6870, 6890, 6900, 6910, 8500], // N, 1, 2, 3, 4, 5, 6
-				"B":[3000, 6840, 6880, 6890, 6900, 6900, 8500], // TypeB
+				"B":[3000, 6800, 6900, 6890, 6900, 6900, 8500], // TypeB
 				"rpmRange":[0, 500, 500, 500, 500, 500, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},

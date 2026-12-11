@@ -5,6 +5,9 @@ local run
 
 local stopOrder = {"hbs", "bump_assist", "rubber_bump", "piston_end", "rubber_rebound", "hrs"}
 local floorOrder = {"fg1","fg2","fg3","cg1","cg2","cg3","rg1","rg2","rg3","tunnel","lip","bumper","skirt"}
+local slipSpeedMin = 1 -- m/s
+local wheelMotionColumns = {"steer_deg","hub_long_mps","hub_lat_mps","wheel_omega_rad_s",
+  "slip_angle_deg","long_slip_pct","load_gfx_N","surface"}
 
 local function beamSetup(b)
   local setup = {id = b.cid, part = b.partOrigin, node1 = v.data.nodes[b.id1].name,
@@ -96,12 +99,14 @@ local function contactChannels(r, header)
     if c.wheel and c.wheel.treadNodes then
       local g = add(c.name.."_tire",c.wheel.treadNodes)
       g.tire = true
+      c.tireContact = g
     end
   end
   local road = {}
   local materials = particles.getMaterialsParticlesTable()
+  r.materials = materials
   for id,m in pairs(materials) do
-    for _,name in ipairs(roadNames) do if m.name == name then road[id] = true; break end end
+    for _,name in ipairs(roadNames) do if m.name == name then road[id] = name; break end end
   end
   -- Vehicle Lua dispatches node collisions through wheels, including non-wheel nodes.
   local previous = wheels.nodeCollision
@@ -109,9 +114,12 @@ local function contactChannels(r, header)
     previous(p)
     local g = byNode[p.id1]
     if run ~= r or not g or p.normalForce <= 0 or p.normal.z <= 0 then return end
-    if not road[p.materialID1] and not road[p.materialID2] then
+    local surface = road[p.materialID1] or road[p.materialID2]
+    if not surface then
       if g.tire then return end
       g = other
+    elseif g.tire and p.normalForce > (g.surfaceForce or 0) then
+      g.surface, g.surfaceForce = surface, p.normalForce
     end
     g.step = g.step + p.normalForce
   end
@@ -121,6 +129,50 @@ end
 
 local function rowValue(row, x, format)
   row[#row+1] = x == nil and "" or (x == 0 and "0" or string.format(format or "%.2f",x))
+end
+
+-- The two axle nodes give the steered wheel plane and the translational velocity at its center.
+-- All directions use the chassis plane so that one missed terrain callback cannot change the angle basis.
+local function wheelMotion(row, c, forward, right, materials)
+  local w = c.wheel
+  if not w or w.isBroken then
+    for _ = 1,#wheelMotionColumns do row[#row+1] = "" end
+    return
+  end
+  local axis = obj:getNodesVector(w.node1,w.node2)
+  local x, y = axis:dot(right), -axis:dot(forward)
+  if x < 0 then x,y = -x,-y end -- axle node ordering differs between sides
+  local norm = math.sqrt(x*x+y*y)
+  local omega = w.angularVelocity*w.wheelDir
+  local load = w.downForceRaw
+  local g = c.tireContact
+  local surface = g and g.surface
+  local id = w.contactMaterialID1
+  if id == 4 then id = w.contactMaterialID2 end -- rubber against surface, same convention as wheels.lua
+  if not surface and id and id >= 0 and load and load > 0 then
+    local material = materials[id]
+    surface = material and material.name or tostring(id)
+  end
+  local steer, longitudinal, lateral, angle, slip
+  if norm > 1e-8 then
+    local cos, sin = x/norm, y/norm
+    steer = math.deg(math.atan2(sin,cos))
+    local hub = (obj:getNodeVelocityVector(w.node1)+obj:getNodeVelocityVector(w.node2))*.5
+    local f, r = hub:dot(forward), hub:dot(right)
+    longitudinal, lateral = f*cos+r*sin, r*cos-f*sin
+    if surface or (load and load > 0) then
+      if f*f+r*r >= slipSpeedMin*slipSpeedMin then
+        angle = math.deg(math.atan2(lateral,math.abs(longitudinal)))
+      end
+      if w.radius and math.abs(longitudinal) >= slipSpeedMin then
+        slip = 100*(omega*w.radius/longitudinal-1)
+      end
+    end
+  end
+  rowValue(row,steer); rowValue(row,longitudinal,"%.4f"); rowValue(row,lateral,"%.4f")
+  rowValue(row,omega,"%.4f"); rowValue(row,angle); rowValue(row,slip); rowValue(row,load)
+  row[#row+1] = surface or ""
+  if g then g.surface,g.surfaceForce = nil,nil end
 end
 
 function M.start(label)
@@ -134,7 +186,12 @@ function M.start(label)
   local r = {elapsed=0, nextSample=sampleInterval, window=0, count=0, rows={}, corners={}}
   local header = {"time_s","fl_velocity_mps","fr_velocity_mps","fl_length_m","fr_length_m","speed_kmh",
     "throttle","brake","world_x_m","world_y_m","window_s"}
-  local setup = {schema=2, sampleHz=1/sampleInterval, corners={}, tune=v.config.vars,
+  local setup = {schema=3, sampleHz=1/sampleInterval, corners={}, tune=v.config.vars,
+    tireMotion={frame="chassis forward/right plane; body velocity at vehicle reference, hub velocity at midpoint of both axle nodes; wheel steer includes toe",
+      angles="right positive. Sideslip = atan2(lateral, abs(longitudinal)); wheel angle uses its steered frame",
+      longSlip="100 * (signed wheel omega * nominal tire radius / signed wheel-longitudinal hub speed - 1); wheelspin positive, lockup -100; free rolling can have a radius bias",
+      validity="wheel slip requires tread-road contact this sample or positive last graphics-frame wheel load; angles need planar speed >= 1 m/s, long slip needs abs(longitudinal speed) >= 1 m/s",
+      surface="strongest recognised tread-road contact this 2 ms window, otherwise last loaded graphics-frame material; load_gfx_N is the last native graphics-frame wheel load"},
     forceSign="signed axial N: compression negative, tension positive",
     strokeZero="positive compression: shaft = h2-s1, piston = s2-s1, relative to each beam rest length; hub = assembled wheel center travel along chassis up",
     velocitySign="positive extension in m/s",
@@ -148,6 +205,7 @@ function M.start(label)
     local c, data = cornerSetup(name,named,wheelsByName[name])
     if c then
       setup.corners[name] = data
+      if c.wheel then data.nominalTireRadius_m = c.wheel.radius end
       r.corners[#r.corners+1] = c
       if c.wheel and c.top then
         c.hubZero = ((original(c.wheel.node1)+original(c.wheel.node2))*.5-original(c.top)):dot(originalUp)
@@ -164,6 +222,10 @@ function M.start(label)
   end
   local install
   install, r.removeContact = contactChannels(r,header)
+  for _,s in ipairs({"steering_input","body_long_mps","body_lat_mps","body_slip_angle_deg"}) do header[#header+1] = s end
+  for _,c in ipairs(r.corners) do
+    for _,s in ipairs(wheelMotionColumns) do header[#header+1] = c.name.."_"..s end
+  end
   header[#header+1] = "setup_json"
   r.setupCell = '"'..jsonEncode(setup):gsub('"','""')..'"'
   local tag = tostring(label or ""):gsub("[^%w_-]","_"):sub(1,64)
@@ -175,7 +237,7 @@ function M.start(label)
   run = r
   install()
   enablePhysicsStepHook()
-  print("Recording suspension at 500 Hz to "..r.path)
+  print("Recording suspension and tire slip at 500 Hz to "..r.path)
 end
 
 local function axial(b)
@@ -238,6 +300,14 @@ function M.onPhysicsStep(dt)
     rowValue(row,g.impulse/r.window); rowValue(row,g.peak)
     g.impulse,g.peak = 0,0
   end
+  local forward, right = obj:getDirectionVector(), obj:getDirectionVectorRight()
+  local velocity = obj:getVelocity()
+  local f, lateral = velocity:dot(forward), velocity:dot(right)
+  rowValue(row,e.steering_input,"%.4f"); rowValue(row,f,"%.4f"); rowValue(row,lateral,"%.4f")
+  local beta
+  if f*f+lateral*lateral >= slipSpeedMin*slipSpeedMin then beta = math.deg(math.atan2(lateral,math.abs(f))) end
+  rowValue(row,beta)
+  for _,c in ipairs(r.corners) do wheelMotion(row,c,forward,right,r.materials) end
   r.window = 0
   row[#row+1] = r.setupCell or ""
   r.setupCell = nil

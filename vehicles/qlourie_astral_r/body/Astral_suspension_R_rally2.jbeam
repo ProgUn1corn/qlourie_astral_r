@@ -199,7 +199,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.004","beamPrecompressionTime":0.3}
 		],
 		["rhe1l","rs1l", {
 			"name":"spring_RL",
@@ -210,7 +210,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.004","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -397,8 +397,8 @@
 	"slotType" : "Astral_group_R",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                          , "description"],
-		["Astral_hubs_R"                , ["wheel_R_5"]                    , []         , "Astral_wheels_R_15x7_c0"          , "Rear Wheels"      , {"nodeOffset":{"x":0.292,"y":1.26,"z":0.065}}],
-		["Astral_brake_R"               , ["Astral_brake_R"]               , []         , "Astral_brake_R_300"               , "Rear Brake Disc"  , {"nodeOffset":{"x":0,"y":1.26,"z":0.065}}],
+		["Astral_hubs_R"                , ["wheel_R_5"]                    , []         , "Astral_wheels_R_15x7_c0"          , "Rear Wheels"      , {"nodeOffset":{"x":0.292,"y":1.26,"z":0.070}}],
+		["Astral_brake_R"               , ["Astral_brake_R"]               , []         , "Astral_brake_R_300"               , "Rear Brake Disc"  , {"nodeOffset":{"x":0,"y":1.26,"z":0.070}}],
 		["Astral_brake_duct_R_rally2"   , ["Astral_brake_duct_R_rally2"]   , []         , "Astral_brake_duct_R_no_rally2"    , "Rear Brake Duct"  , {"coreSlot":true}],
 		["Astral_spring_R_rally2_gravel", ["Astral_spring_R_rally2_gravel"], []         , "Astral_spring_R_rally2_gravel_185", "Rear Springs"],
 		["Astral_valving_R_gravel"      , ["Astral_valving_R_gravel"]      , []         , "Astral_valving_R_gravel_l"        , "Rear Valving"     , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
@@ -579,7 +579,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.005","beamPrecompressionTime":0.3}
 		],
 		["rhe1l","rs1l", {
 			"name":"spring_RL",
@@ -590,7 +590,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.005","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -616,29 +616,29 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
 		["rs2r","rs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.295,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
+			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
 			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
 			"dampCutoffHz":500}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":0.01,"shortBoundRange":0.295,"boundZone":0.01,
+			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01,
 			"beamLimitSpring":1201000,
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,
 			"dampCutoffHz":500}
 		],
 		["rs2r","rs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.285,"boundZone":0.01, // 10mm hard stop for protection
-			"beamLimitSpring":651000
+			"longBoundRange":1,"shortBoundRange":0.295,"boundZone":0.01, // 10mm hard stop for protection
+			"beamLimitSpring":620000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":1,"shortBoundRange":0.285,"boundZone":0.01,
-			"beamLimitSpring":651000
+			"longBoundRange":1,"shortBoundRange":0.295,"boundZone":0.01,
+			"beamLimitSpring":620000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -682,15 +682,15 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.04,
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.040,
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=14000-$components.dampers.bump1_R*0.06",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["rh2r","rs1r", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.010,
 			"beamLimitSpring":16500}
 		],
 		{"breakGroup":"damper_RL"},
@@ -718,15 +718,15 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.04,
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.040,
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=14000-$components.dampers.bump1_R*0.06",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["rh2l","rs1l", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.010,
 			"beamLimitSpring":16500}
 		],
 		{"breakGroup":""},

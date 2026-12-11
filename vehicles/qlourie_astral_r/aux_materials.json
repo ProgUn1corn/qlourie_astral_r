@@ -296,6 +296,42 @@
     "order_simset": 0,
     "version": 1.5
 },
+"Astral_dash": {
+    "name": "Astral_dash",
+    "mapTo": "Astral_dash",
+    "class": "Material",
+    "Stages": [
+        {
+            "baseColorFactor": [0.09, 0.09, 0.09, 1],
+            "emissive": true,
+            "emissiveFactor": [1, 1, 1],
+            "emissiveIntensityNits": 1000,
+            "emissiveMap": "@licenseplate-astraldash",
+            "metallicFactor": 1.0,
+            "roughnessFactor": 0.75
+        }
+    ],
+    "castShadows": false,
+    "version": 1.5
+},
+"Astral_dash2": {
+    "name": "Astral_dash2",
+    "mapTo": "Astral_dash2",
+    "class": "Material",
+    "Stages": [
+        {
+            "baseColorFactor": [0.09, 0.09, 0.09, 1],
+            "emissive": true,
+            "emissiveFactor": [1, 1, 1],
+            "emissiveIntensityNits": 1000,
+            "emissiveMap": "@licenseplate-astraldash2",
+            "metallicFactor": 1.0,
+            "roughnessFactor": 0.75
+        }
+    ],
+    "castShadows": false,
+    "version": 1.5
+},
 "dashyellow": {
     "name": "dashyellow",
     "class": "Material",
@@ -369,11 +405,11 @@
             "normalMap": "camso_col_0xff8080ff.dds",
             "clearCoatFactor": 0,
             "clearCoatRoughnessFactor": 0,
-            "baseColorMap": "/vehicles/qlourie_astral_r/dash/shift-yellow.color.png",
+            "baseColorMap": "yellow.png",
             "baseColorFactor": [ 1, 1, 1, 1 ],
             "roughnessFactor": 0.4,
             "metallicFactor": 0.01,
-            "emissiveMap": "/vehicles/qlourie_astral_r/dash/shift-yellow.color.png",
+            "emissiveMap": "yellow.png",
             "emissiveFactor": [ 1.5, 1.5, 1.5 ],
             "glow": true
         },
@@ -469,11 +505,11 @@
             "normalMap": "camso_col_0xff8080ff.dds",
             "clearCoatFactor": 0,
             "clearCoatRoughnessFactor": 0,
-            "baseColorMap": "/vehicles/qlourie_astral_r/dash/shift-red.color.png",
+            "baseColorMap": "red.png",
             "baseColorFactor": [ 1, 1, 1, 1 ],
             "roughnessFactor": 0.4,
             "metallicFactor": 0.01,
-            "emissiveMap": "/vehicles/qlourie_astral_r/dash/shift-red.color.png",
+            "emissiveMap": "red.png",
             "emissiveFactor": [ 2, 2, 2 ],
             "glow": true
         },
@@ -569,11 +605,11 @@
             "normalMap": "camso_col_0xff8080ff.dds",
             "clearCoatFactor": 0,
             "clearCoatRoughnessFactor": 0,
-            "baseColorMap": "/vehicles/qlourie_astral_r/dash/shift-cyan.color.png",
+            "baseColorMap": "blue.png",
             "baseColorFactor": [ 1, 1, 1, 1 ],
             "roughnessFactor": 0.4,
             "metallicFactor": 0.01,
-            "emissiveMap": "/vehicles/qlourie_astral_r/dash/shift-cyan.color.png",
+            "emissiveMap": "blue.png",
             "emissiveFactor": [ 2, 2, 2 ],
             "glow": true
         },

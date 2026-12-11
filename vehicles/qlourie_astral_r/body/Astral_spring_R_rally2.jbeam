@@ -240,7 +240,7 @@
 	"components": {
 		"springs":{
 			"kR":16000,
-			"lengthR":0.073,
+			"lengthR":0.075,
 		},
 	}
 },
@@ -275,7 +275,7 @@
 	"components": {
 		"springs":{
 			"kR":18500,
-			"lengthR":0.052,
+			"lengthR":0.054,
 		},
 	}
 },
@@ -310,7 +310,7 @@
 	"components": {
 		"springs":{
 			"kR":21000,
-			"lengthR":0.037,
+			"lengthR":0.039,
 		},
 	}
 },
@@ -345,7 +345,7 @@
 	"components": {
 		"springs":{
 			"kR":23500,
-			"lengthR":0.024,
+			"lengthR":0.026,
 		},
 	}
 },
@@ -380,7 +380,7 @@
 	"components": {
 		"springs":{
 			"kR":26000,
-			"lengthR":0.014,
+			"lengthR":0.016,
 		},
 	}
 }

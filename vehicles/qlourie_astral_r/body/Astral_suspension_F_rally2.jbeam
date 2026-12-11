@@ -14,8 +14,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                         , "description"],
-		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeOffset":{"x":0.315, "y":-1.287, "z":0.181}}],
-		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeOffset":{"x":0, "y":-1.287, "z":0.181}}],
+		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_18x8_c0"         , "Front Wheels", {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0.315, "y":-1.287, "z":0.181}}],
+		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_355"              , "Front Brake Disc"  , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0, "y":-1.287, "z":0.181}}],
 		["Astral_spring_F_rally2_tarmac", ["Astral_spring_F_rally2_tarmac"], []         , "Astral_spring_F_rally2_tarmac_475", "Front Springs"],
 		["Astral_valving_F_tarmac"  , ["Astral_valving_F_tarmac"]  , []         , "Astral_valving_F_tarmac_l"   , "Front Valving" , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
@@ -50,9 +50,9 @@
 		["Astral_arm_f4", ["Astral_arm_F"]],
 		["Astral_rod_f4", ["Astral_rod_F"]],
 		["Astral_arb_f4", ["Astral_arb2_F"]],
-		["Astral_hub_f4", ["Astral_hub_FR","Astral_hub_FL"]],
-		["Astral_damper_platform_f4", ["Astral_damper_F"]],
-		["Astral_damper_piston_f4", ["Astral_piston_F"]],
+		["Astral_hub_f4", ["Astral_hub_FR","Astral_hub_FL"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_damper_platform_f4", ["Astral_damper_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_damper_piston_f4", ["Astral_piston_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
 		["Astral_trans_f4", ["axf_L","axf_R","Astral_transmission","Astral_arm_F"]],
 	],
 	"nodes": [
@@ -69,6 +69,7 @@
 
 		// --HUB--
 		// hub mounting points for control arm
+		{"nodeRotate":"$=$components.casterRotation"},
 		{"nodeWeight":6.5},
 		["fh1r", -0.752, -1.295, 0.021, {"group":["Astral_hub_FR","Astral_arm_F"]}],
 		["fh1l",  0.752, -1.295, 0.021, {"group":["Astral_hub_FL","Astral_arm_F"]}],
@@ -80,12 +81,14 @@
 		{"nodeWeight":5.0},
 		["fh3r", -0.747, -1.148, "$=0.0522+$bumpsteer_F", {"group":["Astral_hub_FR","Astral_rod_F"]}],
 		["fh3l",  0.747, -1.148, "$=0.0522+$bumpsteer_F", {"group":["Astral_hub_FL","Astral_rod_F"]}],
+		// Balanced Ackermann, loaded on a low-friction pad, straight toe zeroed: inner/outer split 0.59 deg at 20 deg inner (14.5% by cotangents), 1.61 deg at 30 deg inner.
 		// brake caliper
 		{"nodeWeight":"$=4.25*$brakeThickness_F"},
 		["fh5r", -0.785, -1.448, 0.188, {"group":["Astral_hub_FR","Astral_duct_F"]}],
 		["fh5l",  0.785, -1.448, 0.188, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
+		{"nodeRotate":""},
 		// steering rack ends
 		{"nodeWeight":4.5},
 		{"group":["Astral_rod_F"]},
@@ -101,6 +104,7 @@
 		{"selfCollision":true},
 
 		// --STRUT--
+		{"nodeRotate":"$=$components.casterRotation"},
 		// damper top point
 		{"group":["Astral_piston_F","Astral_spring_F","Astral_chassis_F"]},
 		{"nodeWeight":8.5},
@@ -205,7 +209,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.003","beamPrecompressionTime":0.3}
 		],
 		["fhe1l","fs1l", {
 			"name":"spring_FL",
@@ -216,7 +220,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.003","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -378,6 +382,11 @@
 		{"brakeVentingCoef":false},
 	],
 	"components": {
+		// At fs1, dot and radii are the side-view dot product and product of radii to fx2 and fh1.
+		"casterArm":{
+			"length":582.972, "dot":545365, "radii":599014.116,
+			"lateralDot":"$=5625 + 794*(715-1000*$armMount_F)", "lateralCross":"$=-59550 + 75*(715-1000*$armMount_F)", "lateralLengthSq":"$=251001 + (79+1000*$armMount_F)^2"
+		},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f4",
 			"ductPosY":-1.287,
@@ -407,8 +416,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                         , "allowTypes"                     , "denyTypes", "default"                          , "description"],
-		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_15x7_c0"          , "Front Wheels"     , {"nodeOffset":{"x":0.294,"y":-1.287,"z":0.071}}],
-		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_300"               , "Front Brake Disc" , {"nodeOffset":{"x":0,"y":-1.287,"z":0.071}}],
+		["Astral_hubs_F"                , ["wheel_F_5"]                    , []         , "Astral_wheels_F_15x7_c0"          , "Front Wheels"     , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0.294,"y":-1.287,"z":0.076}}],
+		["Astral_brake_F"               , ["Astral_brake_F"]               , []         , "Astral_brake_F_300"               , "Front Brake Disc" , {"nodeRotate":"$=$components.casterRotation","nodeOffset":{"x":0,"y":-1.287,"z":0.076}}],
 		["Astral_spring_F_rally2_gravel", ["Astral_spring_F_rally2_gravel"], []         , "Astral_spring_F_rally2_gravel_21", "Front Springs"],
 		["Astral_valving_F_gravel"      , ["Astral_valving_F_gravel"]      , []         , "Astral_valving_F_gravel_l"        , "Front Valving"    , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
@@ -442,9 +451,9 @@
 		["Astral_arm_f3", ["Astral_arm_F"]],
 		["Astral_rod_f3", ["Astral_rod_F"]],
 		["Astral_arb_f3", ["Astral_arb2_F"]],
-		["Astral_hub_f3", ["Astral_hub_FR","Astral_hub_FL"]],
-		["Astral_damper_platform_f3", ["Astral_damper_F"]],
-		["Astral_damper_piston_f3", ["Astral_piston_F"]],
+		["Astral_hub_f3", ["Astral_hub_FR","Astral_hub_FL"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_damper_platform_f3", ["Astral_damper_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
+		["Astral_damper_piston_f3", ["Astral_piston_F"], [], {"nodeRotate":"$=$components.casterRotation"}],
 		["Astral_trans_f3", ["axf_L","axf_R","Astral_transmission","Astral_arm_F"]],
 	],
 	"nodes": [
@@ -461,6 +470,7 @@
 
 		// --HUB--
 		// hub mounting points for control arm
+		{"nodeRotate":"$=$components.casterRotation"},
 		{"nodeWeight":6.5},
 		["fh1r", -0.747, -1.300, -0.053, {"group":["Astral_hub_FR","Astral_arm_F"]}],
 		["fh1l",  0.747, -1.300, -0.053, {"group":["Astral_hub_FL","Astral_arm_F"]}],
@@ -472,12 +482,14 @@
 		{"nodeWeight":5.0},
 		["fh3r", -0.747, -1.181, "$=-0.0146+$bumpsteer_F", {"group":["Astral_hub_FR","Astral_rod_F"]}],
 		["fh3l",  0.747, -1.181, "$=-0.0146+$bumpsteer_F", {"group":["Astral_hub_FL","Astral_rod_F"]}],
+		// Balanced Ackermann, loaded on a low-friction pad, straight toe zeroed: inner/outer split 0.57 deg at 20 deg inner (14.1% by cotangents), 1.51 deg at 30 deg inner.
 		// brake caliper
 		{"nodeWeight":"$=3.25*$brakeThickness_F"},
 		["fh5r", -0.768, -1.428, 0.108, {"group":["Astral_hub_FR","Astral_duct_F"]}],
 		["fh5l",  0.768, -1.428, 0.108, {"group":["Astral_hub_FL","Astral_duct_F"]}],
 
 		// --STEERING RACK--
+		{"nodeRotate":""},
 		// steering rack ends
 		{"nodeWeight":4.5},
 		{"group":["Astral_rod_F"]},
@@ -493,6 +505,7 @@
 		{"selfCollision":true},
 
 		// --STRUT--
+		{"nodeRotate":"$=$components.casterRotation"},
 		// damper top point
 		{"group":["Astral_piston_F","Astral_spring_F","Astral_chassis_F"]},
 		{"nodeWeight":9.0},
@@ -596,7 +609,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.002","beamPrecompressionTime":0.3}
 		],
 		["fhe1l","fs1l", {
 			"name":"spring_FL",
@@ -607,7 +620,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthF-0.002","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -633,29 +646,29 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		{"beamDeform":245000,"beamStrength":"FLT_MAX"},
 		["fs2r","fs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.295,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
+			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
 			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
 			"dampCutoffHz":500}
 		],
 		["fs2l","fs1l", {
-			"longBoundRange":0.01,"shortBoundRange":0.295,"boundZone":0.01,
+			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01,
 			"beamLimitSpring":1201000,
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,
 			"dampCutoffHz":500}
 		],
 		["fs2r","fs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.285,"boundZone":0.01, // 10mm hard stop for protection
-			"beamLimitSpring":804100
+			"longBoundRange":1,"shortBoundRange":0.295,"boundZone":0.01, // 10mm hard stop for protection
+			"beamLimitSpring":680000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["fs2l","fs1l", {
-			"longBoundRange":1,"shortBoundRange":0.285,"boundZone":0.01,
-			"beamLimitSpring":804100
+			"longBoundRange":1,"shortBoundRange":0.295,"boundZone":0.01,
+			"beamLimitSpring":680000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -699,15 +712,15 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.04,
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.040,
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=14000-$components.dampers.bump1_F*0.06",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["fs2r","fs1r", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.010,
 			"beamLimitSpring":17500}
 		],
 		{"breakGroup":"damper_FL"},
@@ -735,15 +748,15 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.04,
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.040,
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=14000-$components.dampers.bump1_F*0.06",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["fs2l","fs1l", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":0.255,"boundZone":0.01,
+			"longBoundRange":1,"shortBoundRange":0.265,"boundZone":0.010,
 			"beamLimitSpring":17500}
 		],
 		{"breakGroup":""},
@@ -793,6 +806,11 @@
 		{"brakeVentingCoef":false}
 	],
 	"components": {
+		// At fs1, dot and radii are the side-view dot product and product of radii to fx2 and fh1.
+		"casterArm":{
+			"length":596.837, "dot":596680, "radii":654702.768,
+			"lateralDot":"$=6000 + 868*(715-1000*$armMount_F)", "lateralCross":"$=-65100 + 80*(715-1000*$armMount_F)", "lateralLengthSq":"$=246041 + (153+1000*$armMount_F)^2"
+		},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f3",
 			"ductPosY":-1.287,

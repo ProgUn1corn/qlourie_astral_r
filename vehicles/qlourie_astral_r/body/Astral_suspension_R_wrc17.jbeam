@@ -202,7 +202,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR-0.003","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.006","beamPrecompressionTime":0.3}
 		],
 		["rhe1l","rs1l", {
 			"name":"spring_RL",
@@ -213,7 +213,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR-0.003","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.006","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -639,7 +639,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.004","beamPrecompressionTime":0.3}
 		],
 		["rhe1l","rs1l", {
 			"name":"spring_RL",
@@ -650,7 +650,7 @@
 			"decayFactor":10,
 			"pitchFactor":0.7,
 			"maxStress":2500,
-			"precompressionRange":"$=$components.springs.lengthR","beamPrecompressionTime":0.3}
+			"precompressionRange":"$=$components.springs.lengthR-0.004","beamPrecompressionTime":0.3}
 		],
 		// helper spring
 		{"beamSpring":2500,"beamDamp":10},
@@ -676,29 +676,29 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
 		["rs2r","rs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.315,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
+			"longBoundRange":0.01,"shortBoundRange":0.325,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
 			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
 			"dampCutoffHz":500}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":0.01,"shortBoundRange":0.315,"boundZone":0.01,
+			"longBoundRange":0.01,"shortBoundRange":0.325,"boundZone":0.01,
 			"beamLimitSpring":1201000,
 			"beamLimitDamp":1000,
 			"beamLimitDampRebound":1000,
 			"dampCutoffHz":500}
 		],
 		["rs2r","rs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.305,"boundZone":0.01, // 10mm hard stop for protection
-			"beamLimitSpring":651000
+			"longBoundRange":1,"shortBoundRange":0.315,"boundZone":0.01, // 10mm hard stop for protection
+			"beamLimitSpring":620000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":1,"shortBoundRange":0.305,"boundZone":0.01,
-			"beamLimitSpring":651000
+			"longBoundRange":1,"shortBoundRange":0.315,"boundZone":0.01,
+			"beamLimitSpring":620000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -742,14 +742,14 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.315-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":"$=0.325-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=$components.dampers.HBS_R-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["rs2r","rs1r", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.315-$dampPos_hystop_R+0.005","boundZone":0.015,
+			"longBoundRange":1,"shortBoundRange":"$=0.325-$dampPos_hystop_R+0.010","boundZone":0.010,
 			"beamLimitSpring":17500}
 		],
 		["rh2r","rs1r", { // hydraulic rebound stop
@@ -788,14 +788,14 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.315-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
-			"beamLimitSpring":100,
+			"longBoundRange":1,"shortBoundRange":"$=0.325-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"beamLimitSpring":0,
 			"beamLimitDamp":"$=$components.dampers.HBS_R-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.315-$dampPos_hystop_R+0.005","boundZone":0.015,
+			"longBoundRange":1,"shortBoundRange":"$=0.325-$dampPos_hystop_R+0.010","boundZone":0.010,
 			"beamLimitSpring":17500}
 		],
 		["rh2l","rs1l", { // hydraulic rebound stop

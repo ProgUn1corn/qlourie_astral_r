@@ -23,6 +23,14 @@
 		"value":1000,
 	},
 	"slotType" : "Astral_subframe_F",
+	// Law of cosines in the side view of fs1 (pivot), fx2 (pickup) and fh1 (ball joint).
+	// Extending the diagonal by d changes squared length by d*(2*L+d). Dimensions below are in mm.
+	"components":{
+		"casterRotation":{
+			"x":"$=$components.casterArm and deg(acos($components.casterArm.dot/$components.casterArm.radii) - acos(($components.casterArm.dot - 1000*$caster_F*($components.casterArm.length + 500*$caster_F))/$components.casterArm.radii)) or 0",
+			"y":0, "z":0, "py":-1.220, "pz":0.815
+		}
+	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_subframe_F", ["Astral_sub_F"]],
@@ -32,7 +40,7 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$camber_F", "range", "mm", "Subframes", 0, -0.002, 0.002, "Camber Spacer", "camber_F", {"stepDis":0.4,"subCategory":"Front Alignment","minDis":-2,"maxDis":2}],
 		["$bumpsteer_F", "range", "mm", "Subframes", 0.0, -0.003, 0.003, "Bumpsteer Spacer", "bumpsteer_F", {"stepDis":1,"minDis":-3,"maxDis":3,"subCategory":"Front Alignment"}],
-		["$caster_F", "range", "mm", "Subframes", 0, -0.007, 0.007, "Caster Arm Length", "caster_F", {"stepDis":0.7,"subCategory":"Front Alignment","minDis":-7,"maxDis":7}],
+		["$caster_F", "range", "mm", "Subframes", 0, -0.028, 0.028, "Caster Arm Length", "caster_F", {"stepDis":1,"subCategory":"Front Alignment","minDis":-28,"maxDis":28}],
 		["$armMount_F", "range", "L/H", "Subframes", 0, 0, 0.005, "Control Arm Mounting Point", "armMount_F", {"stepDis":1,"minDis":0,"maxDis":1,"subCategory":"Front Alignment"}],
 	],
 	"nodes": [
@@ -263,8 +271,11 @@
 		{"beamSpring":12001000,"beamDamp":1500},
 		{"beamDeform":225100,"beamStrength":600000},
 		{"dampCutoffHz":500},
+		// Keep the transverse arm at its original length when the diagonal changes.
+		{"beamPrecompression":"$=$components.casterArm and 1/sqrt(1 + 2*($components.casterArm.lateralDot*(1-cos(rad($components.casterRotation.x))) - $components.casterArm.lateralCross*sin(rad($components.casterRotation.x)))/$components.casterArm.lateralLengthSq) or 1","beamPrecompressionTime":0.5},
 		["fx1r", "fh1r"],
 		["fx1l", "fh1l"],
+		{"beamPrecompression":1,"beamPrecompressionTime":0},
 		{"beamSpring":15001000,"beamDamp":1500},
 		["fx2r", "fh1r"],
 		["fx2l", "fh1l"],
