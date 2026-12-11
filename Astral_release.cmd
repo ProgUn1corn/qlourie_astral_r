@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
 
 set "folders=art locales lua ui vehicles"
-set "output=dist\un1corn_qlourie_astral_r.zip"
+for %%D in ("..\un1corn_qlourie_astral_r.zip") do set "output=%%~fD"
 set "archive="
 for %%D in (%folders%) do (
     if not exist "%%D\." (
@@ -11,23 +11,21 @@ for %%D in (%folders%) do (
         goto failed
     )
 )
-if not exist "dist\." mkdir "dist"
-if not exist "dist\." goto failed
 if exist "%output%\." goto failed
 
 :choose_temp
-set "archive=dist\Astral-%RANDOM%-%RANDOM%.tmp"
+set "archive=..\Astral-%RANDOM%-%RANDOM%.tmp"
 if exist "%archive%" goto choose_temp
 
 echo Packing the Astral release...
-tar.exe -cf "%archive%" --format zip --exclude "*.reapeaks" %folders%
+tar.exe -cf "%archive%" --format zip --exclude "*.reapeaks" --exclude "*.afphoto" %folders%
 if errorlevel 1 goto failed
 tar.exe -tf "%archive%" >nul
 if errorlevel 1 goto failed
 move /y "%archive%" "%output%" >nul
 if errorlevel 1 goto failed
 
-echo Created "%CD%\%output%"
+echo Created "%output%"
 popd
 exit /b 0
 

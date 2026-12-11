@@ -20,7 +20,7 @@
 | Facility，9 个高速窗 | 1384 N | 1733 N | 旧记录回算约 57.6%–58.4% |
 | Italy，1 个高速窗 | 1331 N | 1656 N | 旧记录回算约 56.9% |
 
-**旧 CSV 的 67% 来自取样时的重心力臂偏差。** 风洞与记录器都用整车下压力和俯仰力矩分配轴载。旧记录器在同一物理步中混用了不同参考原点。同车直线台架把外层更新率从 60 换到 90 Hz，旧读数从 70.66% 变成 66.64%，修复后两次都是 **57.58%**。Facility 原九窗回算从 67.52% 降到 57.65%。据此保留当前配平。[风洞工作簿](aerodynamics.xlsx)｜[修复版台架记录](../../../../../temp/r2-aero-compare-rt4qb4ku/current/current/stage_corner_qlourie_astral_r_20261207_002550_1.csv)
+**旧 CSV 的 67% 来自取样时的重心力臂偏差。** 风洞与记录器都用整车下压力和俯仰力矩分配轴载。旧记录器在同一物理步中混用了不同参考原点。同车直线台架把外层更新率从 60 换到 90 Hz，旧读数从 70.66% 变成 66.64%，修复后两次都是 **57.58%**。Facility 原九窗回算从 67.52% 降到 57.65%。据此保留当前配平。[风洞工作簿](../datasheet/aerodynamics.xlsx)｜[修复版台架记录](../../../../../../temp/r2-aero-compare-rt4qb4ku/current/current/stage_corner_qlourie_astral_r_20261207_002550_1.csv)
 
 两图按车速和姿态配对，Rally2 阻力约为 WRC17 的 **57%**，下压力约为 **45%**。Facility 近 180 km/h 时，Rally2 少花约 **52 kW** 克服气阻，抵消了部分轮端功率差。下表按同地点参照车的转弯半径分组，列出实际通过速度的中位差。
 
@@ -62,4 +62,4 @@ Astral 静态发动机峰值为 **213.1 kW、425.5 Nm**。赛段在 6000 rpm 附
 
 优先验收 BB 60%。同一平路、同一初速和最大踏板压力复跑，比较实际前轴制动扭矩占比、后轮滑移和停车距离。若要继续分辨几千瓦的动力差，最有价值的新资料是带挡位、转速和油门的 RC2 实车全油门段。
 
-游戏实测见 [Italy CSV](stage_corner_rally2_tarmac_balanced_20261206_232051_152876.csv)、[Facility CSV](stage_corner_rally2_tarmac_balanced_20261206_231207_99454.csv) 和 [动力与换挡工作簿](gearing_shiftlights.xlsx)。实车来源与复算见 [WRC+ 遥测字段说明](https://rallydatajunkie.com/visualising-wrc-telemetry-data/full-telemetry.html)、[本机 RC2 原始数据包](../../../../../temp/wrc21_tarmac/rc2real/rc2_2021_tarmac.zip) 和 [逐点配对数据库](../../../../../temp/wrc21_tarmac/rc2real/rc2.sqlite)。顶级组同口径结果见 [RC1 柏油报告](rc1_2021_tarmac.md)。
+游戏实测来自 Italy 和 Facility 两段记录。动力参数见[动力与换挡工作簿](../datasheet/gearing_shiftlights.xlsx)。实车来源与复算见 [WRC+ 遥测字段说明](https://rallydatajunkie.com/visualising-wrc-telemetry-data/full-telemetry.html)、[本机 RC2 原始数据包](../../../../../../temp/wrc21_tarmac/rc2real/rc2_2021_tarmac.zip) 和 [逐点配对数据库](../../../../../../temp/wrc21_tarmac/rc2real/rc2.sqlite)。顶级组同口径结果见 [RC1 柏油报告](rc1_2021_tarmac.md)。

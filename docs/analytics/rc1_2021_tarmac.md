@@ -18,7 +18,7 @@
 | Italy，7 个高速窗 | 2407 N | 3771 N |
 | Facility，11 个高速窗 | 2431 N | 3824 N |
 
-赛段值取 175–185 km/h、四轮柏油接地、俯仰和侧滑较小的半秒窗，逐帧按速度平方折到 180 km/h。**风洞前轴占 56.1%。此前赛段 CSV 的逐轴分配有取样偏差，动态前占比留待新记录器复测。** 表中的整车力直接取气动力向量。首轮 Facility 左前撞击后，同速同姿态下整车下压力少了 455 N，损伤样本已和完整车分开。[风洞工作簿](aerodynamics.xlsx)
+赛段值取 175–185 km/h、四轮柏油接地、俯仰和侧滑较小的半秒窗，逐帧按速度平方折到 180 km/h。**风洞前轴占 56.1%。此前赛段 CSV 的逐轴分配有取样偏差，动态前占比留待新记录器复测。** 表中的整车力直接取气动力向量。首轮 Facility 左前撞击后，同速同姿态下整车下压力少了 455 N，损伤样本已和完整车分开。[风洞工作簿](../datasheet/aerodynamics.xlsx)
 
 **弯道半径足以改变高速横向 G 的结论。** 从 60–80 到 140–170 km/h，持续横向加速度的 P99（第 99 百分位）在西班牙从 1.68 降到 1.55 g，在克罗地亚从 1.35 升到 1.43 g。西班牙低速达到 1.64 g 的记录散布在 **58 个弯**，高速达到 1.55 g 的有 **24 个弯**，后者半径的中间一半为 137–167 m。游戏里也看得到这种取样效应。新版 Italy 高速 P99 为 1.53 g，去掉一个收紧左弯就降到 1.29 g。两次 Italy 同地点匹配的 50 个弯中，新版弯速差的中位数为 +1.9 km/h。动力、轮胎和驾驶都参与了这次变化。
 
@@ -52,4 +52,4 @@
 
 要重新打开空力调校，优先做平坦柏油的双向定圆。先用 30–35 m 半径确定低速轮胎基线，再用 140–170 m 半径比较原车与减下压力方案。左右方向都出现超过重复跑波动的同向差异，再调整空力。
 
-游戏实测见 [Italy CSV](stage_corner_wrc17_tarmac_balanced_italy.csv)、[Facility CSV](stage_corner_wrc17_tarmac_balanced_facility.csv) 和 [动力与换挡工作簿](gearing_shiftlights.xlsx)。实车来源与复算见 [WRC+ 遥测字段说明](https://rallydatajunkie.com/visualising-wrc-telemetry-data/full-telemetry.html)、[本机弯道图集](../../../../../temp/wrc21_tarmac/atlas-test.html)、[本机逐弯数据库](../../../../../temp/wrc21_tarmac/corners_v2.sqlite) 和 [五站动力拟合表](../../../../../temp/wrc21_tarmac/powerwork/power_wrc_fit.csv)。同地图的组别对照见 [RC2 柏油报告](rc2_2021_tarmac.md)。
+游戏实测来自 Italy 和 Facility 两段记录。动力参数见[动力与换挡工作簿](../datasheet/gearing_shiftlights.xlsx)。实车来源与复算见 [WRC+ 遥测字段说明](https://rallydatajunkie.com/visualising-wrc-telemetry-data/full-telemetry.html)、[本机弯道图集](../../../../../../temp/wrc21_tarmac/atlas-test.html)、[本机逐弯数据库](../../../../../../temp/wrc21_tarmac/corners_v2.sqlite) 和 [五站动力拟合表](../../../../../../temp/wrc21_tarmac/powerwork/power_wrc_fit.csv)。同地图的组别对照见 [RC2 柏油报告](rc2_2021_tarmac.md)。
