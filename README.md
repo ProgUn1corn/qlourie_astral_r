@@ -9,7 +9,8 @@ My personal BeamNG mod project with some simple Lua codes.
 - The [setup folder](docs/setup/) contains the WRC17 and Rally2 sheets and the [setup KPI workbook](docs/setup/setup_kpi.xlsx). Drag a saved `.pc` onto [Astral_setup_sheet.cmd](docs/setup/Astral_setup_sheet.cmd) to generate a bilingual sheet, or double-click the launcher and type a preset name. BeamNG.drive's physics console measures the car and Windows PowerShell writes the workbook. If using the standalone ZIP, extract it first. Keep the launcher, its `tools` folder and both `setup_sheet_*.xlsx` templates together.
 - The generated workbook is saved in `current/setup_sheets`. It records the fitted parts and tuning values, measures both axles after neutral coastdowns on level ground, and measures the toe response to a 0.1 mm tie-rod adjustment on that configuration. For a custom installation, pass `--game`, `--user-folder` or `--mod` with the corresponding folder (`--mod` also accepts an Astral release ZIP). An explicit `--output` chooses the destination workbook.
 - The [release notes](docs/releases/) explain changes to the car and how to use the controls. The 26.12.03 release notes cover engine MAPs and launch control in [English](docs/releases/26.12.03/26.12.03.en-US.md) and [简体中文](docs/releases/26.12.03/26.12.03.zh-CN.md).
-- The [analysis reports](docs/analytics/) cover suspension tests and comparisons with 2021 RC1 and RC2 telemetry. The editable TerraStride wordmark and typeface are in [branding](branding/).
+- The [analysis reports](docs/analytics/) cover suspension tests and comparisons with 2021 RC1 and RC2 telemetry.
+- [Astral artwork](ui/astral_artwork/) contains the in-game button icons, the TerraStride wordmark and typeface, and the Affinity projects for the buttons and dashboard.
 
 The project notes and specifications below are from an earlier version.
 

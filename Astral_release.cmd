@@ -11,14 +11,14 @@ for %%D in (%folders%) do (
         goto failed
     )
 )
-if exist "%output%\." goto failed
+if exist "%output%\*" goto failed
 
 :choose_temp
 set "archive=..\Astral-%RANDOM%-%RANDOM%.tmp"
 if exist "%archive%" goto choose_temp
 
 echo Packing the Astral release...
-tar.exe -cf "%archive%" --format zip --exclude "*.reapeaks" --exclude "*.afphoto" %folders%
+tar.exe -cf "%archive%" --format zip --exclude "*.reapeaks" --exclude "*.afphoto" --exclude "ui/astral_artwork/source" %folders%
 if errorlevel 1 goto failed
 tar.exe -tf "%archive%" >nul
 if errorlevel 1 goto failed

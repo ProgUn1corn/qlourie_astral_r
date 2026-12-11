@@ -11,8 +11,6 @@
 !/docs/releases/draft/suspension-landings.md
 !/Astral_git.cmd
 !/Astral_release.cmd
-!/branding/terrastride.svg
-!/branding/TerraStrideDisplay.otf
 
 !/vehicles/qlourie_astral_r/**/*.jbeam
 !/vehicles/qlourie_astral_r/lua/controller/*.lua
@@ -42,12 +40,13 @@
 !/vehicles/qlourie_astral_r/license.txt
 !/art/sound/blends/*.sfxBlend2D.json
 !/locales/translations/**/*.json
-!/ui/modModules/astralMapIcons/**
+!/ui/astral_artwork/icons/*.svg
+!/ui/astral_artwork/source/*.svg
+!/ui/astral_artwork/source/*.otf
+!/ui/astral_artwork/source/*.afphoto
+!/ui/modModules/astralMapIcons/astralMapIcons.js
 !/ui/modules/apps/AstralHybrid/**
 !/ui/modModules/astralReplayDash/astralReplayDash.js
-/ui/modModules/astralMapIcons/**/*.afphoto
-!/ui/modModules/astralMapIcons/UI.afphoto
-!/ui/modModules/astralReplayDash/dash.afphoto
 
 !/vehicles/qlourie_astral_r/default.jpg
 !/vehicles/qlourie_astral_r/rally1_2022_hy.jpg
