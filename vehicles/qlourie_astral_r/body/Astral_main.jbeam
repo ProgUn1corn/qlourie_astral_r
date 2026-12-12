@@ -1258,7 +1258,6 @@
 		["Astral_interior"    , ["Astral_interior"]    , []         , "Astral_interior"       , "Cockpit & Controls"],
 		// chassis and suspension
 		["Astral_chassis"     , ["Astral_chassis"]     , []         , "Astral_chassis"        , {"txt": "ui.vehicleconfig.slot.description.Astral.Chassis", "ctx": {}}          , {"coreSlot":true}],
-		["Astral_brake_caliper", ["Astral_brake_caliper"], []       , "Astral_brake_caliper_3238", "4-Piston Brake Calipers", {"coreSlot":true}],
 		["Astral_suspension_F", ["Astral_suspension_F"], []         , "Astral_strut_F"        , "Front Suspension"],
 		["Astral_suspension_R", ["Astral_suspension_R"], []         , "Astral_strut_R"        , "Rear Suspension"],
 		// engine
@@ -1859,6 +1858,11 @@
 		["a8", "a37", "a38", "a6"]
 	],
 	"components": {
+		"brakes":{
+			// Common hydraulic reference before balance bar and master cylinder adjustments.
+			"referenceMasterCylinderMm":19,
+			"referencePressureBar":70
+		},
 		"lights":{
 			"rallylight":"",
 			"rallylight2":0

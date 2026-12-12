@@ -1,4 +1,17 @@
 {
+"Astral_brake_caliper_R_3238": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"32/38 mm",
+		"value":0
+	},
+	"slotType" : "Astral_brake_caliper_R",
+	"components": {
+		"brakes":{
+			"caliperPistonDiametersMm_R":[32, 38, 32, 38]
+		}
+	}
+},
 "Astral_brake_cylinder_R_197": {
 	"information":{
 		"authors":"Un1corn",

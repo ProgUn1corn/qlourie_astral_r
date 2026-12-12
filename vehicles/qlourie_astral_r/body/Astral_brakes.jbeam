@@ -1,8 +1,93 @@
-// See Astral_brakeaux_F for the shared caliper and reference pressure.
+// Shared hydraulic reference in Astral_trim. Keep disc IDs for existing .pc files and setup sheets.
 // P = referencePressureBar * pedal * $maxPressure. Disc and pad choice affect torque, not line pressure.
 // Front bar = P * $brakeBias * multiplierMC_F
 // Rear bar = P * (1 - $brakeBias) * multiplierMC_R
 {
+// Each damper selects the original disc and pad defaults. Caliper mesh offsets follow the disc size.
+"Astral_brake_assembly_F_300": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_F_300",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_300"           , "Front Brake Disc"       , {"coreSlot":true}],
+		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_gravel"    , "Front Brake Pads"       , {"coreSlot":true}],
+		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
+"Astral_brake_assembly_F_355": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_F_355",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_355"           , "Front Brake Disc"       , {"coreSlot":true}],
+		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_tarmac"    , "Front Brake Pads"       , {"coreSlot":true}],
+		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
+"Astral_brake_assembly_F_370": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_F_370",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_370"           , "Front Brake Disc"       , {"coreSlot":true}],
+		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_tarmac"    , "Front Brake Pads"       , {"coreSlot":true}],
+		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
+"Astral_brake_assembly_R_300": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_R_300",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_300"           , "Rear Brake Disc"        , {"coreSlot":true}],
+		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_gravel"    , "Rear Brake Pads"        , {"coreSlot":true}],
+		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
+"Astral_brake_assembly_R_355": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_R_355",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_355"           , "Rear Brake Disc"        , {"coreSlot":true}],
+		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_tarmac"    , "Rear Brake Pads"        , {"coreSlot":true}],
+		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
+"Astral_brake_assembly_R_370": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Vented Disc",
+		"value":0
+	},
+	"slotType" : "Astral_brake_assembly_R_370",
+	"slots2" : [
+		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
+		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_370"           , "Rear Brake Disc"        , {"coreSlot":true}],
+		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_tarmac"    , "Rear Brake Pads"        , {"coreSlot":true}],
+		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+	]
+},
 "Astral_brake_F_300": {
 	"information":{
 		"authors":"Un1corn",
@@ -10,10 +95,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_F",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_F", ["Astral_brake_pad_F"], []         , "Astral_brake_pad_F_gravel", "Front Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_FR", "axf_R"], [], {"pos":{"x":-0.79, "y":-0.015, "z":0}, "scale":{"x": 1,  "y":0.95,  "z":0.95}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -58,10 +139,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_R",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_R", ["Astral_brake_pad_R"], []         , "Astral_brake_pad_R_gravel", "Rear Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_RR", "axr_R"], [], {"pos":{"x":-0.79, "y":-0.015, "z":0}, "scale":{"x": 1,  "y":0.95,  "z":0.95}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -104,10 +181,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_F",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_F", ["Astral_brake_pad_F"], []         , "Astral_brake_pad_F_gravel", "Front Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_FR", "axf_R"], [], {"pos":{"x":-0.79, "y":-0.015, "z":0}, "scale":{"x": 1,  "y":0.95,  "z":0.95}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -152,10 +225,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_R",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_R", ["Astral_brake_pad_R"], []         , "Astral_brake_pad_R_gravel", "Rear Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_RR", "axr_R"], [], {"pos":{"x":-0.79, "y":-0.015, "z":0}, "scale":{"x": 1,  "y":0.95,  "z":0.95}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -198,10 +267,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_F",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_F", ["Astral_brake_pad_F"], []         , "Astral_brake_pad_F_tarmac", "Front Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_FR", "axf_R"], [], {"pos":{"x":-0.81, "y":-0.02, "z":0}, "scale":{"x": 1.0,  "y":1.05,  "z":1.05}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -246,10 +311,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_R",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_R", ["Astral_brake_pad_R"], []         , "Astral_brake_pad_R_tarmac", "Rear Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_RR", "axr_R"], [], {"pos":{"x":-0.81, "y":-0.02, "z":0}, "scale":{"x": 1,  "y":1.05,  "z":1.05}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -292,10 +353,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_F",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_F", ["Astral_brake_pad_F"], []         , "Astral_brake_pad_F_tarmac", "Front Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_FR", "axf_R"], [], {"pos":{"x":-0.83, "y":-0.02, "z":0}, "scale":{"x": 1,  "y":1.05,  "z":1.05}, "rot":{"x":-15, "y":0, "z":0}}],
@@ -340,10 +397,6 @@
 		"value":500
 	},
 	"slotType" : "Astral_brake_R",
-	"slots2" : [
-		["name"              , "allowTypes"          , "denyTypes", "default"                  , "description"],
-		["Astral_brake_pad_R", ["Astral_brake_pad_R"], []         , "Astral_brake_pad_R_tarmac", "Rear Brake Pads"  , {"coreSlot":true}]
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["brake_caliper_4pot_red", ["Astral_hub_RR", "axr_R"], [], {"pos":{"x":-0.83, "y":-0.02, "z":0}, "scale":{"x": 1,  "y":1.05,  "z":1.05}, "rot":{"x":-15, "y":0, "z":0}}],
