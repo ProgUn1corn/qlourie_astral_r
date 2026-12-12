@@ -457,10 +457,9 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"clearCoatFactor": 0,
 				"clearCoatRoughnessFactor": 0,
-				"roughnessMap": "camso_t_brushedmetal_m_rbgmaskg.dds",
 				"diffuseColor": [ 1.000, 0.882, 0.882, 1 ],
-				"roughnessFactor": 0.65,
-				"metallicFactor": 0.22,
+				"roughnessFactor": 0.75,
+				"metallicFactor": 1,
 				"useAnisotropic": true
 			},
 			{
@@ -491,10 +490,9 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"clearCoatFactor": 0,
 				"clearCoatRoughnessFactor": 0,
-				"roughnessMap": "camso_t_brushedmetal_m_rbgmaskg.dds",
 				"diffuseColor": [ 0.235, 0.235, 0.235, 1 ],
-				"roughnessFactor": 0.15,
-				"metallicFactor": 0.7,
+				"roughnessFactor": 0.75,
+				"metallicFactor": 1,
 				"useAnisotropic": true
 			},
 			{
