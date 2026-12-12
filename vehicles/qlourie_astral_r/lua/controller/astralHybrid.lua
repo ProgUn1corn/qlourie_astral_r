@@ -4,6 +4,7 @@ local buttons = require("astralHybridButtons")
 local sequential = require("controller/vehicleController/shiftLogic/sequentialGearbox")
 local motor, battery, engine, clutch, gearbox
 local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLimits
+local frontBrakeBarAtFullPedal
 local maxShaftPowerW
 local stageMaps
 local maps = {}
@@ -257,8 +258,8 @@ local function requestMotorTorque(av, dt)
     dcPower, state = torque * av * motorLimits.efficiency, "regen"
     local joules = -dcPower * dt
     battery:setStoredEnergy(battery.storedEnergy + joules)
-    -- The 30% pedal limit gates the FIA regen counter only, not battery charging.
-    if stage and throttle < 0.30 - pedalEpsilon and brake > regenInputs.regenBrakeThreshold + pedalEpsilon then
+    -- These limits gate the Stage counter only. All recovered energy still charges the battery.
+    if stage and throttle < 0.30 - pedalEpsilon and brake * frontBrakeBarAtFullPedal > regenInputs.regenFrontBrakeBar + pedalEpsilon then
       regenCounting = true
       countRegen(joules)
     end
@@ -323,6 +324,7 @@ function M.updateGFX(dt)
 end
 
 local function connect()
+  frontBrakeBarAtFullPedal = require("astralBrakePressure")(v.data)
   motor, battery = powertrain.getDevice("hybridMotor"), energyStorage.getStorage("astralHybridBattery")
   engine, gearbox, clutch = powertrain.getDevice("mainEngine"), powertrain.getDevice("gearbox"), powertrain.getDevice("clutch")
   if not motor or not battery or not engine or not gearbox or not clutch then

@@ -42,11 +42,11 @@
 			[2,     1,            "$stageRegenBrakeCoef2", "$stageBoostCoef2"],
 			[3,     1,            "$stageRegenBrakeCoef3", "$stageBoostCoef3"],
 		],
-		// 10% brake represents 5 bar at the front. Lift-off torque is measured at the rotor.
+		// Front line pressure gates the Stage energy counter. Lift-off torque is measured at the rotor.
 		// Stage brake gain sets the initial slope. Extra regen tapers toward the remaining motor capacity.
 		"regenInputs": [
-			["regenBrakeThreshold", "regenFadeMotorRPM", "stageLiftTorqueNm", "stageBrakeGain"],
-			[0.10,                  850,                 18,                  0.25],
+			["regenFrontBrakeBar", "regenFadeMotorRPM", "stageLiftTorqueNm", "stageBrakeGain"],
+			[5,                    850,                 18,                  0.25],
 		],
 		"energyCounters": [
 			["validRegenKJ", "cancelBoostRegenKJ", "resetRegenDeployKJ"],
