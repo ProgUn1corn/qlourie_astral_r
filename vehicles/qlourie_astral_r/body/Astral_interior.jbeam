@@ -214,10 +214,10 @@
 		{"beamStrength":"FLT_MAX"},
 		{"beamSpring":151000},
 		{"beamDamp":9},
-		["POV1", -0.501, -0.504, 1.026, 50, "a53","a21","a85","a87","a80","a84", {"idRef:":"a17","idBack:":"onboardref1","idUp:":"cup"}]
+		["POV1", -0.501, -0.514, 1.026, 45, "a53","a21","a85","a87","a80","a84", {"idRef:":"a17","idBack:":"onboardref1","idUp:":"cup"}]
 		{"beamSpring":151000},
 		{"beamDamp":3},
-		["POV2", -0.055, -0.408, 1.125, 45, "a81","a82","a80","a83","a85","a86"]
+		["POV2", -0.055, -0.408, 1.125, 40, "a81","a82","a80","a83","a85","a86"]
 		["FX", 0.825, -0.63, 0.925, 54, "a87","dh3l","d8l","d0l","d6l","d5l", {"idRef:":"d4l","idBack:":"d0l","idUp:":"dh2l"}]
 	],
 	"nodes": [

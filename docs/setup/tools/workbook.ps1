@@ -93,10 +93,6 @@ function Set-SetupWorkbookCell {
 function Restore-SetupWorkbookLanguageSelector {
     param([Xml.XmlDocument] $Sheet, [Xml.XmlDocument] $Tarmac, [hashtable] $Cells, [hashtable] $OriginalCells)
 
-    foreach ($address in 'F2', 'G2') {
-        $Cells[$address].SetAttribute('s', $OriginalCells[$address].GetAttribute('s'))
-    }
-
     $selector = "//*[local-name()='dataValidation'][@sqref='G2' or *[local-name()='sqref' and text()='G2']]"
     if ($null -ne $Sheet.SelectSingleNode($selector)) {
         return
@@ -111,8 +107,27 @@ function Restore-SetupWorkbookLanguageSelector {
     if ($null -eq $group) {
         throw 'The selected surface is missing its language validation group.'
     }
+    foreach ($address in 'F2', 'G2') {
+        if ($OriginalCells[$address].HasAttribute('s')) {
+            $Cells[$address].SetAttribute('s', $OriginalCells[$address].GetAttribute('s'))
+        } else {
+            $Cells[$address].RemoveAttribute('s')
+        }
+    }
     $null = $group.AppendChild($Sheet.ImportNode($rule, $true))
     $group.SetAttribute('count', [string] $group.GetElementsByTagName('dataValidation', $rule.NamespaceURI).Count)
+}
+
+function Move-SetupWorkbookLanguageReference {
+    param([string] $Formula)
+
+    # Match Excel string literals first so only formula references are changed.
+    $pattern = '"(?:[^"]|"")*"|(?<![\w.\]])(?:Tarmac|''Tarmac'')!(?=\$?G\$?2(?![\w.]))'
+    return [regex]::Replace($Formula, $pattern, {
+        param($match)
+        if ($match.Value.StartsWith('"')) { return $match.Value }
+        return 'Gravel!'
+    }, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
 }
 
 function Get-SetupWorkbookLanguage {
@@ -163,12 +178,8 @@ function Write-SetupWorkbook {
     $relationshipsPart = 'xl/_rels/workbook.xml.rels'
     $contentTypesPart = '[Content_Types].xml'
     $workbookUri = [uri] 'https://package.invalid/xl/workbook.xml'
-    $selected = 'Tarmac'
-    $dropped = 'Gravel'
-    if ($Surface -eq 'gravel') {
-        $selected = 'Gravel'
-        $dropped = 'Tarmac'
-    }
+    $selected = if ($Surface -eq 'gravel') { 'Gravel' } else { 'Tarmac' }
+    $retained = @{ $selected = 0; Locale = 1 }
 
     $source = [IO.Compression.ZipFile]::OpenRead($templatePath)
     try {
@@ -183,54 +194,99 @@ function Write-SetupWorkbook {
 
         $sheets = @($book.GetElementsByTagName('sheet', $main))
         $names = @($sheets | ForEach-Object { $_.GetAttribute('name') })
-        if ($names.Count -ne 3 -or 'Tarmac' -cnotin $names -or 'Gravel' -cnotin $names -or 'Locale' -cnotin $names) {
+        if ('Tarmac' -cnotin $names -or 'Gravel' -cnotin $names -or 'Locale' -cnotin $names) {
             throw "Unexpected setup template sheets: $($names -join ', ')"
         }
 
         $paths = @{}
-        foreach ($sheet in $sheets) {
-            $name = $sheet.GetAttribute('name')
+        $retainedIndices = @{}
+        $removedParts = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        for ($index = 0; $index -lt $sheets.Count; $index++) {
+            $sheet = $sheets[$index]
+            $name = $names[$index]
             $relationship = $byId[$sheet.GetAttribute('id', $relationshipNs)]
+            if ($null -eq $relationship -or -not $relationship.GetAttribute('Type').EndsWith('/worksheet')) {
+                throw "The setup template is missing the worksheet relationship for $name."
+            }
             $partUri = [uri]::new($workbookUri, $relationship.GetAttribute('Target'))
-            $paths[$name] = $partUri.GetComponents([UriComponents]::Path, [UriFormat]::Unescaped)
-            if ($name -eq $dropped) {
-                $null = $sheet.ParentNode.RemoveChild($sheet)
+            $part = $partUri.GetComponents([UriComponents]::Path, [UriFormat]::Unescaped)
+            $paths[$name] = $part
+            if ($retained.ContainsKey($name)) {
+                $retainedIndices[$index] = $retained[$name]
+                continue
+            }
+            $null = $sheet.ParentNode.RemoveChild($sheet)
+            $null = $relationship.ParentNode.RemoveChild($relationship)
+            $null = $removedParts.Add($part)
+            $partName = $part.LastIndexOf('/') + 1
+            $null = $removedParts.Add($part.Insert($partName, '_rels/') + '.rels')
+        }
+        $surfaceSheet = $sheets[[Array]::IndexOf($names, $selected)]
+        $localeSheet = $sheets[[Array]::IndexOf($names, 'Locale')]
+        $null = $localeSheet.ParentNode.InsertBefore($surfaceSheet, $localeSheet)
+        $surfaceSheet.RemoveAttribute('state')
+        if ($localeSheet.GetAttribute('state') -ne 'veryHidden') {
+            $localeSheet.SetAttribute('state', 'hidden')
+        }
+
+        # Excel can save a calculation chain using the old sheet IDs and formulas.
+        foreach ($relationship in @($rels.GetElementsByTagName('Relationship', $packageRelationshipNs))) {
+            if ($relationship.GetAttribute('Type').EndsWith('/calcChain')) {
+                $partUri = [uri]::new($workbookUri, $relationship.GetAttribute('Target'))
+                $null = $removedParts.Add($partUri.GetComponents([UriComponents]::Path, [UriFormat]::Unescaped))
                 $null = $relationship.ParentNode.RemoveChild($relationship)
             }
         }
-        $removedPart = '/' + $paths[$dropped]
         foreach ($part in @($types.GetElementsByTagName('Override', $contentTypesNs))) {
-            if ($part.GetAttribute('PartName') -eq $removedPart) {
+            if ($removedParts.Contains($part.GetAttribute('PartName').TrimStart('/'))) {
                 $null = $part.ParentNode.RemoveChild($part)
             }
         }
 
-        $droppedIndex = [Array]::IndexOf($names, $dropped)
-        $selectedIndex = [Array]::IndexOf($names, $selected)
+        $droppedReferences = foreach ($name in $names) {
+            if (-not $retained.ContainsKey($name)) {
+                [regex]::Escape($name)
+                [regex]::Escape("'" + $name.Replace("'", "''") + "'")
+            }
+        }
+        $droppedPattern = '(?<![\w.\]])(?:' + ($droppedReferences -join '|') + ')!'
         foreach ($name in @($book.GetElementsByTagName('definedName', $main))) {
             if ($name.HasAttribute('localSheetId')) {
                 $index = [int] $name.GetAttribute('localSheetId')
-                if ($index -eq $droppedIndex) {
+                if (-not $retainedIndices.ContainsKey($index)) {
                     $null = $name.ParentNode.RemoveChild($name)
-                } elseif ($index -eq $selectedIndex) {
-                    $name.SetAttribute('localSheetId', '0')
-                } else {
-                    $name.SetAttribute('localSheetId', '1')
+                    continue
                 }
+                $name.SetAttribute('localSheetId', [string] $retainedIndices[$index])
             }
+            if ($selected -eq 'Gravel') {
+                $name.InnerText = Move-SetupWorkbookLanguageReference -Formula $name.InnerText
+            }
+            if (($name.InnerText -replace '"(?:[^"]|"")*"', '') -match $droppedPattern) {
+                $null = $name.ParentNode.RemoveChild($name)
+            }
+        }
+        $definedNames = $book.GetElementsByTagName('definedNames', $main).Item(0)
+        if ($null -ne $definedNames -and $definedNames.GetElementsByTagName('definedName', $main).Count -eq 0) {
+            $null = $definedNames.ParentNode.RemoveChild($definedNames)
         }
         foreach ($view in $book.GetElementsByTagName('workbookView', $main)) {
             $view.SetAttribute('activeTab', '0')
             $view.SetAttribute('firstSheet', '0')
         }
-        $book.GetElementsByTagName('calcPr', $main).Item(0).SetAttribute('fullCalcOnLoad', '1')
+        $calcPr = $book.GetElementsByTagName('calcPr', $main).Item(0)
+        if ($null -ne $calcPr) {
+            $calcPr.SetAttribute('fullCalcOnLoad', '1')
+        }
 
         $sheet = Read-SetupWorkbookXml -Archive $source -Part $paths[$selected]
+        $locale = Read-SetupWorkbookXml -Archive $source -Part $paths['Locale']
         $modified = @{
             $workbookPart = $book
             $relationshipsPart = $rels
             $contentTypesPart = $types
             $paths[$selected] = $sheet
+            $paths['Locale'] = $locale
         }
         $cells = Get-SetupWorkbookCells -Sheet $sheet
         $tarmac = $sheet
@@ -238,15 +294,20 @@ function Write-SetupWorkbook {
         if ($selected -ne 'Tarmac') {
             $tarmac = Read-SetupWorkbookXml -Archive $source -Part $paths['Tarmac']
             $originalCells = Get-SetupWorkbookCells -Sheet $tarmac
-            $locale = Read-SetupWorkbookXml -Archive $source -Part $paths['Locale']
-            foreach ($formula in $locale.GetElementsByTagName('f', $main)) {
-                $formula.InnerText = $formula.InnerText.Replace('Tarmac!', 'Gravel!')
+            foreach ($retainedSheet in $sheet, $locale) {
+                foreach ($formula in $retainedSheet.GetElementsByTagName('f', $main)) {
+                    if ($formula.InnerText -match "Tarmac!|'Tarmac'!") {
+                        $formula.InnerText = Move-SetupWorkbookLanguageReference -Formula $formula.InnerText
+                    }
+                }
             }
-            $modified[$paths['Locale']] = $locale
         }
         foreach ($view in $sheet.GetElementsByTagName('sheetView', $main)) {
             $view.SetAttribute('tabSelected', '1')
             $view.SetAttribute('topLeftCell', 'A1')
+        }
+        foreach ($view in $locale.GetElementsByTagName('sheetView', $main)) {
+            $view.RemoveAttribute('tabSelected')
         }
         Restore-SetupWorkbookLanguageSelector -Sheet $sheet -Tarmac $tarmac -Cells $cells -OriginalCells $originalCells
         $language = Get-SetupWorkbookLanguage -Archive $source -Cell $originalCells['G2']
@@ -287,7 +348,7 @@ function Write-SetupWorkbook {
             try {
                 foreach ($entry in $source.Entries) {
                     $part = $entry.FullName
-                    if ($part -eq $paths[$dropped]) {
+                    if ($removedParts.Contains($part)) {
                         continue
                     }
                     $copy = $destination.CreateEntry($part, [IO.Compression.CompressionLevel]::Optimal)
