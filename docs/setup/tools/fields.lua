@@ -184,25 +184,31 @@ function M.build(result, vdata)
   put('G' .. (30 + offset), not spare.partName and 0 or tonumber((partName(spare):match('^(%d+)%s'))))
   put('D' .. (35 + offset), gearLabel(part(matchingSlot(parts, 'Astral_gearratio_')), model))
   put('G' .. (35 + offset), partName(part('Astral_finaldrive')):gsub('x', ' × '))
+  -- Keep the full-pedal formulas editable when the user changes the cylinder or balance bar.
+  local frontBar, rearBar = require('astralBrakePressure')(vdata)
+  put('I1', vdata.components.brakes.referencePressureBar)
+  put('I2', raw('maxPressure'))
+  put('D' .. (41 + offset), frontBar)
+  put('F' .. (41 + offset), rearBar)
   local bias = raw('brakeBias')
-  put('D' .. (41 + offset), bias)
-  put('F' .. (41 + offset), bias and 1 - bias)
-  put('D' .. (42 + offset), quantity(part('Astral_Bbrake_cylinder'), 'mm'))
-  put('G' .. (42 + offset), display('hbLever'))
+  put('D' .. (42 + offset), bias)
+  put('F' .. (42 + offset), bias and 1 - bias)
+  put('D' .. (43 + offset), quantity(part('Astral_Bbrake_cylinder'), 'mm'))
+  put('G' .. (43 + offset), display('hbLever'))
   if model == 'wrc17' then
     local center = vdata.activeCenterDiff or {}
     local active = center.transferType == 'active'
     local maps = center.lockMap or {}
-    put('D48', active and maps.defaultThrottleMap)
-    put('G48', active and maps.defaultBrakeMap)
+    put('D49', active and maps.defaultThrottleMap)
+    put('G49', active and maps.defaultBrakeMap)
     local settings = {
-      D47 = 'torquesplit', G47 = 'minLock_C',
-      D49 = 'lockThrottleStart_C', G49 = 'lockBrakeStart_C',
-      D50 = 'lockThrottleTravel_C', G50 = 'lockBrakeTravel_C',
-      D51 = 'leftAStart_C', G51 = 'preloadMultiplier_C',
-      D52 = 'leftThrottleGain_C', G52 = 'leftBrakeGain_C',
-      D53 = 'steeringLockCut_C', G53 = 'speedMapFactor_C',
-      D54 = 'hbRelease',
+      D48 = 'torquesplit', G48 = 'minLock_C',
+      D50 = 'lockThrottleStart_C', G50 = 'lockBrakeStart_C',
+      D51 = 'lockThrottleTravel_C', G51 = 'lockBrakeTravel_C',
+      D52 = 'leftAStart_C', G52 = 'preloadMultiplier_C',
+      D53 = 'leftThrottleGain_C', G53 = 'leftBrakeGain_C',
+      D54 = 'steeringLockCut_C', G54 = 'speedMapFactor_C',
+      D55 = 'hbRelease',
     }
     for address, name in pairs(settings) do put(address, active and raw(name)) end
   end

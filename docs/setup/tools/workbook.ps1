@@ -312,13 +312,7 @@ function Write-SetupWorkbook {
         Restore-SetupWorkbookLanguageSelector -Sheet $sheet -Tarmac $tarmac -Cells $cells -OriginalCells $originalCells
         $language = Get-SetupWorkbookLanguage -Archive $source -Cell $originalCells['G2']
 
-        $rearBias = 'F41'
-        $noteAddress = 'D43'
-        $wrcBias = $cells['F42'].GetElementsByTagName('f', $main).Item(0)
-        if ($null -ne $wrcBias -and $wrcBias.InnerText -eq '1-D42') {
-            $rearBias = 'F42'
-            $noteAddress = 'D44'
-        }
+        $noteAddress = if ($cells['F43'].GetElementsByTagName('f', $main).Count) { 'D45' } else { 'D44' }
         Set-SetupWorkbookCell -Cell $cells['F2'] -Value '语言 / Language'
         Set-SetupWorkbookCell -Cell $cells['G2'] -Value $language
         foreach ($field in $Values.GetEnumerator()) {
@@ -327,8 +321,10 @@ function Write-SetupWorkbook {
                 throw "The setup template is missing cell $address."
             }
             $formula = ''
-            if ($address -eq $rearBias -and $field.Value -isnot [string]) {
-                $formula = '1-D' + $address.Substring(1)
+            # Preserve the template's pressure and balance formulas, updating their numeric caches.
+            $existing = $cells[$address].GetElementsByTagName('f', $main).Item(0)
+            if ($existing -and $field.Value -isnot [string]) {
+                $formula = $existing.InnerText
             }
             Set-SetupWorkbookCell -Cell $cells[$address] -Value $field.Value -Formula $formula
         }

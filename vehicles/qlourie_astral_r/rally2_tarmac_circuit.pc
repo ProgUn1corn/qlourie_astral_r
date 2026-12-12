@@ -160,7 +160,6 @@
     "$lsdpreload_F":35,
     "$lsdpreload_R":100,
     "$maxPressure":0.85,
-    "$pedalRatio":6,
     "$pwrStrMul":1,
     "$rearPSI":27,
     "$rideHeightOffset_F":0.006,

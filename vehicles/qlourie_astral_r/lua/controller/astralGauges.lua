@@ -10,7 +10,7 @@ local codriverPage
 local driverReadingsHz, codriverHz = 30, 15
 local driverData, lastDriverReadingsTick
 local lastCodriverTick, lastCodriverPage
-local brakeSplit, brakeSlope, frontPressureGain, rearPressureGain
+local frontPressureGain, rearPressureGain
 local lastTick, lastFrame, lastCodriverFrame
 local testClock, mapPressedAt
 
@@ -29,25 +29,10 @@ local function init(jbeamData)
   imperial = settings.getValue("uiUnitLength") == "imperial"
   hasCodriverDisplay = jbeamData.hasCodriverDisplay
   if hasCodriverDisplay then
-    local tuning = v.data.variables
-    local bias = tuning["$brakeBias"]
-    local cylinders = v.data.components.brakes
-    -- All four service brakes use the same pedal curve, resolved by the wheel system.
-    brakeSplit, brakeSlope = 1, 1
-    for _, wheel in pairs(wheels.wheels) do
-      if wheel.brakeTorque > 0 then
-        brakeSplit, brakeSlope = wheel.brakeInputSplit, wheel.brakeSplitCoef
-        break
-      end
-    end
+    local frontBar, rearBar = require("astralBrakePressure")(v.data)
     -- Both bars use front circuit pressure at full pedal as their reference.
-    frontPressureGain, rearPressureGain = 0, 0
-    if bias and cylinders and cylinders.multiplierMC_F then
-      local fullPedalForce = brakeSplit + (1 - brakeSplit) * brakeSlope
-      frontPressureGain = 1 / fullPedalForce
-      rearPressureGain = frontPressureGain * (1 - bias.val) * (cylinders.multiplierMC_R or 0)
-        / (bias.val * cylinders.multiplierMC_F)
-    end
+    frontPressureGain = frontBar > 0 and 1 or 0
+    rearPressureGain = frontBar > 0 and rearBar / frontBar or 0
   end
   -- Ctrl+R rebuilds the vehicle while the shared GE renderer can stay loaded.
   obj:queueGameEngineLua([[
@@ -123,8 +108,7 @@ local function updateGFX()
     lastCodriverTick, lastCodriverPage = codriverTick, displayPage
     if displayPage == "brakes" then
       local pedal = e.brake or 0
-      local force = math.min(pedal, brakeSplit) + math.max(0, pedal - brakeSplit) * brakeSlope
-      view.frontPressure, view.rearPressure = force * frontPressureGain, force * rearPressureGain
+      view.frontPressure, view.rearPressure = pedal * frontPressureGain, pedal * rearPressureGain
     else
       view.frontPressure, view.rearPressure = nil, nil
     end

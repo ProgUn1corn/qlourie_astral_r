@@ -1,4 +1,8 @@
-{ // Brake diameter does not include wheel hub lugs
+// See Astral_brakeaux_F for the shared caliper and reference pressure.
+// P = referencePressureBar * pedal * $maxPressure. Disc and pad choice affect torque, not line pressure.
+// Front bar = P * $brakeBias * multiplierMC_F
+// Rear bar = P * (1 - $brakeBias) * multiplierMC_R
+{
 "Astral_brake_F_300": {
 	"information":{
 		"authors":"Un1corn",
@@ -27,14 +31,11 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$pedalRatio", "range", "Bias", "Brakes", 6, 5.5, 6.5, "Brake Linearity Bias", "pedalRatio", {"stepDis":0.1,"minDis":0.5,"maxDis":1.5,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 		["$maxPressure", "range", "", "Brakes", 0.90, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*3509*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 3509 for constant 300mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=3468*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 3468 for constant 300mm
 		{"parkingTorque":0},
 		{"brakeSpring":100},
 
@@ -80,9 +81,7 @@
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*($brakeBias == nil and 1000*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 3509*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias))"},  // 3509 for constant 300mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=$brakeBias == nil and 988*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 3468*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias)"},  // 3468 for constant 300mm
 		{"parkingTorque":"$=3509*($components.brakes.multiplierBP_R)*($components.brakes.multiplierMC_HB)*$hbLever"},
 		{"brakeSpring":100},
 
@@ -126,14 +125,11 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$pedalRatio", "range", "Bias", "Brakes", 6, 5.5, 6.5, "Brake Linearity Bias", "pedalRatio", {"stepDis":0.1,"minDis":0.5,"maxDis":1.5,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 		["$maxPressure", "range", "", "Brakes", 0.82, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*3743*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 3743 for constant 320mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=3699*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 3699 for constant 320mm
 		{"parkingTorque":0},
 		{"brakeSpring":80},
 
@@ -179,9 +175,7 @@
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*($brakeBias == nil and 1000*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 3743*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias))"},  // 3743 for constant 320mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=$brakeBias == nil and 988*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 3699*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias)"},  // 3699 for constant 320mm
 		{"parkingTorque":"$=3743*($components.brakes.multiplierBP_R)*($components.brakes.multiplierMC_HB)*$hbLever"},
 		{"brakeSpring":80},
 
@@ -225,14 +219,11 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$pedalRatio", "range", "Bias", "Brakes", 6, 5.5, 6.5, "Brake Linearity Bias", "pedalRatio", {"stepDis":0.1,"minDis":5.5,"maxDis":6.5,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 		["$maxPressure", "range", "", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*4153*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 4153 for constant 355mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=4105*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 4105 for constant 355mm
 		{"parkingTorque":0},
 		{"brakeSpring":50},
 
@@ -278,9 +269,7 @@
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*($brakeBias == nil and 1000*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 4153*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias))"},  // 4153 for constant 355mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=$brakeBias == nil and 988*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 4105*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias)"},  // 4105 for constant 355mm
 		{"parkingTorque":"$=4153*($components.brakes.multiplierBP_R)*($components.brakes.multiplierMC_HB)*$hbLever"},
 		{"brakeSpring":50},
 
@@ -324,14 +313,11 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$pedalRatio", "range", "Bias", "Brakes", 6, 5.5, 6.5, "Brake Linearity Bias", "pedalRatio", {"stepDis":0.1,"minDis":5.5,"maxDis":6.5,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 		["$maxPressure", "range", "", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*4329*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 4329 for constant 370mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=4278*($components.brakes.multiplierMC_F)*($components.brakes.multiplierBP_F)*$maxPressure*$brakeBias"},  // 4278 for constant 370mm
 		{"parkingTorque":0},
 		{"brakeSpring":50},
 
@@ -377,9 +363,7 @@
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"brakeTorque":"$=$components.brakes.serviceBrakeCoef*($brakeBias == nil and 1000*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 4329*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias))"},  // 4329 for constant 370mm
-		{"brakeInputSplit":"$=$pedalRatio/12"},
-		{"brakeSplitCoef":"$=$pedalRatio/6.6"},
+		{"brakeTorque":"$=$brakeBias == nil and 988*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure or 4278*($components.brakes.multiplierMC_R)*($components.brakes.multiplierBP_R)*$maxPressure*(1-$brakeBias)"},  // 4278 for constant 370mm
 		{"parkingTorque":"$=4329*($components.brakes.multiplierBP_R)*($components.brakes.multiplierMC_HB)*$hbLever"},
 		{"brakeSpring":50},
 

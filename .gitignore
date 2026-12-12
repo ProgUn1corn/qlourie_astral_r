@@ -26,6 +26,7 @@
 !/vehicles/qlourie_astral_r/lua/controller/*.lua
 !/vehicles/qlourie_astral_r/lua/powertrain/peal.lua
 !/vehicles/qlourie_astral_r/lua/powertrain/rally1HybridMotor.lua
+!/lua/common/astralBrakePressure.lua
 !/lua/common/astralDashReadings.lua
 !/lua/common/astralHybridButtons.lua
 !/lua/ge/extensions/astralNativeDash.lua

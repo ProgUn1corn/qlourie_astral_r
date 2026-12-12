@@ -1,4 +1,21 @@
 {
+"Astral_brake_caliper_3238": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"32/38 mm",
+		"value":0
+	},
+	"slotType" : "Astral_brake_caliper",
+	"components": {
+		"brakes":{
+			// Shared front and rear hardware dimensions for reference.
+			"caliperPistonDiametersMm":[32, 38, 32, 38],
+			"referenceMasterCylinderMm":19,
+			// Full pedal before balance bar and master cylinder adjustments.
+			"referencePressureBar":70
+		},
+	}
+},
 "Astral_brake_cylinder_F_197": {
 	"information":{
 		"authors":"Un1corn",

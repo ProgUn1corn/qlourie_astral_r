@@ -145,7 +145,6 @@
     "$lrsShim_R":0,
     "$lsdpreload_F":65,
     "$maxPressure":0.9,
-    "$pedalRatio":6,
     "$powerRamp_F":47,
     "$pwrStrMul":1,
     "$rearPSI":27,
