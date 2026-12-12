@@ -3,14 +3,14 @@
 // Front bar = P * $brakeBias * multiplierMC_F
 // Rear bar = P * (1 - $brakeBias) * multiplierMC_R
 {
-// Each damper selects the original disc and pad defaults. Caliper mesh offsets follow the disc size.
-"Astral_brake_assembly_F_300": {
+// Presets select the discs and pads. The 300 mm fallback also fits 15-inch wheels.
+"Astral_brake_assembly_F": {
 	"information":{
 		"authors":"Un1corn",
 		"name":"Vented Disc",
 		"value":0
 	},
-	"slotType" : "Astral_brake_assembly_F_300",
+	"slotType" : "Astral_brake_assembly_F",
 	"slots2" : [
 		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
 		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_300"           , "Front Brake Disc"       , {"coreSlot":true}],
@@ -18,73 +18,17 @@
 		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
 	]
 },
-"Astral_brake_assembly_F_355": {
+"Astral_brake_assembly_R": {
 	"information":{
 		"authors":"Un1corn",
 		"name":"Vented Disc",
 		"value":0
 	},
-	"slotType" : "Astral_brake_assembly_F_355",
-	"slots2" : [
-		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
-		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_355"           , "Front Brake Disc"       , {"coreSlot":true}],
-		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_tarmac"    , "Front Brake Pads"       , {"coreSlot":true}],
-		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
-	]
-},
-"Astral_brake_assembly_F_370": {
-	"information":{
-		"authors":"Un1corn",
-		"name":"Vented Disc",
-		"value":0
-	},
-	"slotType" : "Astral_brake_assembly_F_370",
-	"slots2" : [
-		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
-		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_370"           , "Front Brake Disc"       , {"coreSlot":true}],
-		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_tarmac"    , "Front Brake Pads"       , {"coreSlot":true}],
-		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
-	]
-},
-"Astral_brake_assembly_R_300": {
-	"information":{
-		"authors":"Un1corn",
-		"name":"Vented Disc",
-		"value":0
-	},
-	"slotType" : "Astral_brake_assembly_R_300",
+	"slotType" : "Astral_brake_assembly_R",
 	"slots2" : [
 		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
 		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_300"           , "Rear Brake Disc"        , {"coreSlot":true}],
 		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_gravel"    , "Rear Brake Pads"        , {"coreSlot":true}],
-		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
-	]
-},
-"Astral_brake_assembly_R_355": {
-	"information":{
-		"authors":"Un1corn",
-		"name":"Vented Disc",
-		"value":0
-	},
-	"slotType" : "Astral_brake_assembly_R_355",
-	"slots2" : [
-		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
-		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_355"           , "Rear Brake Disc"        , {"coreSlot":true}],
-		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_tarmac"    , "Rear Brake Pads"        , {"coreSlot":true}],
-		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
-	]
-},
-"Astral_brake_assembly_R_370": {
-	"information":{
-		"authors":"Un1corn",
-		"name":"Vented Disc",
-		"value":0
-	},
-	"slotType" : "Astral_brake_assembly_R_370",
-	"slots2" : [
-		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
-		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_370"           , "Rear Brake Disc"        , {"coreSlot":true}],
-		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_tarmac"    , "Rear Brake Pads"        , {"coreSlot":true}],
 		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
 	]
 },

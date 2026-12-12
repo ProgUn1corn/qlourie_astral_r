@@ -15,7 +15,7 @@
 	"slots2" : [
 		["name"               , "allowTypes"           , "denyTypes", "default"               , "description"],
 		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.309,"y":-1.287,"z":0.095}}],
-		["Astral_brake_assembly_F_355", ["Astral_brake_assembly_F_355"], [], "Astral_brake_assembly_F_355", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.095}}],
+		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.095}}],
 		["Astral_spring_F_rx" , ["Astral_spring_F_rx"] , []         , "Astral_spring_F_rx_325", "Front Springs"],
 		["Astral_valving_F_rx", ["Astral_valving_F_rx"], []         , "Astral_valving_F_rx_l" , "Front Valving"   , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}],
 	],
@@ -450,7 +450,7 @@
 	"slots2" : [
 		["name"               , "allowTypes"           , "denyTypes", "default"               , "description"],
 		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.319,"y":-1.287,"z":0.15}}],
-		["Astral_brake_assembly_F_355", ["Astral_brake_assembly_F_355"], [], "Astral_brake_assembly_F_355", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.15}}],
+		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.15}}],
 		["Astral_spring_F_rx3", ["Astral_spring_F_rx3"], []         , "Astral_spring_F_rx3_30", "Front Springs"],
 		["Astral_valving_F_rx", ["Astral_valving_F_rx"], []         , "Astral_valving_F_rx_l" , "Front Valving"   , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
 	],
