@@ -9,11 +9,11 @@
 	"variables": [
 		["name",                  "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
 		["$hybridStageBoostKJ",   "range", "kJ",   "Hybrid Maps",     180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ",   {"subCategory": "Hybrid Boost", "stepDis": 10}],
-		["$stageBoostCoef1",      "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageBoostCoef1",      "range", "%",    "Hybrid Maps",     0.60,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
 		["$stageRegenBrakeCoef1", "range", "%",    "Hybrid Maps",     0.00,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
-		["$stageBoostCoef2",      "range", "%",    "Hybrid Maps",     0.57,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageBoostCoef2",      "range", "%",    "Hybrid Maps",     0.75,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
 		["$stageRegenBrakeCoef2", "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
-		["$stageBoostCoef3",      "range", "%",    "Hybrid Maps",     0.74,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageBoostCoef3",      "range", "%",    "Hybrid Maps",     0.90,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
 		["$stageRegenBrakeCoef3", "range", "%",    "Hybrid Maps",     1.00,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
 	],
 	"controller": [
@@ -28,7 +28,7 @@
 		],
 		"defaultMaps": [
 			["kit", "regen", "boost"],
-			[3,     3,       2],
+			[2,     2,       2],
 		],
 		// Road E-KIT 2 uses roadTorqueCoef to blend out regen as the pedal opens.
 		"roadMaps": [

@@ -133,7 +133,7 @@
     "tire_R_18x8":"Astral_wheels_R_235_40_18_wrc17"
   },
   "vars":{
-    "$arbPoint_F":1,
+    "$arbPoint_F":2,
     "$arbPoint_R":1,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
@@ -195,9 +195,9 @@
     "$rearPSI":29,
     "$rideHeightOffset_F":0.015,
     "$rideHeightOffset_R":0.021,
-    "$stageBoostCoef1":0.4,
-    "$stageBoostCoef2":0.52,
-    "$stageBoostCoef3":0.74,
+    "$stageBoostCoef1":0.6,
+    "$stageBoostCoef2":0.75,
+    "$stageBoostCoef3":0.9,
     "$stageRegenBrakeCoef1":0,
     "$stageRegenBrakeCoef2":0.4,
     "$stageRegenBrakeCoef3":1,
