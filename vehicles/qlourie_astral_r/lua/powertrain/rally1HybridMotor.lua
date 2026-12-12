@@ -87,6 +87,8 @@ function M.new(data)
 
   device.calculateInertia = function(self)
     shaftInertia(self)
+    -- The rotor joins at the shaft output. Keep its reduction out of the through-shaft ratio.
+    self.rotorToWheelRatio = motorRatio * self.cumulativeGearRatio / self.gearRatio
     -- Inertias at the common pinion. The reduction applies to the rotor alone.
     self.cumulativeInertia = self.cumulativeInertia + reflectedInertia
     self.invCumulativeInertia = 1 / self.cumulativeInertia

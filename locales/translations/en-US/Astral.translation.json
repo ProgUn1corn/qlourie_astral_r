@@ -2,7 +2,7 @@
     "vehicle.astral.hood.podLatch": "Rally lamp pod clips",
     "vehicle.astral.hood.releasePodFirst": "Click the front of the rally lamp pod to release its clips before opening the hood.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Set how much of the motor’s maximum torque this E-BOOST map can use during a normal stage boost. At 100%, full torque is available.",
-    "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Set how much regenerative power full braking adds to the 10 kW lift-off target. The extra power scales with brake input. Set this to 0 to keep the target at 10 kW.",
+    "ui.vehicleconfig.variables.description.stageRegenBrakeCoef": "Adjust the extra regenerative torque based on braking demand at all four wheels. At 0%, only lift-off regeneration remains. At 100%, the full calibrated gain applies. Charging power is capped at 30 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 Hybrid",
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Maximum Release Energy",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Hybrid Boost",
@@ -139,11 +139,14 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Prototype / Testing",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "A gravel development prototype for the 2022-2024 Rally1 regulations, powered by a 380 hp 1.6 L turbocharged engine. A 100 kW electric motor and a 3.9 kWh battery provide electric drive, boost and energy recovery. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1260 kg, wheelbase is approximately 2600 mm, and gravel damper travel is limited to 270 mm.",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY": "Rally1 2022 HY",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY": "A gravel development prototype for the 2022-2024 Rally1 regulations, powered by a 380 hp 1.6 L turbocharged engine. A 100 kW electric motor and a 3.9 kWh battery provide electric drive, boost and energy recovery. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1260 kg, wheelbase is approximately 2600 mm, and gravel damper travel is limited to 270 mm.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "A tarmac development prototype representing the final, non-hybrid Rally1 specification for 2025-2026. Its 1.6 L turbocharged engine produces 370 hp with a 35 mm restrictor, without a hybrid unit or hybrid ballast. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1180 kg, wheelbase is approximately 2600 mm, and the tarmac dampers provide additional extension travel.",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY_tarmac_aux": "Rally1 2022 HY - Tarmac",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY_tarmac_aux": "A 2022–2024 Rally1 hybrid test car set up for tarmac with 18-inch wheels and a five-speed Type A gearbox. Its 100 kW motor provides boost and energy recovery.",
+
+    "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
+    "vehiclesData.description.qlourie_astral_r.rally1_ICE": "A tarmac development prototype representing the final, non-hybrid Rally1 specification for 2025-2026. Its 1.6 L turbocharged engine produces 370 hp with a 35 mm restrictor, without a hybrid unit or hybrid ballast. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1180 kg, wheelbase is approximately 2600 mm, and the tarmac dampers provide additional extension travel.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Arctic",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "Arctic kit tuned for snow and ice rally. The setup is equipped with special studded tyres, combined with VO body parts designed for low-temperature conditions.",

@@ -7,14 +7,14 @@
 	},
 	"slotType" : "Astral_dummy",
 	"variables": [
-		["name",                "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
-		["$hybridStageBoostKJ", "range", "kJ",   "Hybrid Maps",     180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ", {"subCategory": "Hybrid Boost", "stepDis": 10}],
-		["$stageBoostCoef1",    "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
-		["$stageRegenBrakeKW1", "range", "kW",   "Hybrid Maps",     0,         0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 1", "stepDis": 1}],
-		["$stageBoostCoef2",    "range", "%",    "Hybrid Maps",     0.57,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
-		["$stageRegenBrakeKW2", "range", "kW",   "Hybrid Maps",     10,        0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 2", "stepDis": 1}],
-		["$stageBoostCoef3",    "range", "%",    "Hybrid Maps",     0.74,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",     {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
-		["$stageRegenBrakeKW3", "range", "kW",   "Hybrid Maps",     20,        0,     20,    "E-REGEN Brake",          "stageRegenBrakeKW",  {"subCategory": "Hybrid Map 3", "stepDis": 1}],
+		["name",                  "type",  "unit", "category",       "default", "min", "max", "title",                  "description"],
+		["$hybridStageBoostKJ",   "range", "kJ",   "Hybrid Maps",     180,       100,   250,   "Maximum Release Energy", "hybridStageBoostKJ",   {"subCategory": "Hybrid Boost", "stepDis": 10}],
+		["$stageBoostCoef1",      "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeCoef1", "range", "%",    "Hybrid Maps",     0.00,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 1", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageBoostCoef2",      "range", "%",    "Hybrid Maps",     0.57,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeCoef2", "range", "%",    "Hybrid Maps",     0.40,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 2", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageBoostCoef3",      "range", "%",    "Hybrid Maps",     0.74,      0,     1,     "E-BOOST Torque",         "stageBoostCoef",       {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
+		["$stageRegenBrakeCoef3", "range", "%",    "Hybrid Maps",     1.00,      0,     1,     "E-REGEN Brake",          "stageRegenBrakeCoef", {"subCategory": "Hybrid Map 3", "minDis": 0, "maxDis": 100, "stepDis": 1}],
 	],
 	"controller": [
 		["fileName"],
@@ -37,15 +37,16 @@
 		],
 		// E-KIT, E-REGEN and E-BOOST each use their own selected map.
 		"stageMaps": [
-			["map", "kitEnabled", "brakeAddKW",          "boostTorqueCoef"],
-			[1,     0,            "$stageRegenBrakeKW1", "$stageBoostCoef1"],
-			[2,     1,            "$stageRegenBrakeKW2", "$stageBoostCoef2"],
-			[3,     1,            "$stageRegenBrakeKW3", "$stageBoostCoef3"],
+			["map", "kitEnabled", "regenBrakeCoef",        "boostTorqueCoef"],
+			[1,     0,            "$stageRegenBrakeCoef1", "$stageBoostCoef1"],
+			[2,     1,            "$stageRegenBrakeCoef2", "$stageBoostCoef2"],
+			[3,     1,            "$stageRegenBrakeCoef3", "$stageBoostCoef3"],
 		],
-		// Regulations from FIA documents. 10% brake represents 5 bar at the front.
+		// 10% brake represents 5 bar at the front. Lift-off torque is measured at the rotor.
+		// Stage brake gain sets the initial slope. Extra regen tapers toward the remaining motor capacity.
 		"regenInputs": [
-			["regenBrakeThreshold", "regenFadeMotorRPM", "stageCoastKW"],
-			[0.10,                  850,                10],
+			["regenBrakeThreshold", "regenFadeMotorRPM", "stageLiftTorqueNm", "stageBrakeGain"],
+			[0.10,                  850,                 18,                  0.25],
 		],
 		"energyCounters": [
 			["validRegenKJ", "cancelBoostRegenKJ", "resetRegenDeployKJ"],
@@ -89,7 +90,7 @@
 		"offLoadGain": 0.30,
 		"onLoadGain": 1,
 		"fadeStartKmh": 30,
-		"fadeEndKmh": 50,
+		"fadeEndKmh": 60,
 	},
 	"energyStorage": [
 		["type",            "name"],

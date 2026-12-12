@@ -2,7 +2,7 @@
     "vehicle.astral.hood.podLatch": "Seguros de los faros auxiliares",
     "vehicle.astral.hood.releasePodFirst": "Antes de abrir el cofre, haz clic en la parte frontal de los faros auxiliares para soltar los seguros.",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "Define qué fracción del torque máximo del motor eléctrico solicita este mapa E-BOOST durante un impulso normal en el tramo. Al 100% se solicita el torque máximo.",
-    "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "Define la potencia adicional de regeneración al pisar el freno a fondo. Se suma a los 10 kW de regeneración al soltar el acelerador, en proporción a cuánto se pisa el freno. Con 0, el objetivo se mantiene en 10 kW.",
+    "ui.vehicleconfig.variables.description.stageRegenBrakeCoef": "Ajusta la recuperación adicional según la demanda de frenado de las cuatro ruedas. Al 0 % solo se mantiene la regeneración al soltar el acelerador. Al 100 % se aplica toda la ganancia calibrada. La potencia de carga se limita a 30 kW.",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Sistema híbrido Rally1",
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "Energía máxima por activación",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "Impulso híbrido",
@@ -139,11 +139,14 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "Prototipos / Pruebas",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "Prototipo de desarrollo para tierra conforme al reglamento Rally1 de 2022-2024, con un motor turbo de 1,6 L y 380 hp. Un motor eléctrico de 100 kW y una batería de 3,9 kWh permiten la tracción eléctrica, la asistencia y la recuperación de energía. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costos de desarrollo. El peso mínimo es de 1260 kg, la distancia entre ejes ronda los 2600 mm y el recorrido de los amortiguadores de tierra está limitado a 270 mm.",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY": "Rally1 2022 HY",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY": "Prototipo de desarrollo para tierra conforme al reglamento Rally1 de 2022-2024, con un motor turbo de 1,6 L y 380 hp. Un motor eléctrico de 100 kW y una batería de 3,9 kWh permiten la tracción eléctrica, la asistencia y la recuperación de energía. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costos de desarrollo. El peso mínimo es de 1260 kg, la distancia entre ejes ronda los 2600 mm y el recorrido de los amortiguadores de tierra está limitado a 270 mm.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "Prototipo de desarrollo para asfalto con la última especificación Rally1 sin sistema híbrido, correspondiente a 2025-2026. Su motor turbo de 1,6 L entrega 370 hp con un restrictor de admisión de 35 mm. Prescinde tanto de la unidad híbrida como de su lastre. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costos de desarrollo. El peso mínimo es de 1180 kg, la distancia entre ejes ronda los 2600 mm y los amortiguadores de asfalto tienen más recorrido en extensión.",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY_tarmac_aux": "Rally1 2022 HY - Asfalto",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY_tarmac_aux": "Prototipo híbrido de Rally1 de 2022 a 2024 con reglajes de asfalto, llantas de 18 pulgadas y caja de cinco marchas de tipo A. El motor eléctrico de 100 kW aporta potencia adicional y recupera energía.",
+
+    "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
+    "vehiclesData.description.qlourie_astral_r.rally1_ICE": "Prototipo de desarrollo para asfalto con la última especificación Rally1 sin sistema híbrido, correspondiente a 2025-2026. Su motor turbo de 1,6 L entrega 370 hp con un restrictor de admisión de 35 mm. Prescinde tanto de la unidad híbrida como de su lastre. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costos de desarrollo. El peso mínimo es de 1180 kg, la distancia entre ejes ronda los 2600 mm y los amortiguadores de asfalto tienen más recorrido en extensión.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Ártico",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "Kit ártico para rallies sobre nieve y hielo. Combina neumáticos con clavos especiales con piezas de carrocería VO diseñadas para bajas temperaturas.",

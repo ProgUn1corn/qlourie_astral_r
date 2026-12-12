@@ -1,0 +1,38 @@
+{
+  "BoundingBox":[
+    [
+      -0.834,
+      -1.87,
+      -0.304
+    ],
+    [
+      1.058,
+      2.236,
+      1.527
+    ]
+  ],
+  "Config Type":"Rally",
+  "Configuration":"vehiclesData.configuration.qlourie_astral_r.rally1_HY_tarmac_aux",
+  "Description":"vehiclesData.description.qlourie_astral_r.rally1_HY_tarmac_aux",
+  "Drivetrain":"4WD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"Turbo",
+  "Off-Road Score":34,
+  "Performance Class":"8",
+  "Population":0,
+  "Power":385,
+  "PowerPeakRPM":"6200 - 7900",
+  "Propulsion":"Hybrid",
+  "Torque":445,
+  "TorquePeakRPM":"3950 - 6150",
+  "Transmission":"Sequential",
+  "Value":870001,
+  "Weight":1260,
+  "Weight/Power":3.2727,
+  "Years":{
+    "max":2024,
+    "min":2022
+  },
+  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting",
+  "isAuxiliary":true
+}

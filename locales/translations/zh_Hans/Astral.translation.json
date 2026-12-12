@@ -2,7 +2,7 @@
     "vehicle.astral.hood.podLatch": "拉力灯架快拆扣",
     "vehicle.astral.hood.releasePodFirst": "点击拉力灯组正面，松开灯架快拆扣，再开机盖。",
     "ui.vehicleconfig.variables.description.stageBoostCoef": "设置这档 E-BOOST 在常规赛段助推时可用的电机扭矩比例。设为 100% 可用全部扭矩。",
-    "ui.vehicleconfig.variables.description.stageRegenBrakeKW": "设置踩满刹车时额外增加的回收功率。回收目标从松油门时的 10 kW 随刹车开度按比例增加。设为 0 时维持 10 kW。",
+    "ui.vehicleconfig.variables.description.stageRegenBrakeCoef": "根据四轮行车制动请求调整额外回收扭矩。0% 仅保留松油回收，100% 使用完整的制动回收增益。充电功率上限为 30 kW。",
     "ui.vehicleconfig.variables.subCategory.Rally1 Hybrid": "Rally1 混动系统",
     "ui.vehicleconfig.variables.title.Maximum Release Energy": "单次最大释放能量",
     "ui.vehicleconfig.variables.subCategory.Hybrid Boost": "混动助推",
@@ -139,11 +139,14 @@
     "vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting": "原型／测试",
     "vehiclesData.vehicleSelectorSubGroup.Astral.RX": "RX",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2022_hy": "Rally1 2022 HY",
-    "vehiclesData.description.qlourie_astral_r.rally1_2022_hy": "面向 2022–2024 年 Rally1 规则开发的砂石原型车，搭载 380 马力的 1.6 L 涡轮增压发动机。100 kW 电机搭配 3.9 kWh 电池，支持纯电驱动、电机助推和动能回收。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1260 kg，轴距约 2600 mm，砂石避震器行程限制为 270 mm。",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY": "Rally1 2022 HY",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY": "面向 2022–2024 年 Rally1 规则开发的砂石原型车，搭载 380 马力的 1.6 L 涡轮增压发动机。100 kW 电机搭配 3.9 kWh 电池，支持纯电驱动、电机助推和动能回收。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1260 kg，轴距约 2600 mm，砂石避震器行程限制为 270 mm。",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally1_2025_ice": "Rally1 2025 ICE",
-    "vehiclesData.description.qlourie_astral_r.rally1_2025_ice": "对应 2025–2026 年最终无混动 Rally1 规格的柏油原型车。1.6 L 涡轮增压发动机采用 35 mm 限流器，输出 370 马力，不安装混动单元或混动配重。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1180 kg，轴距约 2600 mm，柏油避震器提供额外的伸展行程。",
+    "vehiclesData.configuration.qlourie_astral_r.rally1_HY_tarmac_aux": "Rally1 2022 HY - 柏油",
+    "vehiclesData.description.qlourie_astral_r.rally1_HY_tarmac_aux": "2022–2024 年 Rally1 混动柏油测试车，配备 18 英寸车轮和 Type A 五速变速箱。100 kW 电机提供助推和动能回收。",
+
+    "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
+    "vehiclesData.description.qlourie_astral_r.rally1_ICE": "对应 2025–2026 年最终无混动 Rally1 规格的柏油原型车。1.6 L 涡轮增压发动机采用 35 mm 限流器，输出 370 马力，不安装混动单元或混动配重。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1180 kg，轴距约 2600 mm，柏油避震器提供额外的伸展行程。",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - 北欧",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "针对冰雪拉力赛调校的 Arctic 套件。配备专用钉胎，并搭配为低温环境设计的 VO 车身部件。",

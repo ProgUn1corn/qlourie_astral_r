@@ -7,8 +7,8 @@ local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLi
 local maxShaftPowerW
 local stageMaps
 local maps = {}
-local validJ, budgetJ, deployedJ, releaseCount, regenReset, startBoost, startUsed, forceNeedsLift
-local wasStage, stageMapsLocked, dcPower, state
+local validJ, budgetJ, deployedJ, releaseCount, startBoost, startUsed, forceNeedsLift
+local wasStage, stageMapsLocked, dcPower, state, regenCounting
 local kitLockRemaining = 0
 local evClutchSource, savedStarterDisabled, restartTimer
 local rpmPerAV = 30 / math.pi
@@ -45,6 +45,7 @@ local function publish()
   e.astralHybridReleaseStatus = releaseStatus()
   e.astralHybridReleaseCount = releaseCount
   e.astralHybridKitLockSeconds = math.ceil(kitLockRemaining)
+  e.astralHybridRegenCounting = regenCounting and dcPower < 0 and 1 or 0
   e.astralHybridValidRegenKJ = validJ / 1000
   e.astralHybridRegenTargetKJ = energyCounters.validRegenKJ
   e.astralHybridBudgetKJ = budgetJ / 1000
@@ -94,13 +95,13 @@ local function grant(kJ, firstAcceleration)
   allowanceId = allowanceId + 1
   allowanceKind = firstAcceleration and "launch" or "stage"
   allowanceKJ = kJ
-  budgetJ, deployedJ, regenReset = kJ * 1000, 0, false
+  budgetJ, deployedJ = kJ * 1000, 0
   startBoost = firstAcceleration
 end
 
 local function clearStage()
   validJ, budgetJ, deployedJ, releaseCount = 0, 0, 0, 0
-  startBoost, startUsed, forceNeedsLift, regenReset = false, false, false, false
+  startBoost, startUsed, forceNeedsLift = false, false, false
   stageMapsLocked = false
 end
 
@@ -128,23 +129,45 @@ end
 
 local function countDeploy(joules)
   -- Count the first battery discharge on each allowance, including the start allowance.
-  if deployedJ == 0 and joules > 0 then releaseCount = releaseCount + 1 end
+  local before = deployedJ
+  if before == 0 and joules > 0 then releaseCount = releaseCount + 1 end
   budgetJ = math.max(0, budgetJ - joules)
-  deployedJ = deployedJ + joules
-  if not regenReset and deployedJ > energyCounters.resetRegenDeployKJ * 1000 then
-    validJ, regenReset = 0, true
-  end
+  deployedJ = before + joules
+  local resetJ = energyCounters.resetRegenDeployKJ * 1000
+  if before <= resetJ and deployedJ > resetJ then validJ = 0 end
   if budgetJ < 1e-6 then
     budgetJ, startBoost, forceNeedsLift = 0, false, true
   end
 end
 
-local function recover(av, dt, packW, stage, qualifies)
+local function regenTorqueNm(speed, brake, stage, dt)
+  local rpm = speed * rpmPerAV
+  if rpm < 30 then return 0 end
+  local wattsPerNm = speed * motorLimits.efficiency
+  local torque = motorLimits.motorTorqueNm
+  local maxKW = motorLimits.maxRegenKW
+  if stage then
+    local limitNm = math.min(torque, maxKW * 1000 / wattsPerNm)
+    torque = math.min(regenInputs.stageLiftTorqueNm, limitNm)
+    local availableNm = limitNm - torque
+    local gain = regenInputs.stageBrakeGain * stageMaps[maps.regen].regenBrakeCoef
+    if gain > 0 and availableNm > 0 then
+      -- Apply the digressive curve only to the extra torque requested by the service brakes.
+      local wheelBrakeNm = 0
+      for _, wheel in pairs(wheels.wheels) do
+        wheelBrakeNm = wheelBrakeNm + wheel.desiredMainBrakingTorque
+      end
+      local requestedNm = wheelBrakeNm / motor.rotorToWheelRatio * gain
+      local ratio = requestedNm / availableNm
+      torque = torque + requestedNm / math.sqrt(1 + ratio * ratio)
+    end
+  else
+    maxKW = math.min(maxKW, roadMaps.roadCoastKW + (roadMaps.roadBrakeKW - roadMaps.roadCoastKW) * brake)
+  end
+  local fade = math.min(1, rpm / regenInputs.regenFadeMotorRPM)
   local ceiling = battery.energyCapacity * (stage and stageLimits.stageMaxRegenSOC or 1)
-  battery:setStoredEnergy(math.min(ceiling, battery.storedEnergy + packW * dt))
-  dcPower, state = -packW, "regen"
-  if qualifies then countRegen(packW * dt) end
-  return -packW / (motorLimits.efficiency * av)
+  local roomW = math.max(0, (ceiling - battery.storedEnergy) / dt)
+  return math.min(torque * fade, math.min(maxKW * 1000, roomW) / wattsPerNm)
 end
 
 local function propel(av, dt, requestedNm, direction, stage, roadEV)
@@ -152,7 +175,9 @@ local function propel(av, dt, requestedNm, direction, stage, roadEV)
   if battery.storedEnergy <= 0 or speed * rpmPerAV >= motorLimits.maxMotorRPM then return 0 end
   if not roadEV and av * direction < -1 then return 0 end
   local availableJ = stage and math.min(battery.storedEnergy, budgetJ) or battery.storedEnergy
-  local shaftLimitW = math.min(maxShaftPowerW, availableJ * motorLimits.efficiency / dt)
+  -- Cap Road EV discharge after pedal blending to preserve the zero-torque point.
+  local powerLimitW = roadEV and av * direction > 0 and maxShaftPowerW * 0.5 or maxShaftPowerW
+  local shaftLimitW = math.min(powerLimitW, availableJ * motorLimits.efficiency / dt)
   local torque = math.min(requestedNm, shaftLimitW / math.max(speed, 0.01)) * direction
   local shaftW = torque * av
   local driveW = math.max(0, shaftW)
@@ -186,7 +211,7 @@ local function requestMotorTorque(av, dt)
   kitLockRemaining = math.max(0, kitLockRemaining - dt)
   local throttle, brake = e.throttle_input or 0, e.brake_input or 0
   if controller.mainController.isArcadeSwitched then throttle, brake = brake, throttle end
-  dcPower = 0
+  dcPower, regenCounting = 0, false
   if stage then
     local released = throttle <= 0 or brake > 0
     if released then forceNeedsLift = false end
@@ -194,7 +219,7 @@ local function requestMotorTorque(av, dt)
     if not stageMaps[maps.kit].kitEnabled then
       if budgetJ > 0 and not released then forceNeedsLift = true end
       validJ, budgetJ, deployedJ = 0, 0, 0
-      startBoost, regenReset = false, false
+      startBoost = false
       if e.launchState == "launching" then startUsed = true end
       state = "off"
       return 0
@@ -213,35 +238,31 @@ local function requestMotorTorque(av, dt)
   if e.handbrakeRelease == 1 or (e.parkingbrake or 0) > 0.05 then return 0 end
   if state == "ice" then return 0 end
 
-  local targetKW
-  if stage then
-    targetKW = regenInputs.stageCoastKW + stageMaps[maps.regen].brakeAddKW * brake
-  else
-    targetKW = roadMaps.roadCoastKW + (roadMaps.roadBrakeKW - roadMaps.roadCoastKW) * brake
-  end
-  targetKW = math.min(targetKW, motorLimits.maxRegenKW)
   local speed = math.abs(av)
-  local rpm = speed * rpmPerAV
-  local fade = rpm >= 30 and math.min(1, rpm / regenInputs.regenFadeMotorRPM) or 0
-  local ceiling = battery.energyCapacity * (stage and stageLimits.stageMaxRegenSOC or 1)
-  local chargeRoomW = math.max(0, (ceiling - battery.storedEnergy) / dt)
-  local wattsPerRegenNm = speed * motorLimits.efficiency
-  local liftOffW = math.min(targetKW * 1000, motorLimits.motorTorqueNm * wattsPerRegenNm) * fade
-  local liftOffNm = speed > 0 and math.min(liftOffW, chargeRoomW) / wattsPerRegenNm or 0
+  local liftOffNm = regenTorqueNm(speed, brake, stage, dt)
   local gear = gearbox.gearIndex
   local direction = gear < 0 and -1 or 1
   local roadEV = state == "ev"
-  local limit = roadEV and 1 or roadMaps.roadTorqueCoef
-  if stage then limit = startBoost and 1 or stageMaps[maps.boost].boostTorqueCoef end
-  local fullDriveNm = math.min(motorLimits.motorTorqueNm * limit, maxShaftPowerW / math.max(speed, 0.01))
-  local driveNm, regenNm = throttle * fullDriveNm, (1 - throttle) * liftOffNm
+  local blendCoef = (stage or roadEV) and 1 or roadMaps.roadTorqueCoef
+  local powerLimitNm = maxShaftPowerW / math.max(speed, 0.01)
+  local blendNm = math.min(motorLimits.motorTorqueNm * blendCoef, powerLimitNm)
+  local driveNm, regenNm = throttle * blendNm, (1 - throttle) * liftOffNm
   -- While rolling against the selected EV direction, both torques oppose the roll.
   local netNm = driveNm - regenNm
   if roadEV and av * direction < 0 and driveNm > 0 then netNm = driveNm + regenNm end
   -- Keep float pedal round-off at cancellation out of the Stage deployment counter.
   if driveNm > 0 and regenNm > 0 and math.abs(netNm) <= pedalEpsilon * (driveNm + regenNm) then return 0 end
   if netNm < 0 then
-    return recover(av, dt, -netNm * wattsPerRegenNm, stage, stage and brake > regenInputs.regenBrakeThreshold + pedalEpsilon)
+    local torque = av < 0 and -netNm or netNm
+    dcPower, state = torque * av * motorLimits.efficiency, "regen"
+    local joules = -dcPower * dt
+    battery:setStoredEnergy(battery.storedEnergy + joules)
+    -- The 30% pedal limit gates the FIA regen counter only, not battery charging.
+    if stage and throttle < 0.30 - pedalEpsilon and brake > regenInputs.regenBrakeThreshold + pedalEpsilon then
+      regenCounting = true
+      countRegen(joules)
+    end
+    return torque
   end
   -- Road E-KIT 2 blends regen out with the pedal. The engine supplies all drive torque.
   if netNm == 0 or (not stage and not roadEV) then return 0 end
@@ -249,6 +270,12 @@ local function requestMotorTorque(av, dt)
     local limitAV = math.min(engine.revLimiterAV, engine.tempRevLimiterAV)
     local rpmToLimit = (limitAV - engine.outputAV1) * rpmPerAV
     if gear <= 0 or budgetJ <= 0 or engine.revLimiterActive or rpmToLimit <= 0 then return 0 end
+    -- Scale only the positive pedal range, retaining the full-throttle torque and power limits.
+    if not startBoost then
+      local boostNm = math.min(motorLimits.motorTorqueNm * stageMaps[maps.boost].boostTorqueCoef, powerLimitNm)
+      if boostNm == 0 then return 0 end
+      netNm = netNm * (boostNm / blendNm)
+    end
     -- Fade positive assist before the cut so the MGU cannot keep driving the crank through it.
     netNm = netNm * math.min(1, rpmToLimit / boostFadeRPM)
   end

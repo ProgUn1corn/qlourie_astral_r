@@ -24,7 +24,7 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           return
         }
         scope.pack = e
-        const power = Math.round(e.astralHybridPowerKW * 10) / 10
+        const power = Math.round((e.astralHybridPowerKW || 0) * 10) / 10
         scope.boostKW = Math.max(0, power)
         scope.regenKW = Math.max(0, -power)
         scope.soc = Math.round(e.astralHybridSOC * 100)
@@ -42,7 +42,9 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           scope.regenFill = target > 0 ? Math.min(1, e.astralHybridValidRegenKJ / target) : 0
           scope.releaseFill = limit > 0 ? Math.min(1, available / limit) : 0
         }
-        scope.regenFull = status === "ready" && scope.regenFill === 1
+        // A full counter stays lit until deployment clears it, even after charging stops.
+        scope.regenLit = scope.stage && status !== "off" && scope.regenFill > 0 &&
+          (e.astralHybridRegenCounting === 1 || scope.regenFill === 1)
         scope.boostActive = status === "boost" || status === "start"
         scope.$evalAsync()
       })
