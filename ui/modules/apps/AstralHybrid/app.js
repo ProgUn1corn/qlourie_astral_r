@@ -42,6 +42,8 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           scope.regenFill = target > 0 ? Math.min(1, e.astralHybridValidRegenKJ / target) : 0
           scope.releaseFill = limit > 0 ? Math.min(1, available / limit) : 0
         }
+        scope.regenFull = status === "ready" && scope.regenFill === 1
+        scope.boostActive = status === "boost" || status === "start"
         scope.$evalAsync()
       })
       scope.$on("VehicleChange", clear)
