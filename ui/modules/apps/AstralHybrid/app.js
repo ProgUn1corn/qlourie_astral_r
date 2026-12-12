@@ -31,6 +31,7 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
         scope.driveMode = driveModeLabels[e.astralHybridDriveMode]
         const status = e.astralHybridReleaseStatus
         scope.stage = !!status
+        scope.boostFill = scope.regenFill = 0
         if (scope.stage) {
           const target = e.astralHybridRegenTargetKJ
           const limit = e.astralHybridBudgetLimitKJ
@@ -39,13 +40,14 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           const available = armed ? limit : e.astralHybridBudgetKJ
           scope.regenKJ = Math.floor(e.astralHybridValidRegenKJ)
           scope.remainingKJ = Math.ceil(available)
-          scope.regenFill = target > 0 ? Math.min(1, e.astralHybridValidRegenKJ / target) : 0
-          scope.releaseFill = limit > 0 ? Math.min(1, available / limit) : 0
+          // The orange level falls with remaining energy. Blue rises with valid recovery.
+          if ((status === "boost" || status === "start") && limit > 0) {
+            scope.boostFill = Math.min(1, available / limit)
+          }
+          if (status !== "off" && target > 0) {
+            scope.regenFill = Math.min(1, e.astralHybridValidRegenKJ / target)
+          }
         }
-        // A full counter stays lit until deployment clears it, even after charging stops.
-        scope.regenLit = scope.stage && status !== "off" && scope.regenFill > 0 &&
-          (e.astralHybridRegenCounting === 1 || scope.regenFill === 1)
-        scope.boostActive = status === "boost" || status === "start"
         scope.$evalAsync()
       })
       scope.$on("VehicleChange", clear)
