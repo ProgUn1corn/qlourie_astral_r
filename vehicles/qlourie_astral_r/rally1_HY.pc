@@ -180,7 +180,7 @@
     "$fuel":40,
     "$hbLever":0.76,
     "$hbRelease":0.4,
-    "$hybridStageBoostKJ":210,
+    "$hybridStageBoostKJ":220,
     "$launchRPM1":7000,
     "$launchRPM2":7500,
     "$launchRPM3":8000,
