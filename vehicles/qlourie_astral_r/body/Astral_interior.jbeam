@@ -196,7 +196,7 @@
 "Astral_onboard":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"Onboard Camera",
+		"name":"TypeA",
 		"value":320
 	},
 	"slotType" : "Astral_onboard",
@@ -230,6 +230,68 @@
 		{"group":[""]},
 		{"nodeWeight":0.75},
 		["onboardref1", -0.278, 0.262, 0.088],
+		{"collision":true},
+		{"selfCollision":true},
+		{"group":[""]}
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --ONBOARD REF--
+		{"beamDeform":"FLT_MAX","beamStrength":"FLT_MAX"},
+		// dash nodes
+		{"beamSpring":651000,"beamDamp":100},
+		["onboardref1", "a77"],
+		["onboardref1", "a8"],
+		["onboardref1", "a9"],
+		["onboardref1", "a12"],
+		["onboardref1", "a14"],
+		["onboardref1", "a16"],
+		["onboardref1", "a40"],
+		["onboardref1", "a43"],
+		{"optional":true},
+		["onboardref1", "rc3r"],
+		["onboardref1", "rc7r"],
+		{"optional":false},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	]
+},
+"Astral_onboard_B":{
+	"information":{
+		"authors":"Un1corn",
+		"name":"TypeB",
+		"value":320
+	},
+	"slotType" : "Astral_onboard",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		//["Astral_onboard1", ["Astral_chassis_F","Astral_rollcage"]],
+		["Astral_onboard2", ["Astral_chassis_F","Astral_rollcage"]],
+	],
+	"camerasInternal":[
+		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:", "options"],
+		{"nodeWeight":0.13},
+		{"selfCollision":false},
+		{"collision":false},
+		{"beamDeform":5001000},
+		{"beamStrength":"FLT_MAX"},
+		{"beamSpring":151000},
+		{"beamDamp":10},
+		["POV", -0.299, 0.611, 1.011, 54, "a76","a72","a78","a42","a41","a53", {"idRef:":"a17","idBack:":"onboardref1","idUp:":"cup"}]
+		["FX", 0.645, -0.448, 0.825, 54, "a83","a54","a23","a21","a15","chsc2", {"idRef:":"a17","idBack:":"a22","idUp:":"cup"}]
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":false},
+		{"selfCollision":false},
+		{"nodeMaterial":"|NM_METAL"},
+		// --REFNODE--
+		{"group":[""]},
+		{"nodeWeight":0.75},
+		["onboardref1", -0.198, 0.262, 0.138],
 		{"collision":true},
 		{"selfCollision":true},
 		{"group":[""]}
@@ -801,10 +863,20 @@
 		["$steeringAngle", "range", "Degrees", "Steering", 0, -5, 5, "Steering Column Angle", "steeringAngle", {"stepDis":1, "subCategory":"Steering Position"}],
 		["$steeringDist", "range", "mm", "Steering", 0, -20, 40, "Steering Wheel Spacer", "steeringDist", {"stepDis":20, "minDis":0, "maxDis":60, "subCategory":"Steering Position"}],
 	],
+	"components":{
+		"steering":{
+			// Slide the rim and hub together along the tilted column from the quick release origin.
+			"wheelPosition":{
+				"x":0.330,
+				"y":"$=-0.507920 + $steeringDist/1000*cos(rad(10+$steeringAngle))",
+				"z":"$=0.7150616 + $steeringDist/1000*sin(rad(10+$steeringAngle))"
+			}
+		}
+	},
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
 		// steering wheel
-		["steering", "$='Astral_steering_rim_' .. $steeringDist", "dsh1", "dsh3", "dsh2", {"x":"$=80-$steeringAngle", "y":0 "z":180}, {"x":0, "y":-1, "z":0}, {"x":0, "y":0, "z":0}, "$=-$steer_lock", "$steer_lock", 0, 1]
+		["steering", "Astral_steering_rim", "dsh1", "dsh3", "dsh2", {"x":"$=80-$steeringAngle", "y":0, "z":180}, {"x":0, "y":-1, "z":0}, {"x":0, "y":0, "z":0}, "$=-$steer_lock", "$steer_lock", 0, 1, {"baseTranslationGlobal":"$=$components.steering.wheelPosition"}]
 		// QR
 		["steering", "Astral_steering_QR", "dsh1","dsh3","dsh2", {"x":"$=80-$steeringAngle", "y":0 "z":180}, {"x":0, "y":-1, "z":0}, {"x":0, "y":0, "z":0}, "$=-$steer_lock", "$steer_lock", 0, 1]
 		["steering", "Astral_shift", "dsh1","dsh3","dsh2", {"x":"$=-80+$steeringAngle", "y":0 "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1]
@@ -934,7 +1006,7 @@
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
 		// Neo X Hub
-		["steering", "$='Astral_steering_NeoX_'..$steeringDist", "dsh1","dsh3","dsh2", {"x":"$=80-$steeringAngle", "y":0 "z":180}, {"x":0, "y":-1, "z":0}, {"x":0, "y":0, "z":0}, "$=-$steer_lock", "$steer_lock", 0, 1]
+		["steering", "Astral_steering_NeoX", "dsh1", "dsh3", "dsh2", {"x":"$=80-$steeringAngle", "y":0, "z":180}, {"x":0, "y":-1, "z":0}, {"x":0, "y":0, "z":0}, "$=-$steer_lock", "$steer_lock", 0, 1, {"baseTranslationGlobal":"$=$components.steering.wheelPosition"}]
 	],
 },
 "Astral_shifter_paddle":{
@@ -1527,12 +1599,13 @@
 		["Astral_gauge_rx", ["Astral_dash"]],
 		["Astral_brakelight_rx", ["Astral_carbody"]],
 		["Astral_rearmirror", ["Astral_carbody"]],
+		["Astral_safetynet", ["Astral_safetynet"]],
 		["Astral_shiftlight", ["Astral_dash"]],
 		["Astral_cable", ["Astral_cable"]]
 	],
 	"mirrors": [
 		["mesh", "idRef:", "id1:", "id2:"],
-		["Astral_rearmirror","rm1","rfr","rcm",{"refBaseTranslation":{"x":0,"y":0,"z":0},"baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+		["Astral_rearmirror","a81","a82","rm1",{"refBaseTranslation":{"x":0.197,"y":-0.065,"z":-0.169},"baseRotationGlobal":{"x":8,"y":0,"z":15}}],
 	],
 	"controller": [
 		["fileName"],
@@ -1568,9 +1641,18 @@
 		{"selfCollision":false},
 		{"nodeMaterial":"|NM_METAL"},
 		// --DASHBOARD FOR WHEEL--
-		{"group":["Astral_carbody"]},
 		{"nodeWeight":0.5},
-		["rm1", 0, -0.379, 1.14],
+		["rm1", -0.196, -0.332, 1.140, {"group":["Astral_carbody"]}],
+		// --RX CENTER NET--
+		{"nodeWeight":0.2},
+		{"group":["Astral_safetynet"]},
+		["snf1", -0.221, -0.512, 0.832],
+		["snf6", -0.221, -0.512, 0.760],
+		["snf3",  0.137,  0.441, 0.969],
+		["snf4",  0.070,  0.285, 0.617],
+		{"nodeWeight":0.1},
+		["snf2", -0.042, -0.036, 0.901],
+		["snf5", -0.075, -0.114, 0.689],
 		{"collision":true},
 		{"selfCollision":true},
 		{"group":[""]}
@@ -1590,6 +1672,58 @@
 		["rm1", "a87"],
 		["rm1", "a85"],
 		["rm1", "a86"],
+
+		// --RX CENTER NET--
+		// Tension along the upper and lower straps
+		{"beamType":"|ANISOTROPIC","beamPrecompression":0.995},
+		{"beamSpring":0,"beamDamp":10,"springExpansion":20000,"dampExpansion":6,"transitionZone":0.01},
+		["snf1", "snf2"],
+		["snf2", "snf3"],
+		["snf6", "snf5"],
+		["snf5", "snf4"],
+		// Flexible webbing
+		{"beamType":"|NORMAL","beamPrecompression":1,"springExpansion":"","dampExpansion":"","transitionZone":""},
+		{"beamSpring":2500,"beamDamp":10},
+		["snf2", "snf5"],
+		["snf1", "snf5"],
+		["snf6", "snf2"],
+		["snf2", "snf4"],
+		["snf5", "snf3"],
+		// Lateral damping
+		{"beamSpring":0,"beamDamp":10},
+		["snf2", "a79"],
+		["snf5", "a12"],
+		// Fixed ends
+		{"beamSpring":160000,"beamDamp":20},
+		["snf1", "snf6"],
+		["snf3", "snf4"],
+		// Dash buckle
+		["snf1", "dsh5"],
+		["snf1", "dsh6"],
+		["snf1", "a81"],
+		["snf1", "a82"],
+		["snf6", "dsh5"],
+		["snf6", "dsh6"],
+		["snf6", "a17"],
+		["snf6", "a18"],
+		// Seat side
+		["snf3", "a77"],
+		["snf3", "a78"],
+		["snf3", "a82"],
+		["snf3", "rcm"],
+		["snf4", "a13"],
+		["snf4", "a15"],
+		["snf4", "a18"],
+		["snf4", "a78"],
+		// Limit webbing travel toward the handbrake
+		{"beamType":"|SUPPORT","beamPrecompression":0.98,"beamLongBound":2},
+		{"beamSpring":12000,"beamDamp":10},
+		["snf2", "a83"],
+		["snf2", "a47"],
+		{"beamPrecompression":0.99,"beamLongBound":2},
+		{"beamSpring":24000,"beamDamp":10},
+		["snf5", "a87"],
+		["snf5", "a15"],
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
 		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},

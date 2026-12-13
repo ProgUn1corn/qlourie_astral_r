@@ -68,7 +68,7 @@
     "Astral_mirror_L":"Astral_mirror_L_rally2",
     "Astral_mirror_R":"Astral_mirror_R_rally2",
     "Astral_oilpan_rx":"Astral_engine_2.0_oilpan",
-    "Astral_onboard":"Astral_onboard",
+    "Astral_onboard":"Astral_onboard_B",
     "Astral_patch_F":"Astral_patch_F",
     "Astral_patch_R":"Astral_patch_R",
     "Astral_pedal":"Astral_pedal",
@@ -96,7 +96,7 @@
     "Astral_suspension_F":"Astral_strut_F",
     "Astral_suspension_R":"Astral_strut_R",
     "Astral_swaybar_F":"Astral_swaybar_F_l",
-    "Astral_swaybar_R":"Astral_swaybar_R_h",
+    "Astral_swaybar_R":"Astral_swaybar_R_m",
     "Astral_tailgate":"Astral_tailgate",
     "Astral_tools":"Astral_ballast_R_rx",
     "Astral_transfercase":"Astral_differential_center_m",
@@ -113,7 +113,7 @@
     "tire_R_17x8":"Astral_wheels_R_225_640_17"
   },
   "vars":{
-    "$arbPoint_F":2,
+    "$arbPoint_F":3,
     "$arbPoint_R":2,
     "$armMount_F":0,
     "$armMount_R":0,

@@ -12,7 +12,7 @@
 	],
 	"mirrors": [
 		["mesh", "idRef:", "id1:", "id2:"],
-		["Astral_mirror_R_wrc17","mr2r","mr4r","mr1r",{"refBaseTranslation":{"x":0.12,"y":0,"z":0},"baseRotationGlobal":{"x":0,"y":0,"z":20}}],
+		["Astral_mirror_R_wrc17","mr4r","mr3r","mr2r",{"refBaseTranslation":{"x":0.074,"y":-0.03,"z":0.039},"baseRotationGlobal":{"x":0,"y":0,"z":25}}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -21,21 +21,23 @@
 		{"selfCollision":true},
 		{"nodeMaterial":"|NM_PLASTIC"},
 		// --MIRROR--
-		{"nodeWeight":0.2},
+		{"nodeWeight":0.16},
 		{"group":["Astral_mirror_R"]},
-		["mr1r", -0.898, -0.395, 0.882],
-		["mr2r", -0.879, -0.349, 0.932],
-		["mr3r", -0.946, -0.321, 0.932],
-		["mr4r", -0.797, -0.384, 0.922],
+		// Upper inboard/outboard, lower inboard/outboard
+		["mr1r", -0.832, -0.381,  0.963],
+		["mr2r", -0.954, -0.331,  0.963],
+		["mr3r", -0.832, -0.381,  0.885],
+		["mr4r", -0.954, -0.331,  0.885],
+		// Housing rigidifier
+		["mr5r", -0.881, -0.421,  0.916, {"collision":false,"selfCollision":false}],
 		{"group":[""]}
 	],
 	"beams": [
 		["id1:", "id2:"],
-
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		// --BRC MIRRORS--
 		// shape
-		{"beamSpring":351000,"beamDamp":20},
+		{"beamSpring":250100,"beamDamp":10},
 		{"beamDeform":8100,"beamStrength":62500},
 		["mr1r", "mr2r"],
 		["mr2r", "mr3r"],
@@ -43,9 +45,15 @@
 		["mr3r", "mr1r"],
 		["mr4r", "mr1r"],
 		["mr2r", "mr4r"],
+		// Housing rigidifier
+		{"beamSpring":160000,"beamDamp":12},
+		["mr5r", "mr1r"],
+		["mr5r", "mr2r"],
+		["mr5r", "mr3r"],
+		["mr5r", "mr4r"],
 		// attach
-		{"beamSpring":251000,"beamDamp":20},
-		{"beamDeform":1500,"beamStrength":2500},
+		{"beamSpring":160800,"beamDamp":16},
+		{"beamDeform":2500,"beamStrength":5500},
 		{"breakGroup":"mirror_R"},
 		{"breakGroupType":0},
 		["mr1r", "d6r"],
@@ -73,12 +81,13 @@
 		["id1:", "id2:", "id3:"],
 		{"groundModel":"metal"},
 		// --MIRROR DOWNFORCE--
-		{"dragCoef":15},
-		{"liftCoef":35, "stallAngle":1.5}
-		["mr3r", "mr1r", "mr4r", {"liftCoef":35, "stallAngle":1.5}],
-		["mr1r", "mr2r", "mr4r"],
-		["mr3r", "mr2r", "mr1r"],
-		["mr3r", "mr4r", "mr2r"],
+		{"dragCoef":15,"liftCoef":35,"stallAngle":1.5},
+		["mr5r", "mr1r", "mr2r"],
+		["mr5r", "mr4r", "mr3r"],
+		["mr5r", "mr3r", "mr1r"],
+		["mr5r", "mr2r", "mr4r"],
+		["mr4r", "mr2r", "mr1r"],
+		["mr3r", "mr4r", "mr1r"],
 		{"dragCoef":0},
 		{"liftCoef":0, "stallAngle":0}
 	]
@@ -96,7 +105,7 @@
 	],
 	"mirrors": [
 		["mesh", "idRef:", "id1:", "id2:"],
-		["Astral_mirror_L_wrc17","mr2l","mr4l","mr1l",{"refBaseTranslation":{"x":-0.12,"y":0,"z":0},"baseRotationGlobal":{"x":0,"y":0,"z":-20}}],
+		["Astral_mirror_L_wrc17","mr4l","mr3l","mr2l",{"refBaseTranslation":{"x":-0.073,"y":-0.031,"z":0.039},"baseRotationGlobal":{"x":15,"y":0,"z":-20}}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -105,12 +114,15 @@
 		{"selfCollision":true},
 		{"nodeMaterial":"|NM_PLASTIC"},
 		// --MIRROR--
-		{"nodeWeight":0.2},
+		{"nodeWeight":0.16},
 		{"group":["Astral_mirror_L"]},
-		["mr1l", 0.898, -0.395, 0.882],
-		["mr2l", 0.879, -0.349, 0.932],
-		["mr3l", 0.946, -0.321, 0.932],
-		["mr4l", 0.797, -0.384, 0.922],
+		// Upper inboard/outboard, lower inboard/outboard
+		["mr1l",  0.832, -0.381,  0.963],
+		["mr2l",  0.954, -0.331,  0.963],
+		["mr3l",  0.832, -0.381,  0.885],
+		["mr4l",  0.954, -0.331,  0.885],
+		// Housing rigidifier
+		["mr5l",  0.881, -0.421,  0.916, {"collision":false,"selfCollision":false}],
 		{"group":[""]}
 	],
 	"beams": [
@@ -119,7 +131,7 @@
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		// --BRC MIRRORS--
 		// shape
-		{"beamSpring":351000,"beamDamp":20},
+		{"beamSpring":250100,"beamDamp":10},
 		{"beamDeform":8100,"beamStrength":62500},
 		["mr1l", "mr2l"],
 		["mr2l", "mr3l"],
@@ -127,9 +139,15 @@
 		["mr3l", "mr1l"],
 		["mr4l", "mr1l"],
 		["mr2l", "mr4l"],
+		// Housing rigidifier
+		{"beamSpring":160000,"beamDamp":12},
+		["mr5l", "mr1l"],
+		["mr5l", "mr2l"],
+		["mr5l", "mr3l"],
+		["mr5l", "mr4l"],
 		// attach
-		{"beamSpring":251000,"beamDamp":20},
-		{"beamDeform":1500,"beamStrength":2500},
+		{"beamSpring":160800,"beamDamp":16},
+		{"beamDeform":2500,"beamStrength":5500},
 		{"breakGroup":"mirror_L"},
 		{"breakGroupType":0},
 		["mr1l", "d6l"],
@@ -157,12 +175,13 @@
 		["id1:", "id2:", "id3:"],
 		{"groundModel":"metal"},
 		// --MIRROR DOWNFORCE--
-		{"dragCoef":15},
-		{"liftCoef":35, "stallAngle":1.5}
-		["mr3l", "mr4l", "mr1l", {"liftCoef":35, "stallAngle":1.5}],
-		["mr1l", "mr4l", "mr2l"],
-		["mr3l", "mr1l", "mr2l"],
-		["mr3l", "mr2l", "mr4l"],
+		{"dragCoef":15,"liftCoef":35,"stallAngle":1.5},
+		["mr2l", "mr1l", "mr5l"],
+		["mr3l", "mr4l", "mr5l"],
+		["mr1l", "mr3l", "mr5l"],
+		["mr4l", "mr2l", "mr5l"],
+		["mr1l", "mr2l", "mr4l"],
+		["mr1l", "mr4l", "mr3l"],
 		{"dragCoef":0},
 		{"liftCoef":0, "stallAngle":0}
 	]
@@ -180,7 +199,7 @@
 	],
 	"mirrors": [
 		["mesh", "idRef:", "id1:", "id2:"],
-		["Astral_mirror_R_rally2","mr3r","mr4r","mr1r",{"refBaseTranslation":{"x":0,"y":0,"z":0},"baseRotationGlobal":{"x":0,"y":0,"z":10}}],
+		["Astral_mirror_R_rally2","mr4r","mr3r","mr2r",{"refBaseTranslation":{"x":0.072,"y":-0.032,"z":0.039},"baseRotationGlobal":{"x":10,"y":0,"z":25}}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -189,12 +208,15 @@
 		{"selfCollision":true},
 		{"nodeMaterial":"|NM_PLASTIC"},
 		// --MIRROR--
-		{"nodeWeight":0.18},
+		{"nodeWeight":0.144},
 		{"group":["Astral_mirror_R"]},
-		["mr1r", -0.856, -0.387, 0.911],
-		["mr2r", -0.856, -0.327, 0.888],
-		["mr3r", -0.923, -0.329, 0.953],
-		["mr4r", -0.805, -0.343, 0.951],
+		// Upper inboard/outboard, lower inboard/outboard
+		["mr1r", -0.801, -0.344,  0.963],
+		["mr2r", -0.923, -0.294,  0.963],
+		["mr3r", -0.801, -0.344,  0.885],
+		["mr4r", -0.923, -0.294,  0.885],
+		// Housing rigidifier
+		["mr5r", -0.852, -0.376,  0.916, {"collision":false,"selfCollision":false}],
 		{"group":[""]}
 	],
 	"beams": [
@@ -203,7 +225,7 @@
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		// --BRC MIRRORS--
 		// shape
-		{"beamSpring":351000,"beamDamp":20},
+		{"beamSpring":250100,"beamDamp":10},
 		{"beamDeform":8100,"beamStrength":62500},
 		["mr1r", "mr2r"],
 		["mr2r", "mr3r"],
@@ -211,9 +233,15 @@
 		["mr3r", "mr1r"],
 		["mr4r", "mr1r"],
 		["mr2r", "mr4r"],
+		// Housing rigidifier
+		{"beamSpring":160000,"beamDamp":12},
+		["mr5r", "mr1r"],
+		["mr5r", "mr2r"],
+		["mr5r", "mr3r"],
+		["mr5r", "mr4r"],
 		// attach
-		{"beamSpring":251000,"beamDamp":20},
-		{"beamDeform":1500,"beamStrength":2500},
+		{"beamSpring":160800,"beamDamp":16},
+		{"beamDeform":2500,"beamStrength":5500},
 		{"breakGroup":"mirror_R"},
 		{"breakGroupType":0},
 		["mr1r", "d6r"],
@@ -241,12 +269,13 @@
 		["id1:", "id2:", "id3:"],
 		{"groundModel":"metal"},
 		// --MIRROR DOWNFORCE--
-		{"dragCoef":15},
-		{"liftCoef":35, "stallAngle":1.5}
-		["mr3r", "mr1r", "mr4r", {"liftCoef":35, "stallAngle":1.5}],
-		["mr1r", "mr2r", "mr4r"],
-		["mr3r", "mr2r", "mr1r"],
-		["mr3r", "mr4r", "mr2r"],
+		{"dragCoef":15,"liftCoef":35,"stallAngle":1.5},
+		["mr5r", "mr1r", "mr2r"],
+		["mr5r", "mr4r", "mr3r"],
+		["mr5r", "mr3r", "mr1r"],
+		["mr5r", "mr2r", "mr4r"],
+		["mr4r", "mr2r", "mr1r"],
+		["mr3r", "mr4r", "mr1r"],
 		{"dragCoef":0},
 		{"liftCoef":0, "stallAngle":0}
 	]
@@ -264,7 +293,7 @@
 	],
 	"mirrors": [
 		["mesh", "idRef:", "id1:", "id2:"],
-		["Astral_mirror_L_rally2","mr3l","mr4l","mr1l",{"refBaseTranslation":{"x":0,"y":0,"z":0},"baseRotationGlobal":{"x":0,"y":0,"z":-10}}],
+		["Astral_mirror_L_rally2","mr4l","mr3l","mr2l",{"refBaseTranslation":{"x":-0.074,"y":-0.026,"z":0.039},"baseRotationGlobal":{"x":10,"y":0,"z":-20}}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -273,21 +302,23 @@
 		{"selfCollision":true},
 		{"nodeMaterial":"|NM_PLASTIC"},
 		// --MIRROR--
-		{"nodeWeight":0.18},
+		{"nodeWeight":0.144},
 		{"group":["Astral_mirror_L"]},
-		["mr1l", 0.856, -0.387, 0.911],
-		["mr2l", 0.856, -0.327, 0.888],
-		["mr3l", 0.923, -0.329, 0.953],
-		["mr4l", 0.805, -0.343, 0.951],
+		// Upper inboard/outboard, lower inboard/outboard
+		["mr1l",  0.801, -0.344,  0.963],
+		["mr2l",  0.923, -0.294,  0.963],
+		["mr3l",  0.801, -0.344,  0.885],
+		["mr4l",  0.923, -0.294,  0.885],
+		// Housing rigidifier
+		["mr5l",  0.852, -0.376,  0.916, {"collision":false,"selfCollision":false}],
 		{"group":[""]}
 	],
 	"beams": [
 		["id1:", "id2:"],
-
 		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
 		// --BRC MIRRORS--
 		// shape
-		{"beamSpring":351000,"beamDamp":20},
+		{"beamSpring":250100,"beamDamp":10},
 		{"beamDeform":8100,"beamStrength":62500},
 		["mr1l", "mr2l"],
 		["mr2l", "mr3l"],
@@ -295,9 +326,15 @@
 		["mr3l", "mr1l"],
 		["mr4l", "mr1l"],
 		["mr2l", "mr4l"],
+		// Housing rigidifier
+		{"beamSpring":160000,"beamDamp":12},
+		["mr5l", "mr1l"],
+		["mr5l", "mr2l"],
+		["mr5l", "mr3l"],
+		["mr5l", "mr4l"],
 		// attach
-		{"beamSpring":251000,"beamDamp":20},
-		{"beamDeform":1500,"beamStrength":2500},
+		{"beamSpring":160800,"beamDamp":16},
+		{"beamDeform":2500,"beamStrength":5500},
 		{"breakGroup":"mirror_L"},
 		{"breakGroupType":0},
 		["mr1l", "d6l"],
@@ -325,12 +362,13 @@
 		["id1:", "id2:", "id3:"],
 		{"groundModel":"metal"},
 		// --MIRROR DOWNFORCE--
-		{"dragCoef":15},
-		{"liftCoef":35, "stallAngle":1.5}
-		["mr3l", "mr4l", "mr1l", {"liftCoef":35, "stallAngle":1.5}],
-		["mr1l", "mr4l", "mr2l"],
-		["mr3l", "mr1l", "mr2l"],
-		["mr3l", "mr2l", "mr4l"],
+		{"dragCoef":15,"liftCoef":35,"stallAngle":1.5},
+		["mr2l", "mr1l", "mr5l"],
+		["mr3l", "mr4l", "mr5l"],
+		["mr1l", "mr3l", "mr5l"],
+		["mr4l", "mr2l", "mr5l"],
+		["mr1l", "mr2l", "mr4l"],
+		["mr1l", "mr4l", "mr3l"],
 		{"dragCoef":0},
 		{"liftCoef":0, "stallAngle":0}
 	]
