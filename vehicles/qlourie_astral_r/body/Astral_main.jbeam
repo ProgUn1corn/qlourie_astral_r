@@ -58,7 +58,7 @@
 		// --REFNODES--
 		{"group":[""]},
 		{"nodeWeight":1.5},
-		["cup", -0.112, -0.214, 0.25, {"selfCollision":false, "collision":false}],
+		["cup", -0.112, -0.214, 0.35, {"selfCollision":false, "collision":false}],
 		{"nodeWeight":1},
 		{"group":["Astral_frame"]},
 		["a94",  0, -1.79, 0.75, {"selfCollision":false}]
