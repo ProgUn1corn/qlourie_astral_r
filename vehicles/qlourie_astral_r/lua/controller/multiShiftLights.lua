@@ -15,6 +15,7 @@ local lightProfiles = nil
 local flashingLEDsOn = nil
 local flashingLEDsOff = nil
 local inputElectricsName = nil
+local flashOnShift = true
 local flashDuration = 0
 local flashTimer = 0
 local flashSwitch = false
@@ -82,9 +83,10 @@ local function updateGFX(dt)
   end
 
   local isOverMaxRPM = rpm >= profile.maxRPM
+  local shiftFlashing = isOverMaxRPM and flashOnShift
 
   for _, v in ipairs(lightSteps) do
-    if rpm >= v.startRPM and (rpm < v.endRPM or keepLowerLEDsOn) and not isOverMaxRPM then
+    if not shiftFlashing and rpm >= v.startRPM and (keepLowerLEDsOn or rpm < v.endRPM or isOverMaxRPM) then
       electrics.values[v.electricsName] = 1
     end
   end
@@ -92,7 +94,7 @@ local function updateGFX(dt)
   electrics.values.shouldShift = isOverMaxRPM
 
   flashTimer = max(flashTimer - dt, 0)
-  if isOverMaxRPM or (hasStallWarning and stallWarningEngine.isStalled) then
+  if shiftFlashing or (hasStallWarning and stallWarningEngine.isStalled) then
     if flashTimer <= 0 then
       flashSwitch = not flashSwitch
       flashTimer = flashDuration
@@ -138,6 +140,7 @@ local function init(jbeamData)
 
   inputElectricsName = jbeamData.inputElectricsName or "rpm"
   keepLowerLEDsOn = jbeamData.keepLEDsActive == nil and true or jbeamData.keepLEDsActive
+  flashOnShift = jbeamData.flashOnShift ~= false
   flashDuration = jbeamData.flashDuration or 0.1
 
   local rpmRanges = readGearValues(jbeamData.rpmRange, 3000, "rpmRange")

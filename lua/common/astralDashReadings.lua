@@ -1,5 +1,5 @@
--- Format live and recorded electrics for the same two Skia displays.
-local M = {}
+-- Live and recorded electrics share one 30 Hz dashboard frame.
+local M = {refreshHz = 30}
 
 local function displaySpeed(e, view)
   return math.floor(math.abs(e.wheelspeed or 0) * (view.imperial and 2.236936 or 3.6) + 0.5)
@@ -21,8 +21,9 @@ local function hybridBar(e, page)
   if energy and limit and limit > 0 then return color, math.min(1, math.max(0, energy / limit)) end
 end
 
-function M.driver(data, e, view, refreshNumbers)
-  local page = data.page
+local function driver(e, view)
+  local page = view.page
+  local data = {page = page}
   data.lightTheme = page ~= "off" and view.lightTheme or nil
   data.hybridLamp, data.hybridFill = hybridBar(e, page)
   if page == "stage" or page == "road" then
@@ -30,20 +31,18 @@ function M.driver(data, e, view, refreshNumbers)
     data.hybridKit = fitted and e.astralHybridKitMap or nil
     data.hybridRegen = fitted and e.astralHybridRegenMap or nil
     data.hybridBoost = fitted and e.astralHybridBoostMap or nil
-    if refreshNumbers then
-      data.gear, data.rpm = e.gearIndex or 0, math.floor((e.rpm or 0) + 0.5)
-      if page == "road" then
-        data.speed, data.imperial = displaySpeed(e, view), view.imperial
-        data.coolant = math.floor((e.watertemp or 0) + 0.5)
-        data.fuel = string.format("%.1f", e.fuelVolume or 0)
-        data.signal_L, data.signal_R = e.signal_L == 1, e.signal_R == 1
-        data.lowbeam, data.highbeam = e.lowbeam == 1, e.highbeam == 1
-      end
-    end
+    data.gear, data.rpm = e.gearIndex or 0, math.floor((e.rpm or 0) + 0.5)
     data.map, data.color = e.engineMapNumber or 0, view.color
     if page == "stage" then
       data.modeTitle = view.modeTitle
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
+      data.centerDiffThrottleMap, data.centerDiffBrakeMap = e.centerDiffThrottleMap, e.centerDiffBrakeMap
+    else
+      data.speed, data.imperial = displaySpeed(e, view), view.imperial
+      data.coolant = math.floor((e.watertemp or 0) + 0.5)
+      data.fuel = string.format("%.1f", e.fuelVolume or 0)
+      data.signal_L, data.signal_R = e.signal_L == 1, e.signal_R == 1
+      data.lowbeam, data.highbeam = e.lowbeam == 1, e.highbeam == 1
     end
   elseif page == "launch" then
     data.state, data.lit = e.launchState, e.launchLight == 1
@@ -64,7 +63,7 @@ function M.driver(data, e, view, refreshNumbers)
   return data
 end
 
-function M.codriver(e, view)
+local function codriver(e, view)
   local data = {page = view.codriverPage}
   data.lightTheme = data.page ~= "off" and view.lightTheme or nil
   if data.page == "brakes" then
@@ -82,6 +81,10 @@ function M.codriver(e, view)
     data.fuel = e.fuelVolume and string.format("%.1f", e.fuelVolume)
   end
   return data
+end
+
+function M.frame(e, view)
+  return {driver = driver(e, view), codriver = view.codriverPage and codriver(e, view) or nil}
 end
 
 return M

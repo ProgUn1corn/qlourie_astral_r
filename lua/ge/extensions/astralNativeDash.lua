@@ -1,6 +1,7 @@
--- The driver and co-driver screens use separate per-vehicle Skia textures.
+-- One 800 x 960 Skia texture per vehicle. Driver above, co-driver below.
 local M = {}
-local readings = require("astralDashReadings")
+-- Ctrl+R can reload this extension while GE still has the previous replay formatter cached.
+local readings = rerequire("astralDashReadings")
 local black, white = "#080a0c", "#f6f8fa"
 local cyan, yellow, red = "#00ccff", "#fff68f", "#ff2701"
 local night = {background = black, ink = white, label = "#bcc5ca", line = "#596169", divider = "#465058",
@@ -29,7 +30,9 @@ local pairedAdjustments = {
 local discCorners = {"FL", "FR", "RL", "RR"}
 local pressureBarWidth = 368
 local pages = {}
-local pendingDriver, pendingCodriver = {}, {}
+local pending = {}
+local atlas = {size = {800, 960}, maps = {"diffuse"}, root = {type = "group", children = {}}}
+local transparent = "#00000000"
 local latencyTest
 
 local function box(x, y, w, h, fill, radius)
@@ -42,7 +45,21 @@ local function text(value, x, y, w, h, size, align, fill)
     style = {position = "absolute", left = x, top = y, width = w, height = h}}
 end
 
-local function build(page, hybrid, palette)
+-- Each path contains the upper band and its reflection. Both ends stay flat for 180 px.
+local function band(edge)
+  local node = box(0, 0, 800, 480, transparent)
+  node.type = "path"
+  node.path = string.format("M0 0 V%d H180 L270 %d H530 L620 %d H800 V0 Z " ..
+    "M0 480 V%d H180 L270 %d H530 L620 %d H800 V480 Z",
+    edge, edge - 48, edge, 480 - edge, 528 - edge, 480 - edge)
+  return node
+end
+
+-- Optical offsets for the visible outlines of Overpass Bold at 350 px.
+local gearX = {[-1] = -4, [1] = 17, [2] = 1, [3] = 3, [4] = 7, [5] = 1, [6] = -1}
+local gearY = {[2] = 2, [5] = -2}
+
+local function build(page, hybrid, centerDiff, palette, offset)
   local label, line = palette.label, palette.line
   local c = {box(0, 0, 800, 480, palette.background)}
   local fields = {}
@@ -51,45 +68,66 @@ local function build(page, hybrid, palette)
     c[#c + 1] = node
     if key then fields[key] = node end
   end
-  if page ~= "off" and page ~= "codriver" and page ~= "brakes" then add(box(32, 67, 736, 2, line)) end
+  local pair = pairedAdjustments[page]
+  local title = adjustmentTitles[page] or (pair and pair.title)
+  if title or page == "launch" then
+    add(text(title or "", 32, 8, 736, 88, 72, "center"), page == "launch" and "launchTitle" or nil)
+    add(box(32, 88, 736, 2, line))
+  end
 
   if page == "stage" then
-    add(box(0, 0, 800, 86, cyan), "top")
-    add(box(0, 86, 800, 84, yellow), "upper")
-    add(box(0, 170, 800, 140, red), "center")
-    add(box(0, 310, 800, 84, yellow), "lower")
-    add(box(0, 394, 800, 86, cyan), "bottom")
-    add(box(32, 24, 118, 39, black, 8))
-    add(box(656, 24, 112, 39, black, 8))
-    add(text("", 32, 26, 118, 41, 33, "center", white), "modeTitle")
-    add(text("", 656, 29, 112, 38, 27, "center"), "map")
-    -- Center the visible glyphs in their bands, accounting for Overpass's baseline.
-    add(text("GEAR", 0, 103, 800, 61, 43, "center", label), "gearLabel")
-    add(text("", 0, 158, 800, 198, 160, "center"), "gear")
-    add(text("", 0, 326, 800, 61, 43, "center"), "rpm")
+    add(box(32, 67, 736, 2, line), "line")
+    if hybrid or centerDiff then
+      local left = palette == day and "#934300" or hybridLampColors.deploy
+      local right = palette == day and palette.accent or hybridLampColors.regen
+      add(text(hybrid and "E-BOOST" or "THR", 34, 185, 240, 38, 31, "center", left))
+      add(text("", 34, 220, 240, 101, 84, "center", left), "left")
+      add(text(hybrid and "E-REGEN" or "BRAKE", 526, 185, 240, 38, 31, "center", right))
+      add(text("", 526, 220, 240, 101, 84, "center", right), "right")
+      if hybrid then add(text("", 250, 437, 300, 33, 27, "center", label), "kit") end
+    end
+    -- The bands cover the selectors but leave the gear, RPM and badges on top.
+    add(box(0, 0, 800, 480, transparent), "red")
+    add(band(152), "yellow")
+    add(band(104), "blue")
+    add(text("", 170, 65, 460, 420, 350, "center"), "gear")
+    add(text("", 220, 378, 360, 53, 44, "center"), "rpm")
+    add(box(32, 15, 118, 40, black, 7))
+    add(box(656, 15, 112, 40, black, 7))
+    add(text("", 32, 18, 118, 39, 32, "center", white), "modeTitle")
+    add(text("", 656, 22, 112, 33, 27, "center"), "map")
   elseif page == "road" then
-    add(text("ROAD", 32, 12, 300, 44, 33, "left"))
-    add(box(650, 13, 118, 41, black, 6), "mapBadge")
-    add(text("", 650, 15, 118, 38, 27, "center", black), "map")
+    add(text("ROAD", 32, 15, 190, 56, 46, "left"))
+    add(box(622, 14, 146, 48, black, 6), "mapBadge")
+    add(text("", 622, 17, 146, 48, 36, "center", black), "map")
     for i, indicator in ipairs(roadIndicators) do
-      local icon = text("", 276 + (i - 1) * 64, 8, 56, 52, 48, "center", palette[indicator.color])
+      local icon = text("", 248 + (i - 1) * 80, 9, 64, 62, 56, "center", palette[indicator.color])
       icon.font = "/ui/ui-vue/src/assets/fonts/bngIcons/bngIcons.ttf"
       add(icon, indicator.signal)
     end
-    add(box(510, 83, 1, 264, palette.divider))
-    add(box(32, 362, 736, 2, line))
-    add(text("", 32, 98, 440, 34, 23, "left", label), "unit")
-    local speed = text("", 32, 122, hybrid and 286 or 450, 180, 152, "left")
-    if hybrid then speed.fit = "shrink" end
-    add(speed, "speed")
-    add(text("GEAR", 536, 101, 232, 33, 23, "left", label))
-    add(text("", 536, 128, 232, 65, 52, "left"), "gear")
-    add(text("RPM", 536, 232, 232, 33, 23, "left", label))
-    add(text("", 536, 259, 232, 65, 52, "left"), "rpm")
-    add(text("COOLANT_°C", 32, 371, 365, 34, 23, "left", label))
-    add(text("FUEL_L", 412, 371, 350, 34, 23, "left", label))
-    add(text("", 32, 397, 360, 62, 46, "left"), "coolant")
-    add(text("", 412, 397, 350, 62, 46, "left"), "fuel")
+    add(box(32, 76, 736, 2, line))
+    add(box(510, 92, 1, 242, palette.divider))
+    add(box(32, 350, 736, 2, line))
+    add(text("", 32, 90, 285, 40, 32, "left", label), "unit")
+    if hybrid then
+      add(text("", 22, 148, 298, 192, 160, "left"), "speed")
+      for i, selector in ipairs(hybridSelectors) do
+        local y = 110 + (i - 1) * 80
+        local ink = palette == day and selector.dayColor or selector.color
+        add(text(selector.label, 332, y + 5, 134, 36, 29, "left", ink))
+        add(text("", 467, y, 28, 49, 40, "right", ink), selector.key)
+      end
+    else
+      add(text("", 20, 126, 462, 244, 202, "left"), "speed")
+    end
+    add(text("GEAR", 536, 89, 232, 40, 32, "left", label))
+    add(text("", 536, 124, 232, 96, 80, "left"), "gear")
+    add(text("RPM", 536, 218, 232, 40, 32, "left", label))
+    add(text("", 536, 254, 232, 96, 80, "left"), "rpm")
+    add(text("COOLANT_°C", 32, 360, 365, 40, 32, "left", label))
+    add(text("FUEL_L", 412, 360, 350, 40, 32, "left", label))
+    add(text("", 32, 394, 360, 80, 64, "left"), "coolant")
+    add(text("", 412, 394, 350, 80, 64, "left"), "fuel")
   elseif page == "codriver" then
     add(box(402, 42, 2, 168, line))
     add(box(32, 242, 736, 2, line))
@@ -122,47 +160,36 @@ local function build(page, hybrid, palette)
       add(box(400, y + 80, 0, 34, palette.accent), axle)
     end
   elseif page == "launch" then
-    add(text("", 0, 2, 800, 64, 50, "center"), "launchTitle")
-    add(box(0, 134, 472, 264, palette.background), "panel")
-    add(box(472, 134, 2, 264, line))
-    add(text("", 0, 170, 472, 195, 152, "center"), "preset")
-    add(text("", 474, 159, 326, 82, 60, "center"), "torquePercent")
-    add(text("", 474, 278, 326, 94, 72, "center"), "limit")
-  elseif pairedAdjustments[page] then
-    local pair = pairedAdjustments[page]
-    add(text(pair.title, 0, 2, 800, 64, 50, "center"))
-    add(box(399, 134, 2, 264, line))
-    add(text(pair.left, 32, 136, 336, 62, 43, "center"), "leftLabel")
-    add(text(pair.right, 432, 136, 336, 62, 43, "center"), "rightLabel")
-    add(text("", 32, 194, 336, 186, 152, "center"), "left")
-    add(text("", 432, 194, 336, 186, 152, "center"), "right")
+    add(box(0, 132, 440, 284, palette.background), "panel")
+    add(box(440, 132, 2, 284, line))
+    add(text("", 24, 183, 416, 220, 182, "center"), "preset")
+    add(text("", 444, 176, 326, 84, 68, "center"), "torquePercent")
+    add(text("", 444, 292, 326, 112, 92, "center"), "limit")
+  elseif pair then
+    add(box(399, 124, 2, 264, line))
+    add(text(pair.left, 32, 127, 336, 68, 56, "center"), "leftLabel")
+    add(text(pair.right, 432, 127, 336, 68, 56, "center"), "rightLabel")
+    add(text("", 32, 194, 336, 232, 192, "center"), "left")
+    add(text("", 432, 194, 336, 232, 192, "center"), "right")
   elseif adjustmentTitles[page] then
-    add(text(adjustmentTitles[page], 0, 2, 800, 64, 50, "center"))
-    local value = text("", 8, 147, 784, 186, 152, "center")
+    local size = page == "boost" and 164 or 216
+    local value = text("", 32, 240 - size / 2, 736, math.ceil(size * 1.2), size, "center")
     value.fit = "shrink"
     add(value, "value")
   end
-  if hybrid then
-    if page == "stage" then add(box(136, 417, 528, 39, black, 8)) end
-    for i, selector in ipairs(hybridSelectors) do
-      if page == "road" then
-        local y = 139 + (i - 1) * 62
-        local ink = palette == day and selector.dayColor or selector.color
-        add(text(selector.label, 334, y + 4, 122, 36, 25, "left", ink))
-        add(text("", 459, y, 31, 43, 33, "right", ink), selector.key)
-      else
-        local x = 136 + (i - 1) * 184
-        add(text("", x, 422, 160, 38, 27, "center", selector.color), selector.key)
-      end
+  if hybrid and page ~= "road" then
+    if page == "stage" then
+      add(box(0, 0, 26, 480, transparent), "leftBorder")
+      add(box(774, 0, 26, 480, transparent), "rightBorder")
     end
+    add(box(0, 0, 24, 480, transparent), "hybridLeft")
+    add(box(776, 0, 24, 480, transparent), "hybridRight")
   end
-  if page == "stage" or page == "launch" or pairedAdjustments[page] or adjustmentTitles[page] then
-    -- These edge strips sit above the shift bands, clear of the central readings.
-    add(box(0, 0, 24, 480, "#00000000"), "hybridLeft")
-    add(box(776, 0, 24, 480, "#00000000"), "hybridRight")
+  -- Translate the lower page once, when caching its layout.
+  if offset > 0 then
+    for _, node in ipairs(c) do node.style.top = node.style.top + offset end
   end
-  local template = {size = {800, 480}, maps = {"diffuse"}, root = {type = "group", children = c}}
-  return {template = template, fields = fields}
+  return {children = c, fields = fields}
 end
 
 function M.setLatencyTest(enabled)
@@ -188,24 +215,20 @@ function M.setLatencyTest(enabled)
   log("I", "astralDashProbe", "Started. The driver screen and HUD show the same submission ID and time.")
 end
 
-function M.update(id, driver, codriver, sampledAt)
+function M.update(id, frame, sampledAt)
   if core_replay.getState() == "playback" then return end
-  if driver then
-    driver.sampledAt = sampledAt
-    if driver.mapPressedAt then driver.mapPressedAt = tonumber(driver.mapPressedAt) end
-    pendingDriver[id] = driver
-    if driver.mapPressedAt and latencyTest and id == latencyTest.id then
-      log("I", "astralDashProbe", string.format("MAP %d: key to GE %.0f ms",
-        driver.map, (latencyTest.clock() - driver.mapPressedAt) * 1000))
-    end
+  frame.sampledAt = sampledAt
+  pending[id] = frame
+  if frame.mapPressedAt and latencyTest and id == latencyTest.id then
+    frame.mapPressedAt = tonumber(frame.mapPressedAt)
+    log("I", "astralDashProbe", string.format("MAP %d: key to GE %.0f ms",
+      frame.driver.map, (latencyTest.clock() - frame.mapPressedAt) * 1000))
   end
-  if codriver then pendingCodriver[id] = codriver end
 end
 
 local legacyColors = {["Stage Low"] = "00CCFF", ["Stage Med"] = "FFF68F", ["Stage High"] = "FF2701",
   Wet = "00CCFF", Race = "FF2701"}
-local replayVehicleId, lastDriverReplay, lastCodriverReplay
-local nextReplayCodriverDraw = 0
+local replayVehicleId, lastReplay, lastReplayTick
 
 function M.updateReplay(filename, json)
   if core_replay.getState() ~= "playback" or core_replay.getLoadedFile() ~= filename then return false end
@@ -224,7 +247,8 @@ function M.updateReplay(filename, json)
   if not vehicle then return false end
   local id = vehicle:getID()
   if replayVehicleId ~= id then
-    replayVehicleId, lastDriverReplay, lastCodriverReplay = id, nil, nil
+    if replayVehicleId then pending[replayVehicleId] = nil end
+    replayVehicleId, lastReplay, lastReplayTick = id, nil, nil
     log("D", "astralNativeDash", "Reading replay instruments for vehicle " .. id)
   end
 
@@ -244,155 +268,164 @@ function M.updateReplay(filename, json)
       imperial = settings.getValue("uiUnitLength") == "imperial"
     }
   end
-  local driver = readings.driver({page = view.page}, e, view, true)
-  local key = serialize(driver)
-  if key ~= lastDriverReplay then
-    pendingDriver[id], lastDriverReplay = driver, key
-  end
-  if view.codriverPage then
-    local codriver = readings.codriver(e, view)
-    key = serialize(codriver)
-    if key ~= lastCodriverReplay then
-      pendingCodriver[id], lastCodriverReplay = codriver, key
-    end
-  end
+  local frame = readings.frame(e, view)
+  local key = serialize(frame)
+  if key ~= lastReplay then pending[id], lastReplay = frame, key end
   return true
 end
 
 function M.onReplayCoreEvent(event)
   if event.event == "playbackStarted" or event.event == "playbackStopped" or event.event == "loadedFileChanged" then
-    pendingDriver, pendingCodriver = {}, {}
-    replayVehicleId, lastDriverReplay, lastCodriverReplay = nil, nil, nil
-    nextReplayCodriverDraw = 0
+    pending = {}
+    replayVehicleId, lastReplay, lastReplayTick = nil, nil, nil
   end
 end
 
-local function drawPending(pending, tag)
-  for id, d in pairs(pending) do
-    pending[id] = nil
-    local vehicle = be:getObjectByID(id)
-    if vehicle then
-      local hybrid = d.hybridKit and d.hybridRegen and d.hybridBoost
-      local key = hybrid and d.page .. "_hybrid" or d.page
-      local palette = d.lightTheme and day or night
-      if d.lightTheme then key = key .. "_day" end
-      local page = pages[key]
-      if not page then
-        page = build(d.page, hybrid, palette)
-        pages[key] = page
-      end
-      local f = page.fields
-      if f.hybridLeft then
-        local height = math.floor(480 * (d.hybridFill or 0) + 0.5)
-        f.hybridLeft.style.height, f.hybridRight.style.height = height, height
-        f.hybridLeft.style.top, f.hybridRight.style.top = 480 - height, 480 - height
-        f.hybridLeft.color = hybridLampColors[d.hybridLamp] or "#00000000"
-        f.hybridRight.color = f.hybridLeft.color
-      end
-      if f.map then
-        f.map.text = d.map > 0 and "MAP " .. d.map or ""
-        if f.mapBadge then
-          f.mapBadge.color = d.map > 0 and "#" .. d.color or black
-        else
-          f.map.color = "#" .. d.color
-        end
-      end
-      if f.speed then
-        f.unit.text = d.imperial and "SPEED_mph" or "SPEED_km/h"
-        f.speed.text = tostring(d.speed)
-      end
-      if d.page == "stage" or d.page == "road" then
-        f.gear.text = d.gear < 0 and "R" or d.gear == 0 and "N" or tostring(d.gear)
-        f.rpm.text = tostring(d.rpm)
-        if hybrid then
-          for _, selector in ipairs(hybridSelectors) do
-            local value = tostring(d[selector.key])
-            f[selector.key].text = d.page == "stage" and selector.label .. " " .. value or value
-          end
-        end
-        if d.page == "stage" then
-          f.modeTitle.text = d.modeTitle
-          f.top.color = d.blue and cyan or "#00000000"
-          f.bottom.color = f.top.color
-          f.upper.color = d.yellow and yellow or "#00000000"
-          f.lower.color = f.upper.color
-          f.center.color = d.red and red or "#00000000"
-          f.gearLabel.color = d.yellow and "#202428" or palette.label
-          f.rpm.color = d.yellow and "#202428" or palette.ink
-        else
-          for _, indicator in ipairs(roadIndicators) do
-            f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""
-          end
-          f.coolant.text, f.fuel.text = tostring(d.coolant), d.fuel
-        end
-      elseif d.page == "codriver" then
-        f.boost.text = d.boost
-        f.coolant.text, f.oil.text = tostring(d.coolant or "--"), tostring(d.oil or "--")
-        f.fuel.text = d.fuel or "--"
-      elseif d.page == "brakes" then
-        for _, corner in ipairs(discCorners) do
-          f[corner].text = tostring(d[corner] or "--")
-        end
-        f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
-        f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
-      elseif d.page == "launch" then
-        f.launchTitle.text = (d.state == "ready" or d.state == "releasing") and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
-        f.panel.color = d.lit and red or palette.background
-        f.preset.text = "LC " .. d.preset
-        f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)
-        f.limit.text = tostring(d.limit)
-      elseif d.page == "map" then
-        f.value.text = "MAP " .. d.map
-      elseif d.page == "boost" then
-        f.value.text = string.format("%d mBar", -d.trim)
-      elseif d.page == "launchPreset" then
-        f.value.text = "LC " .. d.preset
-      elseif d.page == "hybridKit" then
-        f.value.text = tostring(d.kit)
-      elseif pairedAdjustments[d.page] then
-        local pair = pairedAdjustments[d.page]
-        f.left.text, f.right.text = tostring(d.left), tostring(d.right)
-        f.left.color = d.side == pair.leftSide and palette.accent or palette.ink
-        f.right.color = d.side == pair.rightSide and palette.accent or palette.ink
-        f.leftLabel.color, f.rightLabel.color = f.left.color, f.right.color
-      end
-      local probe = latencyTest
-      if probe and id == probe.id and tag == "astraldash" and d.sampledAt then
-        local children = page.template.root.children
-        local n = #children
-        local idTime = string.format("#%d  %.2f s", probe.frame + 1, probe.clock() - probe.start)
-        probe.stamp.text = idTime
-        children[n + 1], children[n + 2] = probe.badge, probe.stamp
-        local payload = jsonEncode(page.template)
-        children[n + 1], children[n + 2] = nil, nil
-        local submitTime = probe.clock()
-        if vehicle:renderLicensePlateSkia(payload, tag) then
-          local pre = (submitTime - d.sampledAt) * 1000
-          probe.frame = probe.frame + 1
-          probe.peak = math.max(probe.peak, pre)
-          probe.hud = string.format("ASTRAL DASH   SENT %s   PRE %.0f ms   PEAK %.0f ms", idTime, pre, probe.peak)
-          if d.mapPressedAt then
-            log("I", "astralDashProbe", string.format("MAP %d %s: key to submit %.0f ms, PRE %.0f ms",
-              d.map, idTime, (submitTime - d.mapPressedAt) * 1000, pre))
-          end
-        else
-          probe.rejected = probe.rejected + 1
-          probe.hud = string.format("ASTRAL DASH   submission rejected (%d)", probe.rejected)
-        end
-      else
-        vehicle:renderLicensePlateSkia(jsonEncode(page.template), tag)
-      end
+local function appendPage(d, offset)
+  local hybrid = d.hybridKit or d.hybridLamp
+  local centerDiff = d.centerDiffThrottleMap
+  local palette = d.lightTheme and day or night
+  local variant = hybrid and "_hybrid" or centerDiff and "_diff" or ""
+  local key = offset .. d.page .. variant .. (d.lightTheme and "_day" or "")
+  local page = pages[key]
+  if not page then
+    page = build(d.page, hybrid, centerDiff, palette, offset)
+    pages[key] = page
+  end
+  local f = page.fields
+  if f.hybridLeft then
+    local height = math.floor(480 * (d.hybridFill or 0) + 0.5)
+    f.hybridLeft.style.height, f.hybridRight.style.height = height, height
+    f.hybridLeft.style.top, f.hybridRight.style.top = 480 - height, 480 - height
+    f.hybridLeft.color = hybridLampColors[d.hybridLamp] or transparent
+    f.hybridRight.color = f.hybridLeft.color
+    if f.leftBorder then
+      local border = math.min(480, height + 2)
+      f.leftBorder.style.height, f.rightBorder.style.height = border, border
+      f.leftBorder.style.top, f.rightBorder.style.top = 480 - border, 480 - border
+      f.leftBorder.color = d.blue and height > 0 and black or transparent
+      f.rightBorder.color = f.leftBorder.color
     end
+  end
+  if f.map then
+    f.map.text = d.map > 0 and "MAP " .. d.map or ""
+    if f.mapBadge then
+      f.mapBadge.color = d.map > 0 and "#" .. d.color or black
+    else
+      f.map.color = "#" .. d.color
+    end
+  end
+  if f.speed then
+    f.unit.text = d.imperial and "SPEED_mph" or "SPEED_km/h"
+    f.speed.text = tostring(d.speed)
+  end
+  if d.page == "stage" or d.page == "road" then
+    f.gear.text = d.gear < 0 and "R" or d.gear == 0 and "N" or tostring(d.gear)
+    f.rpm.text = tostring(d.rpm)
+
+    if d.page == "stage" then
+      f.modeTitle.text = d.modeTitle
+      if f.left then
+        f.left.text = tostring(d.hybridBoost or d.centerDiffThrottleMap)
+        f.right.text = tostring(d.hybridRegen or d.centerDiffBrakeMap)
+      end
+      if f.kit then f.kit.text = "E-KIT " .. d.hybridKit end
+      f.line.color = d.blue and transparent or palette.line
+      f.blue.color = d.blue and cyan or transparent
+      f.yellow.color = d.yellow and yellow or transparent
+      f.red.color = d.red and red or transparent
+      f.gear.style.left = 170 + (gearX[d.gear] or 0)
+      f.gear.style.top = 65 + (gearY[d.gear] or 0)
+      f.gear.color = d.red and black or palette.ink
+      f.rpm.color = d.yellow and black or palette.ink
+    else
+      if hybrid then
+        for _, selector in ipairs(hybridSelectors) do
+          f[selector.key].text = tostring(d[selector.key])
+        end
+      end
+      for _, indicator in ipairs(roadIndicators) do
+        f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""
+      end
+      f.coolant.text, f.fuel.text = tostring(d.coolant), d.fuel
+    end
+  elseif d.page == "codriver" then
+    f.boost.text = d.boost
+    f.coolant.text, f.oil.text = tostring(d.coolant or "--"), tostring(d.oil or "--")
+    f.fuel.text = d.fuel or "--"
+  elseif d.page == "brakes" then
+    for _, corner in ipairs(discCorners) do
+      f[corner].text = tostring(d[corner] or "--")
+    end
+    f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
+    f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
+  elseif d.page == "launch" then
+    f.launchTitle.text = (d.state == "ready" or d.state == "releasing") and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
+    f.panel.color = d.lit and red or palette.background
+    f.preset.text = "LC " .. d.preset
+    f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)
+    f.limit.text = tostring(d.limit)
+  elseif d.page == "map" then
+    f.value.text = "MAP " .. d.map
+  elseif d.page == "boost" then
+    f.value.text = string.format("%d mBar", -d.trim)
+  elseif d.page == "launchPreset" then
+    f.value.text = "LC " .. d.preset
+  elseif d.page == "hybridKit" then
+    f.value.text = tostring(d.kit)
+  elseif pairedAdjustments[d.page] then
+    local pair = pairedAdjustments[d.page]
+    f.left.text, f.right.text = tostring(d.left), tostring(d.right)
+    f.left.color = d.side == pair.leftSide and palette.accent or palette.ink
+    f.right.color = d.side == pair.rightSide and palette.accent or palette.ink
+    f.leftLabel.color, f.rightLabel.color = f.left.color, f.right.color
+  end
+  local children = atlas.root.children
+  for _, node in ipairs(page.children) do children[#children + 1] = node end
+end
+
+local function draw(vehicle, id, frame)
+  local children = atlas.root.children
+  table.clear(children)
+  appendPage(frame.driver, 0)
+  if frame.codriver then appendPage(frame.codriver, 480) end
+
+  local probe = latencyTest
+  if probe and id == probe.id and frame.sampledAt then
+    local idTime = string.format("#%d  %.2f s", probe.frame + 1, probe.clock() - probe.start)
+    probe.stamp.text = idTime
+    children[#children + 1] = probe.badge
+    children[#children + 1] = probe.stamp
+    local payload = jsonEncode(atlas)
+    local submitTime = probe.clock()
+    if vehicle:renderLicensePlateSkia(payload, "astraldash") then
+      local pre = (submitTime - frame.sampledAt) * 1000
+      probe.frame = probe.frame + 1
+      probe.peak = math.max(probe.peak, pre)
+      probe.hud = string.format("ASTRAL DASH   SENT %s   PRE %.0f ms   PEAK %.0f ms", idTime, pre, probe.peak)
+      if frame.mapPressedAt then
+        log("I", "astralDashProbe", string.format("MAP %d %s: key to submit %.0f ms, PRE %.0f ms",
+          frame.driver.map, idTime, (submitTime - frame.mapPressedAt) * 1000, pre))
+      end
+    else
+      probe.rejected = probe.rejected + 1
+      probe.hud = string.format("ASTRAL DASH   submission rejected (%d)", probe.rejected)
+    end
+  else
+    vehicle:renderLicensePlateSkia(jsonEncode(atlas), "astraldash")
   end
 end
 
 function M.onPreRender()
-  drawPending(pendingDriver, "astraldash")
-  if not replayVehicleId then
-    drawPending(pendingCodriver, "astraldash2")
-  elseif next(pendingCodriver) and os.clockhp() >= nextReplayCodriverDraw then
-    drawPending(pendingCodriver, "astraldash2")
-    nextReplayCodriverDraw = os.clockhp() + 1 / 15
+  -- Live frames are already paced in vehicle Lua. Replay streams can arrive faster.
+  for id, frame in pairs(pending) do
+    local tick = id == replayVehicleId and math.floor(os.clockhp() * readings.refreshHz)
+    if not tick or tick ~= lastReplayTick then
+      if tick then lastReplayTick = tick end
+      pending[id] = nil
+      local vehicle = be:getObjectByID(id)
+      if vehicle then draw(vehicle, id, frame) end
+    end
   end
   if latencyTest then
     debugDrawer:drawTextAdvanced(latencyTest.pos, latencyTest.hud, latencyTest.fg, false, true, latencyTest.bg)

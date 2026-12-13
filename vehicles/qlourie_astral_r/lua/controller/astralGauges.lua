@@ -7,11 +7,8 @@ local modeTitle, modeColor = "STAGE", "BBBBBB"
 local overlay, overlayUntil, overlaySide
 local imperial, hasCodriverDisplay
 local codriverPage
-local driverReadingsHz, codriverHz = 30, 15
-local driverData, lastDriverReadingsTick
-local lastCodriverTick, lastCodriverPage
 local frontPressureGain, rearPressureGain
-local lastTick, lastFrame, lastCodriverFrame
+local lastTick, lastFrame
 local testClock, mapPressedAt
 
 local function reset()
@@ -19,10 +16,8 @@ local function reset()
   electrics.values.astralDashView = view
   overlay, overlayUntil, overlaySide = nil, 0, nil
   codriverPage = "codriver"
-  driverData, lastDriverReadingsTick = {}, -1
-  lastCodriverTick, lastCodriverPage = -1, nil
   mapPressedAt = nil
-  lastTick, lastFrame, lastCodriverFrame = -1, nil, nil
+  lastTick, lastFrame = -1, nil
 end
 
 local function init(jbeamData)
@@ -74,7 +69,7 @@ end
 local function updateGFX()
   if not playerInfo.anyPlayerSeated then return end
   local now = os.clockhp()
-  local tick = math.floor(now * 60)
+  local tick = math.floor(now * readings.refreshHz)
   if tick == lastTick then return end
   lastTick = tick
   local sampledAt = testClock and testClock()
@@ -86,40 +81,25 @@ local function updateGFX()
   local launch = e.launchState == "standby" or e.launchState == "releasing" or e.launchArmed == 1
   if not active or launch or now >= overlayUntil then overlay = nil end
   local page = not active and "off" or launch and "launch" or overlay or (map == 1 and "road" or "stage")
-  if driverData.page ~= page then
-    driverData, lastDriverReadingsTick = {page = page}, -1
-  end
   -- Record the visible pages alongside the telemetry so a replay seek restores the same screens.
   view.page, view.modeTitle, view.color, view.imperial = page, modeTitle, modeColor, imperial
   view.side = page == overlay and overlaySide or nil
   view.codriverPage = hasCodriverDisplay and (powered and codriverPage or "off") or nil
 
-  local readingsTick = math.floor(now * driverReadingsHz)
-  readings.driver(driverData, e, view, readingsTick ~= lastDriverReadingsTick)
-  lastDriverReadingsTick = readingsTick
-  if page == "map" then driverData.mapPressedAt = mapPressedAt end
-
-  local sample = serialize(driverData)
-  local codriverSample = lastCodriverFrame
-  local displayPage = view.codriverPage
-  local codriverTick = math.floor(now * codriverHz)
-  -- Page and ignition changes bypass the telemetry interval.
-  if displayPage and (codriverTick ~= lastCodriverTick or displayPage ~= lastCodriverPage) then
-    lastCodriverTick, lastCodriverPage = codriverTick, displayPage
-    if displayPage == "brakes" then
-      local pedal = e.brake or 0
-      view.frontPressure, view.rearPressure = pedal * frontPressureGain, pedal * rearPressureGain
-    else
-      view.frontPressure, view.rearPressure = nil, nil
-    end
-    codriverSample = serialize(readings.codriver(e, view))
+  if view.codriverPage == "brakes" then
+    local pedal = e.brake or 0
+    view.frontPressure, view.rearPressure = pedal * frontPressureGain, pedal * rearPressureGain
+  else
+    view.frontPressure, view.rearPressure = nil, nil
   end
 
-  if sample == lastFrame and codriverSample == lastCodriverFrame then return end
-  local stamp = sampledAt and sample ~= lastFrame and string.format(",%.6f", sampledAt) or ""
-  obj:queueGameEngineLua(string.format("extensions.astralNativeDash.update(%d,%s,%s%s)", obj:getID(),
-    sample ~= lastFrame and sample or "nil", codriverSample ~= lastCodriverFrame and codriverSample or "nil", stamp))
-  lastFrame, lastCodriverFrame = sample, codriverSample
+  local frame = readings.frame(e, view)
+  if page == "map" then frame.mapPressedAt = mapPressedAt end
+  local sample = serialize(frame)
+  if sample == lastFrame then return end
+  local stamp = sampledAt and string.format(",%.6f", sampledAt) or ""
+  obj:queueGameEngineLua(string.format("extensions.astralNativeDash.update(%d,%s%s)", obj:getID(), sample, stamp))
+  lastFrame = sample
 end
 
 M.init = init
@@ -127,7 +107,6 @@ M.reset = reset
 M.cyclePages = cyclePages
 function M.toggleTheme()
   view.lightTheme = not view.lightTheme
-  lastCodriverTick = -1
 end
 M.displayPopupMessage = displayPopupMessage
 M.setParameters = setParameters

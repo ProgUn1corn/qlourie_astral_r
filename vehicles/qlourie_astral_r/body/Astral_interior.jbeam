@@ -41,7 +41,7 @@
 		["LightOff", "event:>Vehicle>Interior>Light>BM1_On"],
 	],
 	"sounds": {
-		"$+cabinFilterCoef": 0.15
+		"$+cabinFilterCoef": 0.1
 	},
 	"camerasInternal":[
 		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
@@ -405,9 +405,8 @@
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_seat", ["Astral_seat","Astral_chassis"]]
-		["Astral_tools", ["Astral_copilot","Astral_chassis"]]
 	],
-	"gauge":{"hasCodriverDisplay":true},
+	"gauge":{"hasCodriverDisplay":false},
 	"actionsEnabled": [
 		["id"],
 		["cycleCodriverPages"]
@@ -1494,8 +1493,9 @@
 		"rpmRange":"$=$components.ECU.shiftlights.rpmRange",
 		"engineName":"mainEngine",
 		"keepLEDsActive": true,
-		"hasStallWarning": false,
+		"hasStallWarning": true,
 		"outputElectrics": ["led0", "led1", "led2"],
+		"flashOnShift": false,
 		"flashDuration": 0.017,
 		"flashingOutputElectrics": ["led0", "led1", "led2"],
 		"flashingAlternateOutputElectrics": []
@@ -1550,6 +1550,7 @@
 		"keepLEDsActive": true,
 		"hasStallWarning": true,
 		"outputElectrics": ["led0", "led1", "led2"],
+		"flashOnShift": false,
 		"flashDuration": 0.02,
 		"flashingOutputElectrics": ["led0", "led1", "led2"],
 		"flashingAlternateOutputElectrics": []
