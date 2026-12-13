@@ -469,7 +469,7 @@
 		},
 	},
 	"eWasteGate": {
-		"manualOrder":99999, // Publish the shaft target before dynamicAntiLag updates.
+		"manualOrder":99999,
 		"supplyALSTargetRPM":true,
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.
@@ -716,7 +716,7 @@
 		},
 	},
 	"eWasteGate": {
-		"manualOrder":99999, // Publish the shaft target before dynamicAntiLag updates.
+		"manualOrder":99999,
 		"supplyALSTargetRPM":true,
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.
@@ -965,7 +965,7 @@
 		},
 	},
 	"eWasteGate": {
-		"manualOrder":99999, // Publish the shaft target before dynamicAntiLag updates.
+		"manualOrder":99999,
 		"supplyALSTargetRPM":true,
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.
@@ -1213,7 +1213,7 @@
 		},
 	},
 	"eWasteGate": {
-		"manualOrder":99999, // Publish the shaft target before dynamicAntiLag updates.
+		"manualOrder":99999,
 		"supplyALSTargetRPM":true,
 		"freeRevBoostPsi":1.5,
 		// Engine RPM, fraction of base boost at closed and full throttle.

@@ -1,4 +1,3 @@
--- Sends the visible Astral dash readings after multiShiftLights has updated the lamps.
 local M = {type = "auxiliary"}
 local readings = require("astralDashReadings")
 local view = {}
@@ -54,7 +53,6 @@ end
 
 local function setParameters(parameters)
   if parameters.modeName then
-    -- Rally maps share the STAGE header; RX maps use their own names.
     modeTitle = parameters.modeName:match("^Stage ") and "STAGE" or parameters.modeName:upper()
   end
   if parameters.modeColor then modeColor = parameters.modeColor end

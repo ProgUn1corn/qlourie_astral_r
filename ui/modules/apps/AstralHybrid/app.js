@@ -40,7 +40,6 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
           const available = armed ? limit : e.astralHybridBudgetKJ
           scope.regenKJ = Math.floor(e.astralHybridValidRegenKJ)
           scope.remainingKJ = Math.ceil(available)
-          // The orange level falls with remaining energy. Blue rises with valid recovery.
           if ((status === "boost" || status === "start") && limit > 0) {
             scope.boostFill = Math.min(1, available / limit)
           }

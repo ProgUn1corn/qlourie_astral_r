@@ -14,7 +14,6 @@
     "occupantSystem":{"enabled":true, "version":1},
     "camerasInternal":[
       ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
-      // A chassis-mounted view ahead of the visible passenger, available from the driver's seat.
       ["copilot", -0.330, -0.020, 0.969, 46, "a8", "a9", "a20", "a21", "a80", "a83",
         {"isInside":true, "collision":false, "selfCollision":false, "nodeWeight":1,
          "beamSpring":2500, "beamDamp":250, "beamDeform":5001000, "beamStrength":"FLT_MAX"}]

@@ -129,7 +129,6 @@ local function countRegen(joules)
 end
 
 local function countDeploy(joules)
-  -- Count the first battery discharge on each allowance, including the start allowance.
   local before = deployedJ
   if before == 0 and joules > 0 then releaseCount = releaseCount + 1 end
   budgetJ = math.max(0, budgetJ - joules)
@@ -265,7 +264,6 @@ local function requestMotorTorque(av, dt)
     end
     return torque
   end
-  -- Road E-KIT 2 blends regen out with the pedal. The engine supplies all drive torque.
   if netNm == 0 or (not stage and not roadEV) then return 0 end
   if stage then
     local limitAV = math.min(engine.revLimiterAV, engine.tempRevLimiterAV)
