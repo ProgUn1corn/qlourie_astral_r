@@ -99,7 +99,7 @@
     "Astral_suspension_F":"Astral_strut_F",
     "Astral_suspension_R":"Astral_strut_R",
     "Astral_swaybar_F":"Astral_swaybar_F_h",
-    "Astral_swaybar_R":"Astral_swaybar_R_l",
+    "Astral_swaybar_R":"Astral_swaybar_R_m",
     "Astral_tailgate":"Astral_tailgate_steel",
     "Astral_tools":"",
     "Astral_transfercase":"Astral_differential_center_locked",

@@ -121,7 +121,7 @@
   },
   "vars":{
     "$arbPoint_F":2,
-    "$arbPoint_R":1,
+    "$arbPoint_R":3,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
     "$ballastWeightR":30,

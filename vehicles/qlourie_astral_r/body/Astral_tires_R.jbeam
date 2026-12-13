@@ -43,22 +43,22 @@
 
 		// tire options
 		{"wheelSideBeamSpring":"$=$rearPSI*875","wheelSideBeamDamp":65},
-		{"wheelSideBeamSpringExpansion":461000,"wheelSideBeamDampExpansion":65},
+		{"wheelSideBeamSpringExpansion":481000,"wheelSideBeamDampExpansion":65},
 		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
 
 		{"wheelReinfBeamSpring":23800,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":101000,"wheelTreadBeamDamp":72},
+		{"wheelTreadBeamSpring":108500,"wheelTreadBeamDamp":65},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
 
-		{"wheelTreadReinfBeamSpring":208000,"wheelTreadReinfBeamDamp":72},
+		{"wheelTreadReinfBeamSpring":192000,"wheelTreadReinfBeamDamp":65},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
 
-		{"wheelPeripheryBeamSpring":54000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.985},
 
-		{"wheelPeripheryReinfBeamSpring":104750,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamSpring":90000,"wheelPeripheryReinfBeamDamp":65},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.985},
 
 		// general tire values
@@ -69,14 +69,14 @@
 
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
-		{"slidingFrictionCoef":1.21},
-		{"stribeckExponent":1.35},
+		{"slidingFrictionCoef":1.16},
+		{"stribeckExponent":1.25},
 		{"stribeckVelMult":1.0},
-		{"treadCoef":0.94},
+		{"treadCoef":0.95},
 
 		// advanced friction values
-		{"noLoadCoef":1.45},
-		{"loadSensitivitySlope":0.000062},
+		{"noLoadCoef":1.40},
+		{"loadSensitivitySlope":0.000058},
 		{"fullLoadCoef":0.55},
 		{"softnessCoef":0.99},
 
@@ -146,16 +146,16 @@
 		{"wheelReinfBeamSpring":23800,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":88500,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamSpring":108500,"wheelTreadBeamDamp":65},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
 
-		{"wheelTreadReinfBeamSpring":182000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamSpring":192000,"wheelTreadReinfBeamDamp":65},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
 
-		{"wheelPeripheryBeamSpring":41000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.985},
 
-		{"wheelPeripheryReinfBeamSpring":80000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamSpring":100000,"wheelPeripheryReinfBeamDamp":65},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.985},
 
 		// general tire values
@@ -165,11 +165,11 @@
 		{"dragCoef":5},
 
 		// groundmodel friction multipliers
-		{"frictionCoef":0.99},
+		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.20},
-		{"stribeckExponent":1.20},
+		{"stribeckExponent":1.25},
 		{"stribeckVelMult":1.0},
-		{"treadCoef":0.97},
+		{"treadCoef":0.94},
 
 		// advanced friction values
 		{"noLoadCoef":1.45},
@@ -367,7 +367,7 @@
 		{"stribeckVelMult":1.02},
 
 		// advanced friction values
-		{"noLoadCoef":2.02},
+		{"noLoadCoef":2.00},
 		{"loadSensitivitySlope":0.000211},
 		{"fullLoadCoef":0.70},
 		{"softnessCoef":0.99},
@@ -376,103 +376,6 @@
 		{"wheelSideBeamDeform":21000,"wheelSideBeamStrength":21500},
 		{"wheelTreadBeamDeform":21000,"wheelTreadBeamStrength":21000},
 		{"wheelPeripheryBeamDeform":45000,"wheelPeripheryBeamStrength":49000},
-
-		// Cancel out brake properties before future wheel parts are loaded
-		{"brakeTorque":0},
-		{"parkingTorque":0},
-		{"enableBrakeThermals":false},
-		{"brakeDiameter":false},
-		{"brakeMass":false},
-		{"brakeType":false},
-		{"rotorMaterial":false},
-		{"brakeVentingCoef":false}
-	]
-},
-"Astral_wheels_R_235_40_18_rally2":{
-	"information":{
-		"authors":"Un1corn",
-		"name": {
-            "txt":"ui.vehicleconfig.generic.tireNameCompound",
-            "ctx":{
-				"size":"235/40R18",
-				"type":{
-					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
-					"ctx":{
-						"brand":"ui.vehicleconfig.brand.Terrastride Vector",
-					}
-				},
-				"compound":"F"
-			}
-        },
-        "value":420,
-	},
-	"slotType" : "tire_R_18x8",
-	"flexbodies": [
-		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_tire_235_40_18", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
-		["Astral_tire_235_40_18", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
-	],
-	"variables": [
-		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}]
-	],
-	"pressureWheels": [
-		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
-		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
-        {"hasTire":true},
-        {"enableTireReinfBeams":false},
-        {"enableTireLbeams":true},
-        {"enableTireSideReinfBeams":false},
-        {"enableTreadReinfBeams":true},
-        {"enableTirePeripheryReinfBeams":true},
-
-        // general settings
-        {"radius":0.325},
-        {"tireWidth":0.210},
-
-		// tire options
-		{"wheelSideBeamSpring":"$=$rearPSI*724","wheelSideBeamDamp":100},
-		{"wheelSideBeamSpringExpansion":405000,"wheelSideBeamDampExpansion":60},
-		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.98},
-
-		{"wheelReinfBeamSpring":44100,"wheelReinfBeamDamp":200},
-		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
-
-		{"wheelTreadBeamSpring":126000,"wheelTreadBeamDamp":75},
-		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
-
-		{"wheelTreadReinfBeamSpring":151000,"wheelTreadReinfBeamDamp":60},
-		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
-
-		{"wheelPeripheryBeamSpring":72000,"wheelPeripheryBeamDamp":75},
-		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
-
-		{"wheelPeripheryReinfBeamSpring":125000,"wheelPeripheryReinfBeamDamp":75},
-		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
-
-		// general tire values
-		{"nodeWeight":0.159},
-		{"nodeMaterial":"|NM_RUBBER"},
-		{"pressurePSI":"$rearPSI"},
-		{"dragCoef":5},
-
-		// groundmodel friction multipliers
-		{"frictionCoef":1.0},
-		{"slidingFrictionCoef":1.02},
-		{"treadCoef":0.11},
-		{"stribeckExponent":1.50},
-		{"stribeckVelMult":1.02},
-
-		// advanced friction values
-		{"noLoadCoef":2.00},
-		{"loadSensitivitySlope":0.000227},
-		{"fullLoadCoef":0.70},
-		{"softnessCoef":0.99},
-
-		// deform values
-		{"wheelSideBeamDeform":19000,"wheelSideBeamStrength":19500},
-		{"wheelTreadBeamDeform":19000,"wheelTreadBeamStrength":19000},
-		{"wheelPeripheryBeamDeform":45000,"wheelPeripheryBeamStrength":46000},
 
 		// Cancel out brake properties before future wheel parts are loaded
 		{"brakeTorque":0},

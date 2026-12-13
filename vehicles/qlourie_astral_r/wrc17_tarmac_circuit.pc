@@ -121,7 +121,7 @@
   },
   "vars":{
     "$arbPoint_F":3,
-    "$arbPoint_R":2,
+    "$arbPoint_R":3,
     "$armMount_F":0,
     "$armMount_R":0.01,
     "$ballastWeightR":30,
@@ -135,7 +135,7 @@
     "$caster_F":0,
     "$coastRamp_F":80,
     "$crewTools":10,
-    "$dampClicks_bump_F":-10,
+    "$dampClicks_bump_F":-9,
     "$dampClicks_bump_F_fast":0.5,
     "$dampClicks_bump_R":-10,
     "$dampClicks_bump_R_fast":0.4,
