@@ -42,7 +42,7 @@
 		{"nodeMaterial":"|NM_METAL"},
 		// --SUBFRAME--
 		// cross member
-		{"nodeWeight":4.6},
+		{"nodeWeight":4.7},
 		{"group":["Astral_sub_R", "Astral_arm_R", "Astral_rod_R","Astral_rarmg"]},
 		["rx1r", -0.232, 0.969, "$=0.131+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
 		["rx1l",  0.232, 0.969, "$=0.131+$armMount_R", {"selfCollision":false, "nodeWeight":6.0}],
@@ -50,7 +50,7 @@
 		["rx2r", -0.222, 1.333, "$=0.108+$armMount_R", {"selfCollision":false}],
 		["rx2l",  0.222, 1.333, "$=0.108+$armMount_R", {"selfCollision":false}],
 		// mounting points
-		{"nodeWeight":2.95},
+		{"nodeWeight":2.9},
 		{"group":["Astral_sub_R"]},
 		["rx3r", -0.421, 0.972, 0.329, {"selfCollision":false}],
 		["rx3l",  0.421, 0.972, 0.329, {"selfCollision":false}],
@@ -77,7 +77,7 @@
 		["rx2l", "rx1l"],
 		["rx1l", "rx1r"],
 		// mounting points
-		{"beamSpring":2001000,"beamDamp":120},
+		{"beamSpring":2501000,"beamDamp":120},
 		{"beamDeform":75000,"beamStrength":"FLT_MAX"},
 		["rx3r", "rx3l"],
 		["rx4r", "rx4l"],
@@ -92,7 +92,7 @@
 		{"beamDeform":75000,"beamStrength":"FLT_MAX"},
 		["rx1r", "rx2l"],
 		["rx1l", "rx2r"],
-		{"beamSpring":2001000,"beamDamp":120},
+		{"beamSpring":2501000,"beamDamp":120},
 		["rx4l", "rx3r"],
 		["rx4r", "rx3l"],
 		["rx4l", "rx2r"],
@@ -121,7 +121,7 @@
 		["rx1", "rx3r"],
 		["rx1", "rx4r"],
 		// top mount
-		{"beamSpring":2001000,"beamDamp":150},
+		{"beamSpring":2501000,"beamDamp":150},
 		{"beamDeform":75000,"beamStrength":"FLT_MAX"},
 		["rx3r", "a41"],
 		["rx3r", "a42"],
@@ -158,21 +158,13 @@
 		["rx4l", "chs2r"],
 		["rx4l", "rs1r"],
 		["rx4l", "rs1l"],
-		// lower mount
-		{"beamSpring":4501000,"beamDamp":150},
+		// lower aux mount
+		{"beamSpring":1001000,"beamDamp":150},
 		{"beamDeform":75000,"beamStrength":"FLT_MAX"},
 		["rx1r", "a41"],
-		["rx1r", "a12"],
-		["rx1r", "a37"],
-		["rx2r", "a9"],
-		["rx2r", "a8"],
 		["rx2r", "a37"],
 		// *
 		["rx1l", "a42"],
-		["rx1l", "a15"],
-		["rx1l", "a38"],
-		["rx2l", "a10"],
-		["rx2l", "a11"],
 		["rx2l", "a38"],
 		// track rod damper
 		{"beamSpring":0,"beamDamp":50},
@@ -267,7 +259,7 @@
 		{"dampCutoffHz":500},
 		["rh1r", "rx1r"],
 		["rh1l", "rx1l"],
-		{"beamSpring":12001000,"beamDamp":1500},
+		{"beamSpring":15001000,"beamDamp":1500},
 		["rh1r", "rx2r"],
 		["rh1l", "rx2l"],
 		// arm joint damping

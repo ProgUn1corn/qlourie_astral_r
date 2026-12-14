@@ -45,8 +45,8 @@
 		// cross member
 		{"nodeWeight":4.6},
 		{"group":["Astral_arm_F","Astral_sub_F"]},
-		["fx1r", -0.251, -1.295, "$=0.100+$armMount_F", {"selfCollision":false, "nodeWeight":4.75}],
-		["fx1l",  0.251, -1.295, "$=0.100+$armMount_F", {"selfCollision":false, "nodeWeight":4.75}],
+		["fx1r", -0.251, -1.295, "$=0.100+$armMount_F", {"selfCollision":false, "nodeWeight":5}],
+		["fx1l",  0.251, -1.295, "$=0.100+$armMount_F", {"selfCollision":false, "nodeWeight":5}],
 		["fx2r", -0.272, -0.975, 0.105, {"selfCollision":false}],
 		["fx2l",  0.272, -0.975, 0.105, {"selfCollision":false}],
 		// mounting points
@@ -75,7 +75,7 @@
 		["fx1r", "fx2r"],
 		["fx2r", "fx2l"],
 		["fx2l", "fx1l"],
-		["fx1l", "fx1r"],
+		["fx1l", "fx1r", {"beamSpring":7501000,"beamDamp":150}],
 		// mounting
 		{"beamSpring":2501000,"beamDamp":150},
 		["fx2r", "fx3r"],
@@ -102,9 +102,7 @@
 		// rigid
 		{"beamDeform":15000},
 		["fx1r", "fx3r"],
-		["fx1r", "fx3l"],
 		["fx1l", "fx3l"],
-		["fx1l", "fx3r"],
 		// ["fx3l", "fx4r"],
 		// ["fx3r", "fx4l"],
 		// rigidifier
@@ -159,26 +157,16 @@
 		["fx3l", "a87"],
 		["fx3l", "a86"],
 		["fx3l", "chs3l"],
-		// lower mounting
-		{"beamSpring":2001000,"beamDamp":200},
+		// lower aux mounting
+		{"beamSpring":1001000,"beamDamp":150},
 		{"beamDeform":25000,"beamStrength":180000},
 		{"breakGroup":"subframe_FR"},
 		["fx1r", "a16"],
-		["fx1r", "br1r"],
-		["fx1r", "br1l"],
 		["fx2r", "br1r"],
-		["fx2r", "a21"],
-		["fx2r", "a53"],
-		["fx2r", "a14"],
 		// *
 		{"breakGroup":"subframe_FL"},
 		["fx1l", "a19"],
-		["fx1l", "br1l"],
-		["fx1l", "br1r"],
 		["fx2l", "br1l"],
-		["fx2l", "a22"],
-		["fx2l", "a54"],
-		["fx2l", "a13"],
 		{"breakGroup":""},
 
 		// --HUB AND WHEEL--
@@ -260,7 +248,7 @@
 		["farb3r", "fx2r"],
 		["farb3l", "fx2l"],
 		// control arm
-		{"beamSpring":12001000,"beamDamp":1500},
+		{"beamSpring":15001000,"beamDamp":1500},
 		{"beamDeform":225100,"beamStrength":600000},
 		{"dampCutoffHz":500},
 		["fx1r", "fh1r"],

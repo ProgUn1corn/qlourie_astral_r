@@ -55,7 +55,6 @@
 		["rtral", "rtrar"],
 		["rtral", "rtra"],
 		["rtrar", "rtra"],
-
 		// Mount to chassis
 		{"beamSpring":1501000,"beamDamp":150},
 		{"optional":true}
@@ -72,7 +71,6 @@
 		["rtrar", "rx1l"],
 		["rtrar", "rx1"],
 		["rtra" , "rx1r"],
-		["rtra" , "rx2r"],
 		["rtra" , "chs2r"],
 		// *
 		["rtral", "rx4l"],
@@ -85,7 +83,6 @@
 		["rtral", "rx1r"],
 		["rtral", "rx1"],
 		["rtra" , "rx1l"],
-		["rtra" , "rx2l"],
 		["rtra" , "chs2l"],
 		{"deformGroup":"", "deformationTriggerRatio":""}
 		{"dampCutoffHz":""},

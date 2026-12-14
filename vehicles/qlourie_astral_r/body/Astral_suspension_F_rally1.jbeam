@@ -408,7 +408,7 @@
 			"ductPosZ":0.15,
 		},
 		"steering":{
-			"limiter":0.208,
+			"limiter":0.206,
 		},
 		"dampers":{
 			"HBS_F":"$=10000+500*$dampClicks_stop_F",
@@ -432,8 +432,8 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"                        , "allowTypes"                    , "denyTypes", "default"                         , "description"],
-		["Astral_hubs_F"               , ["wheel_F_5"]                   , []         , "Astral_wheels_F_15x7_c0"         , "Front Wheels"     , {"nodeOffset":{"x":0.325,"y":-1.3,"z":0.083}}],
-		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0.025,"y":-1.3,"z":0.083}}],
+		["Astral_hubs_F"               , ["wheel_F_5"]                   , []         , "Astral_wheels_F_15x7_c0"         , "Front Wheels"     , {"nodeOffset":{"x":0.325,"y":-1.3,"z":0.070}}],
+		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0.025,"y":-1.3,"z":0.070}}],
 		["Astral_spring_F_wrc17_gravel", ["Astral_spring_F_wrc17_gravel"], []         , "Astral_spring_F_wrc17_gravel_225", "Front Springs"],
 		["Astral_valving_F_gravel"     , ["Astral_valving_F_gravel"]     , []         , "Astral_valving_F_gravel_l"       , "Front Valving"    , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}],
 	],
@@ -442,9 +442,9 @@
 		["$dampClicks_bump_F", "range", "c", "Dampers and Springs", -12, -24, 0, "LS Bump", "dampClicks_bump_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_bump_F_fast", "range", "C", "Dampers and Springs", 0.5, 0, 1, "HS Bump", "dampClicks_bump_F_fast", {"stepDis":1,"minDis":-20,"maxDis":0,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_stop_F", "range", "HBS", "Dampers and Springs", -4, -8, 0, "HBS Damping", "dampClicks_stop_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
-		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.039, 0.033, 0.045, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":33,"maxDis":45,"subCategory":"Front Damper Internal"}],
+		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.040, 0.033, 0.045, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":33,"maxDis":45,"subCategory":"Front Damper Internal"}],
 		["$dampGas_F", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Gas Internal Pressure", "dampGas_F", {"stepDis":25,"subCategory":"Front Damper Internal"}],
-		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.057, 0.039, 0.072, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-18,"maxDis":15,"subCategory":"Front Damper - 3+1-Way"}], // fg3 186mm at 15km/h neutral
+		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.042, 0.024, 0.057, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-18,"maxDis":15,"subCategory":"Front Damper - 3+1-Way"}], // fg3 182mm at 15km/h neutral
 		["$dampClicks_rebound_F", "range", "R", "Dampers and Springs", -20, -40, 0, "Rebound", "dampClicks_rebound_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
 		["$lrsShim_F", "range", "mm", "Dampers and Springs", 0, -0.001, 0.001, "LRS Shim", "lrsShim_F", {"stepDis":0.5,"minDis":1,"maxDis":3,"subCategory":"Front Damper Internal"}],
 	],
@@ -676,14 +676,14 @@
 		],
 		["fs2r","fs1r", { // hard bump
 			"longBoundRange":1,"shortBoundRange":0.250,"boundZone":0.01, // 10mm hard stop for protection
-			"beamLimitSpring":804100
+			"beamLimitSpring":680000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["fs2l","fs1l", {
 			"longBoundRange":1,"shortBoundRange":0.250,"boundZone":0.01,
-			"beamLimitSpring":804100
+			"beamLimitSpring":680000
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -727,14 +727,14 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.270-$dampPos_hystop_F","boundZone":"$=$dampPos_hystop_F",
+			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_F","boundZone":"$=$dampPos_hystop_F",
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=$components.dampers.HBS_F-($components.dampers.bump1_F*0.06)",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["fs2r","fs1r", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.270-$dampPos_hystop_F+0.002","boundZone":0.012,
+			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_F+0.002","boundZone":0.012,
 			"beamLimitSpring":20500}
 		],
 		["fh2r","fs1r", { // hydraulic rebound stop
@@ -773,14 +773,14 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.270-$dampPos_hystop_F","boundZone":"$=$dampPos_hystop_F",
+			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_F","boundZone":"$=$dampPos_hystop_F",
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=$components.dampers.HBS_F-($components.dampers.bump1_F*0.06)",
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
 		["fs2l","fs1l", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.270-$dampPos_hystop_F+0.002","boundZone":0.012,
+			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_F+0.002","boundZone":0.012,
 			"beamLimitSpring":20500}
 		],
 		["fh2l","fs1l", { // hydraulic rebound stop
