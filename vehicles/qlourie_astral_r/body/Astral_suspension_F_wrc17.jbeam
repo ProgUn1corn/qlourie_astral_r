@@ -623,9 +623,9 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.496+0.00435","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.496+0.00475","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.496+0.00435","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.496+0.00475","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
