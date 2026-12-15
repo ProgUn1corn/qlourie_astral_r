@@ -118,7 +118,7 @@
     "tire_R_15x7":"Astral_wheels_R_205_65_15_rally2"
   },
   "vars":{
-    "$arbPoint_F":3,
+    "$arbPoint_F":2,
     "$arbPoint_R":3,
     "$armMount_F":0,
     "$armMount_R":0,
@@ -133,12 +133,12 @@
     "$camber_R":-0.0004,
     "$caster_F":0,
     "$coastRamp_F":70,
-    "$dampClicks_bump_F":-18,
-    "$dampClicks_bump_F_fast":0.3,
-    "$dampClicks_bump_R":-16,
-    "$dampClicks_bump_R_fast":0.3,
-    "$dampClicks_rebound_F":-28,
-    "$dampClicks_rebound_R":-32,
+    "$dampClicks_bump_F":-15,
+    "$dampClicks_bump_F_fast":0.4,
+    "$dampClicks_bump_R":-13,
+    "$dampClicks_bump_R_fast":0.4,
+    "$dampClicks_rebound_F":-24,
+    "$dampClicks_rebound_R":-28,
     "$dampGas_F":125,
     "$dampGas_R":125,
     "$driver":80,
@@ -168,7 +168,7 @@
     "$steer_lock":240,
     "$steeringAngle":0,
     "$steeringDist":0,
-    "$toe_F":-0.0004,
+    "$toe_F":-0.0005,
     "$toe_R":-0.0002
   }
 }

@@ -1911,7 +1911,7 @@
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveFactor": [ 3, 3, 3 ],
 				"glow": true,
 				"useAnisotropic": true
 			},
@@ -3573,7 +3573,7 @@
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveFactor": [ 3, 3, 3 ],
 				"glow": true
 			},
 			{

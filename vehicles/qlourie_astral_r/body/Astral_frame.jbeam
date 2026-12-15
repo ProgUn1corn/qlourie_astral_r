@@ -10,8 +10,10 @@
 		"customValues":[
 			["electricsName", "electricsDefault", "electricsFunction"],
 			["hoodLift", 0],
-			// Flash both headlights in Stage without switching the auxiliary lights or dashboard indicator.
-			["astralHighbeam", 0, "$=$components.lights.safariFlash and 'max(electrics.highbeam, (electrics.engineMapNumber or 1) > 1 and electrics.ignitionLevel >= 2 and pwm(1, 2.5, 0.5) or 0)' or 'electrics.highbeam'"],
+			// Offset the 5 Hz pulse by 0.1 rad to keep transitions off common frame boundaries.
+			["astralHighbeam", 0, "$=$components.lights.safariFlash and 'max(electrics.highbeam, (electrics.engineMapNumber or 1) > 1 and electrics.ignitionLevel >= 2 and pwm(1, 5, 0.5, 0.1) or 0)' or 'electrics.highbeam'"],
+			// White lenses only. Manual high beams stay at normal brightness.
+			["astralHeadlightGlow", 0, "electrics.highbeam > 0 and 1 or max(3 * electrics.astralHighbeam, electrics.hazard, 0.3 * electrics.lowbeam)"],
 		],
 	},
 	"events":[

@@ -46,11 +46,12 @@ local function recordParts(node, requestedTree)
 end
 recordParts(bundle.config.partsTree, inputConfig.partsTree)
 local model, surface = (result.parts.Astral_group_F or ''):match('^Astral_group_F_(%w+)_(%w+)$')
-assert((model == 'wrc17' or model == 'rally2') and (surface == 'tarmac' or surface == 'gravel'),
-  'Expected WRC17 or Rally2 tarmac/gravel front suspension')
+assert((model == 'wrc17' or model == 'rally2' or model == 'rally1') and (surface == 'tarmac' or surface == 'gravel'),
+  'Expected WRC17, Rally2 or Rally1 tarmac/gravel front suspension')
 assert(result.parts.Astral_group_R == 'Astral_group_R_' .. model .. '_' .. surface,
   'Front and rear suspension families differ')
 result.model, result.surface = model, surface
+result.hybrid = result.parts.Astral_dummy == 'Astral_hybrid_rally1'
 
 -- Executed in the vehicle VM, where wheel forces, live positions and rest lengths are available.
 local vehicleCommon = [=[
@@ -101,7 +102,7 @@ for id, b in pairs(v.data.beams) do
   beam[b.id1 .. '/' .. b.id2] = id
   beam[b.id2 .. '/' .. b.id1] = id
 end
-local links = {{'fx1','fh1'}, {'rx2','rh1'}, {'fx2','fh1'}, {'rx1','rh1'}, {'fh3','st2'}, {'rh3','rx1'}}
+local links = {{'fx2','fh1'}, {'fh3','st2'}, {'rh3','rx1'}}
 local seats = {{'fcl1','fs2'}, {'rcl1','rs2'}}
 local geo = {lengths = {}, perches = {0,0}, steering = assert(v.data.input.steeringWheelLock) * 2}
 local count = 0
@@ -164,6 +165,7 @@ local function mass()
   return total
 end
 local towMass = mass()
+local hybrid = controller.getController('astralHybrid')
 local state, clock, stamp, integral = 'settle', 0, 0, 0
 local stoppedAt, rolling, stopped = nil, {}, {}
 local phaseX, phaseY = {0,0,0,0}, {0,0,0,0}
@@ -192,6 +194,8 @@ local function sample(f, r, stationary)
 end
 observe(function(dt)
   clock = clock + dt
+  -- E-KIT 1 keeps the installed hardware and removes lift-off regen even in neutral.
+  if tick == 4000 and hybrid then hybrid.setMap('kit', 1) end
   local f, r = basis()
   local vx = obj:getVelocity():dot(f)
   local speed, age = vx * 3.6, clock - stamp
@@ -203,20 +207,32 @@ observe(function(dt)
     for _, name in ipairs(towNodes) do obj:applyForceVector(nodes[name], f * (force * 0.25)) end
     if state == 'launch' and age > 5.5 + offset then change('coast')
     elseif state == 'restore' and age > 2.15 + 2.31 * offset then change('free') end
-  elseif state == 'settle' and clock >= 3 then change('launch')
+  elseif state == 'settle' and clock >= 3 then
+    if hybrid then
+      assert(electrics.values.astralHybridKitMap == 1, 'Could not disable regen for coastdown')
+    end
+    change('launch')
   elseif state == 'coast' then
     if speed >= 14.8 and speed <= 15.2 and tick % 10 == 0 then
       rolling[#rolling+1] = sample(f, r, false)
     end
-    if speed < 14.79 then change('restore') end
+    if speed < 14.79 or age > 10 then change('restore') end
   elseif state == 'free' then
     if not stoppedAt and math.abs(speed) < 0.5 then stoppedAt = clock end
     if stoppedAt then
       local elapsed = clock - stoppedAt
       if elapsed > 19 and elapsed <= 20 and tick % 40 == 0 then
         local e = electrics.values
-        if math.abs(speed) >= 0.02 or e.gearIndex ~= 0 or e.brake ~= 0 or e.parkingbrake ~= 0 or e.steering_input ~= 0 then
+        -- Vertical node vibration can exceed the speed limit at rest. Check height drift separately.
+        local velocity = obj:getVelocity()
+        if math.sqrt(velocity.x^2 + velocity.y^2) * 3.6 >= 0.02 then
+          return {invalid = 'Still moving horizontally'}
+        end
+        if e.gearIndex ~= 0 or e.brake ~= 0 or e.parkingbrake ~= 0 or e.steering_input ~= 0 or e.throttle_input ~= 0 then
           return {invalid = 'Vehicle did not settle in neutral with controls released'}
+        end
+        for _, key in ipairs(corners) do
+          if wheel[key].downForceRaw <= 0 then return {invalid = 'Unloaded wheel: ' .. key} end
         end
         stopped[#stopped+1] = sample(f, r, true)
       elseif elapsed > 20.01 then
@@ -263,12 +279,46 @@ local function accumulate(stats, row)
     v.sum, v.min, v.max = v.sum + x, math.min(v.min, x), math.max(v.max, x)
   end
 end
+local function median(rows, i)
+  local values = {}
+  for k, row in ipairs(rows) do values[k] = row[i] end
+  table.sort(values)
+  local mid = math.floor((#values + 1) / 2)
+  return (values[mid] + values[#values + 1 - mid]) / 2
+end
+
+-- Keep complete stops together so alignment and load use the same samples as height.
+local function stableGroup(rows)
+  if #rows < 3 then return end
+  local all = {}
+  for _, row in ipairs(rows) do accumulate(all, row) end
+  if all[5].max - all[5].min <= 0.2 and all[6].max - all[6].min <= 0.2 then
+    for i, v in ipairs(all) do v.median = median(rows, i) end
+    return all, #rows
+  end
+  if #rows < 5 then return end
+  local front, rear = median(rows, 5), median(rows, 6)
+  local accepted, stats = {}, {}
+  for _, row in ipairs(rows) do
+    if math.abs(row[5] - front) <= 0.1 and math.abs(row[6] - rear) <= 0.1 then
+      accepted[#accepted+1] = row
+      accumulate(stats, row)
+    end
+  end
+  if #accepted < 0.8 * #rows then return end
+  for i, v in ipairs(stats) do v.median = median(accepted, i) end
+  return stats, #accepted
+end
+
+local lowStats, highStats
 local offsets = {0.033,0.097,0.217,0.311,0.406,0.509,0.593,0.714,0.019,0.084,0.172,0.279,0.364,0.449,0.578,0.651}
 for stop = 1, 48 do
   -- Continue varying tyre phase if this custom tune has not yielded three stops in both groups.
   local offset = offsets[stop] or (stop * 0.61803398875 % 1)
   local data = run(bundle, 0.5, coastCommand, 120, offset)
-  if data.invalid then counts.invalid = counts.invalid + 1
+  if data.invalid then
+    counts.invalid = counts.invalid + 1
+    print('ASTRAL_BENCH rejected: ' .. data.invalid)
   else
     assert(#data.stopped == 50, 'Expected 50 settled samples during seconds 19-20')
     counts[data.phase] = counts[data.phase] + 1
@@ -280,17 +330,28 @@ for stop = 1, 48 do
       local singleStop, avg = {}, {}
       for _, row in ipairs(data.stopped) do accumulate(singleStop, row) end
       for i, value in ipairs(singleStop) do avg[i] = value.sum / #data.stopped end
-      accumulate(groups[data.phase], avg)
+      local group = groups[data.phase]
+      if singleStop[5].max - singleStop[5].min <= 0.2 and singleStop[6].max - singleStop[6].min <= 0.2 then
+        group[#group+1] = avg
+      else
+        counts[data.phase] = counts[data.phase] - 1
+        counts.invalid = counts.invalid + 1
+        print('ASTRAL_BENCH rejected: ride height drift exceeded 0.2 mm')
+      end
     end
     massSum, nMass = massSum + data.mass, nMass + 1
   end
   print(string.format('ASTRAL_BENCH stop %d: low %d, high %d, mixed %d, unsettled %d',
     stop, counts.low, counts.high, counts.mixed, counts.invalid))
-  if math.min(counts.low, counts.high) >= 3 and nRolling > 0 then break end
+  lowStats, result.lowN = stableGroup(groups.low)
+  highStats, result.highN = stableGroup(groups.high)
+  if lowStats and highStats then break end
 end
-assert(math.min(counts.low, counts.high) > 0 and nRolling > 0,
-  'No complete rolling/low/high phase measurement for this configuration')
-result.lowN, result.highN, result.mixedN = counts.low, counts.high, counts.mixed
+assert(lowStats and highStats, string.format(
+  'No stable ride height after 48 stops (low %d, high %d, mixed %d, unsettled %d). Need 3 consistent stops per phase.',
+  counts.low, counts.high, counts.mixed, counts.invalid))
+result.mixedN = counts.mixed
+result.outlierN = counts.low + counts.high - result.lowN - result.highN
 result.invalidN, result.rollingN, result.mass_kg = counts.invalid, nRolling, massSum / nMass
 local function packet(stat)
   local p = {height_mm = {}, wheels = {}}
@@ -303,13 +364,15 @@ local function packet(stat)
   end
   return p
 end
-result.rolling = packet(function(i)
-  local v = rolling[i]
-  return {mean = v.sum / nRolling, min = v.min, max = v.max}
-end)
+if nRolling > 0 then
+  result.rolling = packet(function(i)
+    local v = rolling[i]
+    return {mean = v.sum / nRolling, min = v.min, max = v.max}
+  end)
+end
 result.stopped = packet(function(i)
-  local l, h = groups.low[i], groups.high[i]
-  local low, high = l.sum / counts.low, h.sum / counts.high
+  local l, h = lowStats[i], highStats[i]
+  local low, high = l.median, h.median
   return {low = low, high = high, mean = (low + high) / 2, min = math.min(l.min,h.min), max = math.max(l.max,h.max)}
 end)
 
@@ -317,6 +380,12 @@ local slipFloor = deepcopy(asphalt)
 slipFloor.staticFrictionCoefficient, slipFloor.slidingFrictionCoefficient = 0.001, 0.001
 setFloor(slipFloor)
 local baseline = run(bundle, 0.35, alignmentCommand, 7)
+local function toeAt(name, value, ax)
+  local changed = deepcopy(inputConfig)
+  changed.vars = changed.vars or {}
+  changed.vars[name] = value
+  return run(load(changed), 0.35, alignmentCommand, 7)[ax]
+end
 for _, ax in ipairs({'F','R'}) do
   local name = '$toe_' .. ax
   local v = result.variables[name]
@@ -324,11 +393,19 @@ for _, ax in ipairs({'F','R'}) do
     local lo, hi = math.min(v.min,v.max), math.max(v.min,v.max)
     local delta = v.val + 0.0001 <= hi + 1e-12 and 0.0001 or -0.0001
     if v.val + delta >= lo - 1e-12 then
-      local changed = deepcopy(inputConfig)
-      changed.vars = changed.vars or {}
-      changed.vars[name] = v.val + delta
-      local after = run(load(changed), 0.35, alignmentCommand, 7)
-      result.toeStep[ax] = {step_mm = delta * 1000, degrees = after[ax] - baseline[ax]}
+      local step = {step_mm = delta * 1000, degrees = toeAt(name, v.val + delta, ax) - baseline[ax]}
+      result.toeStep[ax] = step
+      local key = '$camber_' .. ax
+      local shim = result.variables[key]
+      if shim and shim.step and shim.step > 0 and math.abs(step.degrees) > 1e-5 then
+        local a = shim.val - shim.step >= shim.min - 1e-12 and shim.val - shim.step or shim.val
+        local b = shim.val + shim.step <= shim.max + 1e-12 and shim.val + shim.step or shim.val
+        if b > a then
+          local before = a == shim.val and baseline[ax] or toeAt(key, a, ax)
+          local after = b == shim.val and baseline[ax] or toeAt(key, b, ax)
+          step.rodPerShim = (before - after) * shim.step / (b - a) * step.step_mm / step.degrees
+        end
+      end
     end
   end
 end

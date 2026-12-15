@@ -1195,19 +1195,17 @@
 	"vehicleController": {
 		"calculateOptimalLoadShiftPoints":false,
 		"highShiftDownRPM":[0,0,0,5000,5200,5200,5200,5200],
-		"highShiftUpRPM":"$=$components.gearSet == 'B' and {0, 0, 6800, 6900, 6890, 6900, 6900, 8500} or {0, 0, 6800, 6870, 6890, 6900, 6910, 8500}",
+		"highShiftUpRPM":[0, 0, 6800, 6870, 6890, 6900, 6910, 8500],
 		"wheelSlipUpThreshold":15000,
 		"wheelSlipShiftUpSmoothingIn":12,
 		"wheelSlipDownThreshold":100000,
 		"wheelSlipShiftDownSmoothingIn":20,
 	},
 	"components":{
-		"shiftLightMaxRPM":"$=$components.ECU.shiftlights[$components.gearSet == 'B' and 'B' or 'A']",
+		"shiftLightMaxRPM":[3000, 6550, 6720, 6740, 6750, 6860, 8500],
 		"ECU": {
 			"alsPowerCoefs":[0, 0.14, 0.35, 1.00],
 			"shiftlights": { // Red lead (rpm): 350 on the first upshift, 150 on the last, 250 otherwise.
-				"A":[3000, 6550, 6720, 6740, 6750, 6860, 8500], // N, 1, 2, 3, 4, 5, 6
-				"B":[3000, 6550, 6750, 6740, 6750, 6850, 8500], // TypeB
 				"rpmRange":[0, 300, 300, 300, 300, 300, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},

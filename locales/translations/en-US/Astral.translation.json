@@ -148,9 +148,6 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_ICE": "A tarmac development prototype representing the final, non-hybrid Rally1 specification for 2025-2026. Its 1.6 L turbocharged engine produces 370 hp with a 35 mm restrictor, without a hybrid unit or hybrid ballast. It retains the existing monocoque chassis, suspension and engine architecture to reduce development costs. Minimum weight is 1180 kg, wheelbase is approximately 2600 mm, and the tarmac dampers provide additional extension travel.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Arctic",
-    "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "Arctic kit tuned for snow and ice rally. The setup is equipped with special studded tyres, combined with VO body parts designed for low-temperature conditions.",
-
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - Gravel",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_balanced": "The Rally2 (RC2) class competes in WRC2 and regional championships, and is considering entering NGRC. Equipped with an H4DPA 1.6 L inline-4 engine, a 2.5-bar anti-lag turbo with 32 mm restrictor, a 4WD drivetrain with hydraulic shaft-disengage mechanism and a 5-speed sequential transmission. The EVO version (from 2021) comes with an update package that includes aerodynamic refinements and engine optimizations. Gravel spec provides approximately 300 mm of suspension travel and 300 mm brake discs.",
 
@@ -163,8 +160,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_balanced": "Rally2 EVO - Tarmac",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_balanced": "The Rally2 (RC2) class competes in WRC2 and regional championships, and is considering entering NGRC. Equipped with an H4DPA 1.6 L inline-4 engine, a 2.5-bar anti-lag turbo with 32 mm restrictor, a 4WD drivetrain with hydraulic shaft-disengage mechanism and a 5-speed sequential transmission. The EVO version (from 2021) comes with an update package that includes aerodynamic refinements and engine optimizations. Tarmac spec provides approximately 200 mm of suspension travel and 355 mm brake discs.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_circuit": "Rally2 EVO - Circuit",
-    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_circuit": "Tarmac kit tuned for promotional events on circuits or high-quality tarmac surfaces. The setup is equipped with hard springs and digressive shim stacks, lower ride height, more open differentials, and longer gear ratios for circuit-like situations.",
+    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_catalunya": "Rally2 EVO - Catalunya",
+    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_catalunya": "Tarmac setup for the fast, smooth stages of Rally Catalunya. Stiffer springs, digressive damping and a lower ride height keep the car settled through long, flowing corners.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_croatia": "Rally2 EVO - Croatia",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_croatia": "Tarmac kit tuned for the rough and slippery stages of Rally Croatia. The setup is equipped with soft springs and a higher ride height to handle the jumps and bumps found on Rally Croatia.",
@@ -181,8 +178,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rx3": "RX3 - EuroRX",
     "vehiclesData.description.qlourie_astral_r.rx3": "The FWD rallycross class (RX3) converted from Rally2, formerly known as RX Super1600 in WorldRX. Equipped with an H4DPA 1.6 L inline-4 engine with NA intake, a FWD shaft and a 5-speed sequential gearbox. RX3 spec provides around 200 mm of damper travel and 300 mm brake discs.",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_arctic": "WRC+ - Arctic",
-    "vehiclesData.description.qlourie_astral_r.wrc17_gravel_arctic": "Arctic kit tuned for snow and ice rally. The setup is equipped with special studded tyres, combined with VO body parts designed for low-temperature conditions.",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_arctic": "WRC+ - Arctic",
+    "vehiclesData.description.qlourie_astral_r.wrc17_arctic": "Arctic kit tuned for snow and ice rally. The setup is equipped with special studded tyres, combined with VO body parts designed for low-temperature conditions.",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_balanced": "WRC+ - Gravel",
     "vehiclesData.description.qlourie_astral_r.wrc17_gravel_balanced": "The top-class WRC+ (RC1), now anticipating NGRC1, equipped with an H4DPA 1.6 L inline-4 engine, a 2.5-bar anti-lag turbo with a 36 mm restrictor, an electronic active center differential with 2 sets of torque bias, and a 6-speed sequential transmission. After development, the 2021 generation features maximum aerodynamics performance with multiple VO parts for different situations. Gravel spec provides over 300 mm of suspension travel and 300 mm brake discs.",
@@ -196,8 +193,8 @@
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_balanced": "WRC+ - Tarmac",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_balanced": "The top-class WRC+ (RC1), now anticipating NGRC1, equipped with an H4DPA 1.6 L inline-4 engine, a 2.5-bar anti-lag turbo with a 36 mm restrictor, an electronic active center differential with 2 sets of torque bias, and a 6-speed sequential transmission. After development, the 2021 generation features maximum aerodynamics performance with multiple VO parts for different situations. Tarmac spec provides approximately 200 mm of suspension travel and 370 mm brake discs.",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_circuit": "WRC+ - Circuit",
-    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_circuit": "Tarmac kit tuned for promotional events on circuits or high-quality tarmac surfaces. The setup is equipped with hard springs and digressive shim stacks, lower ride height, more open differentials, and longer gear ratios for circuit-like situations.",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_catalunya": "WRC+ - Catalunya",
+    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_catalunya": "Tarmac setup for the fast, smooth stages of Rally Catalunya. Stiffer springs, digressive damping and a lower ride height keep the car settled through long, flowing corners.",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_croatia": "WRC+ - Croatia",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_croatia": "Tarmac kit tuned for the rough and slippery stages of Rally Croatia. The setup is equipped with soft springs and a higher ride height to handle the jumps and bumps found on Rally Croatia.",

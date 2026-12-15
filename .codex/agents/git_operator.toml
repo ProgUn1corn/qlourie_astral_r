@@ -1,5 +1,5 @@
 name = "git_operator"
-description = "Sol execution of explicitly authorized staging, commit and push operations on reviewed changes."
+description = "Perform explicitly authorized staging, commit and push operations on reviewed changes."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """

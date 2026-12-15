@@ -91,7 +91,7 @@ function Set-SetupWorkbookCell {
 }
 
 function Restore-SetupWorkbookLanguageSelector {
-    param([Xml.XmlDocument] $Sheet, [Xml.XmlDocument] $Tarmac, [hashtable] $Cells, [hashtable] $OriginalCells)
+    param([Xml.XmlDocument] $Sheet, [Xml.XmlDocument] $PrimarySheet, [hashtable] $Cells, [hashtable] $OriginalCells)
 
     $selector = "//*[local-name()='dataValidation'][@sqref='G2' or *[local-name()='sqref' and text()='G2']]"
     if ($null -ne $Sheet.SelectSingleNode($selector)) {
@@ -99,7 +99,7 @@ function Restore-SetupWorkbookLanguageSelector {
     }
 
     # Rally2 uses x14 validation, and WRC17 uses standard SpreadsheetML.
-    $rule = $Tarmac.SelectSingleNode($selector)
+    $rule = $PrimarySheet.SelectSingleNode($selector)
     if ($null -eq $rule) {
         throw 'The setup template is missing the G2 language selector.'
     }
@@ -119,14 +119,14 @@ function Restore-SetupWorkbookLanguageSelector {
 }
 
 function Move-SetupWorkbookLanguageReference {
-    param([string] $Formula)
+    param([string] $Formula, [string] $Selected)
 
     # Match Excel string literals first so only formula references are changed.
-    $pattern = '"(?:[^"]|"")*"|(?<![\w.\]])(?:Tarmac|''Tarmac'')!(?=\$?G\$?2(?![\w.]))'
+    $pattern = '"(?:[^"]|"")*"|(?<![\w.\]])(?:Tarmac|''Tarmac''|ICE|''ICE'')!(?=\$?G\$?2(?![\w.]))'
     return [regex]::Replace($Formula, $pattern, {
         param($match)
         if ($match.Value.StartsWith('"')) { return $match.Value }
-        return 'Gravel!'
+        return "'$Selected'!"
     }, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
 }
 
@@ -159,7 +159,8 @@ function Write-SetupWorkbook {
         [Parameter(Mandatory)] [ValidateSet('tarmac', 'gravel')] [string] $Surface,
         [Parameter(Mandatory)] [System.Collections.IDictionary] $Values,
         [Parameter(Mandatory)] $Notes,
-        [Parameter(Mandatory)] [string] $OutputPath
+        [Parameter(Mandatory)] [string] $OutputPath,
+        $Measurement
     )
 
     $ErrorActionPreference = 'Stop'
@@ -178,7 +179,10 @@ function Write-SetupWorkbook {
     $relationshipsPart = 'xl/_rels/workbook.xml.rels'
     $contentTypesPart = '[Content_Types].xml'
     $workbookUri = [uri] 'https://package.invalid/xl/workbook.xml'
-    $selected = if ($Surface -eq 'gravel') { 'Gravel' } else { 'Tarmac' }
+    $primary = if ($Measurement.model -eq 'rally1') { 'ICE' } else { 'Tarmac' }
+    $selected = if ($Measurement.model -eq 'rally1') {
+        if (!$Measurement.hybrid) { 'ICE' } elseif ($Surface -eq 'gravel') { 'HY Gravel' } else { 'HY Tarmac' }
+    } elseif ($Surface -eq 'gravel') { 'Gravel' } else { 'Tarmac' }
     $retained = @{ $selected = 0; Locale = 1 }
 
     $source = [IO.Compression.ZipFile]::OpenRead($templatePath)
@@ -194,7 +198,7 @@ function Write-SetupWorkbook {
 
         $sheets = @($book.GetElementsByTagName('sheet', $main))
         $names = @($sheets | ForEach-Object { $_.GetAttribute('name') })
-        if ('Tarmac' -cnotin $names -or 'Gravel' -cnotin $names -or 'Locale' -cnotin $names) {
+        if ($primary -cnotin $names -or $selected -cnotin $names -or 'Locale' -cnotin $names) {
             throw "Unexpected setup template sheets: $($names -join ', ')"
         }
 
@@ -259,8 +263,8 @@ function Write-SetupWorkbook {
                 }
                 $name.SetAttribute('localSheetId', [string] $retainedIndices[$index])
             }
-            if ($selected -eq 'Gravel') {
-                $name.InnerText = Move-SetupWorkbookLanguageReference -Formula $name.InnerText
+            if ($selected -ne $primary) {
+                $name.InnerText = Move-SetupWorkbookLanguageReference -Formula $name.InnerText -Selected $selected
             }
             if (($name.InnerText -replace '"(?:[^"]|"")*"', '') -match $droppedPattern) {
                 $null = $name.ParentNode.RemoveChild($name)
@@ -289,15 +293,15 @@ function Write-SetupWorkbook {
             $paths['Locale'] = $locale
         }
         $cells = Get-SetupWorkbookCells -Sheet $sheet
-        $tarmac = $sheet
+        $primarySheet = $sheet
         $originalCells = $cells
-        if ($selected -ne 'Tarmac') {
-            $tarmac = Read-SetupWorkbookXml -Archive $source -Part $paths['Tarmac']
-            $originalCells = Get-SetupWorkbookCells -Sheet $tarmac
+        if ($selected -ne $primary) {
+            $primarySheet = Read-SetupWorkbookXml -Archive $source -Part $paths[$primary]
+            $originalCells = Get-SetupWorkbookCells -Sheet $primarySheet
             foreach ($retainedSheet in $sheet, $locale) {
                 foreach ($formula in $retainedSheet.GetElementsByTagName('f', $main)) {
-                    if ($formula.InnerText -match "Tarmac!|'Tarmac'!") {
-                        $formula.InnerText = Move-SetupWorkbookLanguageReference -Formula $formula.InnerText
+                    if ($formula.InnerText.Contains('!')) {
+                        $formula.InnerText = Move-SetupWorkbookLanguageReference -Formula $formula.InnerText -Selected $selected
                     }
                 }
             }
@@ -309,8 +313,26 @@ function Write-SetupWorkbook {
         foreach ($view in $locale.GetElementsByTagName('sheetView', $main)) {
             $view.RemoveAttribute('tabSelected')
         }
-        Restore-SetupWorkbookLanguageSelector -Sheet $sheet -Tarmac $tarmac -Cells $cells -OriginalCells $originalCells
+        Restore-SetupWorkbookLanguageSelector -Sheet $sheet -PrimarySheet $primarySheet -Cells $cells -OriginalCells $originalCells
         $language = Get-SetupWorkbookLanguage -Archive $source -Cell $originalCells['G2']
+
+        if ($Measurement) {
+            $labels = Get-SetupWorkbookCells -Sheet $locale
+            $summary = @{
+                3 = @('Equal weight for low and high tyre phase medians. Rolling speed is a separate reference.',
+                      '轮胎按停位分为高、低两组，两组中位数各占一半。滑行数据只作对照。')
+                5 = @($Values.B2, $Values.B2)
+                6 = @(('Low: {0}, high: {1}. Node mass: {2:F0} kg. Samples at 14.8–15.2 km/h: {3}.' -f $Measurement.lowN, $Measurement.highN, $Measurement.mass_kg, $Measurement.rollingN),
+                      ('低组 {0} 次，高组 {1} 次。整车节点质量 {2:F0} kg。14.8–15.2 km/h 采样 {3} 次。' -f $Measurement.lowN, $Measurement.highN, $Measurement.mass_kg, $Measurement.rollingN))
+            }
+            foreach ($row in $summary.Keys) {
+                $pair = $summary[$row]
+                Set-SetupWorkbookCell -Cell $labels["A$row"] -Value $pair[0]
+                Set-SetupWorkbookCell -Cell $labels["B$row"] -Value $pair[1]
+                $cache = if ($language -eq 'English') { $pair[0] } else { $pair[1] }
+                Set-SetupWorkbookCell -Cell $labels["C$row"] -Value $cache -Formula $labels["C$row"].f
+            }
+        }
 
         $noteAddress = if ($cells['F43'].GetElementsByTagName('f', $main).Count) { 'D45' } else { 'D44' }
         Set-SetupWorkbookCell -Cell $cells['F2'] -Value '语言 / Language'

@@ -167,9 +167,9 @@
 		// camber
 		{"beamSpring":4501000,"beamDamp":180},
 		{"breakGroup":"wheel_RR"},
-		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*3.04-0.00349","beamPrecompressionTime":0.2}],
+		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*3.04-0.002274","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_RL"},
-		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*3.04-0.00349","beamPrecompressionTime":0.2}],
+		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*3.04-0.002274","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
@@ -252,15 +252,15 @@
 			"dampCutoffHz":500}
 		],
 		["rs2r","rs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.190,"boundZone":0.01, // fixed mechanical bump stop
-			"beamLimitSpring":560000
+			"longBoundRange":1,"precompressionRange":-0.190,"shortBoundRange":0,"boundZone":0.01, // fixed mechanical bump stop
+			"beamLimitSpring":560000,
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":1,"shortBoundRange":0.190,"boundZone":0.01,
-			"beamLimitSpring":560000
+			"longBoundRange":1,"precompressionRange":-0.190,"shortBoundRange":0,"boundZone":0.01,
+			"beamLimitSpring":560000,
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -312,8 +312,8 @@
 		],
 		["rs2r","rs1r", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":0.01,
-			"beamLimitSpring":22510}
+			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.200","shortBoundRange":0,"boundZone":0.01,
+			"beamLimitSpring":10000}
 		],
 		{"breakGroup":"damper_RL"},
 		{"beamDeform":125000,"beamStrength":175000},
@@ -348,8 +348,8 @@
 		],
 		["rs2l","rs1l", {
 			// bump spring
-			"longBoundRange":1,"shortBoundRange":"$=0.200-$dampPos_hystop_R","boundZone":0.01,
-			"beamLimitSpring":22510}
+			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.200","shortBoundRange":0,"boundZone":0.01,
+			"beamLimitSpring":10000}
 		],
 		{"breakGroup":""},
 
@@ -661,15 +661,15 @@
 			"dampCutoffHz":500}
 		],
 		["rs2r","rs1r", { // hard bump
-			"longBoundRange":1,"shortBoundRange":0.250,"boundZone":0.01, // 10mm hard stop for protection
-			"beamLimitSpring":620000
+			"longBoundRange":1,"precompressionRange":-0.250,"shortBoundRange":0,"boundZone":0.01, // 10mm hard stop for protection
+			"beamLimitSpring":620000,
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", {
-			"longBoundRange":1,"shortBoundRange":0.250,"boundZone":0.01,
-			"beamLimitSpring":620000
+			"longBoundRange":1,"precompressionRange":-0.250,"shortBoundRange":0,"boundZone":0.01,
+			"beamLimitSpring":620000,
 			"beamLimitDamp":2227,
 			"beamLimitDampRebound":100,
 			"dampCutoffHz":250}
@@ -720,8 +720,8 @@
 			"dampCutoffHz":250}
 		],
 		["rs2r","rs1r", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_R+0.002","boundZone":0.012,
-			"beamLimitSpring":18000}
+			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.260-0.002","shortBoundRange":0,"boundZone":0.012,
+			"beamLimitSpring":5000}
 		],
 		["rh2r","rs1r", { // hydraulic rebound stop
 			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,
@@ -766,8 +766,8 @@
 			"dampCutoffHz":250}
 		],
 		["rs2l","rs1l", { // phase 2
-			"longBoundRange":1,"shortBoundRange":"$=0.260-$dampPos_hystop_R+0.002","boundZone":0.012,
-			"beamLimitSpring":18000}
+			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.260-0.002","shortBoundRange":0,"boundZone":0.012,
+			"beamLimitSpring":5000}
 		],
 		["rh2l","rs1l", { // hydraulic rebound stop
 			"longBoundRange":0,"shortBoundRange":2,"boundZone":0.010,

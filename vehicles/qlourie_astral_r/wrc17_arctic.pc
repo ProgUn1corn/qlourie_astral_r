@@ -91,7 +91,7 @@
     "Astral_scoop":"Astral_scoop",
     "Astral_seat":"Astral_seat2",
     "Astral_shifter":"Astral_shifter_paddle",
-    "Astral_skin":"Astral_qlourie_wrc17",
+    "Astral_skin":"",
     "Astral_skirt_L":"Astral_skirt_L_wrc17",
     "Astral_skirt_R":"Astral_skirt_R_wrc17",
     "Astral_spare":"Astral_spare_arctic",

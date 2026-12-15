@@ -102,7 +102,7 @@
     "Astral_subframe_R":"Astral_subframe_R",
     "Astral_suspension_F":"Astral_strut_F",
     "Astral_suspension_R":"Astral_strut_R",
-    "Astral_swaybar_F":"Astral_swaybar_F_m",
+    "Astral_swaybar_F":"Astral_swaybar_F_l",
     "Astral_swaybar_R":"Astral_swaybar_R_m",
     "Astral_tailgate":"Astral_tailgate",
     "Astral_tools":"Astral_tools_10",
@@ -120,7 +120,7 @@
     "tire_R_18x8":"Astral_wheels_R_235_40_18_monte"
   },
   "vars":{
-    "$arbPoint_F":2,
+    "$arbPoint_F":3,
     "$arbPoint_R":3,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
@@ -130,7 +130,7 @@
     "$brakeThickness_R":0.95,
     "$bumpsteer_F":-0.001,
     "$bumpsteer_R":0,
-    "$camber_F":0.0008,
+    "$camber_F":0.0004,
     "$camber_R":0.0008,
     "$caster_F":0,
     "$coastRamp_F":70,
@@ -162,7 +162,7 @@
     "$launchTorque3":100,
     "$lrsShim_F":0,
     "$lrsShim_R":0,
-    "$lsdpreload_F":60,
+    "$lsdpreload_F":35,
     "$lsdpreload_R":60,
     "$maxPressure":0.82,
     "$preloadMultiplier_C":25,
@@ -174,7 +174,7 @@
     "$steer_lock":240,
     "$steeringAngle":0,
     "$steeringDist":0,
-    "$toe_F":0,
+    "$toe_F":-0.0002,
     "$toe_R":0.0002,
     "$torquesplit":0.57
   }

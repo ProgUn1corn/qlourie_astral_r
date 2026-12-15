@@ -238,7 +238,7 @@ function Save-Setup([string]$Template, $Data, [System.Collections.IDictionary]$V
     [void][IO.Directory]::CreateDirectory($dir)
     $stage = Join-Path $dir ('.astral-' + [guid]::NewGuid().ToString('N') + '.xlsx')
     try {
-        Write-SetupWorkbook -Template $Template -Surface $Data.surface -Values $Values -Notes $Data.notes -OutputPath $stage
+        Write-SetupWorkbook -Template $Template -Surface $Data.surface -Measurement $Data -Values $Values -Notes $Data.notes -OutputPath $stage
         $candidate = $OutputPath
         for ($number = 2; ; $number++) {
             try {
@@ -260,7 +260,7 @@ try {
     $opts = Read-Options $args
     if ($opts.Help) {
         Write-Host 'Astral_setup_sheet.cmd [saved.pc] [--game PATH] [--user-folder PATH] [--mod PATH] [--output FILE.xlsx] [--force]'
-        Write-Host 'Drag a WRC17 or Rally2 .pc onto the launcher, or enter its name. Results go to current\setup_sheets.'
+        Write-Host 'Drag a WRC17, Rally2 or Rally1 .pc onto the launcher, or enter its name. Results go to current\setup_sheets.'
         exit 0
     }
     $request = $opts.pc
@@ -297,7 +297,7 @@ try {
         $outputPath = Join-Path (Join-Path $base 'setup_sheets') ($stem + '.xlsx')
     }
     if ([IO.Path]::GetExtension($outputPath) -ne '.xlsx') { throw 'The output must be an .xlsx file.' }
-    foreach ($model in @('rally2', 'wrc17')) {
+    foreach ($model in @('rally2', 'wrc17', 'rally1', 'wrc16', 'rx')) {
         if ($outputPath -eq (Join-Path $setupDir "setup_sheet_$model.xlsx")) { throw 'Choose an output separate from the master templates.' }
     }
     if ($opts.output -and !$opts.Force -and [IO.File]::Exists($outputPath)) {
@@ -313,14 +313,23 @@ try {
     if ($title -isnot [string] -or !$title.Trim() -or $title.StartsWith('vehiclesData.')) {
         $title = $stem
         if ($stem -match ('^{0}_{1}_(.+)$' -f $data.model, $data.surface)) {
-            $trim = if ($data.model -eq 'wrc17') { 'WRC17' } else { 'Rally2' }
+            $trim = @{ wrc17 = 'WRC17'; rally2 = 'Rally2'; rally1 = 'Rally1' }[$data.model]
             $culture = [Globalization.CultureInfo]::InvariantCulture.TextInfo
             $title = $trim + ' ' + $culture.ToTitleCase($data.surface) + ' ' + $culture.ToTitleCase($Matches[1].Replace('_', ' ').ToLowerInvariant())
+        } elseif ($data.model -eq 'rally1') {
+            $title = switch ($stem) {
+                'rally1_HY' { 'Rally1 2022 HY' }
+                'rally1_ICE' { 'Rally1 2025 ICE' }
+                'rally1_HY_tarmac_aux' { 'Rally1 2022 HY Tarmac' }
+                default { $stem }
+            }
         }
     }
     $values['B2'] = $title.Trim()
     $template = Join-Path $setupDir ('setup_sheet_' + $data.model + '.xlsx')
     $saved = Save-Setup $template $data $values $outputPath ([bool]$opts.output) ([bool]$opts.Force)
+    Write-Host ('Stops: {0} low, {1} high, {2} mixed, {3} rejected. Rolling samples: {4}' -f $data.lowN, $data.highN, $data.mixedN, ($data.invalidN + $data.outlierN), $data.rollingN)
+    if (!$data.rollingN) { Write-Warning 'No 15 km/h reference. Static ride height passed all checks.' }
     Write-Host ('Ride height {0:F1} / {1:F1} mm' -f $values.D7, $values.F7)
     Write-Host "Saved $saved"
 } catch {

@@ -1,4 +1,4 @@
--- Build both layouts from the assembled car and the measurements of this exact PC.
+-- Build the sheet from the assembled car and the measurements of this exact PC.
 local M = {}
 local missing = '—'
 local format = string.format
@@ -58,6 +58,7 @@ local function fixedStopLength(beams, side)
 end
 
 local function gearLabel(part, model)
+  if partName(part) == "WRC" then return "WRC" end
   local set = part.components and part.components.gearSet
   if not set then return partName(part) end
   local prefix = nameContext(part).prefix
@@ -76,6 +77,38 @@ local function crewNotes(parts, variables)
   end
 end
 
+local function helperRates(vdata)
+  local rates = {}
+  for _, b in pairs(vdata.beams) do
+    -- The helper and its travel stop share the same endpoints.
+    if (b.precompressionRange or 0) > 0 and b.beamSpring then
+      local a, c = vdata.nodes[b.id1].name or '', vdata.nodes[b.id2].name or ''
+      if a > c then a, c = c, a end
+      local ax, side = a:match('^([fr])cl1([lr])$')
+      if ax and c == ax .. 'he1' .. side then rates[ax .. side] = b.beamSpring / 1000 end
+    end
+  end
+  local function rate(ax)
+    if rates[ax .. 'l'] == rates[ax .. 'r'] then return rates[ax .. 'l'] end
+  end
+  return {F = rate('f'), R = rate('r')}
+end
+
+local function shimNotes(result, zh, en)
+  local f, r = result.toeStep.F, result.toeStep.R
+  if not (f and r and f.rodPerShim and r.rodPerShim) then return end
+  local function rod(step, count)
+    local n = math.floor(math.abs(step.rodPerShim) * count * 10 + 0.5)
+    if n == 0 then return '0' end
+    return format('%s%.1f', step.rodPerShim < 0 and '∓' or '±', n / 10)
+  end
+  local shim = result.variables['$camber_F'].step * 1000
+  for n = 1, 2 do
+    zh[#zh + 1] = format('外倾垫片 ±%g mm，转向杆前 %s mm，后 %s mm。', shim*n, rod(f,n), rod(r,n))
+    en[#en + 1] = format('Camber shim ±%g mm, tie-rod F %s mm, R %s mm.', shim*n, rod(f,n), rod(r,n))
+  end
+end
+
 local function fillMeasurements(result, side, rim, put, zh, en)
   local front = side == 'F'
   local stopped = result.stopped
@@ -90,18 +123,17 @@ local function fillMeasurements(result, side, rim, put, zh, en)
   put(8, mean('load_kg'))
 
   local geometry = result.geometry
-  put(11, geometry.lengths[front and 1 or 2])
-  put(12, front and geometry.lengths[3])
-  put(13, geometry.lengths[front and 5 or 6])
+  put(11, front and geometry.lengths[1])
+  put(12, geometry.lengths[front and 2 or 3])
   put(19, geometry.perches[front and 1 or 2])
 
   local step = result.toeStep[side]
   if step then
     local degrees = math.abs(step.degrees)
     local mm = math.sin(math.rad(degrees)) * rim
-    zh[#zh + 1] = format('%s Tie-rod %+.1f mm，单轮%s %.2f mm（%.3f°）。',
+    zh[#zh + 1] = format('%s转向杆 %+.1f mm，单轮%s %.2f mm（%.3f°）。',
       front and '前' or '后', step.step_mm, step.degrees >= 0 and '内收' or '外张', mm, degrees)
-    en[#en + 1] = format('%s tie-rod %+.1f mm: toe %s %.2f mm (%.3f°) per wheel.',
+    en[#en + 1] = format('%s tie-rod %+.1f mm, toe %s %.2f mm (%.3f°) per wheel.',
       front and 'Front' or 'Rear', step.step_mm, step.degrees >= 0 and 'in' or 'out', mm, degrees)
   end
 end
@@ -109,7 +141,9 @@ end
 function M.build(result, vdata)
   local parts, variables = result.parts, result.variables
   local model, surface = result.model, result.surface
-  local offset = model == 'wrc17' and 1 or 0
+  local hasHBSAdjuster = model == 'wrc17' or model == 'rally1'
+  local springModel = model == 'rally1' and 'wrc17' or model
+  local offset = hasHBSAdjuster and 1 or 0
   local cells = {}
   local function put(address, value)
     cells[address] = value and value ~= '' and value or missing
@@ -122,6 +156,7 @@ function M.build(result, vdata)
   local function display(name) return displayValue(variables, name) end
   local crewZh, crewEn = crewNotes(parts, variables)
   local zh, en = {crewZh}, {crewEn}
+  local helpers = helperRates(vdata)
   for _, side in ipairs({'F', 'R'}) do
     local front = side == 'F'
     local column = front and 'D' or 'F'
@@ -130,16 +165,17 @@ function M.build(result, vdata)
     local function sidePart(name) return part('Astral_' .. name .. '_' .. side) end
     local suspension = sidePart('group')
     axle(10, ({[0] = 'L', [1] = 'H'})[tune('armMount')])
-    axle(14, tune('camber'))
-    axle(15, tune('bumpsteer'))
-    axle(18, quantity(part('Astral_spring_' .. side .. '_' .. model .. '_' .. surface), 'N/mm'))
+    axle(13, tune('camber'))
+    axle(14, tune('bumpsteer'))
+    axle(17, quantity(part('Astral_spring_' .. side .. '_' .. springModel .. '_' .. surface), 'N/mm'))
+    axle(18, helpers[side])
     local valve = partName(part('Astral_valving_' .. side .. '_' .. surface)):gsub(' Piston$', '')
     local damper = nameContext(suspension).model
     axle(20, damper and valve ~= '' and damper .. ' / ' .. valve)
     local bump, fast, rebound = tune('dampClicks_bump'), display('dampClicks_bump_' .. side .. '_fast'), tune('dampClicks_rebound')
     assert(bump and fast and rebound, 'Missing installed damper settings for ' .. tostring(suspension.partName))
     axle(21, format('%gc%gC%gR', bump, fast, rebound))
-    if model == 'wrc17' then
+    if hasHBSAdjuster then
       axle(22, tune('dampClicks_stop'))
       axle(23, tune('dampPos_hystop'))
     elseif surface == 'tarmac' then
@@ -177,8 +213,9 @@ function M.build(result, vdata)
     assert(tyre.size and inches, 'Cannot establish rim diameter for toe measurement: ' .. tostring(slot))
     fillMeasurements(result, side, inches * 25.4, axle, zh, en)
   end
-  put('D16', result.geometry.steering)
-  put('G16', tonumber(format('%.0f', result.geometry.inner)))
+  shimNotes(result, zh, en)
+  put('D15', result.geometry.steering)
+  put('G15', tonumber(format('%.0f', result.geometry.inner)))
   put('D' .. (30 + offset), raw('fuel'))
   local spare = part('Astral_spare')
   put('G' .. (30 + offset), not spare.partName and 0 or tonumber((partName(spare):match('^(%d+)%s'))))
@@ -211,6 +248,12 @@ function M.build(result, vdata)
       D55 = 'hbRelease',
     }
     for address, name in pairs(settings) do put(address, active and raw(name)) end
+  elseif model == 'rally1' and result.hybrid then
+    for map = 1, 3 do
+      put('D' .. (47 + map), raw('stageBoostCoef' .. map))
+      put('G' .. (47 + map), raw('stageRegenBrakeCoef' .. map))
+    end
+    put('D51', raw('hybridStageBoostKJ'))
   end
   return cells, {zh = table.concat(zh, '\n'), en = table.concat(en, '\n')}
 end

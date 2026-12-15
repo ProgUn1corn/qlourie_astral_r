@@ -148,9 +148,6 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_ICE": "对应 2025–2026 年最终无混动 Rally1 规格的柏油原型车。1.6 L 涡轮增压发动机采用 35 mm 限流器，输出 370 马力，不安装混动单元或混动配重。为降低开发成本，沿用既有承载式车身、悬挂及发动机架构。最低重量为 1180 kg，轴距约 2600 mm，柏油避震器提供额外的伸展行程。",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - 北欧",
-    "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "针对冰雪拉力赛调校的 Arctic 套件。配备专用钉胎，并搭配为低温环境设计的 VO 车身部件。",
-
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - 砂石",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_balanced": "Rally2（RC2）组别参加 WRC2 及地区锦标赛，并考虑进入 NGRC。搭载 H4DPA 1.6 L 直列四缸发动机、配有 32 mm 限流器及防迟滞系统的 2.5 bar 涡轮增压器、带液压传动轴断开机构的四驱系统，以及五挡序列式变速箱。自 2021 年起推出的 EVO 版本升级了空气动力学和发动机。砂石规格提供约 300 mm 悬挂行程，配备 300 mm 制动盘。",
 
@@ -163,8 +160,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_balanced": "Rally2 EVO - 柏油",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_balanced": "Rally2（RC2）组别参加 WRC2 及地区锦标赛，并考虑进入 NGRC。搭载 H4DPA 1.6 L 直列四缸发动机、配有 32 mm 限流器及防迟滞系统的 2.5 bar 涡轮增压器、带液压传动轴断开机构的四驱系统，以及五挡序列式变速箱。自 2021 年起推出的 EVO 版本升级了空气动力学和发动机。柏油规格提供约 200 mm 悬挂行程，配备 355 mm 制动盘。",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_circuit": "Rally2 EVO - 赛道",
-    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_circuit": "针对赛道或优质柏油路面上的宣传活动调校的柏油套件。配备较硬的弹簧和渐减式阻尼阀系，采用较低车高、较低的差速器锁止程度及更偏向高速的齿比，以适应赛道类路况。",
+    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_catalunya": "Rally2 EVO - 加泰罗尼亚",
+    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_catalunya": "针对加泰罗尼亚拉力赛平整、高速的柏油赛段调校。采用较硬的弹簧和渐减式阻尼阀系，降低车高，让车辆在高速长弯中保持稳定。",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_croatia": "Rally2 EVO - 克罗地亚",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_croatia": "针对克罗地亚拉力赛颠簸湿滑赛段调校的柏油套件。配备较软的弹簧和更高的车高，以应对赛段中的飞跳与起伏。",
@@ -181,8 +178,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rx3": "RX3 - 欧洲 RX",
     "vehiclesData.description.qlourie_astral_r.rx3": "由 Rally2 改造而来的前驱拉力跨界赛车，属于 RX3 组别，前身为 WorldRX 的 RX Super1600。搭载采用自然吸气进气系统的 H4DPA 1.6 L 直列四缸发动机、前驱传动系统及五挡序列式变速箱。RX3 规格提供约 200 mm 避震器行程，配备 300 mm 制动盘。",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_arctic": "WRC+ - 北欧",
-    "vehiclesData.description.qlourie_astral_r.wrc17_gravel_arctic": "针对冰雪拉力赛调校的 Arctic 套件。配备专用钉胎，并搭配为低温环境设计的 VO 车身部件。",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_arctic": "WRC+ - 北欧",
+    "vehiclesData.description.qlourie_astral_r.wrc17_arctic": "针对冰雪拉力赛调校的 Arctic 套件。配备专用钉胎，并搭配为低温环境设计的 VO 车身部件。",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_balanced": "WRC+ - 砂石",
     "vehiclesData.description.qlourie_astral_r.wrc17_gravel_balanced": "顶级 WRC+（RC1）赛车，目前正着眼于 NGRC1。搭载 H4DPA 1.6 L 直列四缸发动机、配有 36 mm 限流器及防迟滞系统的 2.5 bar 涡轮增压器、具备两套扭矩分配设定的电子主动中央差速器，以及六挡序列式变速箱。经过持续开发，2021 年款充分发挥空气动力学性能，并提供多种适应不同路况的 VO 部件。砂石规格提供超过 300 mm 的悬挂行程，配备 300 mm 制动盘。",
@@ -196,8 +193,8 @@
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_balanced": "WRC+ - 柏油",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_balanced": "顶级 WRC+（RC1）赛车，目前正着眼于 NGRC1。搭载 H4DPA 1.6 L 直列四缸发动机、配有 36 mm 限流器及防迟滞系统的 2.5 bar 涡轮增压器、具备两套扭矩分配设定的电子主动中央差速器，以及六挡序列式变速箱。经过持续开发，2021 年款充分发挥空气动力学性能，并提供多种适应不同路况的 VO 部件。柏油规格提供约 200 mm 悬挂行程，配备 370 mm 制动盘。",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_circuit": "WRC+ - 赛道",
-    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_circuit": "针对赛道或优质柏油路面上的宣传活动调校的柏油套件。配备较硬的弹簧和渐减式阻尼阀系，采用较低车高、较低的差速器锁止程度及更偏向高速的齿比，以适应赛道类路况。",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_catalunya": "WRC+ - 加泰罗尼亚",
+    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_catalunya": "针对加泰罗尼亚拉力赛平整、高速的柏油赛段调校。采用较硬的弹簧和渐减式阻尼阀系，降低车高，让车辆在高速长弯中保持稳定。",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_croatia": "WRC+ - 克罗地亚",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_croatia": "针对克罗地亚拉力赛颠簸湿滑赛段调校的柏油套件。配备较软的弹簧和更高的车高，以应对赛段中的飞跳与起伏。",

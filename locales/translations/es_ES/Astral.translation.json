@@ -148,9 +148,6 @@
     "vehiclesData.configuration.qlourie_astral_r.rally1_ICE": "Rally1 2025 ICE",
     "vehiclesData.description.qlourie_astral_r.rally1_ICE": "Prototipo de desarrollo para asfalto con la última especificación Rally1 sin sistema híbrido, correspondiente a 2025-2026. Su motor turbo de 1,6 L entrega 370 hp con una brida de admisión de 35 mm. Prescinde tanto de la unidad híbrida como de su lastre. Conserva el chasis monocasco, la suspensión y la arquitectura del motor existentes para reducir los costes de desarrollo. El peso mínimo es de 1180 kg, la batalla ronda los 2600 mm y los amortiguadores de asfalto tienen más recorrido en extensión.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_arctic": "Rally2 EVO - Ártico",
-    "vehiclesData.description.qlourie_astral_r.rally2_gravel_arctic": "Kit ártico para rallyes sobre nieve y hielo. Combina neumáticos de clavos especiales con piezas de carrocería VO diseñadas para bajas temperaturas.",
-
     "vehiclesData.configuration.qlourie_astral_r.rally2_gravel_balanced": "Rally2 EVO - Tierra",
     "vehiclesData.description.qlourie_astral_r.rally2_gravel_balanced": "La categoría Rally2 (RC2) compite en WRC2 y en campeonatos regionales y estudia participar en NGRC. Monta un H4DPA de 1,6 L y 4 cilindros en línea, turbo de 2,5 bar con sistema antilag y brida de admisión de 32 mm, tracción 4WD con desacoplamiento hidráulico del árbol de transmisión y cambio secuencial de 5 marchas. La versión EVO, disponible desde 2021, incorpora mejoras aerodinámicas y de motor. La versión de tierra ofrece unos 300 mm de recorrido de suspensión y discos de freno de 300 mm.",
 
@@ -163,8 +160,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_balanced": "Rally2 EVO - Asfalto",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_balanced": "La categoría Rally2 (RC2) compite en WRC2 y en campeonatos regionales y estudia participar en NGRC. Monta un H4DPA de 1,6 L y 4 cilindros en línea, turbo de 2,5 bar con sistema antilag y brida de admisión de 32 mm, tracción 4WD con desacoplamiento hidráulico del árbol de transmisión y cambio secuencial de 5 marchas. La versión EVO, disponible desde 2021, incorpora mejoras aerodinámicas y de motor. La versión de asfalto ofrece unos 200 mm de recorrido de suspensión y discos de freno de 355 mm.",
 
-    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_circuit": "Rally2 EVO - Circuito",
-    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_circuit": "Kit de asfalto para exhibiciones en circuito o sobre firme de gran calidad. Combina muelles duros, paquetes de láminas digresivos, menor altura de carrocería, diferenciales menos bloqueados y relaciones de cambio más largas para rodar en circuito.",
+    "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_catalunya": "Rally2 EVO - Catalunya",
+    "vehiclesData.description.qlourie_astral_r.rally2_tarmac_catalunya": "Puesta a punto para los tramos rápidos de asfalto liso del Rally de Catalunya. Los muelles más duros, la amortiguación digresiva y la menor altura al suelo mejoran la estabilidad en curvas largas y rápidas.",
 
     "vehiclesData.configuration.qlourie_astral_r.rally2_tarmac_croatia": "Rally2 EVO - Croacia",
     "vehiclesData.description.qlourie_astral_r.rally2_tarmac_croatia": "Kit de asfalto para los tramos irregulares y deslizantes del Rally de Croacia. Los muelles blandos y la mayor altura libre ayudan a absorber sus saltos y baches.",
@@ -181,8 +178,8 @@
     "vehiclesData.configuration.qlourie_astral_r.rx3": "RX3 - EuroRX",
     "vehiclesData.description.qlourie_astral_r.rx3": "Versión de rallycross de tracción delantera (FWD) para RX3, derivada del Rally2. La categoría se conocía antes como RX Super1600 en WorldRX. Lleva un motor atmosférico H4DPA de 1,6 L y 4 cilindros en línea, salida de transmisión al eje delantero y cambio secuencial de 5 marchas. La versión RX3 ofrece unos 200 mm de recorrido de amortiguador y discos de freno de 300 mm.",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_arctic": "WRC+ - Ártico",
-    "vehiclesData.description.qlourie_astral_r.wrc17_gravel_arctic": "Kit ártico para rallyes sobre nieve y hielo. Combina neumáticos de clavos especiales con piezas de carrocería VO diseñadas para bajas temperaturas.",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_arctic": "WRC+ - Ártico",
+    "vehiclesData.description.qlourie_astral_r.wrc17_arctic": "Kit ártico para rallyes sobre nieve y hielo. Combina neumáticos de clavos especiales con piezas de carrocería VO diseñadas para bajas temperaturas.",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_balanced": "WRC+ - Tierra",
     "vehiclesData.description.qlourie_astral_r.wrc17_gravel_balanced": "El WRC+ (RC1), de la categoría reina y a la espera de NGRC1, monta un H4DPA de 1,6 L y 4 cilindros en línea, turbo de 2,5 bar con sistema antilag y brida de 36 mm, diferencial central activo de control electrónico con 2 repartos de par y cambio secuencial de 6 marchas. La generación de 2021 culminó el desarrollo aerodinámico e incorpora varias piezas VO para distintas condiciones. La versión de tierra ofrece más de 300 mm de recorrido de suspensión y discos de freno de 300 mm.",
@@ -196,8 +193,8 @@
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_balanced": "WRC+ - Asfalto",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_balanced": "El WRC+ (RC1), de la categoría reina y a la espera de NGRC1, monta un H4DPA de 1,6 L y 4 cilindros en línea, turbo de 2,5 bar con sistema antilag y brida de 36 mm, diferencial central activo de control electrónico con 2 repartos de par y cambio secuencial de 6 marchas. La generación de 2021 culminó el desarrollo aerodinámico e incorpora varias piezas VO para distintas condiciones. La versión de asfalto ofrece unos 200 mm de recorrido de suspensión y discos de freno de 370 mm.",
 
-    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_circuit": "WRC+ - Circuito",
-    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_circuit": "Kit de asfalto para exhibiciones en circuito o sobre firme de gran calidad. Combina muelles duros, paquetes de láminas digresivos, menor altura de carrocería, diferenciales menos bloqueados y relaciones de cambio más largas para rodar en circuito.",
+    "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_catalunya": "WRC+ - Catalunya",
+    "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_catalunya": "Puesta a punto para los tramos rápidos de asfalto liso del Rally de Catalunya. Los muelles más duros, la amortiguación digresiva y la menor altura al suelo mejoran la estabilidad en curvas largas y rápidas.",
 
     "vehiclesData.configuration.qlourie_astral_r.wrc17_tarmac_croatia": "WRC+ - Croacia",
     "vehiclesData.description.qlourie_astral_r.wrc17_tarmac_croatia": "Kit de asfalto para los tramos irregulares y deslizantes del Rally de Croacia. Los muelles blandos y la mayor altura libre ayudan a absorber sus saltos y baches.",

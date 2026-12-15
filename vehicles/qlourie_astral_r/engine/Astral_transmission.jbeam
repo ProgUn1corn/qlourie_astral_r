@@ -368,13 +368,7 @@
 "Astral_gearratio_6_A_wrc": {
 	"information":{
 		"authors":"Un1corn",
-		"name": {
-			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
-			"ctx":{
-				"prefix":"WRC",
-				"name":"ui.vehicleconfig.information.name.TypeA",
-			},
-		},
+		"name":"WRC",
 	}
 	"slotType" : "Astral_gearratio_6",
 	"components": {
@@ -382,25 +376,6 @@
 	},
 	"gearbox": {
 		"gearRatios":[-3.001, 0, 3.492, 2.842, 2.280, 1.837, 1.482, 1.210],
-	},
-},
-"Astral_gearratio_6_B_wrc": {
-	"information":{
-		"authors":"Un1corn",
-		"name": {
-			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
-			"ctx":{
-				"prefix":"WRC",
-				"name":"ui.vehicleconfig.information.name.TypeB",
-			},
-		},
-	}
-	"slotType" : "Astral_gearratio_6",
-	"components": {
-		"gearSet":"B"
-	},
-	"gearbox": {
-		"gearRatios":[-3.001, 0, 3.492, 2.842, 2.066, 1.674, 1.370, 1.129],
 	},
 },
 "Astral_gearratio_6_B_rx": {

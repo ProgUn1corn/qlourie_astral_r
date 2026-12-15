@@ -127,7 +127,7 @@
     "$lrsShim_R":0,
     "$rideHeightOffset_F":0.012,
     "$rideHeightOffset_R":0.012,
-    "$arbPoint_F":2,
+    "$arbPoint_F":1,
     "$arbPoint_R":2,
     "$ballastWeightR":25,
     "$brakeBias":0.56,

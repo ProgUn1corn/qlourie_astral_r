@@ -13,8 +13,8 @@
     ]
   ],
   "Config Type":"Rally",
-  "Configuration":"vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_arctic",
-  "Description":"vehiclesData.description.qlourie_astral_r.wrc17_gravel_arctic",
+  "Configuration":"vehiclesData.configuration.qlourie_astral_r.wrc17_arctic",
+  "Description":"vehiclesData.description.qlourie_astral_r.wrc17_arctic",
   "Drivetrain":"4WD",
   "Fuel Type":"Gasoline",
   "Induction Type":"Turbo",
@@ -28,12 +28,12 @@
   "Torque":451,
   "TorquePeakRPM":"3850 - 6150",
   "Transmission":"Sequential",
-  "Value":850008,
+  "Value":650001,
   "Weight":1190,
   "Weight/Power":3.0909,
   "Years":{
     "max":2021,
     "min":2017
   },
-  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.WRC+"
+  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting"
 }
