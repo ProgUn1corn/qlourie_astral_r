@@ -243,16 +243,16 @@
 		{"wheelReinfBeamSpring":23100,"wheelReinfBeamDamp":210},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.978},
 
-		{"wheelTreadBeamSpring":105000,"wheelTreadBeamDamp":80},
+		{"wheelTreadBeamSpring":102000,"wheelTreadBeamDamp":80},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.978},
 
-		{"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":60},
+		{"wheelTreadReinfBeamSpring":168000,"wheelTreadReinfBeamDamp":60},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
 
-		{"wheelPeripheryBeamSpring":115000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamSpring":58000,"wheelPeripheryBeamDamp":65},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
 
-		{"wheelPeripheryReinfBeamSpring":135000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamSpring":96000,"wheelPeripheryReinfBeamDamp":65},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
 
 		// general tire values
@@ -263,15 +263,15 @@
 		{"dragCoef":5},
 
 		// groundmodel friction multipliers
-		{"frictionCoef":1.02},
-		{"slidingFrictionCoef":1.15},
-		{"stribeckExponent":1.60},
-		{"stribeckVelMult":1.15},
-		{"treadCoef":0.96},
+		{"frictionCoef":1.00},
+		{"slidingFrictionCoef":1.22},
+		{"stribeckExponent":1.20},
+		{"stribeckVelMult":1.10},
+		{"treadCoef":1.00},
 
 		// advanced friction values
 		{"noLoadCoef":1.46},
-		{"loadSensitivitySlope":0.000134},
+		{"loadSensitivitySlope":0.000085},
 		{"fullLoadCoef":0.57},
 		{"softnessCoef":0.99},
 
@@ -436,19 +436,19 @@
 		{"wheelSideBeamSpringExpansion":425000,"wheelSideBeamDampExpansion":60},
 		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.982},
 
-		{"wheelReinfBeamSpring":43800,"wheelReinfBeamDamp":200},
+		{"wheelReinfBeamSpring":42500,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.981},
 
-		{"wheelTreadBeamSpring":106000,"wheelTreadBeamDamp":85},
+		{"wheelTreadBeamSpring":110000,"wheelTreadBeamDamp":85},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.981},
 
 		{"wheelTreadReinfBeamSpring":141000,"wheelTreadReinfBeamDamp":60},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.981},
 
-		{"wheelPeripheryBeamSpring":85000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamSpring":70000,"wheelPeripheryBeamDamp":65},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.980},
 
-		{"wheelPeripheryReinfBeamSpring":121000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamSpring":115000,"wheelPeripheryReinfBeamDamp":65},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.980},
 
 		// general tire values
@@ -459,14 +459,14 @@
 
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
-		{"slidingFrictionCoef":1.02},
+		{"slidingFrictionCoef":1.05},
 		{"treadCoef":0.48},
 		{"stribeckExponent":1.50},
 		{"stribeckVelMult":1.02},
 
 		// advanced friction values
-		{"noLoadCoef":1.98},
-		{"loadSensitivitySlope":0.000255},
+		{"noLoadCoef":1.95},
+		{"loadSensitivitySlope":0.000225},
 		{"fullLoadCoef":0.70},
 		{"softnessCoef":0.99},
 
