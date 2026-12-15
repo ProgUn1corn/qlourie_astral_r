@@ -747,6 +747,9 @@
 		"value":5500
 	},
 	"slotType" : "Astral_safari_rally2",
+	"components": {
+		"lights":{"safariFlash":true}
+	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_snorkel", ["Astral_snorkel","Astral_carbody"]],

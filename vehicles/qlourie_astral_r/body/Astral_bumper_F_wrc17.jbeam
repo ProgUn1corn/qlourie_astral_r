@@ -538,6 +538,7 @@
 		["$=$components.brakes.ductMesh", ["Astral_duct_F"], [], {"pos":{"x": 0.80, "y":"$=$components.brakes.ductPosY", "z":"$=$components.brakes.ductPosZ"}, "scale":{"x":-1,  "y":1.0,  "z":1.0}, "rot":{"x":0, "y":0, "z":0}}],
 	],
 	"components": {
+		"lights":{"safariFlash":true},
 		"brakes":{
 			"brakeVentingCoef_F":1.15
 		},

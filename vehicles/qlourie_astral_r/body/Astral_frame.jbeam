@@ -8,8 +8,10 @@
 	"slotType" : "Astral_frame",
 	"electrics":{
 		"customValues":[
-			["electricsName", "electricsDefault"],
+			["electricsName", "electricsDefault", "electricsFunction"],
 			["hoodLift", 0],
+			// Flash both headlights in Stage without switching the auxiliary lights or dashboard indicator.
+			["astralHighbeam", 0, "$=$components.lights.safariFlash and 'max(electrics.highbeam, (electrics.engineMapNumber or 1) > 1 and electrics.ignitionLevel >= 2 and pwm(1, 2.5, 0.5) or 0)' or 'electrics.highbeam'"],
 		],
 	},
 	"events":[

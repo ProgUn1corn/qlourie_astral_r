@@ -22,7 +22,7 @@
 			}}],
 		["Astral_headlight_R_high_bulb", ["led_headlight_white_30W"], [], "led_headlight_white_30W", "Right High Beam LED Unit",
 			{"coreSlot":true, "variables":{
-				"$electric":"highbeam", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
+				"$electric":"astralHighbeam", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
 				"$posX":-0.574, "$posY":-1.812, "$posZ":0.629,
 				"$rotX":0, "$rotY":0, "$rotZ":180,
 				"$deformGroup":"", "$shadowEnable":1
@@ -142,7 +142,7 @@
 			}}],
 		["Astral_headlight_L_high_bulb", ["led_headlight_white_30W"], [], "led_headlight_white_30W", "Left High Beam LED Unit",
 			{"coreSlot":true, "variables":{
-				"$electric":"highbeam", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
+				"$electric":"astralHighbeam", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
 				"$posX":0.574, "$posY":-1.812, "$posZ":0.629,
 				"$rotX":0, "$rotY":0, "$rotZ":180,
 				"$deformGroup":"", "$shadowEnable":1
