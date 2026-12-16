@@ -118,7 +118,7 @@ local function fillMeasurements(result, side, rim, put, zh, en)
   local roundedToe = math.floor(math.abs(toe) + 0.5)
   put(4, mean('camber_deg'))
   put(5, math.abs(toe) < 1 and 0 or (toe < 0 and -roundedToe or roundedToe))
-  put(6, front and mean('caster_deg'))
+  if front then put(6, mean('caster_deg')) end
   put(7, stopped.height_mm[front and 'front' or 'rear'].mean)
   put(8, mean('load_kg'))
 
@@ -214,6 +214,7 @@ function M.build(result, vdata)
     fillMeasurements(result, side, inches * 25.4, axle, zh, en)
   end
   shimNotes(result, zh, en)
+  put('G6', result.stopped.wheelbase_mm.mean)
   put('D15', result.geometry.steering)
   put('G15', tonumber(format('%.0f', result.geometry.inner)))
   put('D' .. (30 + offset), raw('fuel'))

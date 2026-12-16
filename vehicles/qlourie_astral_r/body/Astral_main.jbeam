@@ -1051,7 +1051,7 @@
 		["rc5l",  0.709, -0.852, 0.801, {"selfCollision":false}],
 		["rc6l",  0.569, -0.326, 1.199],
 		["rc7l",  0.551,  0.745, 1.239, {"selfCollision":false}],
-		{"nodeWeight":3.0},
+		{"nodeWeight":2.5},
 		{"group":[""]}
 		["rcr",  0, 0.2, 0.55, {"collision":false, "selfCollision":false}],
 	],
@@ -1110,7 +1110,7 @@
 		["fs1r", "rc5r"],
 		["fs1l", "rc5l"],
 		// rigidifier
-		{"beamSpring":1501500,"beamDamp":100},
+		{"beamSpring":1001500,"beamDamp":100},
 		{"beamDeform":35000},
 		["rcr", "a76"],
 		["rcr", "a77"],
@@ -1201,10 +1201,10 @@
 	],
 	"components": {
 		"chassis":{
-			"frontWeight":5.86
-			"centerWeight":5.28
-			"rearWeight":5.48
-			"stiffnessMulti":0.75
+			"frontWeight":5.76
+			"centerWeight":5.18
+			"rearWeight":5.18
+			"stiffnessMulti":0.70
 		},
 	}
 },

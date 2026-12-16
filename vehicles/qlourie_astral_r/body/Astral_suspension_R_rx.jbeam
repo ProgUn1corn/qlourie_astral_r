@@ -14,10 +14,10 @@
 	"slotType" : "Astral_group_R",
 	"slots2" : [
 		["name"                      , "allowTypes"                  , "denyTypes", "default"                      , "description"],
-		["Astral_hubs_R"             , ["wheel_R_5"]                 , []         , "Astral_wheels_R_17x8_c0"      , "Rear Wheels"    , {"nodeOffset":{"x":0.306,"y":1.26,"z":0.070}}],
+		["Astral_hubs_R"             , ["wheel_R_5"]                 , []         , "Astral_wheels_R_17x8_c0"      , "Rear Wheels"    , {"nodeOffset":{"x":0.296,"y":1.26,"z":0.070}}],
 		["Astral_brake_assembly_R", ["Astral_brake_assembly_R"], [], "Astral_brake_assembly_R", "Rear Brake", {"nodeOffset":{"x":0,"y":1.26,"z":0.070}}],
 		["Astral_brake_duct_R_rally2", ["Astral_brake_duct_R_rally2"], []         , "Astral_brake_duct_R_no_rally2", "Rear Brake Duct", {"coreSlot":true}],
-		["Astral_spring_R_rx"        , ["Astral_spring_R_rx"]        , []         , "Astral_spring_R_rx_285"       , "Rear Springs"],
+		["Astral_spring_R_rx"        , ["Astral_spring_R_rx"]        , []         , "Astral_spring_R_rx_325"       , "Rear Springs"],
 		["Astral_valving_R_rx"       , ["Astral_valving_R_rx"]       , []         , "Astral_valving_R_rx_l"        , "Rear Valving"   , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}]
 	],
 	"variables": [
@@ -166,9 +166,9 @@
 		// camber
 		{"beamSpring":4501000,"beamDamp":180},
 		{"breakGroup":"wheel_RR"},
-		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*3.074+0.00680","beamPrecompressionTime":0.2}],
+		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*3.074+0.00710","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_RL"},
-		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*3.074+0.00680","beamPrecompressionTime":0.2}],
+		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*3.074+0.00710","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
@@ -425,7 +425,7 @@
 	"slotType" : "Astral_group_R",
 	"slots2" : [
 		["name"                      , "allowTypes"                  , "denyTypes", "default"                      , "description"],
-		["Astral_hubs_R"             , ["wheel_R_5"]                 , []         , "Astral_wheels_R_17x8_c0"      , "Rear Wheels"    , {"nodeOffset":{"x":0.314,"y":1.26,"z":0.176}}],
+		["Astral_hubs_R"             , ["wheel_R_5"]                 , []         , "Astral_wheels_R_17x8_c0"      , "Rear Wheels"    , {"nodeOffset":{"x":0.303,"y":1.26,"z":0.176}}],
 		["Astral_brake_assembly_R", ["Astral_brake_assembly_R"], [], "Astral_brake_assembly_R", "Rear Brake", {"nodeOffset":{"x":0,"y":1.26,"z":0.176}}],
 		["Astral_brake_duct_R_rally2", ["Astral_brake_duct_R_rally2"], []         , "Astral_brake_duct_R_no_rally2", "Rear Brake Duct", {"coreSlot":true}],
 		["Astral_spring_R_rx3"       , ["Astral_spring_R_rx3"]       , []         , "Astral_spring_R_rx3_32"       , "Rear Springs"],
@@ -576,9 +576,9 @@
 		// camber
 		{"beamSpring":4501000,"beamDamp":180},
 		{"breakGroup":"wheel_RR"},
-		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*2.745-0.00356","beamPrecompressionTime":0.2}],
+		["rh2r","rw1rr", {"precompressionRange":"$=$camber_R*2.745-0.00366","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_RL"},
-		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*2.745-0.00436","beamPrecompressionTime":0.2}],
+		["rh2l","rw1ll", {"precompressionRange":"$=$camber_R*2.745-0.00446","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 

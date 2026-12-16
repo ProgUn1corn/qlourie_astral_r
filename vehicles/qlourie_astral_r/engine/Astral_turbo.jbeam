@@ -56,7 +56,7 @@
 		["airb1",  0.036, -1.583, 0.662],
 		["airb2", -0.077, -1.456, 0.596],
 		// turbo and intercooler
-		{"nodeWeight":6},
+		{"nodeWeight":5.4},
 		{"group":["Astral_turbo"]},
 		["tb1", 0.271, -1.275, 0.494, {"selfCollision":false, "isExhaust":"mainEngine"}],
 		// down pipe
@@ -331,7 +331,7 @@
 		["airb1",  0.036, -1.583, 0.662],
 		["airb2", -0.077, -1.456, 0.596],
 		// turbo and intercooler
-		{"nodeWeight":6},
+		{"nodeWeight":5.4},
 		{"group":["Astral_turbo"]},
 		["tb1", 0.271, -1.275, 0.494, {"selfCollision":false, "isExhaust":"mainEngine"}],
 		// down pipe
@@ -606,7 +606,7 @@
 		["airb1",  0.036, -1.583, 0.662],
 		["airb2", -0.077, -1.456, 0.596],
 		// turbo and intercooler
-		{"nodeWeight":8},
+		{"nodeWeight":6},
 		{"group":["Astral_turbo"]},
 		["tb1", 0.271, -1.275, 0.494, {"selfCollision":false, "isExhaust":"mainEngine"}],
 		// down pipe

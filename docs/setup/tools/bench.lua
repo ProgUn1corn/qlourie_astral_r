@@ -190,6 +190,17 @@ local function sample(f, r, stationary)
       phaseX[i], phaseY[i] = phaseX[i] + math.cos(angle), phaseY[i] + math.sin(angle)
     end
   end
+  -- Average both rim rings so wheel offset is included even on a cambered axle.
+  local centers = {}
+  for i, key in ipairs(corners) do
+    local sum, n = vec3(0,0,0), 0
+    for _, id in pairs(wheel[key].nodes) do
+      sum, n = sum + pos(id), n + 1
+    end
+    assert(n > 0, 'Missing rim nodes: ' .. key)
+    centers[i] = sum / n
+  end
+  row[23] = (centers[1] + centers[2] - centers[3] - centers[4]):dot(f) * 500
   return row
 end
 observe(function(dt)
@@ -354,7 +365,7 @@ result.mixedN = counts.mixed
 result.outlierN = counts.low + counts.high - result.lowN - result.highN
 result.invalidN, result.rollingN, result.mass_kg = counts.invalid, nRolling, massSum / nMass
 local function packet(stat)
-  local p = {height_mm = {}, wheels = {}}
+  local p = {height_mm = {}, wheels = {}, wheelbase_mm = stat(23)}
   for i, name in ipairs({'fg3l','fg3r','rg1l','rg1r','front','rear'}) do p.height_mm[name] = stat(i) end
   for j, wheel in ipairs({'FL','FR','RL','RR'}) do
     p.wheels[wheel] = {}

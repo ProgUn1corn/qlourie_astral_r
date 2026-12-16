@@ -14,9 +14,9 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"               , "allowTypes"           , "denyTypes", "default"               , "description"],
-		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.309,"y":-1.287,"z":0.076}}],
+		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.299,"y":-1.287,"z":0.076}}],
 		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.076}}],
-		["Astral_spring_F_rx" , ["Astral_spring_F_rx"] , []         , "Astral_spring_F_rx_325", "Front Springs"],
+		["Astral_spring_F_rx" , ["Astral_spring_F_rx"] , []         , "Astral_spring_F_rx_365", "Front Springs"],
 		["Astral_valving_F_rx", ["Astral_valving_F_rx"], []         , "Astral_valving_F_rx_l" , "Front Valving"   , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}],
 	],
 	"variables": [
@@ -179,9 +179,9 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.750+0.00640","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.750+0.00650","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.750+0.00640","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.750+0.00650","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
@@ -435,7 +435,7 @@
 	"slotType" : "Astral_group_F",
 	"slots2" : [
 		["name"               , "allowTypes"           , "denyTypes", "default"               , "description"],
-		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.319,"y":-1.287,"z":0.181}}],
+		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.306,"y":-1.287,"z":0.181}}],
 		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.181}}],
 		["Astral_spring_F_rx3", ["Astral_spring_F_rx3"], []         , "Astral_spring_F_rx3_30", "Front Springs"],
 		["Astral_valving_F_rx", ["Astral_valving_F_rx"], []         , "Astral_valving_F_rx_l" , "Front Valving"   , {"coreSlot":true, "beamDeform":65000, "beamStrength":125000}],
@@ -599,9 +599,9 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.678-0.00426","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.678-0.00436","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.678-0.00526","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.678-0.00536","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
