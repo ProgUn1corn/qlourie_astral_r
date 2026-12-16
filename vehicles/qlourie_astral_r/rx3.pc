@@ -84,7 +84,7 @@
     "Astral_spring_R_rx3":"Astral_spring_R_rx3_32",
     "Astral_steering":"Astral_steering_h",
     "Astral_strwheel":"Astral_strwheel",
-    "Astral_strwheel_hub":"Astral_strwheel_hub",
+    "Astral_strwheel_hub":"",
     "Astral_subframe_F":"Astral_subframe_F",
     "Astral_subframe_R":"Astral_subframe_R",
     "Astral_suspension_F":"Astral_strut_F",

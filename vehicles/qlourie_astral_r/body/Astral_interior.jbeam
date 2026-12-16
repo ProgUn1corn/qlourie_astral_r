@@ -1665,21 +1665,21 @@
 		// --RX CENTER NET--
 		// Tension along the upper and lower straps
 		{"beamType":"|ANISOTROPIC","beamPrecompression":0.995},
-		{"beamSpring":0,"beamDamp":5,"springExpansion":5000,"dampExpansion":3,"transitionZone":0.01},
+		{"beamSpring":0,"beamDamp":5,"springExpansion":10000,"dampExpansion":3,"transitionZone":0.01},
 		["snf1", "snf2"],
 		["snf2", "snf3"],
 		["snf6", "snf5"],
 		["snf5", "snf4"],
 		// Flexible webbing
 		{"beamType":"|NORMAL","beamPrecompression":1,"springExpansion":"","dampExpansion":"","transitionZone":""},
-		{"beamSpring":1000,"beamDamp":5},
+		{"beamSpring":2500,"beamDamp":5},
 		["snf2", "snf5"],
 		["snf1", "snf5"],
 		["snf6", "snf2"],
 		["snf2", "snf4"],
 		["snf5", "snf3"],
 		// Lateral damping
-		{"beamSpring":0,"beamDamp":5},
+		{"beamSpring":0,"beamDamp":10},
 		["snf2", "a79"],
 		["snf5", "a12"],
 		// Fixed ends
@@ -1707,7 +1707,7 @@
 		// Limit webbing travel toward the handbrake
 		{"beamType":"|SUPPORT","beamPrecompression":0.98,"beamLongBound":2},
 		{"beamSpring":12000,"beamDamp":5},
-		["snf2", "a83"],
+		["snf2", "a87"],
 		["snf2", "a47"],
 		{"beamPrecompression":0.99,"beamLongBound":2},
 		{"beamSpring":24000,"beamDamp":5},
