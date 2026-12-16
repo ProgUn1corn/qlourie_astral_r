@@ -25,7 +25,7 @@
 		["$dampClicks_bump_F_fast", "range", "C", "Dampers and Springs", 0.5, 0, 1, "HS Bump", "dampClicks_bump_F_fast", {"stepDis":1,"minDis":-20,"maxDis":0,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_rebound_F", "range", "R", "Dampers and Springs", -20, -40, 0, "Rebound", "dampClicks_rebound_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_stop_F", "range", "HBS", "Dampers and Springs", -8, -16, 0, "HBS Damping", "dampClicks_stop_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
-		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.040, 0.035, 0.045, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":35,"maxDis":45,"subCategory":"Front Damper Internal"}],
+		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.035, 0.030, 0.040, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":30,"maxDis":40,"subCategory":"Front Damper Internal"}],
 		["$dampGas_F", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Gas Internal Pressure", "dampGas_F", {"stepDis":25,"subCategory":"Front Damper Internal"}],
 		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.015, 0.003, 0.036, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-12,"maxDis":21,"subCategory":"Front Damper - 3+1-Way"}], // fg3 122mm at 15km/h neutral
 		["$lrsShim_F", "range", "mm", "Dampers and Springs", 0, -0.001, 0.001, "LRS Shim", "lrsShim_F", {"stepDis":0.5,"minDis":1,"maxDis":3,"subCategory":"Front Damper Internal"}],
@@ -220,7 +220,7 @@
 			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
 		],
 		// helper spring
-		{"beamSpring":8000,"beamDamp":10},
+		{"beamSpring":5000,"beamDamp":10},
 		["fhe1r", "fcl1r", {"precompressionRange":0.091,"beamPrecompressionTime":0.3}],
 		["fhe1l", "fcl1l", {"precompressionRange":0.091,"beamPrecompressionTime":0.3}],
 		// helper stopper
@@ -323,7 +323,7 @@
 		["fs2r","fs1r", {
 			// bump spring
 			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_F-0.305","shortBoundRange":0,"boundZone":0.01,
-			"beamLimitSpring":20000}
+			"beamLimitSpring":10000}
 		],
 		{"breakGroup":"damper_FL"},
 		{"beamDeform":125000,"beamStrength":175000},
@@ -356,7 +356,7 @@
 		["fs2l","fs1l", {
 			// bump spring
 			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_F-0.305","shortBoundRange":0,"boundZone":0.01,
-			"beamLimitSpring":20000}
+			"beamLimitSpring":10000}
 		],
 		{"breakGroup":""},
 

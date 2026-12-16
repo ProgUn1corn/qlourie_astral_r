@@ -564,8 +564,8 @@
 
 		// advanced friction values
 		{"noLoadCoef":1.96},
-		{"loadSensitivitySlope":0.000241},
-		{"fullLoadCoef":0.66},
+		{"loadSensitivitySlope":0.000251},
+		{"fullLoadCoef":0.65},
 		{"softnessCoef":1},
 
 		// deform values
@@ -663,7 +663,7 @@
 		// advanced friction values
 		{"noLoadCoef":1.96},
 		{"loadSensitivitySlope":0.000251},
-		{"fullLoadCoef":0.66},
+		{"fullLoadCoef":0.65},
 		{"softnessCoef":1},
 
 		// deform values
