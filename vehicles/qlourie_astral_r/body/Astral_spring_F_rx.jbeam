@@ -30,7 +30,7 @@
 	"components": {
 		"springs":{
 			"kF":30000,
-			"lengthF":0.020,
+			"lengthF":0.052,
 		},
 	}
 },
@@ -65,7 +65,7 @@
 	"components": {
 		"springs":{
 			"kF":28500,
-			"lengthF":-0.027,
+			"lengthF":-0.047,
 		},
 	}
 },
@@ -100,7 +100,7 @@
 	"components": {
 		"springs":{
 			"kF":32500,
-			"lengthF":-0.036,
+			"lengthF":-0.056,
 		},
 	}
 },
@@ -135,7 +135,7 @@
 	"components": {
 		"springs":{
 			"kF":36500,
-			"lengthF":-0.044,
+			"lengthF":-0.064,
 		},
 	}
 },

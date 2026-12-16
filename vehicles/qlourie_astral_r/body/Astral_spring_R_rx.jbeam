@@ -65,7 +65,7 @@
 	"components": {
 		"springs":{
 			"kR":24500,
-			"lengthR":-0.022,
+			"lengthR":-0.041,
 		},
 	}
 },
@@ -100,7 +100,7 @@
 	"components": {
 		"springs":{
 			"kR":28500,
-			"lengthR":-0.034,
+			"lengthR":-0.053,
 		},
 	}
 },
@@ -135,7 +135,7 @@
 	"components": {
 		"springs":{
 			"kR":32500,
-			"lengthR":-0.042,
+			"lengthR":-0.061,
 		},
 	}
 },
