@@ -148,7 +148,6 @@ function M.build(result, vdata)
   local function put(address, value)
     cells[address] = value and value ~= '' and value or missing
   end
-  -- activePartsData is the slot loader's snapshot of the installed JBeam definitions.
   local function part(slot)
     return vdata.activePartsData[parts[slot]] or {}
   end
@@ -222,7 +221,6 @@ function M.build(result, vdata)
   put('G' .. (30 + offset), not spare.partName and 0 or tonumber((partName(spare):match('^(%d+)%s'))))
   put('D' .. (35 + offset), gearLabel(part(matchingSlot(parts, 'Astral_gearratio_')), model))
   put('G' .. (35 + offset), partName(part('Astral_finaldrive')):gsub('x', ' × '))
-  -- Keep the full-pedal formulas editable when the user changes the cylinder or balance bar.
   local frontBar, rearBar = require('astralBrakePressure')(vdata)
   put('I1', vdata.components.brakes.referencePressureBar)
   put('I2', raw('maxPressure'))

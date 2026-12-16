@@ -2,8 +2,7 @@
 -- If a copy of the bCDDL was not distributed with this
 -- file, You can obtain one at http://beamng.com/bCDDL-1.1.txt
 
-local M = {}
-M.type = "auxiliary"
+local M = {type = "auxiliary", defaultOrder = 0}
 
 local rpmToAV = 0.104719755
 local stoppedSpeed = 0.5 -- m/s
@@ -15,6 +14,13 @@ local previousTorqueLimit
 local presetIndex = 1
 local allowed = false
 local state = "off"
+local handbrakeThreshold
+
+local function sampleHandbrake()
+  local e = electrics.values
+  local input = e.parkingbrake_input or 0
+  e.handbrakeRelease = (input > 0 and input >= handbrakeThreshold) and 1 or 0
+end
 
 local function updateSimpleControlButtons()
   local preset = presets[presetIndex]
@@ -40,7 +46,6 @@ local function setState(nextState)
     if engine.astralMapTorqueLimit or preset.torquePercent < 100 then
       previousTorqueLimit = engine.maxTorqueLimit
       local launchLimit = preset.torquePercent < 100 and engine.maxTorque * preset.torquePercent / 100 or math.huge
-      -- The launch preset replaces the driving MAP's limit until launch ends.
       engine.maxTorqueLimit = engine.astralMapTorqueLimit and launchLimit or math.min(previousTorqueLimit, launchLimit)
     end
   elseif not limitTorque and previousTorqueLimit then
@@ -60,8 +65,7 @@ local function setState(nextState)
   if state == "armed" then
     guihooks.message({txt = "vehicle.astral.launch.active", context = {preset = presetIndex, rpm = preset.rpm, torque = preset.torquePercent}}, 2, "vehicle.astral.launch")
   elseif state == "standby" then
-    local threshold = controller.getController("handbrakeRelease").threshold
-    guihooks.message({txt = "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", threshold * 100)}}, 2, "vehicle.astral.launch")
+    guihooks.message({txt = "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", handbrakeThreshold * 100)}}, 2, "vehicle.astral.launch")
   elseif state == "ready" then
     guihooks.message({txt = "vehicle.astral.launch.ready", context = {preset = presetIndex}}, 2, "vehicle.astral.launch")
   end
@@ -101,6 +105,7 @@ local function selectPreset(index)
 end
 
 local function updateFixedStep(dt)
+  sampleHandbrake()
   if state == "off" then return end
   local speed = math.abs(obj:getGroundSpeed())
   if speed >= exitSpeed then
@@ -109,7 +114,6 @@ local function updateFixedStep(dt)
   end
   local handbrake = electrics.values.handbrakeRelease == 1
   local stopped = speed <= stoppedSpeed
-  -- Accept a ready release even if the car starts moving in this same step.
   if state == "ready" and not handbrake then
     setState(stopped and "releasing" or "launching")
   elseif state == "releasing" then
@@ -151,7 +155,7 @@ local function setParameters(parameters)
 end
 
 local function reset()
-  -- BeamNG resets the powertrain before resetting vehicle controllers.
+  sampleHandbrake()
   previousTorqueLimit = nil
   allowed = false
   setState("off")
@@ -159,6 +163,8 @@ local function reset()
 end
 
 local function init(jbeamData)
+  local release = v.data.variables and v.data.variables["$hbRelease"]
+  handbrakeThreshold = release and release.val or 0.4
   engine = powertrain.getDevice(jbeamData.engineName or "mainEngine")
   electricsName = jbeamData.electricsName or "twoStep"
   presets = jbeamData.presets
@@ -178,7 +184,6 @@ local function deserialize(data)
   if presets[data.presetIndex] then
     presetIndex = data.presetIndex
   elseif data.rpm then
-    -- Older saves stored the selected RPM directly.
     for i, preset in ipairs(presets) do
       if preset.rpm == data.rpm then
         presetIndex = i

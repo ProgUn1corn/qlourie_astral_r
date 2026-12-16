@@ -21,37 +21,14 @@ local flashTimer = 0
 local flashSwitch = false
 local keepLowerLEDsOn = true
 local stallWarningEngine = nil
-local hasStallWarning = false
 
-local function isFiniteNumber(value)
-  return type(value) == "number" and value == value and value > -math.huge and value < math.huge
+local function asArray(value)
+  return type(value) == "table" and value or {value}
 end
 
-local function readGearValues(value, defaultValue, parameterName)
-  local values = {}
-  local previousValue = defaultValue
-
-  if type(value) == "table" then
-    for i, entry in ipairs(value) do
-      if isFiniteNumber(entry) then
-        previousValue = entry
-      else
-        local gearName = i == 1 and "neutral" or ("gear " .. (i - 1))
-        log("W", "multiShiftLights", "Invalid " .. parameterName .. " for " .. gearName .. "; using " .. previousValue)
-      end
-      values[i] = previousValue
-    end
-    if #values == 0 then
-      log("W", "multiShiftLights", "Empty " .. parameterName .. " array; using " .. defaultValue .. " for all gears.")
-      values[1] = defaultValue
-    end
-  else
-    if value ~= nil and not isFiniteNumber(value) then
-      log("W", "multiShiftLights", "Invalid " .. parameterName .. "; using " .. defaultValue .. " for all gears.")
-    end
-    values[1] = isFiniteNumber(value) and value or defaultValue
-  end
-  return values
+local function rpmValue(value, fallback)
+  if type(value) == "number" and math.abs(value) < math.huge then return value end
+  return fallback
 end
 
 local function updateGFX(dt)
@@ -62,10 +39,13 @@ local function updateGFX(dt)
 
   local profileIndex = min(max(floor(gearIndex) + 1, 1), #lightProfiles)
   local profile = lightProfiles[profileIndex]
-  local lightSteps = profile.steps
+  local isOverMaxRPM = rpm >= profile.maxRPM
+  local shiftFlashing = isOverMaxRPM and flashOnShift
 
-  for _, v in ipairs(lightSteps) do
-    electrics.values[v.electricsName] = 0
+  for _, v in ipairs(profile.steps) do
+    local lit = gearIndex >= 0 and not shiftFlashing and rpm >= v.startRPM
+      and (keepLowerLEDsOn or rpm < v.endRPM or isOverMaxRPM)
+    electrics.values[v.electricsName] = lit and 1 or 0
   end
 
   -- Reverse turns off all shift lights; array entry 1 is reserved for neutral.
@@ -82,19 +62,10 @@ local function updateGFX(dt)
     return
   end
 
-  local isOverMaxRPM = rpm >= profile.maxRPM
-  local shiftFlashing = isOverMaxRPM and flashOnShift
-
-  for _, v in ipairs(lightSteps) do
-    if not shiftFlashing and rpm >= v.startRPM and (keepLowerLEDsOn or rpm < v.endRPM or isOverMaxRPM) then
-      electrics.values[v.electricsName] = 1
-    end
-  end
-
   electrics.values.shouldShift = isOverMaxRPM
 
   flashTimer = max(flashTimer - dt, 0)
-  if shiftFlashing or (hasStallWarning and stallWarningEngine.isStalled) then
+  if shiftFlashing or (stallWarningEngine and stallWarningEngine.isStalled) then
     if flashTimer <= 0 then
       flashSwitch = not flashSwitch
       flashTimer = flashDuration
@@ -115,47 +86,29 @@ local function init(jbeamData)
   flashTimer = 0
   flashSwitch = false
   lightProfiles = {}
-  stallWarningEngine = nil
-  hasStallWarning = false
 
   local usesDirectRPM = jbeamData.maxRPM ~= nil
-  local gearValues
-  if usesDirectRPM then
-    gearValues = readGearValues(jbeamData.maxRPM, 7000, "maxRPM")
-  else
-    gearValues = readGearValues(jbeamData.maxEngineRPMOffset, 0, "maxEngineRPMOffset")
-  end
-  local engine = nil
-
-  if jbeamData.engineName and (usesDirectRPM or jbeamData.maxEngineRPMOffset ~= nil) then
-    engine = powertrain.getDevice(jbeamData.engineName)
-    if engine and (usesDirectRPM or isFiniteNumber(engine.maxRPM)) then
-      stallWarningEngine = engine
-      hasStallWarning = jbeamData.hasStallWarning or false
-    else
-      log("W", "multiShiftLights", "Engine or engine.maxRPM unavailable; using maxRPM or the 7000 RPM default.")
-      engine = nil
-    end
-  end
+  local gearValues = asArray(jbeamData.maxRPM or jbeamData.maxEngineRPMOffset)
+  local rpmRanges = asArray(jbeamData.rpmRange)
+  local configured = usesDirectRPM or jbeamData.maxEngineRPMOffset ~= nil
+  local engine = configured and jbeamData.engineName and powertrain.getDevice(jbeamData.engineName)
+  local engineRPM = engine and rpmValue(engine.maxRPM)
+  stallWarningEngine = jbeamData.hasStallWarning and (usesDirectRPM or engineRPM) and engine or nil
 
   inputElectricsName = jbeamData.inputElectricsName or "rpm"
-  keepLowerLEDsOn = jbeamData.keepLEDsActive == nil and true or jbeamData.keepLEDsActive
+  keepLowerLEDsOn = jbeamData.keepLEDsActive ~= false
   flashOnShift = jbeamData.flashOnShift ~= false
   flashDuration = jbeamData.flashDuration or 0.1
 
-  local rpmRanges = readGearValues(jbeamData.rpmRange, 3000, "rpmRange")
   local steps = jbeamData.outputElectrics or {}
   local stepCount = #steps
-
-  for gearIndex = 1, max(#gearValues, #rpmRanges) do
-    local value = gearValues[min(gearIndex, #gearValues)]
-    local rpmRange = rpmRanges[min(gearIndex, #rpmRanges)]
-    local maxRPM
-    if usesDirectRPM then
-      maxRPM = value
-    else
-      maxRPM = engine and (engine.maxRPM - value) or 7000
-    end
+  local value = usesDirectRPM and 7000 or 0
+  local rpmRange = 3000
+  for gearIndex = 1, max(#gearValues, #rpmRanges, 1) do
+    value = rpmValue(gearValues[gearIndex], value)
+    rpmRange = rpmValue(rpmRanges[gearIndex], rpmRange)
+    local maxRPM = value
+    if not usesDirectRPM then maxRPM = engineRPM and engineRPM - value or 7000 end
     local minRPM = jbeamData.minRPM or (maxRPM - rpmRange)
     local rpmStep = (maxRPM - minRPM) / max(stepCount, 1)
     local profile = {maxRPM = maxRPM, steps = {}}
@@ -165,14 +118,8 @@ local function init(jbeamData)
     lightProfiles[gearIndex] = profile
   end
 
-  flashingLEDsOn = {}
-  flashingLEDsOff = {}
-  for _, v in pairs(jbeamData.flashingOutputElectrics or {}) do
-    table.insert(flashingLEDsOn, v)
-  end
-  for _, v in pairs(jbeamData.flashingAlternateOutputElectrics or {}) do
-    table.insert(flashingLEDsOff, v)
-  end
+  flashingLEDsOn = jbeamData.flashingOutputElectrics or {}
+  flashingLEDsOff = jbeamData.flashingAlternateOutputElectrics or {}
 end
 
 M.init = init

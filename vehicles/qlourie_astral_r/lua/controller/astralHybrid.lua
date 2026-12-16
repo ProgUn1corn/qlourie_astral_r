@@ -1,6 +1,5 @@
 -- Rally1 P3 hybrid. Torque is in rotor Nm, work in J, pack power positive on discharge.
 local M = {type = "auxiliary"}
-local buttons = require("astralHybridButtons")
 local sequential = require("controller/vehicleController/shiftLogic/sequentialGearbox")
 local motor, battery, engine, clutch, gearbox
 local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLimits
@@ -15,7 +14,6 @@ local evClutchSource, savedStarterDisabled, restartTimer
 local rpmPerAV = 30 / math.pi
 local boostFadeRPM = 200
 local roadStates = {"ice", "hybrid", "ev"}
-local pedalEpsilon = 1e-6 -- direct inputs arrive as floats; preserve strict threshold comparisons
 
 local function stageMode()
   return (electrics.values.engineMapNumber or 1) > 1
@@ -57,6 +55,23 @@ local function publish()
   e.astralHybridBoostMap = maps.boost
 end
 
+local selectors = {
+  {kind = "kit", label = "KIT", color = "BDC8CD"},
+  {kind = "regen", label = "REG", color = "69D4F2"},
+  {kind = "boost", label = "BST", color = "FFAB6C"},
+}
+
+function M.updateSimpleControlButtons()
+  if not playerInfo.anyPlayerSeated or electrics.values.astralHybridFitted ~= 1 then return end
+  for _, selector in ipairs(selectors) do
+    local index = maps[selector.kind]
+    local id = "astral_hybrid_" .. selector.kind
+    extensions.ui_simplePowertrainControl.setButton(id, selector.label .. " " .. index,
+      id .. "_" .. index, selector.color, nil,
+      string.format("controller.getControllerSafe('astralHybrid').cycleMap('%s')", selector.kind))
+  end
+end
+
 function M.setMap(kind, index)
   if not maps[kind] or type(index) ~= "number" or index < 1 or index > 3 or index % 1 ~= 0 then return end
   if maps[kind] == index then return end
@@ -71,7 +86,7 @@ function M.setMap(kind, index)
   end
   maps[kind] = index
   publish()
-  buttons.update()
+  M.updateSimpleControlButtons()
   if electrics.values.astralHybridFitted == 1 then
     controller.getControllerSafe("gauge").displayPopupMessage(kind == "kit" and "hybridKit" or "hybridMaps", kind, 1.6)
   end
@@ -131,11 +146,11 @@ end
 local function countDeploy(joules)
   local before = deployedJ
   if before == 0 and joules > 0 then releaseCount = releaseCount + 1 end
-  budgetJ = math.max(0, budgetJ - joules)
+  budgetJ = budgetJ - joules
   deployedJ = before + joules
   local resetJ = energyCounters.resetRegenDeployKJ * 1000
   if before <= resetJ and deployedJ > resetJ then validJ = 0 end
-  if budgetJ < 1e-6 then
+  if budgetJ < 1 then
     budgetJ, startBoost, forceNeedsLift = 0, false, true
   end
 end
@@ -205,7 +220,7 @@ local function requestMotorTorque(av, dt)
     if stage and kitLockRemaining > 0 and stageMaps[maps.kit].kitEnabled then
       maps.kit = 1
       publish()
-      buttons.update()
+      M.updateSimpleControlButtons()
     end
   end
   kitLockRemaining = math.max(0, kitLockRemaining - dt)
@@ -224,7 +239,6 @@ local function requestMotorTorque(av, dt)
       state = "off"
       return 0
     end
-    -- The start allowance belongs to the getaway, after the handbrake-to-clutch handoff.
     if e.launchState == "standby" or e.launchState == "armed" or e.launchState == "ready" or e.launchState == "releasing" then
       state = "standby"
       return 0
@@ -251,20 +265,20 @@ local function requestMotorTorque(av, dt)
   local netNm = driveNm - regenNm
   if roadEV and av * direction < 0 and driveNm > 0 then netNm = driveNm + regenNm end
   -- Keep float pedal round-off at cancellation out of the Stage deployment counter.
-  if driveNm > 0 and regenNm > 0 and math.abs(netNm) <= pedalEpsilon * (driveNm + regenNm) then return 0 end
+  if math.abs(netNm) < 0.01 then return 0 end
   if netNm < 0 then
     local torque = av < 0 and -netNm or netNm
     dcPower, state = torque * av * motorLimits.efficiency, "regen"
     local joules = -dcPower * dt
     battery:setStoredEnergy(battery.storedEnergy + joules)
     -- These limits gate the Stage counter only. All recovered energy still charges the battery.
-    if stage and throttle < 0.30 - pedalEpsilon and brake * frontBrakeBarAtFullPedal > regenInputs.regenFrontBrakeBar + pedalEpsilon then
+    if stage and throttle < 0.30 and brake * frontBrakeBarAtFullPedal > regenInputs.regenFrontBrakeBar then
       regenCounting = true
       countRegen(joules)
     end
     return torque
   end
-  if netNm == 0 or (not stage and not roadEV) then return 0 end
+  if not stage and not roadEV then return 0 end
   if stage then
     local limitAV = math.min(engine.revLimiterAV, engine.tempRevLimiterAV)
     local rpmToLimit = (limitAV - engine.outputAV1) * rpmPerAV
@@ -347,7 +361,7 @@ local function connect()
   motor.requestMotorTorque = requestMotorTorque
   updateEngine(0)
   publish()
-  buttons.update()
+  M.updateSimpleControlButtons()
 end
 
 function M.init(data)
@@ -369,5 +383,4 @@ end
 M.initLastStage = connect
 M.reset = nop
 M.resetLastStage = connect
-M.updateSimpleControlButtons = buttons.update
 return M

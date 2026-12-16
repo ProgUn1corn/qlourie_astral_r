@@ -16,11 +16,12 @@
 !/vehicles/qlourie_astral_r/lua/powertrain/rally1HybridMotor.lua
 !/lua/common/astralBrakePressure.lua
 !/lua/common/astralDashReadings.lua
-!/lua/common/astralHybridButtons.lua
 !/lua/ge/extensions/astralNativeDash.lua
+!/lua/vehicle/controller/vehicleController/shiftLogic/astralSequential.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua
-!/lua/vehicle/extensions/astralLandingCsv.lua
+!/lua/vehicle/extensions/astralHybridCsv.lua
+!/lua/vehicle/extensions/astralStageCsv.lua
 !/vehicles/qlourie_astral_r/*.pc
 !/vehicles/qlourie_astral_r/info.json
 !/vehicles/qlourie_astral_r/info_*.json

@@ -37,21 +37,15 @@ end
 
 function applyLRS(damper, LRSMulti, DSVMulti)
 	local baseDamping = damper.damping
-	if not baseDamping then
-		log("W", "applyLRS", "No damping data for damper " .. tostring(damper.name))
-		return
-	end
-	if damper.damperCid then
-		obj:setBoundedBeamDamp(
-			damper.damperCid,
-			baseDamping.bump1 * DSVMulti,
-			baseDamping.LSRebound* LRSMulti,
-			baseDamping.bump2* DSVMulti,
-			baseDamping.HSRebound* LRSMulti,
-			baseDamping.velocity1,
-			baseDamping.velocityRebound
-		)
-	end
+	obj:setBoundedBeamDamp(
+		damper.damperCid,
+		baseDamping.bump1 * DSVMulti,
+		baseDamping.LSRebound* LRSMulti,
+		baseDamping.bump2* DSVMulti,
+		baseDamping.HSRebound* LRSMulti,
+		baseDamping.velocity1,
+		baseDamping.velocityRebound
+	)
 end
 
 local function update(dt)
@@ -131,7 +125,7 @@ local function init(jbeamData)
 	local dampersTable = tableFromHeaderTable(jbeamData.dampers or {})
 	for _, damperData in pairs(dampersTable) do
 		local beam = beamNameLookup[damperData.beamName]
-		if beam then
+		if beam and beam.cid then
 			local hsBeam = beamNameLookup[damperData.beamName .. "_HS"]
 			local damping = {
 				bump1 = beam.beamDamp,

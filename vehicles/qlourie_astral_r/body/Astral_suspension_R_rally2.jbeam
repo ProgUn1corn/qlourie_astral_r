@@ -690,7 +690,7 @@
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
-		["rh2r","rs1r", {
+		["rs2r","rs1r", {
 			// bump spring
 			"longBoundRange":1,"precompressionRange":-0.265,"shortBoundRange":0,"boundZone":0.010,
 			"beamLimitSpring":5000}
@@ -726,7 +726,7 @@
 			"beamLimitDampRebound":50
 			"dampCutoffHz":250}
 		],
-		["rh2l","rs1l", {
+		["rs2l","rs1l", {
 			// bump spring
 			"longBoundRange":1,"precompressionRange":-0.265,"shortBoundRange":0,"boundZone":0.010,
 			"beamLimitSpring":5000}

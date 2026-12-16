@@ -53,7 +53,6 @@ assert(result.parts.Astral_group_R == 'Astral_group_R_' .. model .. '_' .. surfa
 result.model, result.surface = model, surface
 result.hybrid = result.parts.Astral_dummy == 'Astral_hybrid_rally1'
 
--- Executed in the vehicle VM, where wheel forces, live positions and rest lengths are available.
 local vehicleCommon = [=[
 controller.mainController.setGearboxMode('realistic')
 controller.mainController.shiftToGearIndex(0)
@@ -324,7 +323,6 @@ end
 local lowStats, highStats
 local offsets = {0.033,0.097,0.217,0.311,0.406,0.509,0.593,0.714,0.019,0.084,0.172,0.279,0.364,0.449,0.578,0.651}
 for stop = 1, 48 do
-  -- Continue varying tyre phase if this custom tune has not yielded three stops in both groups.
   local offset = offsets[stop] or (stop * 0.61803398875 % 1)
   local data = run(bundle, 0.5, coastCommand, 120, offset)
   if data.invalid then

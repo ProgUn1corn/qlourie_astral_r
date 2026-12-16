@@ -51,7 +51,6 @@ local function updateGFX()
     end
     local stageRPM = values.stageAlsTargetRPM or 0
     if not turboPressureCurve and not launchActive and stageRPM > 0 then
-      -- Let the turbine hold the requested shaft speed within the selected race boost limit.
       local holdPsi = interpolate(turboPressurePSI, stageRPM)
       targetPsi = math.max(targetPsi, math.min(holdPsi, basePsi - trimPsi))
     end
@@ -62,7 +61,6 @@ local function updateGFX()
   if turboPressureCurve then
     local rpm = 0
     if targetPsi > 0 then
-      -- Find the first shaft RPM that reaches this boost on the native turbo's spline.
       local upper = turboPressurePSI[#turboPressurePSI][1]
       while rpm < upper do
         local mid = math.floor((rpm + upper) / 2)

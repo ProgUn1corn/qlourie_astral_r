@@ -49,7 +49,6 @@ local function getLiftTargetAV(dt)
 	end
 
 	timeSinceLift = timeSinceLift + dt
-	-- ECUs with a fixed floor hold at most the shaft speed seen at pedal release.
 	local targetAV = math.min(liftStartAV, minTurboAV)
 	local idleFade = clamp((engine.outputAV1 - engine.maxIdleAV) / (0.5 * engine.maxIdleAV), 0, 1)
 	return targetAV * idleFade

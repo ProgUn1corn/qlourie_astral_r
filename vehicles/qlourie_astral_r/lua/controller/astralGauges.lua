@@ -28,7 +28,6 @@ local function init(jbeamData)
     frontPressureGain = frontBar > 0 and 1 or 0
     rearPressureGain = frontBar > 0 and rearBar / frontBar or 0
   end
-  -- Ctrl+R rebuilds the vehicle while the shared GE renderer can stay loaded.
   obj:queueGameEngineLua([[
     local path = "/lua/ge/extensions/astralNativeDash.lua"
     local hash = FS:hashFileSHA1(path)

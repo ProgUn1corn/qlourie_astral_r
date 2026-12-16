@@ -157,10 +157,6 @@
 		"value":150,
 	},
 	"slotType" : "Astral_driveshaft",
-	"controller": [
-		["fileName"],
-		["peal"],
-	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_shaft", ["Astral_transfercase","Astral_chassis"]],

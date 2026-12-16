@@ -152,7 +152,7 @@ local function updateMapWeights(activeMap, dt)
 end
 
 local function updateFixedStep(dt)
-	if transfercase and transferType == "active" then
+	if transferType == "active" then
 		-- Get input value
 		local throttle = electrics.values['throttle_input'] or 0
 		local brake = electrics.values['brake_input'] or 0
@@ -204,18 +204,13 @@ local function updateFixedStep(dt)
 		e.centerDiffSteeringCut = xLockCoef
 		e.centerDiffMapTarget, e.centerDiffGain = activeMap, newLockCoef
 
-	elseif transfercase and transferType == "passive" then
-		-- RX1 also disengages the engine clutch unless the driver operates it.
+	elseif transferType == "passive" then
 		local clutchRatio = clutchRatioSmoother:get(1 - electrics.values.handbrakeRelease, dt)
 		local clutchOverride = clamp(1 - clutchRatio ^ 1.2, 0, 1)
 
 		local clutchInput = electrics.values['clutch_input'] or 0
-		local isClutchManual = clutchInput > 0.01
-		if not isClutchManual and clutchOverride >= 0.01 then
-			electrics.values.clutchOverride = clutchOverride
-		else
-			electrics.values.clutchOverride = nil
-		end
+		local autoClutch = clutchInput <= 0.01 and clutchOverride >= 0.01
+		electrics.values.clutchOverride = autoClutch and clutchOverride or nil
 	end
 end
 
@@ -227,10 +222,10 @@ end
 
 local function init(jbeamData)
 	transfercase = powertrain.getDevice(jbeamData.transfercaseName)
-	transferType = jbeamData.transferType
+	transferType = transfercase and jbeamData.transferType
 
 	-- Get tuning data for active
-	if transfercase and transferType == "active" then
+	if transferType == "active" then
 		minLockCoef = jbeamData.lockMap.minLockCoef or 0.1
 		lockRange = 1 - minLockCoef
 		steeringLockCut = jbeamData.lockMap.steeringLockCut or 0.4
@@ -258,9 +253,7 @@ local function init(jbeamData)
 			applyMaps(data.throttleMap or throttleMap, data.brakeMap or brakeMap, true)
 			updateSimpleControlButtons()
 		end
-	end
-
-	if transferType == "passive" then
+	elseif transferType == "passive" then
 		clutchRatioSmoother = newTemporalSmoothingNonLinear(24, 16, 1)
 	end
 	reset()
