@@ -4,6 +4,7 @@ local sequential = require("controller/vehicleController/shiftLogic/sequentialGe
 local motor, battery, engine, clutch, gearbox
 local motorLimits, roadMaps, regenInputs, energyCounters, releaseEnergy, stageLimits
 local frontBrakeBarAtFullPedal
+local handbrakeThreshold
 local maxShaftPowerW
 local stageMaps
 local maps = {}
@@ -249,7 +250,8 @@ local function requestMotorTorque(av, dt)
     state = roadStates[maps.kit]
   end
   if (e.ignitionLevel or 0) < 2 then state = "off"; return 0 end
-  if e.handbrakeRelease == 1 or (e.parkingbrake or 0) > 0.05 then return 0 end
+  local handbrake = e.parkingbrake_input or 0
+  if (handbrake > 0 and handbrake >= handbrakeThreshold) or (e.parkingbrake or 0) > 0.05 then return 0 end
   if state == "ice" then return 0 end
 
   local speed = math.abs(av)
@@ -336,6 +338,8 @@ function M.updateGFX(dt)
 end
 
 local function connect()
+  local release = v.data.variables and v.data.variables["$hbRelease"]
+  handbrakeThreshold = release and release.val or 0.4
   frontBrakeBarAtFullPedal = require("astralBrakePressure")(v.data)
   motor, battery = powertrain.getDevice("hybridMotor"), energyStorage.getStorage("astralHybridBattery")
   engine, gearbox, clutch = powertrain.getDevice("mainEngine"), powertrain.getDevice("gearbox"), powertrain.getDevice("clutch")

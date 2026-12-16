@@ -17,6 +17,7 @@ local minLockCoef
 local lockRange
 local basePreload
 local clutchRatioSmoother
+local handbrakeThreshold
 
 -- active values
 local preloadMultiplier
@@ -205,7 +206,9 @@ local function updateFixedStep(dt)
 		e.centerDiffMapTarget, e.centerDiffGain = activeMap, newLockCoef
 
 	elseif transferType == "passive" then
-		local clutchRatio = clutchRatioSmoother:get(1 - electrics.values.handbrakeRelease, dt)
+		local input = electrics.values.parkingbrake_input or 0
+		local handbrake = input > 0 and input >= handbrakeThreshold
+		local clutchRatio = clutchRatioSmoother:get(handbrake and 0 or 1, dt)
 		local clutchOverride = clamp(1 - clutchRatio ^ 1.2, 0, 1)
 
 		local clutchInput = electrics.values['clutch_input'] or 0
@@ -254,6 +257,8 @@ local function init(jbeamData)
 			updateSimpleControlButtons()
 		end
 	elseif transferType == "passive" then
+		local release = v.data.variables and v.data.variables["$hbRelease"]
+		handbrakeThreshold = release and release.val or 0.4
 		clutchRatioSmoother = newTemporalSmoothingNonLinear(24, 16, 1)
 	end
 	reset()

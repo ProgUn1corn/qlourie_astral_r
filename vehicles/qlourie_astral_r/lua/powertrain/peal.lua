@@ -12,12 +12,16 @@ function M.new(data)
   local shaftVelocity, shaftTorque, resetShaft = device.velocityUpdate, device.torqueUpdate, device.reset
   local invShaftInertia = 1 / data.shaftInertia
   local clutchRatioSmoother = newTemporalSmoothingNonLinear(32, 8, 1)
+  local release = v.data.variables and v.data.variables["$hbRelease"]
+  local handbrakeThreshold = release and release.val or 0.4
 
   local function updateTorque(self, dt)
     shaftTorque(self, dt)
     local driveTorque = self.outputTorque1
     local capacity = self.clutchRatio * data.clutchTorque
-    self.clutchRatio = clutchRatioSmoother:get(1 - (electrics.values.handbrakeRelease or 0), dt)
+    local input = electrics.values.parkingbrake_input or 0
+    local handbrake = input > 0 and input >= handbrakeThreshold
+    self.clutchRatio = clutchRatioSmoother:get(handbrake and 0 or 1, dt)
     local canHold = capacity > 0 and math.abs(driveTorque) <= capacity
     if self.velocityUpdate == shaftVelocity and canHold then return end
 

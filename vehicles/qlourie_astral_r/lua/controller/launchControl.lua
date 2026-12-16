@@ -16,10 +16,9 @@ local allowed = false
 local state = "off"
 local handbrakeThreshold
 
-local function sampleHandbrake()
-  local e = electrics.values
-  local input = e.parkingbrake_input or 0
-  e.handbrakeRelease = (input > 0 and input >= handbrakeThreshold) and 1 or 0
+local function handbrakeActive()
+  local input = electrics.values.parkingbrake_input or 0
+  return input > 0 and input >= handbrakeThreshold
 end
 
 local function updateSimpleControlButtons()
@@ -87,7 +86,7 @@ local function toggleLaunch()
     return
   end
 
-  setState(electrics.values.handbrakeRelease == 1 and "armed" or "standby")
+  setState(handbrakeActive() and "armed" or "standby")
 end
 
 local function selectPreset(index)
@@ -105,14 +104,13 @@ local function selectPreset(index)
 end
 
 local function updateFixedStep(dt)
-  sampleHandbrake()
   if state == "off" then return end
   local speed = math.abs(obj:getGroundSpeed())
   if speed >= exitSpeed then
     setState("off")
     return
   end
-  local handbrake = electrics.values.handbrakeRelease == 1
+  local handbrake = handbrakeActive()
   local stopped = speed <= stoppedSpeed
   if state == "ready" and not handbrake then
     setState(stopped and "releasing" or "launching")
@@ -155,7 +153,6 @@ local function setParameters(parameters)
 end
 
 local function reset()
-  sampleHandbrake()
   previousTorqueLimit = nil
   allowed = false
   setState("off")
