@@ -558,14 +558,14 @@
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.10},
-		{"stribeckExponent":1.48},
-		{"stribeckVelMult":1.03},
+		{"stribeckExponent":1.45},
+		{"stribeckVelMult":1.05},
 		{"treadCoef":0.60},
 
 		// advanced friction values
-		{"noLoadCoef":1.96},
+		{"noLoadCoef":1.95},
 		{"loadSensitivitySlope":0.000251},
-		{"fullLoadCoef":0.65},
+		{"fullLoadCoef":0.60},
 		{"softnessCoef":1},
 
 		// deform values
@@ -656,14 +656,14 @@
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.10},
-		{"stribeckExponent":1.48},
-		{"stribeckVelMult":1.03},
+		{"stribeckExponent":1.45},
+		{"stribeckVelMult":1.05},
 		{"treadCoef":0.60},
 
 		// advanced friction values
-		{"noLoadCoef":1.96},
+		{"noLoadCoef":1.95},
 		{"loadSensitivitySlope":0.000251},
-		{"fullLoadCoef":0.65},
+		{"fullLoadCoef":0.60},
 		{"softnessCoef":1},
 
 		// deform values

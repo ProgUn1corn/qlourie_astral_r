@@ -542,10 +542,10 @@
 		{"wheelTreadReinfBeamSpring":145000,"wheelTreadReinfBeamDamp":60},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
 
-		{"wheelPeripheryBeamSpring":55000,"wheelPeripheryBeamDamp":45},
+		{"wheelPeripheryBeamSpring":45000,"wheelPeripheryBeamDamp":45},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
 
-		{"wheelPeripheryReinfBeamSpring":45000,"wheelPeripheryReinfBeamDamp":45},
+		{"wheelPeripheryReinfBeamSpring":75000,"wheelPeripheryReinfBeamDamp":45},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
 
 		// general tire values
@@ -558,14 +558,14 @@
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.10},
-		{"stribeckExponent":1.48},
-		{"stribeckVelMult":1.03},
+		{"stribeckExponent":1.45},
+		{"stribeckVelMult":1.05},
 		{"treadCoef":0.60},
 
 		// advanced friction values
-		{"noLoadCoef":1.96},
+		{"noLoadCoef":1.95},
 		{"loadSensitivitySlope":0.000251},
-		{"fullLoadCoef":0.65},
+		{"fullLoadCoef":0.60},
 		{"softnessCoef":1},
 
 		// deform values
@@ -640,10 +640,10 @@
 		{"wheelTreadReinfBeamSpring":145000,"wheelTreadReinfBeamDamp":60},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
 
-		{"wheelPeripheryBeamSpring":55500,"wheelPeripheryBeamDamp":45},
+		{"wheelPeripheryBeamSpring":48000,"wheelPeripheryBeamDamp":45},
 		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
 
-		{"wheelPeripheryReinfBeamSpring":45500,"wheelPeripheryReinfBeamDamp":45},
+		{"wheelPeripheryReinfBeamSpring":76000,"wheelPeripheryReinfBeamDamp":45},
 		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
 
 		// general tire values
@@ -656,14 +656,14 @@
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.10},
-		{"stribeckExponent":1.48},
-		{"stribeckVelMult":1.03},
+		{"stribeckExponent":1.45},
+		{"stribeckVelMult":1.05},
 		{"treadCoef":0.60},
 
 		// advanced friction values
-		{"noLoadCoef":1.96},
+		{"noLoadCoef":1.95},
 		{"loadSensitivitySlope":0.000251},
-		{"fullLoadCoef":0.65},
+		{"fullLoadCoef":0.60},
 		{"softnessCoef":1},
 
 		// deform values
