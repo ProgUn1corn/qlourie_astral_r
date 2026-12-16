@@ -825,7 +825,7 @@
 			"ductPosZ":0.17
 		},
 		"steering":{
-			"limiter":0.198
+			"limiter":0.193
 		},
 		"dampers":{
 			"bumpClicks_F":24,

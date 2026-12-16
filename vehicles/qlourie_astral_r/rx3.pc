@@ -115,8 +115,8 @@
     "$brakeThickness_R":0.95,
     "$bumpsteer_F":0,
     "$bumpsteer_R":0,
-    "$camber_F":0,
-    "$camber_R":0,
+    "$camber_F":0.0004,
+    "$camber_R":0.0004,
     "$caster_F":0,
     "$coastRamp_F":63,
     "$dampClicks_bump_F":-16,
@@ -154,7 +154,7 @@
     "$steer_lock":270,
     "$steeringAngle":0,
     "$steeringDist":0,
-    "$toe_F":0,
+    "$toe_F":-0.0001,
     "$toe_R":0
   }
 }

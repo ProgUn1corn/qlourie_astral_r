@@ -1,0 +1,193 @@
+# Qlourie Astral R — Next update (draft)
+
+**English** | [简体中文](./draft.zh-CN.md)
+
+**The 2022 Rally1 can leave service on electric power and earn its next boost under braking.** This update also fixes a sharp rise in spring force as the suspension reached its bump stops and revises the event setups.
+
+## Chassis and bodywork
+
+- Kept the original headlight outline and cleaned up the bumper mesh around the lamps and intake openings. The lamp housings have a recessed black surround. At the rear, the lamp edges follow the tailgate shut line more closely and the body gives the outer lamps more clearance.
+
+- With the Rally2 Safari Kit or the WRC17 Grille VO1 fitted, both high beams flash together at 5 Hz in Stage (MAP 2–5) with the ignition on. Switch back to Road to stop the flashing or turn on the high beams manually for steady light. The lamp pod, indicators and hazard lights work as usual. The white lenses now glow brighter during automatic flashes. Manual high beams retain their usual brightness.
+
+- With the rally lamp pod fitted, click the front of the pod to release its lower clips, then click either hood pin. The pod lifts with the hood. Without the pod, just click either hood pin to open the hood.
+  - The upper row and corner lamps still light the road. Only the lower pair on the pod casts dynamic shadows, with 256-pixel shadow maps to reduce the cost of running high beams at night.
+
+- Simplified the inside of the Rally1 rear bumper while keeping the curves where the surfaces split. Its underside mesh now attaches to the rear guard nodes.
+
+- Moved the Rally1 rear wing 50 mm back and 25 mm down, extending it by 25 mm on each side. Smoothed the mount where it meets the lower element and retuned downforce on both elements.
+
+- Raised the lowest side skirt contact points by 6 mm on WRC17 and 8 mm on Rally1, Rally2, RX1 and RX3. The standard Rally2 front bumper and lip also sit 15 mm higher at the lower edge. The WRC Kit retains its original clearance.
+
+- TerraStride branding now appears on the tyre sidewalls and body decals. The sidewall panels are shorter to fit the lettering. The lower diveplanes carry larger white logos, and the red rear-bumper decals follow the bumper surface more closely. The [editable wordmark](../../../ui/astral_artwork/source/terrastride.svg) is included.
+
+## Cockpit and mirrors
+
+- Rebuilt both the Rally2 and WRC17 wing mirrors. The housings retain their rounded tips, with the edges of the glass tucked inside the frames. With **Detailed Mirrors** off, the glass on each side uses revised reflection materials and UV mapping.
+- With **Detailed Mirrors** on, each wing mirror now uses the centre of its own glass as the reference point. This fixes a black patch that could obscure half the view from the driver’s seat. The interior mirror on the RX1 and RX3 now shows a level view of the road behind.
+
+- Changing the steering wheel spacer now moves the wheel and hub together along the steering column. They stay aligned when you adjust the column angle.
+- Spaced the steering wheel reference points further apart and repositioned the supports for the instruments and shift lights to reduce movement relative to the cockpit during replays. **Reflections in the wing mirrors can still jitter in replays**, especially when looking at cars in the distance.
+
+- The RX1 and RX3 now have a centre safety net to the driver’s right. The middle of the net can flex as the car moves. Both cars default to the new **TypeB** onboard camera, which looks over the driver’s right shoulder to show the wheel, instruments and road ahead. The original **TypeA** setup with two onboard views remains available.
+
+- Rally and RX shift lights now come on in sequence from blue to yellow to red. Red comes on about **250 rpm** before the recommended upshift. The full row stays lit at the shift point and flashes if the engine stalls.
+
+- Added matching day and night themes to the cockpit and replay dashboards. Press **Shift + Backslash** to switch both displays. The light theme uses an off-white background. Both instrument-screen materials also have a rougher finish to soften reflections.
+
+## Engine and transmission
+
+- **Shorter lower gears for Type B.** Rally2 and WRC17 have revised first and second gears. Rally1 uses Type A first gear with revised ratios in second through fourth. All three retain their previous top gear. WRC16 now has a single six-speed set called **WRC**, with shift lights and automatic upshift points matched to it.
+
+- Revised the WRC17 high-rpm power curve and AWD drivetrain losses using 2021 tarmac stage telemetry. The [WRC17 comparison](../../analytics/rc1_2021_tarmac.md) and [Rally2 comparison](../../analytics/rc2_2021_tarmac.md) cover acceleration in the game and in real cars. Both reports are in Chinese.
+
+- **The 2022 Rally1 now has a working hybrid unit at the rear axle input.** The motor drives through a 32:12 reduction, with up to 180 Nm at the rotor and a 12,000 rpm limit. The 3.9 kWh battery starts at 80% charge. The AWD rear output now steps up shaft speed by 32/12, and the rear final drive reduces it by the same factor. The 2025 ICE retains its combustion-only setup, and the 80 kg test dummy is still available in the hybrid unit slot.
+
+- **Road mode has three E-KIT settings.**
+  - **1 / ICE** leaves both propulsion and braking to the conventional drivetrain and brakes.
+  - **2 / HY** leaves propulsion to the engine. Lifting off can recover up to 30 kW, and opening the throttle progressively releases that braking torque. This is the setting for recovering energy on a road section.
+  - **3 / EV** shuts down the engine and drives the car electrically, including forward drive in neutral and reverse when selected. Lift off for up to 30 kW of regeneration. Squeezing the throttle eases out of regeneration before the motor starts driving. The pedal position for zero motor torque varies with rotor speed. Road EV caps drive power at 50 kW at the battery, or 47.5 kW at the motor shaft.
+
+- **Stage mode lets you choose how to recover and spend energy.** E-KIT 1 switches the system off, while 2 and 3 enable it. Select E-REGEN and E-BOOST before the start. Those two selections lock once the car sets off. Switching the kit off during a stage starts a 60-second wait before it can be re-enabled. The default selections are **KIT 2, REGEN 2 and BOOST 2**. Road starts in HY. Select KIT 3 for electric drive. E-BOOST sets the torque limit for normal boosts. E-REGEN sets how much extra braking the motor contributes when you press the brake pedal.
+  - All three maps request up to **18 Nm** at the rotor on lift-off. Map 1 adds nothing under braking. Maps 2 and 3 use the combined service brake demand at all four wheels, converted to rotor torque. Recovery rises fastest with light braking and tapers as it approaches the **30 kW** battery limit. The percentages below set the strength of that response.
+
+| Rally1 HY gravel and tarmac presets | Map 1 | Map 2 | Map 3 |
+| --- | ---: | ---: | ---: |
+| E-REGEN lift-off torque | 18 Nm | 18 Nm | 18 Nm |
+| E-REGEN Brake | 0% | 40% | 100% |
+| E-BOOST rotor torque limit | 40% / 72 Nm | 55% / 99 Nm | 70% / 126 Nm |
+
+Both presets use 100% for E-REGEN Brake on Map 3. The hybrid unit itself defaults to 80% on that map.
+
+- **How to earn a boost.** Energy going into the battery counts towards the next boost only when estimated front brake pressure is **above 5 bar** and throttle is **below 30%**. This replaces the fixed 10% brake input threshold. With the supplied Rally1 HY setups, 5 bar corresponds to about **12.72% pedal travel on gravel** and **13.18% on tarmac**. Outside these conditions the battery can still charge without advancing the counter.
+  - At 3 kJ of valid recovery the remaining allowance expires. At 30 kJ a new one becomes available. Deploying more than 0.5 kJ resets the recovery counter. The hybrid unit defaults to **200 kJ** per normal boost. The supplied gravel and tarmac setups use **220 kJ** and **200 kJ** respectively. Stage recovery stops at 80% charge, where a high-charge allowance also becomes available.
+
+- **Launch control gives you one second to release the clutch after the handbrake.** LC and the rear driveline disconnect use the same adjustable handbrake threshold (40% by default). The signal turns on at or above the threshold and off below it.
+  - Hold the handbrake and reach the selected launch rpm to see **RELEASE OK**. With the lever held, a dip below the limiter has its own one-second grace period before LC returns to **LAUNCH ARMED**.
+  - Release the handbrake while **RELEASE OK** is displayed. The two-step limiter and launch ALS disengage immediately. The dash keeps showing **RELEASE OK** while you let the clutch bite. Cross 1.8 km/h within one second and the launch torque cap stays active until 10 km/h. If you stay at or below 1.8 km/h for the whole second, LC switches off. Pulling the handbrake again during that window while stopped re-arms LC.
+
+- **The 2022 Rally1 reserves 1,000 kJ for its first stage launch.** With E-KIT 2 or 3 selected, the hybrid controller grants the allowance once LC confirms the getaway, while launch control is still active, with a forward gear engaged, throttle applied and the foot brake released. Waiting on the clutch or letting the one-second window expire leaves the allowance available for a retry. At 80% battery charge the normal stage allowance can also be available, but the 1,000 kJ launch takes priority.
+  - During launch boost the motor can use the full 180 Nm. Once the allowance is granted, lifting fully off throttle or touching the foot brake ends it. Ordinary stage boosts still allow overlapping throttle and brake while the motor delivers drive torque.
+
+- The HUD reports power at the battery terminals. A **100 kW** discharge supplies 95 kW at the motor shaft. A **30 kW** charge absorbs about 31.6 kW at the shaft. The recovery and release counters use the same battery-side energy. Mechanical whine follows rotor speed and motor load. Road EV also has a low-speed warning sound that fades between 30 and 60 km/h.
+
+- **The Astral Hybrid HUD** keeps the same layout on Road and Stage. The header shows **ICE / HY / EV** and the selected KIT. **BOOST** and **REGEN** show the selected maps and live battery power in kW. The lavender **SOC** bar shows the battery charge.
+  - **On Stage, the column backgrounds replace the two thin energy bars.** Blue fills **REGEN** from the bottom up as valid recovery accumulates. At 30 kJ it stays full even after charging stops, until deployment clears the counter. During boost, orange fills **BOOST** to show the remaining allowance and recedes from the top down as the motor uses it. The text changes colour where the fill passes behind it.
+- The hybrid buttons show **BST, REG and KIT** in black on white. Map numbers 1–3 sit above them on orange, blue and grey backgrounds respectively. The default Neo X bindings cycle KIT and step BOOST and REGEN up or down. All three selectors are bindable. The cockpit display shows recovery, deployment and the three map selections, with hybrid status also available in replay.
+
+The examples below use KIT 3, REGEN 3 and BOOST 2 with a 180 kJ allowance. The HUD and driver display show the same state in each row.
+
+| Hybrid HUD | Driver display |
+| --- | --- |
+| ![Road EV](./1.png)<br>Road EV | ![Road EV](./2.png) |
+| ![Stage recovery, 20 of 30 kJ](./3.png)<br>Stage recovery, 20 of 30 kJ | ![Stage recovery, 20 of 30 kJ](./4.png) |
+| ![Stage boost ready, 180 kJ](./5.png)<br>Stage boost ready, 180 kJ | ![Stage boost ready, 180 kJ](./6.png) |
+| ![Stage deployment, 102 of 180 kJ remaining](./7.png)<br>Stage deployment, 102 of 180 kJ remaining | ![Stage deployment, 102 of 180 kJ remaining](./8.png) |
+
+## Suspension
+
+### Smoother bump stop engagement
+
+**A landing could kick the nose back up even with travel left in the damper.** We corrected how the rubber bump stops and the small springs alongside the hydraulic bump stops (HBS) build force on the rally and RX cars.
+
+The old stops exerted no spring force before contact. In the first few millimetres after contact, however, the force calculation included the distance the damper had already travelled to reach the stop. Each spring now measures compression from its own point of contact. On Rally2 gravel, for example, the front rubber stop engages at 295 mm. At 298 mm it builds force progressively over **3 mm** of compression.
+
+> **How much difference did that make?** On the BeamNG physics bench, we dropped the Rally2 Gravel Balanced car level from 1.05 m at 80 km/h. Over the same 10 ms window as the left front auxiliary spring engaged, its force rose from zero to **4,830 N** with the old calculation and **235 N** with the fix. Neither run had reached the rubber stop yet. These figures are for that spring alone. Both runs used the same 17.5 N/mm test spring to isolate the change.
+
+**We kept the auxiliary spring.** During a fast impact, hydraulic damping absorbs energy. If the suspension stays compressed and the piston slows down, the hydraulic force falls away while the spring continues to support the car. The final rally settings use **5 N/mm on gravel** and **10 N/mm on tarmac** at both ends. Rally2 tarmac keeps its purely mechanical stops. The rubber builds up resistance over 25 mm, with nominal rates of **680 N/mm front and 520 N/mm rear**.
+
+### Damper travel by setup
+
+All figures are in mm of compression from the JBeam spawn position. Pairs read front / rear. A single value applies to both axles. On the rally setups with HBS, the rubber and hydraulics work together for the last 10 mm. Those 10 mm are included in the hydraulic travel.
+
+| Setup | HBS starts | Rubber engages | Piston end protection |
+| --- | ---: | ---: | ---: |
+| Rally2 Tarmac Balanced | None | 160 | 185 |
+| WRC17 Tarmac Balanced | 160 | 175 | 185 |
+| Rally1 2025 ICE Tarmac | 173 / 175 | 190 | 200 |
+| Rally1 2022 HY Tarmac | 175 / 173 | 190 | 200 |
+| Rally2 Gravel Balanced | 265 | 295 | 305 |
+| WRC17 Gravel Balanced | 280 | 315 | 325 |
+| Rally1 2022 HY Gravel | 220 | 250 | 260 |
+
+WRC17 and Rally1 tarmac use rubber stops rated at 640 N/mm front and 560 N/mm rear. All three gravel cars use 680 N/mm front and 620 N/mm rear. The guards can still scrape on heavy landings.
+
+### Rebound stops and suspension geometry
+
+- **Hydraulic rebound stops** slow the wheels near full extension. This zone is now 5 mm on WRC17 tarmac, down from 15 mm, and 10 mm on WRC17 and Rally1 gravel, down from 20 mm.
+- - The linear tarmac valves offer a wider high-speed compression (HSC) adjustment range. With low-speed compression set to −12 and the piston moving at 1 m/s, each damper produces about 3.8 to 6.3 kN from the softest to the firmest setting. Tarmac wheels and brake discs spawn 5 mm lower, with shorter main spring installed lengths to compensate for static ride height.
+
+- **Front alignment** has revised outer tie-rod pickup points and toe compensation. Several cars also have revised camber shim ranges. The setup sheet notes list the tie-rod correction for each shim step.
+- **Front caster** now adjusts through the length of the diagonal link on the lower control arm. The front alignment section under Subframes offers ±20 mm in 1 mm steps.
+- **RX1 and RX3** now turn the inside front wheel about 36° at full lock. On RX1, the front-left and rear-right hydraulic bump stops and their auxiliary springs now use the same travel reference as the other two corners. HBS travel displays 35–45 mm. The part defaults to 40 mm and the supplied preset uses 39 mm.
+- **RX3** has revised hub and upright positions to reduce positive front camber gain under compression. At both ends, the hydraulic bump stop engages at 160 mm of compression, rubber support starts at 175 mm and end-of-stroke protection starts at 185 mm. The preset adds a 0.4 mm camber shim at each end and runs about 1 mm of toe-out per front wheel.
+
+- **Revised how the guards carry a landing impact.** The shared full floor sits 8 mm higher at the rear row and 2 mm higher at the middle and front rows. Four chassis nodes above it moved up 10 mm to give the floor clearance at rest. Eight front guard supports engage earlier, with the left and right `fg2 → chs4` supports retaining their previous setting. Revised the bumper supports and vertical beams on the flexible front lips for WRC17 (including VO), Rally1, Rally2 (standard, VO and WRC Kit), RX1 and RX3 to reduce upward folding.
+  - With the same floor and chassis, changing the front guard supports alone brought the WRC17 tarmac Balanced front tyres’ second lift from **7.6 to 4.5 mm** on a front-first heavy landing. The time both tyres spent more than 2 mm off the ground fell from **51.5 to 17 ms** in total. Rally2 still peaked at about 16 mm in the same test. Neither car lifted both front tyres again in the 30 cm drop. [Guard tests and time traces (in Chinese)](../../analytics/suspension/wrc17-guard-mounts.md)
+
+- **The standard Rally2 front bumper stays attached more reliably where a steep descent meets flat ground.** Three mounts on each side now connect to the chassis rail. In the 100 km/h test at a sharp 16° transition, all 48 mounting beams held on Rally2 Balanced, Rally2 Croatia and RX3, including runs angled 3° to either side. The bumper still detached in the 40 km/h frontal impact test.
+
+- Raised longitudinal damping in the front and rear H1 control-arm links to **1,500 N s/m** to help the wheels settle after a fore-aft impact. The spring-platform and helper-spring guide links to the chassis now use 10 N s/m of damping without a cutoff filter.
+
+- Lengthened the Rally2 17.2 N/mm front gravel spring by 6 mm in its installed-length setting. It brings the nose back up with the Safari kit fitted. In the matched platform test, the kit and this spring together put the front within 0.2 mm of the standard spring without the kit.
+
+- Moved the WRC17 tarmac spring platform adjustment window down one 3 mm step on both axles. From the same default position, the tuning screen now offers **−15 to +18 mm**. The WRC17 gravel rear platform also gains two upward steps, taking its maximum setting from 42 to 48 mm.
+
+## Tyres
+
+- Rally2 Tarmac Balanced, Catalunya and Croatia now run the same **Vector FX** tyres as WRC17. Monte Carlo keeps the **ALP**. Revised the transition from grip to sliding on tarmac tyres.
+- **Strata G and GX** gravel tyres have revised tread stiffness, damping and load sensitivity. Fixed a mismatch in carcass stiffness between the front and rear G tyres. Both compounds use a base friction coefficient of 1.00. Tread and sliding friction coefficients are 0.88 and 1.12 for G, and 0.90 and 1.14 for GX.
+- **Strata GX** tyres break away more progressively on gravel and slide a little more at large slip angles in hairpins. When a slide carries onto tarmac, the tyres regain grip less abruptly, making it easier to hold the slide with steering and throttle.
+- **Arctic's Rime BRL studded tyres** have softer circumferential beams, a revised tread coefficient and updated load sensitivity. Sliding friction increased from 1.15 to 1.22 and the Stribeck exponent dropped from 1.60 to 1.20 for a more gradual transition into a slide.
+- **Monte Carlo's Rime ALP winter tyres** have softer carcass reinforcement and circumferential beams, with slightly stiffer transverse tread beams. Sliding friction increased from 1.02 to 1.05. The low-load coefficient is now 1.95 and the load sensitivity slope is 0.000225. The tread coefficient and Stribeck settings are unchanged.
+
+## Misc
+
+- The vehicle selector now lists the hybrid gravel setup as **Rally1 2022 HY** and the combustion-only tarmac setup as **Rally1 2025 ICE**. The 2022 entry includes the full prototype background and hybrid specifications in all 13 supported languages.
+  - Added **Rally1 2022 HY - Tarmac** as an auxiliary configuration. Enable auxiliary configurations in the vehicle selector to find it. The tarmac HY runs #3M front and #3H rear anti-roll bars, while the ICE runs #3L front and #3M rear. Both use 35 Nm of front differential preload. Rear preload is 60 Nm on the HY and 40 Nm on the ICE. Updated vehicle thumbnails across the range.
+
+- **Catalunya** replaces Circuit on Rally2 and WRC17. The remaining Arctic preset is the WRC17, now without a livery in **Prototype Testing**.
+
+- Rally2 now offers **(Occupant Test)** as an auxiliary seat option for the built-in occupant system. In free roam you can add a co-driver manually and press C to switch to the 46° co-driver view. The standard presets keep their existing crew and seats.
+
+- The active centre differential controls show the selected map from **1 to 5**, with an orange number field for throttle (**THR**) and a blue one for braking (**BRK**). The UI Apps selector now previews the updated Astral Hybrid Stage HUD.
+
+- **Reorganized the tuning menu.** Engine Maps, Hybrid Maps and Launch Control Maps now have their own top-level categories.
+  - **Engine Maps** lets you choose the ALS level (including Off) and throttle curve separately for each of the five rally maps. RX1 offers the same controls for Road, Wet and Race. On RX3, each map has an engine torque limit adjustable from 50 to 100%.
+  - **Hybrid Maps** groups E-BOOST Torque (0–100%) and E-REGEN Brake (0–100% additional braking strength) by map number. Under **Hybrid Boost**, **Maximum Release Energy** sets the energy available per normal stage boost. All three E-BOOST maps share this limit, adjustable from 100 to 250 kJ in 10 kJ steps. The start boost has its own allowance.
+  - **Launch Control Maps** groups the launch RPM and torque limit together for each of the three presets.
+  - Fuel volume is under **Chassis and Interior**. Handbrake adjustments are under **Brakes**. **Dampers and Springs** and **Subframes** are listed directly under those names.
+
+- Open **Front Brake** or **Rear Brake** under the corresponding damper assembly to select the disc, pads and four-piston calipers together for that axle. Existing disc part IDs are unchanged.
+
+- **Obsolete — Brake Linearity Bias** (`$pedalRatio`). The brake pedal now has a linear response. The updated brake constants preserve full-pedal torque on existing presets within rounding. Partial braking is slightly softer. The handbrake is unchanged.
+
+- **Bilingual setup sheets now cover all 22 presets.** [Rally2](../../setup/setup_sheet_rally2.xlsx) covers eight setups including the WRC Kit. [WRC17](../../setup/setup_sheet_wrc17.xlsx) covers eight including Arctic. [WRC16](../../setup/setup_sheet_wrc16.xlsx) has its own WRC Tribute sheet, [Rally1](../../setup/setup_sheet_rally1.xlsx) includes the ICE and both HY setups, and [RX](../../setup/setup_sheet_rx.xlsx) covers RX1 and RX3. Ride height, alignment and wheel loads come from bench measurements. Individual sheets note any exceptions to the standard test procedure.
+  - **Export your own setup.** On Windows, keep the `docs/setup` folder intact and drag a WRC17, Rally2 or Rally1 `.pc` onto [Astral_setup_sheet.cmd](../../setup/Astral_setup_sheet.cmd). It runs the BeamNG physics console and saves an `.xlsx` in `current/setup_sheets` under your user folder by default. You can leave the game closed. No Python installation is required. The bench rejects stops with drifting ride height and averages the medians of the two stable tyre resting positions for ride height and alignment.
+  - **Full pedal pressure** appears directly above the brake balance bar. Changing the master cylinder bore or balance bar recalculates front and rear pressure in bar. The co-driver display still shows both circuits relative to full front pressure.
+  - All four wheels share a 32/38 mm four-piston caliper specification. The pressure estimate starts at **70 bar** for a 19 mm reference master cylinder, then applies the maximum pedal force setting, balance bar and master cylinder factors. Tarmac Balanced gives **40.7 / 22.1 bar** front/rear for Rally2 and **38.0 / 24.3 bar** for WRC17.
+
+- The [setup KPI workbook](../../setup/setup_kpi.xlsx) covers Rally2 and WRC17 on tarmac and gravel, plus RX1 and RX3. The tables show how spring and anti-roll bar choices change the front share of roll moment and the total roll angle under the same applied moment.
+
+- Updated the [spring and ride-height workbook](../../datasheet/springs_RH.xlsx) with measured preset heights and controlled comparisons for the hybrid unit, Safari equipment, spare wheels, crew, fuel and ballast. Heights are measured at the front and rear underbody reference points while coasting in neutral at 15 km/h.
+
+- **Updated the supplied setups.**
+  - **Rally1 2022 HY gravel** runs 22.5 N/mm springs at both ends, with 42 mm front and 54 mm rear platform offsets and #2L front and #3M rear anti-roll bars. The front differential uses 5+5 friction faces, rear preload is 65 Nm and rear rebound is set to −26.
+  - **Rally2 and WRC17** share #2M front and #3M rear bars on Gravel Balanced. WRC17 Arctic uses the same bars. Finland runs #2L / #3M on Rally2 and #2M / #3H on WRC17. Both Finland setups drop the extra rear toe-in.
+  - **Rally1 2022 and 2025** have 7,000 / 7,500 / 8,000 rpm launch presets with engine torque limits of 75 / 100 / 100%.
+  - **Safari** uses Type A gearing, #1M front and #2H rear bars, and 60 / 80 Nm differential preload on both cars. Damper settings below read low-speed compression, high-speed compression and rebound.
+    - Rally2 runs −15c −6C −24R front and −13c −6C −28R rear, with both platforms at +21 mm.
+    - WRC17 runs −15c −15C −38R front and −13c −14C −40R rear, with platforms at +21 mm front and +24 mm rear.
+  - **RX1 and RX3** run #1H / #2M and #1L / #3M bars respectively. RX1 has a 70° front coast ramp and −22 front rebound. RX3 uses 65 Nm of front differential preload and −18 rear rebound.
+  - **Tarmac presets** have revised anti-roll bars and damper settings. Each pair below reads front / rear. The number identifies the bar size and the letter identifies the mounting point.
+
+    | Tarmac setup | Rally2 preload (Nm) | WRC17 preload (Nm) | Rally2 ARBs | WRC17 ARBs |
+    | --- | ---: | ---: | --- | --- |
+    | Balanced | 35 / 40 | 35 / 60 | #2H / #3L | #3M / #3M |
+    | Catalunya | 35 / 90 | 35 / 120 | #2H / #3L | #3L / #3M |
+    | Croatia | 45 / 40 | 45 / 60 | #3L / #3L | #3H / #3M |
+    | Monte Carlo | 35 / 60 | 35 / 60 | #1H / #2H | #1H / #2H |
+
+    For Catalunya, WRC17 uses 59 / 54 N/mm main springs and Rally2 gains 6 mm of rear spring platform height. Both Monte Carlo setups use 0.4 mm thinner front camber shims for more negative camber, with a target of 1 mm of toe-out per front wheel.
+
+    The Rally2 WRC Kit runs #3L / #3M bars and 35 / 40 Nm differential preload. WRC16 (Rally2 WRC Tribute) runs #2H / #3M and 35 / 60 Nm.
