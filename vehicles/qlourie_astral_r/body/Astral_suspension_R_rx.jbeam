@@ -433,7 +433,6 @@
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$dampPos_hystop_R", "range", "mm", "Dampers and Springs", 0.025, 0.023, 0.032, "HBS Travel", "dampPos_hystop_R", {"stepDis":1,"minDis":23,"maxDis":32,"subCategory":"Rear Damper Internal"}],
 		["$dampGas_R", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Gas Internal Pressure", "dampGas_R", {"stepDis":25,"subCategory":"Rear Damper Internal"}],
 		["$rideHeightOffset_R", "range", "mm", "Dampers and Springs", 0.036, 0.021, 0.054, "Platform Height Offset", "rideHeightOffset_R", {"stepDis":3,"minDis":-15,"maxDis":18,"subCategory":"Rear Damper - 3-Way"}], // rx1 129mm at 15km/h neutral
 		["$dampClicks_bump_R", "range", "c", "Dampers and Springs", -12, -24, 0, "LS Bump", "dampClicks_bump_R", {"stepDis":1,"subCategory":"Rear Damper - 3-Way"}],
@@ -703,7 +702,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.185-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"longBoundRange":1,"shortBoundRange":0.160,"boundZone":0.025,
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=8000-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
@@ -711,7 +710,7 @@
 		],
 		["rs2r","rs1r", {
 			// bump spring
-			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.185","shortBoundRange":0,"boundZone":0.01,
+			"longBoundRange":1,"precompressionRange":-0.160,"shortBoundRange":0,"boundZone":0.01,
 			"beamLimitSpring":11000}
 		],
 
@@ -737,7 +736,7 @@
 			"pitchFactor":5
 			"maxStress":1
 			// bump stop active
-			"longBoundRange":1,"shortBoundRange":"$=0.185-$dampPos_hystop_R","boundZone":"$=$dampPos_hystop_R",
+			"longBoundRange":1,"shortBoundRange":0.160,"boundZone":0.025,
 			"beamLimitSpring":100,
 			"beamLimitDamp":"$=8000-($components.dampers.bump1_R*0.06)",
 			"beamLimitDampRebound":50
@@ -745,7 +744,7 @@
 		],
 		["rs2l","rs1l", {
 			// bump spring
-			"longBoundRange":1,"precompressionRange":"$=$dampPos_hystop_R-0.185","shortBoundRange":0,"boundZone":0.01,
+			"longBoundRange":1,"precompressionRange":-0.160,"shortBoundRange":0,"boundZone":0.01,
 			"beamLimitSpring":11000}
 		],
 
