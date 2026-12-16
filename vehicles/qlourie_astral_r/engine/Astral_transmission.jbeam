@@ -42,7 +42,7 @@
 		"shiftLogicName":"astralSequential",
 		"clutchLaunchStartRPM": 3000,
 		"clutchLaunchTargetRPM": 2000,
-		"ignitionCutTime": 0.052,
+		"ignitionCutTime": 0.050,
 	},
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -163,7 +163,7 @@
 		"shiftLogicName":"astralSequential",
 		"clutchLaunchStartRPM": 3000,
 		"clutchLaunchTargetRPM": 2000,
-		"ignitionCutTime": 0.058,
+		"ignitionCutTime": 0.055,
 	},
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
