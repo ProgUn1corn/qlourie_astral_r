@@ -6,6 +6,11 @@
 		"value":150,
 	},
 	"slotType" : "Astral_guard",
+	"components": {
+		"guards":{
+			"diffuserDownforceAdd":10,
+		},
+	},
 	"slots2"	: [
 		["name"            , "allowTypes"        , "denyTypes", "default"      , "description"],
 		["Astral_ballast_R", ["Astral_ballast_R"], []         , ""             , "Rear Ballast"],

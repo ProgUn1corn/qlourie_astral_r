@@ -324,7 +324,7 @@
 		// --DIFFUSER DOWNFORCE--
 		// ground effect
 		{"dragCoef":20},
-		{"liftCoef":15,"stallAngle":0.16}
+		{"liftCoef":"$=5+$components.guards.diffuserDownforceAdd","stallAngle":0.16}
 		{"breakGroup":["rbr"]},
 		["rh2r", "rdfr", "rh2l"],
 		{"breakGroup":["rbl"]},

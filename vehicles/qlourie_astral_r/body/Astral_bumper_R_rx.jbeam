@@ -322,7 +322,7 @@
 		// ground effect
 		{"optional":true},
 		{"dragCoef":40},
-		{"liftCoef":25,"stallAngle":0.28}
+		{"liftCoef":"$=15+$components.guards.diffuserDownforceAdd","stallAngle":0.28}
 		{"breakGroup":["rbr"]},
 		["rh2r", "rdfr", "rh2l"],
 		{"breakGroup":["rbl"]},

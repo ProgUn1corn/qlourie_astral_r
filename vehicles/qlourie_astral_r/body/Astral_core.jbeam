@@ -48,6 +48,7 @@
 	"components": {
 		"guards":{
 			"sumpGuardMesh":"",
+			"diffuserDownforceAdd":0,
 		},
 	}
 }
