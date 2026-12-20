@@ -15,10 +15,30 @@ local presetIndex = 1
 local allowed = false
 local state = "off"
 local handbrakeThreshold
+local idleRPM, idleThrottle, firingAngle
 
 local function handbrakeActive()
   local input = electrics.values.parkingbrake_input or 0
   return input > 0 and input >= handbrakeThreshold
+end
+
+local function applyLaunchIdle(av, throttle, dt)
+  local e = electrics.values
+  local unloaded = e.gearIndex == 0 or e.clutchRatio == 0
+  if not unloaded or engine.requestedThrottle >= idleThrottle or engine.revLimiterActive
+    or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
+    firingAngle, engine.launchIdleRPM, engine.launchIdleCut = 0, nil, false
+    return throttle
+  end
+
+  -- A four-cylinder four-stroke has one firing opportunity per half revolution.
+  firingAngle = firingAngle - av * dt
+  if firingAngle <= 0 then
+    firingAngle = firingAngle + math.pi
+    engine.launchIdleCut = av >= idleRPM * rpmToAV
+  end
+  engine.launchIdleRPM = idleRPM
+  return math.max(throttle, idleThrottle)
 end
 
 local function updateSimpleControlButtons()
@@ -52,6 +72,8 @@ local function setState(nextState)
     previousTorqueLimit = nil
   end
   state = nextState
+  engine.astralLaunchIdle = state == "armed" and idleRPM and applyLaunchIdle or nil
+  firingAngle, engine.launchIdleRPM, engine.launchIdleCut = 0, nil, false
   timeBelowLimit, timeStopped = 0, 0
   electrics.values.launchState = state
   electrics.values.launchArmed = armed and 1 or 0
@@ -165,6 +187,7 @@ local function init(jbeamData)
   engine = powertrain.getDevice(jbeamData.engineName or "mainEngine")
   electricsName = jbeamData.electricsName or "twoStep"
   presets = jbeamData.presets
+  idleRPM, idleThrottle = jbeamData.cyclicIdleRPM, jbeamData.cyclicIdleThrottle
   for _, preset in ipairs(presets) do
     preset.torquePercent = clamp(preset.torquePercent or 100, 0, 100)
   end

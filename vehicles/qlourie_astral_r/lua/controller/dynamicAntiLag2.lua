@@ -49,6 +49,7 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
   end
   if s.ignitionCut then heat = 0 end
 
+  s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
   s.launch, s.alsWeight, s.heatDemand = launch, weight, heat
   s.extraAirRatio = config.freshAirValve and 0 or extra
   s.freshAirRatio = config.freshAirValve and extra or 0

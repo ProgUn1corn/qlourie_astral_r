@@ -32,6 +32,7 @@
 		// "clutchLaunchTargetRPM": 1500,
 	}
 	"mainEngine": { // 83 x 73.9
+		"displacementLitres":1.6,
 		"torque":[
 			["rpm", "torque"],
 			[0, 0],
@@ -233,6 +234,7 @@
 		// "clutchLaunchTargetRPM": 1500,
 	}
 	"mainEngine": { // 87.3 x 83.5
+		"displacementLitres":2.0,
 		"torque":[
 			["rpm", "torque"],
 			[0, 0],

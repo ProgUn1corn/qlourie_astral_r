@@ -44,6 +44,8 @@
 		}]
 	],
 	"launchControl": {
+		"cyclicIdleRPM":2600,
+		"cyclicIdleThrottle":0.16,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -995,7 +997,7 @@
 		"fullEffectRPM":3700,
 		"timeoutSeconds":10,
 		"speedBandRPM":10000,
-		"surgeMargin":0.12,
+		"surgeMargin":0.16,
 		"heatFeedForward":0.75,
 		"levels":[
 			{"shaftRPM":90000, "extraAirRatio":0.30},
@@ -1245,7 +1247,7 @@
 		"fullEffectRPM":3300,
 		"timeoutSeconds":10,
 		"speedBandRPM":10000,
-		"surgeMargin":0.12,
+		"surgeMargin":0.16,
 		"heatFeedForward":0.75,
 		"levels":[
 			{"shaftRPM":90000, "extraAirRatio":0.30},
@@ -1462,7 +1464,7 @@
 		"fullEffectRPM":3300,
 		"timeoutSeconds":10,
 		"speedBandRPM":10000,
-		"surgeMargin":0.12,
+		"surgeMargin":0.16,
 		"heatFeedForward":0.75,
 		"levels":[
 			{"shaftRPM":88000, "extraAirRatio":0.80},

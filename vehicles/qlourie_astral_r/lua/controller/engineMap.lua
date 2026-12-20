@@ -63,11 +63,12 @@ local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   local limited = engine:astralStockLimiter(engineAV, throttle, dt)
   engine.stageLimiterCut = (wasActive or engine.revLimiterActive)
     and not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
-  if not engine.stageLimiterCut then return limited end
+  if engine.astralLaunchIdle then limited = engine.astralLaunchIdle(engineAV, limited, dt) end
+  if not engine.stageLimiterCut and not engine.launchIdleCut then return limited end
 
   -- cutIgnition replaces the timer. Never shorten a shift already in progress.
   if engine.ignitionCutTime < dt then engine:cutIgnition(dt) end
-  return throttle
+  return engine.stageLimiterCut and throttle or limited
 end
 
 local function applyDriveMode(mode)

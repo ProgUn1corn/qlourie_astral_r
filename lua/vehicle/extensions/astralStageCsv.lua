@@ -16,7 +16,7 @@ header = header .. ",speed_accel_g,engine_rpm,engine_load,engine_throttle,boost_
 for _, name in ipairs(names) do
   header = header .. "," .. name .. "_omega_rads," .. name .. "_drive_torque_nm," .. name .. "_drive_kw"
 end
-local boostHeader = ",boost_target_bar,native_boost_bar,throttle_inlet_abs_bar,manifold_abs_bar,ambient_abs_bar,turbo_rpm,ignition_cut,throttle_plate"
+local boostHeader = ",boost_target_bar,throttle_inlet_abs_bar,manifold_abs_bar,ambient_abs_bar,turbo_rpm,ignition_cut,throttle_plate"
 
 local function number(x)
   return x and string.format("%.6f", x) or ""
@@ -125,14 +125,13 @@ local function sample(r)
   n = wheelFields
   if r.splitBoost then
     data[n+1] = e.boostTargetPsi and e.boostTargetPsi * 0.06894757
-    data[n+2] = (e.nativeBoostPsi or e.turboBoost or 0) * 0.06894757
-    data[n+3] = e.throttleInletPressurePa and e.throttleInletPressurePa / 1e5
-    data[n+4] = e.manifoldPressurePa and e.manifoldPressurePa / 1e5
-    data[n+5] = powertrain.currentEnvPressure / 1e5
-    data[n+6] = engine.turbocharger.turboAV * radPerSecToRPM
-    data[n+7] = (engine.ignitionCutTime > 0 or engine.stageLimiterCut) and 1 or 0
-    data[n+8] = engine.throttle
-    n = n + 8
+    data[n+2] = e.throttleInletPressurePa and e.throttleInletPressurePa / 1e5
+    data[n+3] = e.manifoldPressurePa and e.manifoldPressurePa / 1e5
+    data[n+4] = powertrain.currentEnvPressure / 1e5
+    data[n+5] = engine.turbocharger.turboAV * radPerSecToRPM
+    data[n+6] = (engine.ignitionCutTime > 0 or engine.stageLimiterCut) and 1 or 0
+    data[n+7] = engine.throttle
+    n = n + 7
   end
   assert(n == r.columns, "stage CSV column count")
   for i=1,n do data[i] = number(data[i]) end

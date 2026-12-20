@@ -1,11 +1,11 @@
 local M = {}
-local sampleVersion = 6
+local sampleVersion = 9
 local run
 local lastStatus = "Idle"
 local avToRPM, psiToBar = 30 / math.pi, 0.06894757293178
 local header = "time_s,segment,gear,engine_map,als,launch,split_active,ignition_cut,engine_rpm,turbo_rpm,turbo_target_rpm,"
   .. "throttle_input,brake_input,requested_throttle,throttle_plate,throttle_area,ambient_abs_bar,throttle_inlet_abs_bar,manifold_abs_bar,"
-  .. "inlet_gauge_bar,manifold_gauge_bar,boost_target_bar,native_boost_bar,fi_native,fi_applied,"
+  .. "inlet_gauge_bar,manifold_gauge_bar,boost_target_bar,fi_applied,"
   .. "engine_load,exhaust_coef_before,exhaust_coef_used,wg_open,wg_feedback_bar,wg_map_weight,"
   .. "compressor_g_s,compressor_kw,turbine_nm,shaft_load_nm,friction_nm,"
   .. "throttle_target,throttle_actual,throttle_g_s,inlet_target_bar,manifold_target_bar,"
@@ -14,6 +14,7 @@ local header = "time_s,segment,gear,engine_map,als,launch,split_active,ignition_
   .. ",als_state,als_active,als_weight,als_heat_request,als_heat_kw,als_fuel_kw,exhaust_est_k,fresh_air_g_s,wg_request"
   .. ",launch_state,launch_target_rpm,launch_torque_percent,rev_limiter_active,boost_trim_mbar"
   .. ",launch_preset,handbrake,clutch_ratio,combustion_torque_nm,als_air_ratio,fresh_air_enabled,turbo_version"
+  .. ",surge_line_g_s,compressor_surge,als_air_transfer,launch_idle_rpm,launch_idle_cut,ground_speed_kmh"
 
 local function line(...)
   local data = {}
@@ -24,7 +25,7 @@ local function line(...)
   return table.concat(data, ",") .. "\n"
 end
 
-local function sample(r, dt, nativeCoef, state, usedExhaust)
+local function sample(r, dt, state, usedExhaust)
   local e, engine = electrics.values, r.engine
   local ambient = powertrain.currentEnvPressure
   local inlet, manifold = e.throttleInletPressurePa, e.manifoldPressurePa
@@ -35,8 +36,8 @@ local function sample(r, dt, nativeCoef, state, usedExhaust)
     e.throttle_input, e.brake_input, engine.requestedThrottle, engine.throttle, state.area, ambient * 1e-5,
     inlet and inlet * 1e-5, manifold and manifold * 1e-5,
     inlet and (inlet - ambient) * 1e-5, manifold and (manifold - ambient) * 1e-5,
-    e.boostTargetPsi and e.boostTargetPsi * psiToBar, e.nativeBoostPsi and e.nativeBoostPsi * psiToBar,
-    nativeCoef, engine.forcedInductionCoef, engine.engineLoad, engine.exhaustFlowCoef, usedExhaust,
+    e.boostTargetPsi and e.boostTargetPsi * psiToBar, engine.forcedInductionCoef,
+    engine.engineLoad, engine.exhaustFlowCoef, usedExhaust,
     state.opening, state.feedbackPa and state.feedbackPa * 1e-5, state.mapWeight,
     state.compressorFlow, state.compressorKW, state.turbine, state.drag, state.friction,
     state.plateTarget, state.plate, state.throttleFlow,
@@ -48,7 +49,9 @@ local function sample(r, dt, nativeCoef, state, usedExhaust)
     state.heatDemand, state.heatW * 0.001, state.fuelW * 0.001, state.exhaustK, state.freshFlow, state.command,
     e.launchState, e.launchTargetRPM, e.launchTargetTorquePercent, engine.revLimiterActive and 1 or 0,
     e.boostTrimMbar, e.launchPreset, e.parkingbrake_input, e.clutchRatio, engine.combustionTorque,
-    state.extraAirRatio + state.freshAirRatio, v.data.dynamicAntiLag.freshAirValve and 1 or 0, sampleVersion)
+    state.extraAirRatio + state.freshAirRatio, v.data.dynamicAntiLag.freshAirValve and 1 or 0, sampleVersion,
+    state.surgeFlow, state.surging and 1 or 0, state.airTransfer and 1 or 0,
+    engine.launchIdleRPM or 0, engine.launchIdleCut and 1 or 0, obj:getGroundSpeed() * 3.6)
   assert(r.file:write(row))
   r.rows = r.rows + 1
   if r.rows % 100 == 0 then assert(r.file:flush()) end
@@ -71,8 +74,8 @@ function M.stop()
 end
 
 -- Capture the same fixed step as the rotor and intake, including the cut flag used by that step.
-local function record(dt, nativeCoef, state, usedExhaust)
-  local ok, err = pcall(sample, run, dt, nativeCoef, state, usedExhaust)
+local function record(dt, state, usedExhaust)
+  local ok, err = pcall(sample, run, dt, state, usedExhaust)
   if not ok then
     lastStatus = "Recording interrupted: " .. tostring(err) .. " / " .. M.stop()
     log("E", "astralTurboCsv", lastStatus)

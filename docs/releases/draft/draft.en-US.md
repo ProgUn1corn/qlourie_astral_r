@@ -45,7 +45,8 @@ All turbocharged cars share the same Lua code. JBeam supplies the hardware param
 
 - The new [`turboFlow.lua`](../../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua) calculates how the turbo responds to changes in load. Exhaust gas drives the turbine. The compressor draws power from the shaft, which also loses energy to bearing friction and aerodynamic drag. The compressor map gives pressure ratio and efficiency at the current shaft speed and airflow. The restrictor and pipework affect how much air reaches the throttle.
 - **The model tracks pressure on each side of the throttle separately.** The throttle plate uses the engine’s opening and closing rates. Its effective opening and the pressure difference across it determine airflow into the manifold. The controls update every 10 ms, with airflow, pressure and shaft speed calculated in steps of about 0.5 ms.
-- **The dash shows intake manifold pressure relative to local atmospheric pressure.** Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. The old shaft-speed-to-boost curve and `pressureRatePSI` remain available for telemetry comparisons only.
+- **The dash shows intake manifold pressure relative to local atmospheric pressure.** Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. Removed the old boost lookup curve and pressure rate setting.
+- Reverse airflow can produce flutter. After an RX1 upshift, flutter now ends when the restrictor reaches its flow limit, the manifold refills and the shaft stops slowing down.
 
 ### Wastegate and anti-lag
 
@@ -61,7 +62,7 @@ All turbocharged cars share the same Lua code. JBeam supplies the hardware param
 
 ### Turbo telemetry
 
-The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lua) records pedal input, throttle plate position, pressures on both sides of the throttle, shaft speed, wastegate opening, ALS heat input, launch state and ignition cuts at about 100 Hz. If the recorder and vehicle versions differ, it prompts you to reload the car with **Ctrl+R**. [`astralStageCsv.lua`](../../../lua/vehicle/extensions/astralStageCsv.lua) adds eight channels on turbocharged cars so you can match boost behaviour to individual corners. See the [recording instructions and channel guide](../../analytics/turbo_flow.md#录制与读数) in Chinese.
+The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lua) records ground speed, pedal input, throttle plate position, pressures on both sides of the throttle, shaft speed, wastegate opening, ALS heat input, launch state and ignition cuts at about 100 Hz. If the recorder and vehicle versions differ, it prompts you to reload the car with **Ctrl+R**. [`astralStageCsv.lua`](../../../lua/vehicle/extensions/astralStageCsv.lua) adds seven channels on turbocharged cars so you can match boost behaviour to individual corners. See the [recording instructions and channel guide](../../analytics/turbo_flow.md#录制与读数) in Chinese.
 
 ## Engine and transmission
 
