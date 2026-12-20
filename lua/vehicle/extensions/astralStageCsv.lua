@@ -16,7 +16,7 @@ header = header .. ",speed_accel_g,engine_rpm,engine_load,engine_throttle,boost_
 for _, name in ipairs(names) do
   header = header .. "," .. name .. "_omega_rads," .. name .. "_drive_torque_nm," .. name .. "_drive_kw"
 end
-local _, commas = header:gsub(",", "")
+local boostHeader = ",boost_target_bar,native_boost_bar,throttle_inlet_abs_bar,manifold_abs_bar,ambient_abs_bar,turbo_rpm,ignition_cut,throttle_plate"
 
 local function number(x)
   return x and string.format("%.6f", x) or ""
@@ -123,7 +123,18 @@ local function sample(r)
   -- Near zero or during overrun this ratio cannot describe drive efficiency.
   if flywheelKW and flywheelKW > 1 then data[n+16] = wheelKW / flywheelKW end
   n = wheelFields
-  assert(n == commas+1, "stage CSV column count")
+  if r.splitBoost then
+    data[n+1] = e.boostTargetPsi and e.boostTargetPsi * 0.06894757
+    data[n+2] = (e.nativeBoostPsi or e.turboBoost or 0) * 0.06894757
+    data[n+3] = e.throttleInletPressurePa and e.throttleInletPressurePa / 1e5
+    data[n+4] = e.manifoldPressurePa and e.manifoldPressurePa / 1e5
+    data[n+5] = powertrain.currentEnvPressure / 1e5
+    data[n+6] = engine.turbocharger.turboAV * radPerSecToRPM
+    data[n+7] = (engine.ignitionCutTime > 0 or engine.stageLimiterCut) and 1 or 0
+    data[n+8] = engine.throttle
+    n = n + 8
+  end
+  assert(n == r.columns, "stage CSV column count")
   for i=1,n do data[i] = number(data[i]) end
   return table.concat(data, ",") .. "\n"
 end
@@ -158,12 +169,16 @@ function M.start()
   while FS:fileExists(path) do index = index+1; path = stem .. "_" .. index .. ".csv" end
   local file, err = io.open(path,"w")
   if not file then return tostring(err) end
-  local ok
-  ok, err = file:write(header .. "\n")
+  local wg = controller.getController("eWasteGate")
+  local splitBoost = wg and wg.typeName == "eWasteGate2"
+  local columns = splitBoost and header .. boostHeader or header
+  local _, separators = columns:gsub(",", "")
+  local ok, err = file:write(columns .. "\n")
   if ok then ok,err=file:flush() end
   if not ok then file:close(); return tostring(err) end
   run = {path=path,file=file,wheels=byName,mass=mass,time=0,nextSample=period,rows=0,segment=1,
     engine=powertrain.getDevice("mainEngine"),gearbox=powertrain.getDevice("gearbox"),
+    splitBoost=splitBoost,columns=separators+1,
     distance=0,ax=0,ay=0,az=0,integrated=0}
   enablePhysicsStepHook()
   return M.status()

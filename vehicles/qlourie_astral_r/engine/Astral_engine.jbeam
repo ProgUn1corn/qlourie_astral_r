@@ -57,7 +57,7 @@
 		"hasRevLimiter":true,
 		"revLimiterType":"timeBased",
 		"revLimiterCutTime":0.10,
-		"revLimiterMaxRPMDrop":100,
+		"revLimiterMaxRPMDrop":250,
 		"idleRPM":800
 		"maxRPM":8500,
 		"maxPhysicalRPM":8750,
@@ -259,7 +259,7 @@
 		"hasRevLimiter":true,
 		"revLimiterType":"timeBased",
 		"revLimiterCutTime":0.10,
-		"revLimiterMaxRPMDrop":100,
+		"revLimiterMaxRPMDrop":250,
 		"idleRPM":800
 		"idleRPMRoughness":200
 		"maxRPM":7500,

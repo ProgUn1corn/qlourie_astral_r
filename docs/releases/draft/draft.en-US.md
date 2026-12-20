@@ -2,7 +2,7 @@
 
 **English** | [简体中文](./draft.zh-CN.md)
 
-**The 2022 Rally1 can leave service on electric power and earn its next boost under braking.** This update also fixes a sharp rise in spring force as the suspension reached its bump stops and revises the event setups.
+**The 2022 Rally1 can leave service on electric power and earn its next boost under braking.** This update rewrites the turbo and anti-lag system, fixes a sharp rise in spring force as the suspension reached its bump stops and revises the event setups.
 
 ## Chassis and bodywork
 
@@ -34,6 +34,34 @@
 - Rally and RX shift lights now come on in sequence from blue to yellow to red. Red comes on about **250 rpm** before the recommended upshift. The full row stays lit at the shift point and flashes if the engine stalls.
 
 - Added matching day and night themes to the cockpit and replay dashboards. Press **Shift + Backslash** to switch both displays. The light theme uses an off-white background. Both instrument-screen materials also have a rougher finish to soften reflections.
+
+## Rewritten turbo and anti-lag system
+
+**The boost gauge can drop below zero while the turbo is still spinning fast.** Lift on the way into a corner and the throttle closes down. The cylinders keep drawing air out of the intake manifold, so the pressure on the dash falls. The intercooler and pipes upstream of the throttle still hold compressed air. When you get back on the power, that air fills the manifold first. The turbo then builds boost as exhaust energy picks up. A quick lift and a long coast can now give different responses at the same pedal position.
+
+All turbocharged cars share the same Lua code. JBeam supplies the hardware parameters and ECU calibration. The naturally aspirated RX3 retains its existing intake system.
+
+### Turbo, throttle and boost gauge
+
+- The new [`turboFlow.lua`](../../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua) calculates how the turbo responds to changes in load. Exhaust gas drives the turbine. The compressor draws power from the shaft, which also loses energy to bearing friction and aerodynamic drag. The compressor map gives pressure ratio and efficiency at the current shaft speed and airflow. The restrictor and pipework affect how much air reaches the throttle.
+- **The model tracks pressure on each side of the throttle separately.** The throttle plate uses the engine’s opening and closing rates. Its effective opening and the pressure difference across it determine airflow into the manifold. The controls update every 10 ms, with airflow, pressure and shaft speed calculated in steps of about 0.5 ms.
+- **The dash shows intake manifold pressure relative to local atmospheric pressure.** Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. The old shaft-speed-to-boost curve and `pressureRatePSI` remain available for telemetry comparisons only.
+
+### Wastegate and anti-lag
+
+- [`eWasteGate2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua) replaces `eWasteGate.lua`. The ECU sets pressure targets from engine speed, throttle demand and the selected mode. When pressure builds up ahead of the throttle, the controller gives that reading priority. As boost demand rises and the pressure difference narrows, feedback shifts towards the manifold. Opening the wastegate sends more exhaust gas around the turbine. The BOOST control still trims the target by 0, 20, 40 or 80 mbar.
+- [`dynamicAntiLag2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua) replaces `dynamicAntiLag.lua`. **On a lift, anti-lag works to keep the turbo spinning.** Each setting has its own shaft speed target and air supply. The controller adjusts heat added to the exhaust according to the gap between actual and target speed. At low engine speeds, available airflow can limit even the strongest setting. Adding heat consumes fuel and affects exhaust pops. Overheating suspends anti-lag.
+- Extra air can pass through the throttle and cylinders or go straight to the exhaust through a fresh-air valve. The first route reduces engine braking. The second allows the manifold to remain under vacuum with ALS active. **To compare ALS settings, use the same throttle curve and check how quickly power returns after a lift.**
+
+### Launch control, upshifts and the rev limiter
+
+- **Launch control** has its own wastegate and exhaust heating settings. The car can build boost once the launch system is ready, even with stage ALS off. Releasing the handbrake ends launch heating. The launch torque cap follows its existing release conditions. Free-revving in neutral gives a different boost response from holding the car ready to launch.
+- [`engineMap.lua`](../../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua) uses BeamNG’s rev limiter logic in rally stage modes and RX1 Wet and Race. At the limit, it holds throttle demand and briefly cuts ignition. Each car keeps its own rev limit. The cut ends after a **250 rpm** drop or **0.10 seconds**, whichever comes first. Hitting the limiter during an upshift leaves the existing shift cut intact.
+- During an ignition cut, the engine keeps pumping air as combustion heat falls away. The drop in boost depends on cut duration, pressure in the pipework and shaft speed at the shift. Road now defaults to **throttle curve 2** on turbocharged cars. Road upshifts under power request a **200 ms** cut, up from 150 ms. Road, the temporary launch limiter and RX3 retain their existing limiter behaviour.
+
+### Turbo telemetry
+
+The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lua) records pedal input, throttle plate position, pressures on both sides of the throttle, shaft speed, wastegate opening, ALS heat input, launch state and ignition cuts at about 100 Hz. If the recorder and vehicle versions differ, it prompts you to reload the car with **Ctrl+R**. [`astralStageCsv.lua`](../../../lua/vehicle/extensions/astralStageCsv.lua) adds eight channels on turbocharged cars so you can match boost behaviour to individual corners. See the [recording instructions and channel guide](../../analytics/turbo_flow.md#录制与读数) in Chinese.
 
 ## Engine and transmission
 

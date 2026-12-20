@@ -24,15 +24,6 @@ local simpleControlButtons = {}
 local stateData
 local stateDataNameActiveMode
 
-local function setTurbochargerWastegateOffset(engineName, wastegateOffset)
-  local engine = powertrain.getDevice(engineName)
-  if not engine or not engine.turbocharger or not engine.turbocharger.setWastegateOffset then
-    return
-  end
-
-  engine.turbocharger.setWastegateOffset(wastegateOffset)
-end
-
 local function updateSimpleControlButton(buttonData)
   local active = nil
   if not buttonData.color then
@@ -66,6 +57,19 @@ local function updateSimpleControlButtons()
   end
 end
 
+local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
+  -- The stock limiter also cuts on the step that clears revLimiterActive.
+  local wasActive = engine.revLimiterActive
+  local limited = engine:astralStockLimiter(engineAV, throttle, dt)
+  engine.stageLimiterCut = (wasActive or engine.revLimiterActive)
+    and not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
+  if not engine.stageLimiterCut then return limited end
+
+  -- cutIgnition replaces the timer. Never shorten a shift already in progress.
+  if engine.ignitionCutTime < dt then engine:cutIgnition(dt) end
+  return throttle
+end
+
 local function applyDriveMode(mode)
   local isRoad = mode.mapId == 0
   roadGearbox = isRoad and powertrain.getDevice("gearbox") or nil
@@ -76,6 +80,10 @@ local function applyDriveMode(mode)
         local maxRPM = setting.maxRPM or engine.maxRPM
         engine.idleAV = (setting.idleRPM or engine.idleRPM) * rpmToAV
         engine.revLimiterAV = maxRPM * rpmToAV
+        if engine.astralStockLimiter then
+          engine.stageLimiterCut = false
+          engine.applyRevLimiter = isRoad and engine.astralStockLimiter or applyIgnitionLimiter
+        end
         if mode.torquePercent or engine.astralMapTorqueLimit then
           local percent = mode.torquePercent or 100
           engine.astralMapTorqueLimit = percent < 100 and engine.maxTorque * percent / 100 or math.huge
@@ -117,8 +125,6 @@ local function applyDriveMode(mode)
           engine.idleAVReadError = 0
         end
       end
-    elseif setting.type == "turbocharger" then
-      setTurbochargerWastegateOffset(setting.name, setting.wastegateOffset)
     elseif setting.type == "simpleControlButton" then
       setSimpleControlButton(setting.buttonId, setting.uiName or mode.label, setting.icon, setting.color, setting.offColor, setting.offColorElectric, setting.onClick, setting.remove)
     elseif setting.type == "controller" then
@@ -138,7 +144,7 @@ local function updateGFX(dt)
   -- The stock sequential controller requests its cut before the gearbox engages the next gear.
   if roadGearbox and roadGearbox.targetGearIndex and roadGearbox.gearIndex > 0
     and roadGearbox.targetGearIndex > roadGearbox.gearIndex and controller.mainController.throttle > 0 then
-    powertrain.getDevice("mainEngine"):cutIgnition(0.150)
+    powertrain.getDevice("mainEngine"):cutIgnition(0.200)
   end
 
   for _, buttonData in pairs(simpleControlButtons) do
@@ -246,6 +252,13 @@ end
 local function init(jbeamData)
   stateData = {}
   stateDataNameActiveMode = M.name .. "ActiveMode"
+
+  if jbeamData.stageIgnitionLimiter then
+    local engine = powertrain.getDevice("mainEngine")
+    if engine.turbocharger.isExisting and (engine.revLimiterType == "timeBased" or engine.revLimiterType == "rpmDrop") then
+      engine.astralStockLimiter = engine.astralStockLimiter or engine.applyRevLimiter
+    end
+  end
 
   defaultSettings = {}
   if jbeamData.defaultSettings then

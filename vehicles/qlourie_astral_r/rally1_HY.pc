@@ -168,7 +168,7 @@
     "$engineMapALS3":1,
     "$engineMapALS4":2,
     "$engineMapALS5":3,
-    "$engineMapThrottle1":1,
+    "$engineMapThrottle1":2,
     "$engineMapThrottle2":1,
     "$engineMapThrottle3":2,
     "$engineMapThrottle4":2,
