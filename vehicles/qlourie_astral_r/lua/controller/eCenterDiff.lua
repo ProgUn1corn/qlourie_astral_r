@@ -59,6 +59,12 @@ local function normalizePedal(input, start, travel)
     return clamp((input - start) / span, 0, 1)
 end
 
+local function calculateBrakeGain(input, exponent, steeringCut)
+	local position = normalizePedal(input, brakeStart, brakeTravel)
+	local gain = clamp(minLockCoef + lockRange * (1 - (1 - position) ^ exponent) - steeringCut, 0, 1)
+	return gain, basePreload * preloadMultiplier * gain, position
+end
+
 local function applyLeftFoot(gain, preloadAdj, lbInput, lbGain)
 	local lbInputNorm = clamp((lbInput - lbThreshold) / (1 - lbThreshold), 0, 1)
 	gain = gain - lbInputNorm ^ 1.3 * lbGain * 0.4
@@ -156,7 +162,8 @@ local function updateFixedStep(dt)
 	if transferType == "active" then
 		-- Get input value
 		local throttle = electrics.values['throttle_input'] or 0
-		local brake = electrics.values['brake_input'] or 0
+		local brake = electrics.values.brake_input or 0
+		local handbrake = electrics.values.parkingbrake_input or 0
 		local steer = electrics.values['steering_input'] or 0
 		local speed = (electrics.values.wheelspeed or 0) * 3.6
 
@@ -180,14 +187,19 @@ local function updateFixedStep(dt)
 		local throttlePosition = normalizePedal(throttle, throttleStart, throttleTravel)
 		local throttleGain = clamp(minLockCoef + lockRange * throttlePosition ^ throttleExponent - xLockCoef, 0, 1)
 		local throttlePreload = small
-		local brakePosition = normalizePedal(brake, brakeStart, brakeTravel)
-		local brakeGain = clamp(minLockCoef + lockRange * (1 - (1 - brakePosition) ^ brakeExponent) - xLockCoef, 0, 1)
-		local brakePreload = basePreload * preloadMultiplier * brakeGain
+		local brakeGain, brakePreload, brakePosition = calculateBrakeGain(brake, brakeExponent, xLockCoef)
 
 		-- Apply each candidate's left-foot modifier before blending modes
 		if throttle > coastStart and brake > coastStart then
 			throttleGain, throttlePreload = applyLeftFoot(throttleGain, throttlePreload, brake, lbBrakeGain)
 			brakeGain, brakePreload = applyLeftFoot(brakeGain, brakePreload, throttle, lbThrottleGain)
+		end
+		if handbrake > coastStart then
+			activeMap = "brake"
+			local handbrakeGain, handbrakePreload, handbrakePosition = calculateBrakeGain(handbrake, brakeExponent, xLockCoef)
+			brakeGain = math.max(brakeGain, handbrakeGain)
+			brakePreload = math.max(brakePreload, handbrakePreload)
+			brakePosition = math.max(brakePosition, handbrakePosition)
 		end
 		updateMapWeights(activeMap, dt)
 

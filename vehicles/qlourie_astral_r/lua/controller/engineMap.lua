@@ -61,14 +61,14 @@ local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   -- The stock limiter also cuts on the step that clears revLimiterActive.
   local wasActive = engine.revLimiterActive
   local limited = engine:astralStockLimiter(engineAV, throttle, dt)
-  engine.stageLimiterCut = (wasActive or engine.revLimiterActive)
-    and not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
-  if engine.astralLaunchIdle then limited = engine.astralLaunchIdle(engineAV, limited, dt) end
-  if not engine.stageLimiterCut and not engine.launchIdleCut then return limited end
+  local cut = wasActive or engine.revLimiterActive
+  engine.stageLimiterCut = cut and not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
+  if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, cut) end
+  if not engine.stageLimiterCut then return limited end
 
   -- cutIgnition replaces the timer. Never shorten a shift already in progress.
   if engine.ignitionCutTime < dt then engine:cutIgnition(dt) end
-  return engine.stageLimiterCut and throttle or limited
+  return throttle
 end
 
 local function applyDriveMode(mode)

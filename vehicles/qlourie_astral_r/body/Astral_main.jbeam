@@ -28,7 +28,7 @@
 	],
 	"controller": [
 		["fileName"],
-		["vehicleController", {}]
+		["vehicleController", {"smartParkingBrakeActiveUponSpawn":false}]
 	],
 	"refNodes": [
 		["ref:", "back:", "left:", "up:", "leftCorner:", "rightCorner:"],

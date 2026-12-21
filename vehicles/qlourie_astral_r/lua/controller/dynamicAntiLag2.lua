@@ -47,7 +47,12 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
     -- The two-step leaves air available for late combustion even during torque cuts.
     heat = speed * pedal
   end
-  if s.ignitionCut then heat = 0 end
+  -- Average late burns and fuelled spark cuts over the turbo step instead of sampling one cylinder.
+  if engine.launchLateBurnTime and engine.launchLateBurnTime > 0 then
+    if launch and not s.hot then heat = speed * math.min(engine.launchLateBurnTime / dt, 1) end
+    engine.launchLateBurnTime = 0
+  end
+  if engine.stageLimiterCut or engine.ignitionCutTime > 0 then heat = 0 end
 
   s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
   s.launch, s.alsWeight, s.heatDemand = launch, weight, heat

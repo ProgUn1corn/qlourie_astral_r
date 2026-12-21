@@ -15,30 +15,83 @@ local presetIndex = 1
 local allowed = false
 local state = "off"
 local handbrakeThreshold
-local idleRPM, idleThrottle, firingAngle
+local idleThrottle, skipCount, minCutAV, retardStartRPM, retardLoss, firingAngle, firingLimit
 
 local function handbrakeActive()
   local input = electrics.values.parkingbrake_input or 0
   return input > 0 and input >= handbrakeThreshold
 end
 
-local function applyLaunchIdle(av, throttle, dt)
+local function driverOnThrottle()
+  return engine.requestedThrottle > idleThrottle
+end
+
+-- Retarded firings do less crank work. cutIgnition would signal a gearbox cut to the exhaust.
+local function setLaunchIgnition(cut, retard, rpm)
+  local limit
+  if cut then
+    limit = 0
+  elseif retard and retard > 0 then
+    local torque = (engine.torqueCurve[math.floor(rpm)] or 0) * engine.intakeAirDensityCoef * engine.forcedInductionCoef
+    limit = torque * (1 - retard)
+  end
+  if limit then
+    firingLimit = firingLimit or engine.maxTorqueLimit
+    engine.maxTorqueLimit = math.min(firingLimit, limit)
+  elseif firingLimit then
+    engine.maxTorqueLimit = firingLimit
+    firingLimit = nil
+  end
+  engine.launchIdleCut = cut
+end
+
+local function cycleIgnition(av, dt)
+  firingAngle = firingAngle - av * dt
+  if firingAngle > 0 then return engine.launchIdleCut end
+
+  local cut = av >= minCutAV
+  local count = skipCount
+  if engine.preLaunchAirFraction then
+    -- Separate the short groups by one firing so they don't merge into one continuous cut.
+    cut = cut and not engine.launchIdleCut
+    count = math.floor(linearScale(engine.preLaunchAirFraction, 0, 1, skipCount, 1) + 0.5)
+    if count == skipCount then engine.preLaunchAirFraction = nil end
+  end
+  firingAngle = firingAngle + (cut and count or 1) * math.pi
+  return cut
+end
+
+local function applyLaunchIdle(av, throttle, dt, limited, limiterCut)
   local e = electrics.values
-  local unloaded = e.gearIndex == 0 or e.clutchRatio == 0
-  if not unloaded or engine.requestedThrottle >= idleThrottle or engine.revLimiterActive
-    or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
-    firingAngle, engine.launchIdleRPM, engine.launchIdleCut = 0, nil, false
+  local canCycle = e.gearIndex == 0 or (e.clutchRatio or 1) < 1
+  if (not canCycle and state ~= "ready") or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
+    firingAngle = 0
+    setLaunchIgnition(false)
+    return limited
+  end
+  if state == "ready" then
+    setLaunchIgnition(limiterCut)
     return throttle
   end
 
-  -- A four-cylinder four-stroke has one firing opportunity per half revolution.
-  firingAngle = firingAngle - av * dt
-  if firingAngle <= 0 then
-    firingAngle = firingAngle + math.pi
-    engine.launchIdleCut = av >= idleRPM * rpmToAV
+  local rpm = av / rpmToAV
+  local preparing = not driverOnThrottle()
+  local cut = false
+  if preparing then
+    cut = cycleIgnition(av, dt)
+    throttle = math.max(throttle, idleThrottle)
+  else
+    firingAngle = 0
+    engine.preLaunchAirFraction = nil
   end
-  engine.launchIdleRPM = idleRPM
-  return math.max(throttle, idleThrottle)
+  local retard = linearScale(rpm, retardStartRPM, retardStartRPM + 1000, 0, retardLoss)
+    * linearScale(math.min(engine.throttle, throttle), 0.7, 1, 0, 1)
+  setLaunchIgnition(cut or limiterCut, retard, rpm)
+  -- A high-rpm lift cuts fuel as well as spark.
+  if (not preparing or av <= retardStartRPM * rpmToAV + engine.revLimiterMaxAVDrop) and engine.ignitionCutTime <= 0 then
+    engine.launchLateBurnTime = engine.launchLateBurnTime + dt * (engine.launchIdleCut and 1 or retard)
+  end
+  return throttle
 end
 
 local function updateSimpleControlButtons()
@@ -50,12 +103,28 @@ local function updateSimpleControlButtons()
   )
 end
 
+local stockSounds, soundEngine
+local function updateLaunchSounds(device, dt)
+  -- Keep the stock mix and smoothing, but account for heat released after the power stroke.
+  soundEngine.instantEngineLoad = math.max(device.instantEngineLoad, device.turbocharger.launchExhaustLoad or 0)
+  stockSounds(soundEngine, dt)
+end
+
 local function setState(nextState)
+  setLaunchIgnition(false)
   local selected = nextState ~= "off"
   local armed = nextState == "armed" or nextState == "ready"
   local wasArmed = state == "armed" or state == "ready"
   local limitTorque = armed or nextState == "releasing" or nextState == "launching"
   local preset = presets[presetIndex]
+  if idleThrottle and armed and not wasArmed and engine.updateSounds then
+    stockSounds = engine.updateSounds
+    soundEngine = setmetatable({}, {__index = engine})
+    engine.updateSounds = updateLaunchSounds
+  elseif not armed and stockSounds then
+    engine.updateSounds = stockSounds
+    stockSounds, soundEngine = nil, nil
+  end
   if armed and not wasArmed then
     engine:setTempRevLimiter(preset.rpm * rpmToAV)
   elseif wasArmed and not armed then
@@ -72,8 +141,10 @@ local function setState(nextState)
     previousTorqueLimit = nil
   end
   state = nextState
-  engine.astralLaunchIdle = state == "armed" and idleRPM and applyLaunchIdle or nil
-  firingAngle, engine.launchIdleRPM, engine.launchIdleCut = 0, nil, false
+  engine.astralLaunchIdle = armed and idleThrottle and applyLaunchIdle or nil
+  engine.launchLateBurnTime = state == "armed" and idleThrottle and 0 or nil
+  engine.preLaunchAirFraction = state == "armed" and not wasArmed and idleThrottle and engine.turbocharger.isExisting and 1 or nil
+  firingAngle = 0
   timeBelowLimit, timeStopped = 0, 0
   electrics.values.launchState = state
   electrics.values.launchArmed = armed and 1 or 0
@@ -158,6 +229,8 @@ local function updateFixedStep(dt)
     if handbrake then setState("armed") end
   elseif not handbrake then
     setState("standby")
+  elseif idleThrottle and not driverOnThrottle() then
+    if state == "ready" then setState("armed") end
   elseif engine.outputAV1 >= engine.tempRevLimiterAV or (engine.revLimiterActive and engine.tempRevLimiterAV <= engine.revLimiterAV) then
     timeBelowLimit = 0
     if state ~= "ready" then setState("ready") end
@@ -175,7 +248,7 @@ local function setParameters(parameters)
 end
 
 local function reset()
-  previousTorqueLimit = nil
+  previousTorqueLimit, firingLimit = nil, nil
   allowed = false
   setState("off")
   electrics.values.launchPreset = presetIndex
@@ -187,7 +260,11 @@ local function init(jbeamData)
   engine = powertrain.getDevice(jbeamData.engineName or "mainEngine")
   electricsName = jbeamData.electricsName or "twoStep"
   presets = jbeamData.presets
-  idleRPM, idleThrottle = jbeamData.cyclicIdleRPM, jbeamData.cyclicIdleThrottle
+  idleThrottle = jbeamData.cyclicIdleThrottle
+  skipCount = jbeamData.cyclicIdleSkipCount or 6
+  minCutAV = idleThrottle and jbeamData.cyclicIdleMinCutRPM * rpmToAV
+  retardStartRPM = jbeamData.launchRetardStartRPM
+  retardLoss = jbeamData.launchRetardLoss or 0
   for _, preset in ipairs(presets) do
     preset.torquePercent = clamp(preset.torquePercent or 100, 0, 100)
   end

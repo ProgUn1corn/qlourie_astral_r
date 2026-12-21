@@ -89,6 +89,10 @@
 		"uiName":"Engine",
 		"soundConfig": "soundConfig",
 		"soundConfigExhaust": "soundConfigExhaust",
+		"rpmSmootherInRate":100,
+		"rpmSmootherOutRate":100,
+		"loadSmootherInRate":40,
+		"loadSmootherOutRate":40,
 
 		// cooling
 		"thermalsEnabled":true,
@@ -295,6 +299,10 @@
 		"uiName":"Engine",
 		"soundConfig": "soundConfig",
 		"soundConfigExhaust": "soundConfigExhaust",
+		"rpmSmootherInRate":100,
+		"rpmSmootherOutRate":100,
+		"loadSmootherInRate":40,
+		"loadSmootherOutRate":40,
 
 		// cooling
 		"thermalsEnabled":true,

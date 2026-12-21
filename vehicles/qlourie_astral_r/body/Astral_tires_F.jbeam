@@ -362,7 +362,7 @@
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
 		{"slidingFrictionCoef":1.02},
-		{"treadCoef":0.15},
+		{"treadCoef":0.18},
 		{"stribeckExponent":1.50},
 		{"stribeckVelMult":1.02},
 

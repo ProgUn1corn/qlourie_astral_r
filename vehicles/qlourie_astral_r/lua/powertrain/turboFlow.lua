@@ -163,6 +163,10 @@ local function intake(dt, ambient, rpm, load)
     local down = manifold * (1 - b * pump)
     local flow = up >= down and valveFlow(up, down, a, b, valve) or -valveFlow(down, up, b, a, valve)
     inlet, manifold = up - a * flow, down + b * flow
+    -- Forward flow dilutes the air present at arming. Outflow removes a uniform mixture.
+    if engine.preLaunchAirFraction and flow > 0 then
+      engine.preLaunchAirFraction = engine.preLaunchAirFraction * down / manifold
+    end
     local cyl = pump * manifold / (chargeRT * 1000)
 
     -- Off-map estimate of impeller work during backflow, excluding passive duct losses.
@@ -204,6 +208,7 @@ local function intake(dt, ambient, rpm, load)
   state.turbine, state.drag, state.friction = torqueSum / steps, dragSum / steps, bearingSum / steps
   state.airTransfer = transferFlow and freshSum / steps > freshRequest
   state.freshFlow, state.heatW, state.exhaustK = freshSum * 1000 / steps, heatSum / steps, exhaustSum / steps
+  M.launchExhaustLoad = state.launch and min(1, (cylSum * combustionJPerKg + heatSum) / (steps * spec.maxExhaustPower)) or 0
   state.chargeRate = (state.compressorFlow - state.engineFlow - state.freshFlow) * chargeRT / (pipeLitres + manifoldLitres)
   state.surgeFlow = surge * p1 / (tempRatio * 96180)
   state.compressorInPa, state.pressureRatio, state.compressorEta = p1, pr, eta
@@ -296,6 +301,7 @@ local function reset()
   if flutter then obj:stopSFX(flutterSound) end
   flutter, previousDP = false, 0
   wear, frictionDamage, turbineHealth = 1, 1, 1
+  M.launchExhaustLoad = 0
   state = {freshFlow = 0, surging = false, heatFraction = 0, turbine = 0, friction = 0, drag = 0}
   inlet, manifold, massFlow = nil, nil, 0
   e.turboBoost, e.turboBoostMax = 0, baseBoostPsi

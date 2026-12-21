@@ -44,8 +44,11 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleRPM":2600,
-		"cyclicIdleThrottle":0.16,
+		"cyclicIdleThrottle":0.20,
+		"cyclicIdleSkipCount":4,
+		"cyclicIdleMinCutRPM":1300,
+		"launchRetardStartRPM":4300,
+		"launchRetardLoss":0.54,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -135,7 +138,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1300, "idleRPMRoughness":50, "maxRPM":6500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapOffsetPsi": "$=-$components.turbo.boostPSI"}],
@@ -173,14 +176,14 @@
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -424,14 +427,14 @@
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -675,14 +678,14 @@
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -927,14 +930,14 @@
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -1179,14 +1182,14 @@
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -1395,14 +1398,14 @@
 		"$*instantAfterFireCoef": 20,
 		"$*sustainedAfterFireCoef": 100,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPF_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 
@@ -1619,14 +1622,14 @@
 		"$*instantAfterFireCoef": 1,
 		"$*sustainedAfterFireCoef": 1.5,
 		"$*sustainedAfterFireTime": 6,
-		"$*instantAfterFireVolumeCoef":0.25,
-		"$*sustainedAfterFireVolumeCoef":0.25,
+		"$*instantAfterFireVolumeCoef":0.35,
+		"$*sustainedAfterFireVolumeCoef":0.35,
 		"$*shiftAfterFireVolumeCoef":0.5,
 	},
 	"soundConfigExhaust": {
 		"sampleName": "H4DPA_EX",
 
-		"mainGain": -9,
+		"mainGain": -1.5,
 		"onLoadGain": 1,
 		"offLoadGain": 0.47,
 

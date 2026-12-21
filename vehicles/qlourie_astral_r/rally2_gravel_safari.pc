@@ -159,7 +159,7 @@
     "$lrsShim_R":0,
     "$lsdpreload_F":60,
     "$lsdpreload_R":80,
-    "$maxPressure":0.85,
+    "$maxPressure":0.90,
     "$pwrStrMul":1,
     "$rearPSI":29,
     "$rideHeightOffset_F":0.045,
