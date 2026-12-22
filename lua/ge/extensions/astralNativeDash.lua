@@ -132,11 +132,11 @@ local function build(page, hybrid, centerDiff, palette, offset)
     add(box(402, 42, 2, 168, line))
     add(box(32, 242, 736, 2, line))
     add(text("", 32, 38, 340, 46, 32, "left", label), "unit")
-    add(text("BOOST_bar", 434, 38, 190, 46, 32, "left", label))
+    add(text("P_ABS_bar", 434, 38, 190, 46, 32, "left", label))
     add(box(622, 35, 146, 48, black, 6), "mapBadge")
     add(text("", 622, 38, 146, 48, 36, "center", black), "map")
     add(text("", 28, 85, 354, 132, 108, "left"), "speed")
-    add(text("", 430, 85, 350, 132, 108, "left", palette.accent), "boost")
+    add(text("", 430, 85, 350, 132, 108, "left", palette.accent), "manifoldBar")
 
     add(text("COOLANT_°C", 32, 280, 245, 44, 29, "left", label))
     add(text("OIL_°C", 298, 280, 212, 44, 29, "left", label))
@@ -350,7 +350,7 @@ local function appendPage(d, offset)
       f.coolant.text, f.fuel.text = tostring(d.coolant), d.fuel
     end
   elseif d.page == "codriver" then
-    f.boost.text = d.boost
+    f.manifoldBar.text = d.manifoldBar
     f.coolant.text, f.oil.text = tostring(d.coolant or "--"), tostring(d.oil or "--")
     f.fuel.text = d.fuel or "--"
   elseif d.page == "brakes" then

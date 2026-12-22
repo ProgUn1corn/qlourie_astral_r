@@ -34,7 +34,7 @@
 	},
 	"clutch": {
 		"clutchFreePlay":0.69,
-		"lockSpringCoef":0.28,
+		"lockSpringCoef":0.275,
 	},
 	"vehicleController":{
         "shiftDownRPMOffsetCoef":1.20,
@@ -155,7 +155,7 @@
 	},
 	"clutch": {
 		"clutchFreePlay":0.69,
-		"lockSpringCoef":0.28,
+		"lockSpringCoef":0.275,
 	},
 	"vehicleController":{
         "shiftDownRPMOffsetCoef":1.20,

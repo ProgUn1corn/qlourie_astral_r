@@ -2,9 +2,10 @@
 -- If a copy of the bCDDL was not distributed with this file,
 -- you can obtain one at http://beamng.com/bCDDL-1.1.txt
 
-local M = {isExisting = true, turboAV = 0, astralSampleVersion = 9}
+local M = {isExisting = true, turboAV = 0, astralSampleVersion = 12}
 local min, max, floor = math.min, math.max, math.floor
 local avToRPM, rpmToAV, psiToPa = 30 / math.pi, math.pi / 30, 6894.757293178
+local standardPa = 101325
 
 local restrictorCd, throttleCd = 0.985, 0.51
 local chargeTemperatureK, exhaustCp = 320, 1150
@@ -12,13 +13,14 @@ local chargeRT = 287 * chargeTemperatureK
 local turbinePeakEfficiency, turbineSpeedRatio = 0.70, 0.68
 local alsMaxTemperatureK, alsHeatEfficiency = 1270, 0.65
 
-local engine, spec, exhaustCurve, efficiency, maxRPM, baseBoostPsi
+local engine, spec, exhaustCurve, efficiency, maxRPM, baseBoostPa
 local inlet, manifold, opening, massFlow, previousDP
 local wear, frictionDamage, turbineHealth
 local flutter, spin, whineSound, hissSound, flutterSound
 local onSample
 local state = {}
 local compressorMap, filling, fullLoad, fullLoadEnd
+local maxManifoldPa, boostReservePa
 local manifoldLitres, pipeLitres, displacementLitres, closedArea, fullFlow, throat
 local turbineRadius, turbineCapacity, exhaustJPerKg, coldWindage, hotWindage
 
@@ -62,12 +64,31 @@ local function valveFlow(up, down, a, b, valve)
   return (math.sqrt(d*d + 4*c*down*drop) - d) / (2*c)
 end
 
-local function throttleValve(dt, demand, u, m, requestedFlow, baseArea)
-  local area = 1 - (1 - baseArea) * math.cos(demand * math.pi * 0.5)
-  if u > m then
-    local pressureHead = 2*m < u and 0.5*u or math.sqrt(m * (u - m))
-    area = min(area, requestedFlow / (fullFlow * pressureHead))
-  end
+local function flowArea(u, m, flow)
+  local pressureHead = 2*m < u and 0.5*u or math.sqrt(m * (u - m))
+  return flow / (fullFlow * pressureHead)
+end
+
+local function ratedBoostPa(ambient)
+  if maxManifoldPa then return max(0, maxManifoldPa - ambient) end
+  return baseBoostPa
+end
+
+-- Road requests zero boost. RX Wet and Race retain their gauge-pressure calibration.
+function M.getFullLoadBoostPa(rpm, ambient, mapBoostPsi)
+  local rated = ratedBoostPa(ambient)
+  local target = (mapBoostPsi and mapBoostPsi * psiToPa or rated) * (fullLoad[rpm] or fullLoadEnd)
+  if maxManifoldPa then target = min(target, max(0, rated - boostReservePa)) end
+  return target
+end
+
+local function torqueCoef(rpm, gauge, ambient)
+  -- Stock base torque already scales with density. Apply the rally gain to boost relative to local pressure.
+  local calibrated = maxManifoldPa and gauge / ambient * standardPa or gauge
+  return 1 + 0.0000087 * calibrated * (efficiency[rpm] or 0)
+end
+
+local function throttleValve(dt, area)
   local target = math.acos(clamp((1 - area) / (1 - closedArea), 0, 1)) * 2 / math.pi
   local last = state.plate or target
   -- Use the engine actuator rates for both pedal and charge-control commands.
@@ -100,17 +121,16 @@ local function intake(dt, ambient, rpm, load)
   if state.launchControl or (not engine.revLimiterActive and not state.ignitionCut and engine.ignitionCoef > 0) then
     demand = max(demand, pedal)
   end
-  local drop, overrunAbs
-  state.inletTargetPa, state.manifoldTargetPa, drop, overrunAbs = M.pressureTargets(demand, (pump / fullFlow)^2, state)
+  local overrunAbs
+  state.inletTargetPa, state.manifoldTargetPa, overrunAbs = M.pressureTargets(demand, (pump / fullFlow)^2, state, rpm, tempRatio)
   if not inlet then inlet, manifold = ambient, ambient end
   -- Size the overrun opening for choked flow at the current charge-pipe pressure.
   local idleRPM = max(engine.idleAV, engine.idleAVOverwrite) * avToRPM
   local overrunArea = 2 * pump * overrunAbs / (fullFlow * inlet)
   state.baseArea = linearScale(rpm - idleRPM, 300, 800, closedArea, max(closedArea, overrunArea))
-  local requested = pump * (ambient + state.manifoldTargetPa + drop)
-  local nextManifold = (manifold * manifoldLitres + requested * dt) / (manifoldLitres + dt * pump)
-  local previousPlate = state.plate
-  local valve = throttleValve(dt, demand, inlet, nextManifold, requested, state.baseArea)
+  local requested = pump * (ambient + state.manifoldTargetPa)
+  local pedalArea = 1 - (1 - state.baseArea) * math.cos(demand * math.pi * 0.5)
+  local openingPlate = state.allowTransfer and state.plate and demand > state.plate
   local command
   command, state.feedbackPa, state.mapWeight = M.regulate(dt, inlet, manifold, demand, state)
   -- Open the gate across the last speed band. Never overwrite the integrated shaft speed.
@@ -123,10 +143,9 @@ local function intake(dt, ambient, rpm, load)
   local av = M.turboAV
   local freshRequest = state.freshAirRatio * ambient * pump / (chargeRT * 1000)
   -- Keep bypass flow only until engine throughput replaces it during tip-in.
-  local transferFlow, transferHeat = nil, 0
-  if state.allowTransfer and state.freshFlow > freshRequest * 1000 and state.plate > previousPlate then
+  local transferFlow
+  if openingPlate and state.freshFlow > freshRequest * 1000 then
     transferFlow = (state.freshFlow + state.engineFlow) * 0.001
-    transferHeat = state.heatW * 1000 / state.freshFlow
   end
   local freshSum, heatSum, exhaustSum = 0, 0, 0
   local exhaustT = chargeTemperatureK + combustionJPerKg / exhaustCp
@@ -138,6 +157,7 @@ local function intake(dt, ambient, rpm, load)
   local flowSum, throttleSum, watts, reverse, cylSum = 0, 0, 0, 0, 0
   local torqueSum, dragSum, bearingSum, windSum = 0, 0, 0, 0
   local p1, pr, eta, surge, minFlow, maxFlow = ambient, 1, 0, 0, massFlow, massFlow
+  local peakManifold = 0
 
   for i = 1, steps do
     local ratio = massFlow / sonic
@@ -161,12 +181,13 @@ local function intake(dt, ambient, rpm, load)
     end
     local up = inlet + a * (massFlow - fresh) * chargeRT * 1000
     local down = manifold * (1 - b * pump)
+    -- Invert the same end-of-step pressure balance as valveFlow for the requested cylinder flow.
+    local u, m = up - a * requested, down + b * requested
+    local area = u > m and min(pedalArea, flowArea(u, m, requested)) or pedalArea
+    local valve = throttleValve(h, area)
     local flow = up >= down and valveFlow(up, down, a, b, valve) or -valveFlow(down, up, b, a, valve)
     inlet, manifold = up - a * flow, down + b * flow
-    -- Forward flow dilutes the air present at arming. Outflow removes a uniform mixture.
-    if engine.preLaunchAirFraction and flow > 0 then
-      engine.preLaunchAirFraction = engine.preLaunchAirFraction * down / manifold
-    end
+    peakManifold = max(peakManifold, manifold)
     local cyl = pump * manifold / (chargeRT * 1000)
 
     -- Off-map estimate of impeller work during backflow, excluding passive duct losses.
@@ -177,7 +198,6 @@ local function intake(dt, ambient, rpm, load)
     local combustionW = cyl * combustionJPerKg
     local availableW = min(spec.maxAntilagPower, max(0, exhaustFlow * heatLimitJPerKg - combustionW))
     local heat = state.heatDemand * availableW
-    if fresh > freshRequest then heat = min(availableW, max(heat, transferHeat * fresh)) end
     exhaustT = chargeTemperatureK + (exhaustFlow > 0 and (combustionW + heat) / (exhaustFlow * exhaustCp) or 0)
     local wind = (windCold * p1 + windHot / exhaustT) * av^2
     local drag = (av > 0 and power / av or 0) + wind
@@ -203,6 +223,7 @@ local function intake(dt, ambient, rpm, load)
     reverse, minFlow, maxFlow = reverse - min(massFlow, 0), min(minFlow, massFlow), max(maxFlow, massFlow)
   end
   M.turboAV = av
+  state.manifoldPeakPa = peakManifold
   state.compressorKW, state.compressorFlow = watts * 0.001 / steps, flowSum * 1000 / steps
   state.throttleFlow, state.engineFlow = throttleSum / (chargeRT * steps), cylSum * 1000 / steps
   state.turbine, state.drag, state.friction = torqueSum / steps, dragSum / steps, bearingSum / steps
@@ -210,6 +231,7 @@ local function intake(dt, ambient, rpm, load)
   state.freshFlow, state.heatW, state.exhaustK = freshSum * 1000 / steps, heatSum / steps, exhaustSum / steps
   M.launchExhaustLoad = state.launch and min(1, (cylSum * combustionJPerKg + heatSum) / (steps * spec.maxExhaustPower)) or 0
   state.chargeRate = (state.compressorFlow - state.engineFlow - state.freshFlow) * chargeRT / (pipeLitres + manifoldLitres)
+  state.correctedSurge = surge
   state.surgeFlow = surge * p1 / (tempRatio * 96180)
   state.compressorInPa, state.pressureRatio, state.compressorEta = p1, pr, eta
   state.reverseFlow, state.restrictorFlow = reverse * 1000 / steps, sonic * 1000
@@ -226,23 +248,23 @@ local function updateFixedStep(dt)
   state.lastLoad = current
   -- combustionEngine consumes a one-step ignition cut before calling updateFixedStep.
   state.ignitionCut = engine.ignitionCutTime > 0 or engine.stageLimiterCut or engine.launchIdleCut
+  M.lastIgnitionCut = state.ignitionCut
   if state.ignitionCut or engine.isStalled or engine.ignitionCoef <= 0 or engine.isDisabled or not engine.hasFuel then
     load, state.lastLoad = 0, 0
   end
   intake(dt, ambient, rpm, load)
-  state.heatFraction = spec.maxAntilagPower > 0 and state.heatW / spec.maxAntilagPower or 0
   state.fuelW = state.heatW / alsHeatEfficiency
   engine.spentEnergy = engine.spentEnergy + state.fuelW * dt
   -- Four-stroke pumping work saved by the extra overrun opening, per radian of crank travel.
   local pumping = ambient * state.extraAirRatio * displacementLitres * 0.001 / (4 * math.pi)
-  M.applyALS(state, pumping)
+  engine:setAntilagCoef(engine.engineBrakeTorque > 0 and pumping / engine.engineBrakeTorque or 0)
+  e.alsActive = e.alsCoef > 0 and state.heatW > 0
 
-  local gain = 0.0000087 * (efficiency[rpm] or 0)
   local gauge = manifold - ambient
   -- Stock engine torque already includes throttling. Keep only the turbo's own low-speed loss.
   local applied = max(gauge, min(0, inlet - ambient))
-  engine.forcedInductionCoef = 1 + gain * applied
-  e.turboBoost = gauge / psiToPa
+  engine.forcedInductionCoef = torqueCoef(rpm, applied, ambient)
+  e.turboBoost, e.turboBoostMax = gauge / psiToPa, ratedBoostPa(ambient) / psiToPa
   e.throttleInletPressurePa, e.manifoldPressurePa = inlet, manifold
   state.opening = opening
   if onSample then onSample(dt, state, load) end
@@ -258,7 +280,7 @@ local function updateGFX(dt)
   end
 
   if state.surging then
-    local level = clamp((inlet - powertrain.currentEnvPressure) / (baseBoostPsi * psiToPa), 0, 1) * spec.turboSizeCoef
+    local level = clamp((inlet - powertrain.currentEnvPressure) / (e.turboBoostMax * psiToPa), 0, 1) * spec.turboSizeCoef
     flutterSound = flutterSound or obj:createSFXSource2(spec.flutterSoundFileName, "AudioDefaultLoop3D", "Flutter", engine.engineNodeID, 0)
     obj:setVolumePitchCT(flutterSound, level, 1, spec.flutterSoundVolumeCoef, 0)
     if not flutter then obj:playSFX(flutterSound) end
@@ -272,8 +294,8 @@ local function updateGFX(dt)
   e.turboRPM, e.turboRpmRatio, e.turboSpin = rpm, 580 * rpm / maxRPM, (spin * 0.1) % 360
   if streams.willSend("forcedInductionInfo") then
     gui.send("forcedInductionInfo", {
-      rpm = rpm, coef = engine.forcedInductionCoef, turboTemp = temp, antilagCoef = state.heatFraction,
-      boost = e.turboBoost * psiToPa * 0.001, maxBoost = baseBoostPsi * psiToPa * 0.001,
+      rpm = rpm, coef = engine.forcedInductionCoef, turboTemp = temp, antilagCoef = e.alsCoef,
+      boost = e.turboBoost * psiToPa * 0.001, maxBoost = e.turboBoostMax * psiToPa * 0.001,
       exhaustPower = state.turbine * 100, friction = state.friction * 100, backpressure = state.drag * 100,
       bovEngaged = 0, wastegateFactor = 1 - opening
     })
@@ -301,10 +323,10 @@ local function reset()
   if flutter then obj:stopSFX(flutterSound) end
   flutter, previousDP = false, 0
   wear, frictionDamage, turbineHealth = 1, 1, 1
-  M.launchExhaustLoad = 0
-  state = {freshFlow = 0, surging = false, heatFraction = 0, turbine = 0, friction = 0, drag = 0}
+  M.launchExhaustLoad, M.lastIgnitionCut = 0, false
+  state = {freshFlow = 0, surging = false, turbine = 0, friction = 0, drag = 0}
   inlet, manifold, massFlow = nil, nil, 0
-  e.turboBoost, e.turboBoostMax = 0, baseBoostPsi
+  e.turboBoost, e.turboBoostMax = 0, ratedBoostPa(powertrain.currentEnvPressure) / psiToPa
   e.turboRPM, e.turboRpmRatio, e.turboSpin = 0, 0, 0
   e.throttleInletPressurePa, e.manifoldPressurePa = nil, nil
   damageTracker.setDamage("engine", "turbochargerHot", false)
@@ -315,9 +337,15 @@ local function init(device, data)
   engine, spec = device, data
   displacementLitres = v.data[engine.name].displacementLitres
   compressorMap, filling = spec.compressorMap, createCurve(spec.volumetricEfficiency)
-  baseBoostPsi = v.data.eWasteGate.baseBoostPsi
+  baseBoostPa = v.data.eWasteGate.baseBoostPsi and v.data.eWasteGate.baseBoostPsi * psiToPa
+  maxManifoldPa, boostReservePa = v.data.eWasteGate.maxManifoldPressurePa, v.data.eWasteGate.boostReservePa
+  -- Keep the ECU's linear calibration in both the static torque graph and the running engine.
   local boost = v.data.eWasteGate.fullThrottleBoostByRPM
-  fullLoad, fullLoadEnd = createCurve(boost), boost[#boost][2]
+  fullLoad, fullLoadEnd = {}, boost[#boost][2]
+  for i = 2, #boost do
+    local a, b = boost[i - 1], boost[i]
+    for rpm = a[1], b[1] do fullLoad[rpm] = linearScale(rpm, a[1], b[1], a[2], b[2]) end
+  end
 
   manifoldLitres, pipeLitres = spec.manifoldLitres, spec.chargePipeLitres
   closedArea = spec.closedThrottleArea
@@ -343,8 +371,8 @@ function M.getTorqueCoefs()
   local coefs = {}
   for rpm in pairs(engine.torqueCurve) do
     if type(rpm) == "number" and rpm <= engine.maxRPM then
-      local psi = baseBoostPsi * (fullLoad[rpm] or fullLoadEnd)
-      coefs[rpm] = 1 + 0.0000087 * psiToPa * psi * (efficiency[rpm] or 0)
+      local gauge = M.getFullLoadBoostPa(rpm, standardPa)
+      coefs[rpm] = torqueCoef(rpm, gauge, standardPa)
     end
   end
   return coefs

@@ -129,7 +129,7 @@ local function sample(r)
     data[n+3] = e.manifoldPressurePa and e.manifoldPressurePa / 1e5
     data[n+4] = powertrain.currentEnvPressure / 1e5
     data[n+5] = engine.turbocharger.turboAV * radPerSecToRPM
-    data[n+6] = (engine.ignitionCutTime > 0 or engine.stageLimiterCut) and 1 or 0
+    data[n+6] = engine.turbocharger.lastIgnitionCut and 1 or 0
     data[n+7] = engine.throttle
     n = n + 7
   end

@@ -1791,80 +1791,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_40_12b74": {
-		"name": "material_40_12b74",
+	"astral_drl_projector_outline_on": {
+		"name": "astral_drl_projector_outline_on",
 		"class": "Material",
-		"mapTo": "material_40_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_40_12b74_off": {
-		"name": "material_40_12b74_off",
-		"class": "Material",
-		"mapTo": "material_40_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_40_12b74_on": {
-		"name": "material_40_12b74_on",
-		"class": "Material",
-		"mapTo": "material_40_12b74_on",
+		"mapTo": "astral_drl_projector_outline_on",
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
@@ -1898,154 +1828,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_40_12b74_onIntense": {
-		"name": "material_40_12b74_onIntense",
+	"astral_drl_projector_outline_on_intense": {
+		"name": "astral_drl_projector_outline_on_intense",
 		"class": "Material",
-		"mapTo": "material_40_12b74_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 3, 3, 3 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_41_12b74": {
-		"name": "material_41_12b74",
-		"class": "Material",
-		"mapTo": "material_41_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_41_12b74_off": {
-		"name": "material_41_12b74_off",
-		"class": "Material",
-		"mapTo": "material_41_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_41_12b74_on": {
-		"name": "material_41_12b74_on",
-		"class": "Material",
-		"mapTo": "material_41_12b74_on",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 0.990831, 0.990831, 0.990831 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_41_12b74_onIntense": {
-		"name": "material_41_12b74_onIntense",
-		"class": "Material",
-		"mapTo": "material_41_12b74_onIntense",
+		"mapTo": "astral_drl_projector_outline_on_intense",
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
@@ -2079,74 +1865,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_42_12b74": {
-		"name": "material_42_12b74",
+	"astral_drl_reflector_outer_on": {
+		"name": "astral_drl_reflector_outer_on",
 		"class": "Material",
-		"mapTo": "material_42_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_t_taillightreflector_05_normal.dds",
-				"diffuseColor": [ 0.894118, 0.898039, 0.898039, 0.74902 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.74902,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 10,
-		"alphaTest": false,
-		"translucent": false,
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_42_12b74_off": {
-		"name": "material_42_12b74_off",
-		"class": "Material",
-		"mapTo": "material_42_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_t_taillightreflector_05_normal.dds",
-				"diffuseColor": [ 0.894118, 0.898039, 0.898039, 0.74902 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.74902,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 10,
-		"alphaTest": false,
-		"translucent": false,
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_42_12b74_on": {
-		"name": "material_42_12b74_on",
-		"class": "Material",
-		"mapTo": "material_42_12b74_on",
+		"mapTo": "astral_drl_reflector_outer_on",
 		"Stages": [
 			{
 				"normalMap": "camso_t_taillightreflector_05_normal.dds",
@@ -2177,10 +1899,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_42_12b74_onIntense": {
-		"name": "material_42_12b74_onIntense",
+	"astral_drl_reflector_outer_on_intense": {
+		"name": "astral_drl_reflector_outer_on_intense",
 		"class": "Material",
-		"mapTo": "material_42_12b74_onIntense",
+		"mapTo": "astral_drl_reflector_outer_on_intense",
 		"Stages": [
 			{
 				"normalMap": "camso_t_taillightreflector_05_normal.dds",
@@ -3038,74 +2760,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_50_12b74": {
-		"name": "material_50_12b74",
+	"astral_drl_reflector_inner_on": {
+		"name": "astral_drl_reflector_inner_on",
 		"class": "Material",
-		"mapTo": "material_50_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_t_taillightreflector_05_normal.dds",
-				"diffuseColor": [ 0.890196, 0.894118, 0.894118, 0.74902 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.74902,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": false,
-		"translucent": false,
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_50_12b74_off": {
-		"name": "material_50_12b74_off",
-		"class": "Material",
-		"mapTo": "material_50_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_t_taillightreflector_05_normal.dds",
-				"diffuseColor": [ 0.890196, 0.894118, 0.894118, 0.74902 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.74902,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": false,
-		"translucent": false,
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_50_12b74_on": {
-		"name": "material_50_12b74_on",
-		"class": "Material",
-		"mapTo": "material_50_12b74_on",
+		"mapTo": "astral_drl_reflector_inner_on",
 		"Stages": [
 			{
 				"normalMap": "camso_t_taillightreflector_05_normal.dds",
@@ -3136,10 +2794,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_50_12b74_onIntense": {
-		"name": "material_50_12b74_onIntense",
+	"astral_drl_reflector_inner_on_intense": {
+		"name": "astral_drl_reflector_inner_on_intense",
 		"class": "Material",
-		"mapTo": "material_50_12b74_onIntense",
+		"mapTo": "astral_drl_reflector_inner_on_intense",
 		"Stages": [
 			{
 				"normalMap": "camso_t_taillightreflector_05_normal.dds",
@@ -3332,74 +2990,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_53_12b74": {
-		"name": "material_53_12b74",
+	"astral_drl_led_outline_on": {
+		"name": "astral_drl_led_outline_on",
 		"class": "Material",
-		"mapTo": "material_53_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_53_12b74_off": {
-		"name": "material_53_12b74_off",
-		"class": "Material",
-		"mapTo": "material_53_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_53_12b74_on": {
-		"name": "material_53_12b74_on",
-		"class": "Material",
-		"mapTo": "material_53_12b74_on",
+		"mapTo": "astral_drl_led_outline_on",
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
@@ -3430,10 +3024,10 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_53_12b74_onIntense": {
-		"name": "material_53_12b74_onIntense",
+	"astral_drl_led_outline_on_intense": {
+		"name": "astral_drl_led_outline_on_intense",
 		"class": "Material",
-		"mapTo": "material_53_12b74_onIntense",
+		"mapTo": "astral_drl_led_outline_on_intense",
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
@@ -3442,138 +3036,6 @@
 				"metallicFactor": 0,
 				"opacityFactor": 1,
 				"emissiveFactor": [ 1, 1, 1 ],
-				"glow": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_54_12b74": {
-		"name": "material_54_12b74",
-		"class": "Material",
-		"mapTo": "material_54_12b74",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_54_12b74_off": {
-		"name": "material_54_12b74_off",
-		"class": "Material",
-		"mapTo": "material_54_12b74_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_54_12b74_on": {
-		"name": "material_54_12b74_on",
-		"class": "Material",
-		"mapTo": "material_54_12b74_on",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 0.990831, 0.990831, 0.990831 ],
-				"glow": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_54_12b74_onIntense": {
-		"name": "material_54_12b74_onIntense",
-		"class": "Material",
-		"mapTo": "material_54_12b74_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 3, 3, 3 ],
 				"glow": true
 			},
 			{
@@ -4490,40 +3952,6 @@
 		"translucentBlendOp": "None",
 		"doubleSided": true,
 		"invertBackFaceNormals": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_83_12b74": {
-		"name": "material_83_12b74",
-		"class": "Material",
-		"mapTo": "material_83_12b74",
-		"Stages": [
-			{
-				"diffuseColor": [ 0.196, 0.176, 0.216, 0.196 ],
-				"clearCoatFactor": 1,
-				"clearCoatRoughnessFactor": 0,
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 5,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "AddAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
 		"dynamicCubemap": true,
 		"activeLayers": 1,
 		"materialTag0": "beamng",
@@ -9095,150 +8523,6 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_206_288c1": {
-		"name": "material_206_288c1",
-		"class": "Material",
-		"mapTo": "material_206_288c1",
-		"Stages": [
-			{
-				"normalMap": "camso_t_blanknormal.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.635294, 0.639216, 0.635294, 0.447059 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.447059,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_206_288c1_off": {
-		"name": "material_206_288c1_off",
-		"class": "Material",
-		"mapTo": "material_206_288c1_off",
-		"Stages": [
-			{
-				"normalMap": "camso_t_blanknormal.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.635294, 0.639216, 0.635294, 0.447059 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.447059,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_206_288c1_on": {
-		"name": "material_206_288c1_on",
-		"class": "Material",
-		"mapTo": "material_206_288c1_on",
-		"Stages": [
-			{
-				"normalMap": "camso_t_blanknormal.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.635294, 0.639216, 0.635294, 0.447059 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.447059,
-				"emissiveFactor": [ 0.93058, 0.93058, 0.93058 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_206_288c1_onIntense": {
-		"name": "material_206_288c1_onIntense",
-		"class": "Material",
-		"mapTo": "material_206_288c1_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_t_blanknormal.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.635294, 0.639216, 0.635294, 0.447059 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 0.447059,
-				"emissiveFactor": [ 1, 1, 1 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
 	"material_207_288c1": {
 		"name": "material_207_288c1",
 		"class": "Material",
@@ -9266,294 +8550,6 @@
 		"translucentBlendOp": "None",
 		"doubleSided": true,
 		"invertBackFaceNormals": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_208_288c1": {
-		"name": "material_208_288c1",
-		"class": "Material",
-		"mapTo": "material_208_288c1",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_208_288c1_off": {
-		"name": "material_208_288c1_off",
-		"class": "Material",
-		"mapTo": "material_208_288c1_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_208_288c1_on": {
-		"name": "material_208_288c1_on",
-		"class": "Material",
-		"mapTo": "material_208_288c1_on",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 0.990831, 0.990831, 0.990831 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_208_288c1_onIntense": {
-		"name": "material_208_288c1_onIntense",
-		"class": "Material",
-		"mapTo": "material_208_288c1_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 1, 1 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_209_288c1": {
-		"name": "material_209_288c1",
-		"class": "Material",
-		"mapTo": "material_209_288c1",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_209_288c1_off": {
-		"name": "material_209_288c1_off",
-		"class": "Material",
-		"mapTo": "material_209_288c1_off",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_209_288c1_on": {
-		"name": "material_209_288c1_on",
-		"class": "Material",
-		"mapTo": "material_209_288c1_on",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 0.990831, 0.990831, 0.990831 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_209_288c1_onIntense": {
-		"name": "material_209_288c1_onIntense",
-		"class": "Material",
-		"mapTo": "material_209_288c1_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "288c1_stamp1.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 1, 1 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
 		"dynamicCubemap": true,
 		"activeLayers": 1,
 		"materialTag0": "beamng",

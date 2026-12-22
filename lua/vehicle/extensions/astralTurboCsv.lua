@@ -1,5 +1,5 @@
 local M = {}
-local sampleVersion = 9
+local sampleVersion = 12
 local run
 local lastStatus = "Idle"
 local avToRPM, psiToBar = 30 / math.pi, 0.06894757293178
@@ -14,7 +14,8 @@ local header = "time_s,segment,gear,engine_map,als,launch,split_active,ignition_
   .. ",als_state,als_active,als_weight,als_heat_request,als_heat_kw,als_fuel_kw,exhaust_est_k,fresh_air_g_s,wg_request"
   .. ",launch_state,launch_target_rpm,launch_torque_percent,rev_limiter_active,boost_trim_mbar"
   .. ",launch_preset,handbrake,clutch_ratio,combustion_torque_nm,als_air_ratio,fresh_air_enabled,turbo_version"
-  .. ",surge_line_g_s,compressor_surge,als_air_transfer,launch_idle_rpm,launch_idle_cut,ground_speed_kmh"
+  .. ",surge_line_g_s,compressor_surge,als_air_transfer,launch_idle_rpm,launch_idle_cut,ground_speed_kmh,als_coef"
+  .. ",solver_dt_s,manifold_peak_abs_bar"
 
 local function line(...)
   local data = {}
@@ -29,7 +30,8 @@ local function sample(r, dt, state, usedExhaust)
   local e, engine = electrics.values, r.engine
   local ambient = powertrain.currentEnvPressure
   local inlet, manifold = e.throttleInletPressurePa, e.manifoldPressurePa
-  r.time = r.time + dt
+  -- The engine passes its accumulator including the remainder carried into the next step.
+  r.time = r.time + engine.fixedStepTime
   local row = line(r.time, r.segment, r.gearbox.gearIndex, e.engineMapNumber, e.engineMapALS,
     (e.launchActive == 1 or e.launchActive == true) and 1 or 0, manifold and 1 or 0, state.ignitionCut and 1 or 0,
     engine.outputAV1 * avToRPM, engine.turbocharger.turboAV * avToRPM, state.targetRPM,
@@ -51,7 +53,8 @@ local function sample(r, dt, state, usedExhaust)
     e.boostTrimMbar, e.launchPreset, e.parkingbrake_input, e.clutchRatio, engine.combustionTorque,
     state.extraAirRatio + state.freshAirRatio, v.data.dynamicAntiLag.freshAirValve and 1 or 0, sampleVersion,
     state.surgeFlow, state.surging and 1 or 0, state.airTransfer and 1 or 0,
-    engine.launchIdleRPM or 0, engine.launchIdleCut and 1 or 0, obj:getGroundSpeed() * 3.6)
+    engine.launchIdleRPM or 0, engine.launchIdleCut and 1 or 0, obj:getGroundSpeed() * 3.6, e.alsCoef,
+    dt, state.manifoldPeakPa * 1e-5)
   assert(r.file:write(row))
   r.rows = r.rows + 1
   if r.rows % 100 == 0 then assert(r.file:flush()) end

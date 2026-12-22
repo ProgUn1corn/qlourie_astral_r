@@ -58,8 +58,9 @@
 		"hasRevLimiter":true,
 		"revLimiterType":"timeBased",
 		"revLimiterCutTime":0.10,
-		"revLimiterMaxRPMDrop":250,
-		"idleRPM":800
+		"revLimiterMaxRPMDrop":100,
+		"idleRPM":1200,
+		"mapIdleRPMPerSecond":2000,
 		"maxRPM":8500,
 		"maxPhysicalRPM":8750,
 		"inertia":0.0862
@@ -77,7 +78,7 @@
 		"shiftAfterFireVolumeCoef":1,
 		"afterFireMufflingCoef":0.2,
 		"instantAfterFireSound": "event:>Vehicle>Afterfire>03_Single_EQ1",
-		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi_EQ1",
+		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi",
 		"shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
 
 		// node beam interface
@@ -89,10 +90,10 @@
 		"uiName":"Engine",
 		"soundConfig": "soundConfig",
 		"soundConfigExhaust": "soundConfigExhaust",
-		"rpmSmootherInRate":100,
-		"rpmSmootherOutRate":100,
-		"loadSmootherInRate":40,
-		"loadSmootherOutRate":40,
+		"rpmSmootherInRate":40,
+		"rpmSmootherOutRate":40,
+		"loadSmootherInRate":20,
+		"loadSmootherOutRate":20,
 
 		// cooling
 		"thermalsEnabled":true,
@@ -287,7 +288,7 @@
 		"shiftAfterFireVolumeCoef":1,
 		"afterFireMufflingCoef":0.2,
 		"instantAfterFireSound": "event:>Vehicle>Afterfire>03_Single_EQ1",
-		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi_EQ1",
+		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi",
 		"shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
 
 		// node beam interface
@@ -299,10 +300,10 @@
 		"uiName":"Engine",
 		"soundConfig": "soundConfig",
 		"soundConfigExhaust": "soundConfigExhaust",
-		"rpmSmootherInRate":100,
-		"rpmSmootherOutRate":100,
-		"loadSmootherInRate":40,
-		"loadSmootherOutRate":40,
+		"rpmSmootherInRate":40,
+		"rpmSmootherOutRate":40,
+		"loadSmootherInRate":20,
+		"loadSmootherOutRate":20,
 
 		// cooling
 		"thermalsEnabled":true,
@@ -489,8 +490,8 @@
 		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
-		"eqLowFreq": 250,
-		"eqLowGain": 0,
+		"eqLowFreq": 500,
+		"eqLowGain": 3,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -576,8 +577,8 @@
 		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
-		"eqLowFreq": 250,
-		"eqLowGain": 0,
+		"eqLowFreq": 500,
+		"eqLowGain": 3,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -663,8 +664,8 @@
 		"highShelfGain": 0,
 		"highShelfFreq": 5000,
 
-		"eqLowFreq": 250,
-		"eqLowGain": 0,
+		"eqLowFreq": 500,
+		"eqLowGain": 3,
   		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,

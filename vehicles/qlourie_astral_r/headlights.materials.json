@@ -1,0 +1,175 @@
+{
+	"astral_headlight_glass": {
+		"name": "astral_headlight_glass",
+		"mapTo": "astral_headlight_glass",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.34, 0.37, 0.41, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.14,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
+			}, {}, {}, {}
+		],
+		"translucent": true,
+		"translucentBlendOp": "PreMulAlpha",
+		"translucentZWrite": false,
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_projector_off": {
+		"name": "astral_projector_off",
+		"mapTo": "astral_projector_off",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.22, 0.255, 0.30, 1 ],
+				"metallicFactor": 0.22,
+				"roughnessFactor": 0.055,
+				"opacityFactor": 0.32,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.04,
+				"pixelSpecular": true
+			}, {}, {}, {}
+		],
+		"translucent": true,
+		"translucentBlendOp": "PreMulAlpha",
+		"translucentZWrite": false,
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_led_off": {
+		"name": "astral_led_off",
+		"mapTo": "astral_led_off",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.47, 0.50, 0.54, 1 ],
+				"metallicFactor": 0.72,
+				"roughnessFactor": 0.16,
+				"opacityFactor": 0.72,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.055,
+				"pixelSpecular": true
+			}, {}, {}, {}
+		],
+		"translucent": true,
+		"translucentBlendOp": "PreMulAlpha",
+		"translucentZWrite": false,
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_drl_off": {
+		"name": "astral_drl_off",
+		"mapTo": "astral_drl_off",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.42, 0.445, 0.47, 1 ],
+				"metallicFactor": 0.46,
+				"roughnessFactor": 0.22,
+				"clearCoatFactor": 0.8,
+				"clearCoatRoughnessFactor": 0.08
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_drl_reflector_off": {
+		"name": "astral_drl_reflector_off",
+		"mapTo": "astral_drl_reflector_off",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.44, 0.46, 0.485, 1 ],
+				"normalMap": "camso_t_taillightreflector_05_normal.dds",
+				"metallicFactor": 0.78,
+				"roughnessFactor": 0.17,
+				"clearCoatFactor": 0.9,
+				"clearCoatRoughnessFactor": 0.07
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_headlight_on": {
+		"name": "astral_headlight_on",
+		"mapTo": "astral_headlight_on",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 1, 1, 1, 1 ],
+				"roughnessFactor": 0.08,
+				"metallicFactor": 0,
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveIntensityNits": 7500
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_headlight_on_intense": {
+		"name": "astral_headlight_on_intense",
+		"mapTo": "astral_headlight_on_intense",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 1, 1, 1, 1 ],
+				"roughnessFactor": 0.08,
+				"metallicFactor": 0,
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveIntensityNits": 30000
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_rally_led_on": {
+		"name": "astral_rally_led_on",
+		"mapTo": "astral_rally_led_on",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 1, 1, 1, 1 ],
+				"roughnessFactor": 0.09,
+				"metallicFactor": 0,
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveIntensityNits": 20000
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_rally_glass_on": {
+		"name": "astral_rally_glass_on",
+		"mapTo": "astral_rally_glass_on",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 1, 1, 1, 1 ],
+				"roughnessFactor": 0.09,
+				"metallicFactor": 0,
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 1, 1 ],
+				"emissiveIntensityNits": 7500
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	}
+}

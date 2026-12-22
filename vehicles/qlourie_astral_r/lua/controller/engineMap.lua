@@ -18,6 +18,9 @@ local firstMapId, lastMapId
 local activeDriveMode = nil
 local roadGearbox
 local shiftPoints, stageShiftPoints
+local stageSoftCut, firingAngle, skipFiring
+local preCutTorqueLimit
+local idleRamp
 
 local simpleControlButtons = {}
 
@@ -57,32 +60,75 @@ local function updateSimpleControlButtons()
   end
 end
 
+local function releaseStageCut(engine)
+  if preCutTorqueLimit then
+    engine.maxTorqueLimit = preCutTorqueLimit
+    preCutTorqueLimit = nil
+  end
+  engine.stageLimiterCut = false
+end
+
 local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   -- The stock limiter also cuts on the step that clears revLimiterActive.
   local wasActive = engine.revLimiterActive
   local limited = engine:astralStockLimiter(engineAV, throttle, dt)
   local cut = wasActive or engine.revLimiterActive
-  engine.stageLimiterCut = cut and not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
+  local stage = not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
   if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, cut) end
-  if not engine.stageLimiterCut then return limited end
 
-  -- cutIgnition replaces the timer. Never shorten a shift already in progress.
-  if engine.ignitionCutTime < dt then engine:cutIgnition(dt) end
+  local chance = stageSoftCut and stageSoftCut[math.floor(engineAV / rpmToAV)]
+  if chance and chance > 0 and stage and not cut and throttle > 0 and engine.ignitionCutTime <= 0 then
+    -- One firing opportunity per half turn on the four-cylinder engine.
+    firingAngle = firingAngle - engineAV * dt
+    if firingAngle <= 0 then
+      firingAngle = firingAngle + math.pi
+      skipFiring = math.random() < chance
+    end
+    cut = skipFiring
+  else
+    firingAngle = 0
+  end
+  if not (stage and cut) then
+    if engine.stageLimiterCut then releaseStageCut(engine) end
+    return limited
+  end
+
+  -- BeamNG routes cutIgnition through the gearbox afterfire cooldown.
+  preCutTorqueLimit = preCutTorqueLimit or engine.maxTorqueLimit
+  engine.maxTorqueLimit = 0
+  engine.stageLimiterCut = true
   return throttle
 end
 
-local function applyDriveMode(mode)
+local function updateFixedStep(dt)
+  if not idleRamp then return end
+  local engine = idleRamp.engine
+  local step = idleRamp.rate * dt
+  engine.idleAV = clamp(idleRamp.target, engine.idleAV - step, engine.idleAV + step)
+  if engine.idleAV == idleRamp.target then idleRamp = nil end
+end
+
+local function applyDriveMode(mode, restoring)
   local isRoad = mode.mapId == 0
   roadGearbox = isRoad and powertrain.getDevice("gearbox") or nil
   for _, setting in pairs(mode.settings) do
     if setting.type == "engine" then
       local engine = powertrain.getDevice(setting.name)
       if engine then
+        local engineData = v.data[setting.name] or {}
         local maxRPM = setting.maxRPM or engine.maxRPM
-        engine.idleAV = (setting.idleRPM or engine.idleRPM) * rpmToAV
+        local target = (setting.idleRPM or engine.idleRPM) * rpmToAV
+        local rate = engineData.mapIdleRPMPerSecond
+        if not restoring and rate and rate > 0 and engine.idleAV ~= target then
+          idleRamp = {engine = engine, target = target, rate = rate * rpmToAV}
+        else
+          idleRamp = nil
+          engine.idleAV = target
+        end
         engine.revLimiterAV = maxRPM * rpmToAV
         if engine.astralStockLimiter then
-          engine.stageLimiterCut = false
+          firingAngle = 0
+          releaseStageCut(engine)
           engine.applyRevLimiter = isRoad and engine.astralStockLimiter or applyIgnitionLimiter
         end
         if mode.torquePercent or engine.astralMapTorqueLimit then
@@ -105,10 +151,12 @@ local function applyDriveMode(mode)
           end
         end
 
-        local engineData = v.data[setting.name] or {}
         -- Shift afterfire uses the same fuel as instant lift-off afterfire.
         engine.instantAfterFireCoef = isRoad and 0 or engineData.instantAfterFireCoef or 0
         engine.sustainedAfterFireTime = isRoad and 0 or engineData.sustainedAfterFireTime or 1.5
+        if engineData.sustainedAfterFireDelay then
+          engine.sustainedAfterFireFuelDelay.delay = engineData.sustainedAfterFireDelay
+        end
         if isRoad then
           engine.sustainedAfterFireTimer = 0
         end
@@ -161,11 +209,11 @@ local function getDriveModeData(idOrKey)
   return mapsById[idOrKey] or mapsByKey[idOrKey]
 end
 
-local function setDriveMode(idOrKey, silent)
+local function setDriveMode(idOrKey, silent, restoring)
   local mode = getDriveModeData(idOrKey)
   if mode then
     activeDriveMode = mode
-    applyDriveMode(mode)
+    applyDriveMode(mode, restoring)
 
     local als = mode.settings.dynamicAntiLag
     electrics.values.engineMapNumber = mode.mapId + 1
@@ -216,7 +264,7 @@ end
 
 local function resetLastStage()
   if activeDriveMode then
-    setDriveMode(activeDriveMode.mapId)
+    setDriveMode(activeDriveMode.mapId, false, true)
   end
 end
 
@@ -228,7 +276,7 @@ end
 
 local function deserialize(data)
   if data then
-    setDriveMode(data.mapId or data.activeDriveModeKey)
+    setDriveMode(data.mapId or data.activeDriveModeKey, false, true)
   end
 end
 
@@ -253,11 +301,13 @@ end
 local function init(jbeamData)
   stateData = {}
   stateDataNameActiveMode = M.name .. "ActiveMode"
+  stageSoftCut = jbeamData.stageSoftCut and createCurve(jbeamData.stageSoftCut)
 
   if jbeamData.stageIgnitionLimiter then
     local engine = powertrain.getDevice("mainEngine")
     if engine.turbocharger.isExisting and (engine.revLimiterType == "timeBased" or engine.revLimiterType == "rpmDrop") then
       engine.astralStockLimiter = engine.astralStockLimiter or engine.applyRevLimiter
+      engine.astralReleaseStageCut = releaseStageCut
     end
   end
 
@@ -311,13 +361,14 @@ local function initLastStage()
   local gearbox = powertrain.getDevice("gearbox")
   shiftPoints = gearbox and gearbox.arcadeShiftPoints
   stageShiftPoints = shiftPoints and deepcopy(shiftPoints)
-  setDriveMode(firstMapId)
+  setDriveMode(firstMapId, false, true)
 end
 
 M.init = init
 M.reset = nop -- Keep the selected map for resetLastStage; without reset, BeamNG calls init again.
 M.resetLastStage = resetLastStage
 M.initLastStage = initLastStage
+M.updateFixedStep = updateFixedStep
 M.updateGFX = updateGFX
 M.serialize = serialize
 M.deserialize = deserialize

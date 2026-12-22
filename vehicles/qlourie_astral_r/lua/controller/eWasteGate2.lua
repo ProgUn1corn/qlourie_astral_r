@@ -4,9 +4,7 @@
 
 local M = {type = "auxiliary"}
 local avToRPM = 30 / math.pi
-local mbarToPsi = 0.0145037738
-local engine, config, mapOffsetPsi, trimIndex
-local firstDemand, firstArea
+local engine, config, mapBoostPsi, trimIndex
 local integral = 0
 local paPerPsi = 6894.757293178
 
@@ -21,22 +19,22 @@ local function interpolate(points, input)
   return points[#points][2]
 end
 
-local function fullBoostPsi(launch)
+local function fullBoostPa(launch, ambient, rpm, tempRatio)
   local e = electrics.values
-  local rpm = engine.outputAV1 * avToRPM
-  local target = (config.baseBoostPsi + mapOffsetPsi) * interpolate(config.fullThrottleBoostByRPM, rpm)
+  local target = engine.turbocharger.getFullLoadBoostPa(rpm, ambient, mapBoostPsi)
   if not launch and config.maxManifoldRatioByRPM then
-    -- Reduced air density can move a low-flow operating point across the surge line.
-    local ratio = interpolate(config.maxManifoldRatioByRPM, rpm)
-    target = math.min(target, (ratio - 1) * powertrain.currentEnvPressure / paPerPsi)
+    -- At a given pressure ratio, corrected cylinder flow scales with RPM and sqrt(inlet temperature).
+    local ratio = interpolate(config.maxManifoldRatioByRPM, rpm * tempRatio)
+    target = math.min(target, (ratio - 1) * ambient)
   end
   local trim = config.boostTrimStepsMbar[trimIndex]
-  target = math.max(0, target - (launch and 0 or trim * mbarToPsi))
+  target = math.max(0, target - (launch and 0 or trim * 100))
 
-  if not launch and target > config.freeRevBoostPsi then
+  local freeRev = config.freeRevBoostPsi * paPerPsi
+  if not launch and target > freeRev then
     local engagement = e.gearIndex == 0 and 0 or (e.clutchRatio or 1)
     local rolling = linearScale(math.abs(obj:getGroundSpeed()), 0.5, 4, 0, 1)
-    target = config.freeRevBoostPsi + (target - config.freeRevBoostPsi) * math.max(engagement, rolling)
+    target = freeRev + (target - freeRev) * math.max(engagement, rolling)
   end
 
   e.boostTrimMbar = trim
@@ -44,35 +42,31 @@ local function fullBoostPsi(launch)
 end
 
 -- Gauge pressure requests. At partial load allow vacuum behind the throttle.
-local function pressureTargets(demand, openLoss, s)
+local function pressureTargets(demand, openLoss, s, rpm, tempRatio)
   local ambient = powertrain.currentEnvPressure
-  local full = fullBoostPsi(s.launchControl) * paPerPsi
+  local full = fullBoostPa(s.launchControl, ambient, rpm, tempRatio)
   local fraction = interpolate(config.targetBoostCoef, demand)
   local boost = full * fraction
   local drop = (ambient + full) * openLoss * fraction
-  local overrunAbs = config.partLoadPressureRatio * ambient
+  local overrunAbs = config.coastPressureRatio * ambient
   local manifold = boost - (ambient - overrunAbs) * (1 - demand)
-  if demand < firstDemand then
-    -- Join the first load point by demand for MAP and by projected plate area for airflow.
-    local extra = config.coastPressureRatio * ambient - overrunAbs
-    manifold = manifold + extra * (1 - demand / firstDemand)
-    local area = 1 - math.cos(demand * math.pi * 0.5)
-    overrunAbs = overrunAbs + extra * (1 - area / firstArea)
-  end
   local extra = s.extraAirRatio * ambient
   s.inletCeilingPa = full + (ambient + full) * openLoss
-  return boost + drop, manifold + extra, drop, overrunAbs + extra
+  return boost + drop, manifold + extra, overrunAbs + extra
 end
 
 local function regulate(dt, inlet, manifold, demand, s)
   local ambient = powertrain.currentEnvPressure
   local inletTarget, manifoldTarget = s.inletTargetPa, s.manifoldTargetPa
-  -- Favor the inlet sensor while excess pressure is trapped ahead of the throttle.
-  local excessDrop = inlet - manifold - (inletTarget - manifoldTarget)
-  local weight = linearScale(manifoldTarget, 0, 30000, 0, 1) * linearScale(excessDrop, 2000, 10000, 1, 0)
+  -- The more the throttle isolates the manifold, the more we rely on inlet pressure.
+  local weight = s.area or s.baseArea
   local feedback = inlet + weight * (manifold - inlet) - ambient
   local target = inletTarget + weight * (manifoldTarget - inletTarget)
   local errorBar = (feedback - target) * 1e-5
+  -- Opening the gate also unloads the charge pipe when the throttle takes over.
+  if config.maxManifoldPressurePa and inlet > ambient + s.inletCeilingPa then
+    errorBar = math.max(errorBar, (inlet - ambient - s.inletCeilingPa) * 1e-5)
+  end
   -- Two-step exhaust energy needs its own bypass feedforward. Do not carry its integral into first gear.
   local bypass = s.launch and config.launchBypassByRPM or config.bypassByRPM
   local base = interpolate(bypass, engine.outputAV1 * avToRPM) * demand
@@ -94,7 +88,7 @@ local function regulate(dt, inlet, manifold, demand, s)
 end
 
 local function setParameters(parameters)
-  mapOffsetPsi = parameters.mapOffsetPsi
+  mapBoostPsi = parameters.mapBoostPsi
 end
 
 local function changeBoostTrim(direction)
@@ -116,9 +110,7 @@ end
 
 local function init(jbeamData)
   config = jbeamData
-  firstDemand = config.targetBoostCoef[2][1]
-  firstArea = 1 - math.cos(firstDemand * math.pi * 0.5)
-  mapOffsetPsi, trimIndex = 0, 1
+  mapBoostPsi, trimIndex = nil, 1
   reset()
 end
 

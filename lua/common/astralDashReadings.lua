@@ -75,7 +75,7 @@ local function codriver(e, view)
   elseif data.page == "codriver" then
     data.map, data.color = e.engineMapNumber or 0, view.color
     data.speed, data.imperial = displaySpeed(e, view), view.imperial
-    data.boost = e.turboBoost and string.format("%.2f", e.turboBoost * 0.06894757) or "--"
+    data.manifoldBar = e.manifoldPressurePa and string.format("%.2f", e.manifoldPressurePa * 1e-5) or "--"
     data.coolant = e.watertemp and math.floor(e.watertemp + 0.5)
     data.oil = e.oiltemp and math.floor(e.oiltemp + 0.5)
     data.fuel = e.fuelVolume and string.format("%.1f", e.fuelVolume)

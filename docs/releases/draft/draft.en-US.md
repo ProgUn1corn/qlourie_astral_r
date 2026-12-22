@@ -6,9 +6,12 @@
 
 ## Chassis and bodywork
 
-- Kept the original headlight outline and cleaned up the bumper mesh around the lamps and intake openings. The lamp housings have a recessed black surround. At the rear, the lamp edges follow the tailgate shut line more closely and the body gives the outer lamps more clearance.
+- Kept the original headlight outline and cleaned up the bumper mesh around the lamps and intake openings. The lamp housings have a recessed black surround. The rear lamps now follow the tailgate shut line more closely, and the bodywork fits more snugly around the outer lamps.
+- Smoothed the WRC17 front bumper dive planes and realigned the decals. The lettering on the upper plane now sits in the centre and stretches less around the bend.
 
-- With the Rally2 Safari Kit or the WRC17 Grille VO1 fitted, both high beams flash together at 5 Hz in Stage (MAP 2–5) with the ignition on. Switch back to Road to stop the flashing or turn on the high beams manually for steady light. The lamp pod, indicators and hazard lights work as usual. The white lenses now glow brighter during automatic flashes. Manual high beams retain their usual brightness.
+- **Reworked how the headlights and rally lamp pod look with the lights off, on low beam and on high beam.** With the lights off, the projectors look dark and the individual LEDs are visible through the pod cover. Low beam lights the headlights alone.
+  - Enlarged the LEDs in both rows without changing the spacing between their centres or the shape of the housing. On high beam, the headlights shine brighter, the whole face of the pod lights up and the corner lamps come on.
+  - With the Rally2 Safari Kit or the WRC17 Grille VO1 fitted, both high beams flash together at 5 Hz in Stage (MAP 2–5) with the ignition on. Switch back to Road to stop the flashing or turn on the high beams manually for steady light. The lamp pod, indicators and hazard lights work as usual. The white lenses now glow brighter during automatic flashes.
 
 - With the rally lamp pod fitted, click the front of the pod to release its lower clips, then click either hood pin. The pod lifts with the hood. Without the pod, just click either hood pin to open the hood.
   - The upper row and corner lamps still light the road. Only the lower pair on the pod casts dynamic shadows, with 256-pixel shadow maps to reduce the cost of running high beams at night.
@@ -37,7 +40,7 @@
 
 ## Rewritten turbo and anti-lag system
 
-**The boost gauge can drop below zero while the turbo is still spinning fast.** Lift on the way into a corner and the throttle closes down. The cylinders keep drawing air out of the intake manifold, so the pressure on the dash falls. The intercooler and pipes upstream of the throttle still hold compressed air. When you get back on the power, that air fills the manifold first. The turbo then builds boost as exhaust energy picks up. A quick lift and a long coast can now give different responses at the same pedal position.
+**Manifold pressure can fall below atmospheric pressure while the turbo is still spinning fast.** Lift on the way into a corner and the throttle closes down. The cylinders keep drawing air out of the intake manifold, so its pressure falls. The intercooler and pipes upstream of the throttle still hold compressed air. When you get back on the power, that air fills the manifold first. The turbo then builds boost as exhaust energy picks up. A quick lift and a long coast can now give different responses at the same pedal position.
 
 All turbocharged cars share the same Lua code. JBeam supplies the hardware parameters and ECU calibration. The naturally aspirated RX3 retains its existing intake system.
 
@@ -45,30 +48,65 @@ All turbocharged cars share the same Lua code. JBeam supplies the hardware param
 
 - The new [`turboFlow.lua`](../../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua) calculates how the turbo responds to changes in load. Exhaust gas drives the turbine. The compressor draws power from the shaft, which also loses energy to bearing friction and aerodynamic drag. The compressor map gives pressure ratio and efficiency at the current shaft speed and airflow. The restrictor and pipework affect how much air reaches the throttle.
 - **The model tracks pressure on each side of the throttle separately.** The throttle plate uses the engine’s opening and closing rates. Its effective opening and the pressure difference across it determine airflow into the manifold. The controls update every 10 ms, with airflow, pressure and shaft speed calculated in steps of about 0.5 ms.
-- **The dash shows intake manifold pressure relative to local atmospheric pressure.** Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. Removed the old boost lookup curve and pressure rate setting.
+- **The co-driver display now shows absolute manifold pressure as `P_ABS_bar` in live driving and replays.** With 0.98 bar of atmospheric pressure, 1.50 bar of boost reads 2.48 bar absolute. The reading can fall below atmospheric pressure on lift-off. Older replays without this channel show `--`. The boost gauge and gauge-pressure channels in the CSVs still read relative to local atmospheric pressure.
+- **Rally cars now use a 2.50 bar absolute manifold pressure limit.** The ECU calculates the boost request from local atmospheric pressure and leaves 12 mbar for the throttle and wastegate to respond. Gauge boost can exceed 1.50 bar at altitude. The restrictor, compressor and turbo speed determine how much pressure the engine can recover. Road still requests zero boost. RX1 retains separate Wet and Race gauge pressure targets.
+- When the wheels regain grip and revs fall sharply, the throttle meters air to match cylinder demand. This reduces pressure overshoot. Only the upstream pressure target includes the pressure drop across the throttle. Rally cars calculate the extra torque from boost relative to ambient pressure so the engine’s air density correction does not reduce the boost contribution twice.
+- Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. Removed the old boost lookup curve and pressure rate setting.
 - Reverse airflow can produce flutter. After an RX1 upshift, flutter now ends when the restrictor reaches its flow limit, the manifold refills and the shaft stops slowing down.
 
 ### Wastegate and anti-lag
 
-- [`eWasteGate2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua) replaces `eWasteGate.lua`. The ECU sets pressure targets from engine speed, throttle demand and the selected mode. When pressure builds up ahead of the throttle, the controller gives that reading priority. As boost demand rises and the pressure difference narrows, feedback shifts towards the manifold. Opening the wastegate sends more exhaust gas around the turbine. The BOOST control still trims the target by 0, 20, 40 or 80 mbar.
-- [`dynamicAntiLag2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua) replaces `dynamicAntiLag.lua`. **On a lift, anti-lag works to keep the turbo spinning.** Each setting has its own shaft speed target and air supply. The controller adjusts heat added to the exhaust according to the gap between actual and target speed. At low engine speeds, available airflow can limit even the strongest setting. Adding heat consumes fuel and affects exhaust pops. Overheating suspends anti-lag.
+- [`eWasteGate2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua) replaces `eWasteGate.lua`. The wastegate controller gives more weight to manifold pressure as the throttle opens and to pressure ahead of the throttle as it closes. Rally2 and the WRC Kit now also reduce the requested pressure ratio at low airflow to limit sustained compressor surge at altitude. The BOOST control still trims the target by 0, 20, 40 or 80 mbar.
+- [`dynamicAntiLag2.lua`](../../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua) replaces `dynamicAntiLag.lua`. **On a lift, anti-lag works to keep the turbo spinning.** Each setting has its own shaft speed target and air supply. The controller adjusts heat added to the exhaust according to the gap between actual and target speed. At low engine speeds, available airflow can limit even the strongest setting. Once the shaft reaches its target, heating can stop while extra air still flows. Exhaust heating consumes additional fuel. Overheating suspends anti-lag.
 - Extra air can pass through the throttle and cylinders or go straight to the exhaust through a fresh-air valve. The first route reduces engine braking. The second allows the manifold to remain under vacuum with ALS active. **To compare ALS settings, use the same throttle curve and check how quickly power returns after a lift.**
 
 ### Launch control, upshifts and the rev limiter
 
-- **Launch control** has its own wastegate and exhaust heating settings. The car can build boost once the launch system is ready, even with stage ALS off. Releasing the handbrake ends launch heating. The launch torque cap follows its existing release conditions. Free-revving in neutral gives a different boost response from holding the car ready to launch.
-- [`engineMap.lua`](../../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua) uses BeamNG’s rev limiter logic in rally stage modes and RX1 Wet and Race. At the limit, it holds throttle demand and briefly cuts ignition. Each car keeps its own rev limit. The cut ends after a **250 rpm** drop or **0.10 seconds**, whichever comes first. Hitting the limiter during an upshift leaves the existing shift cut intact.
-- During an ignition cut, the engine keeps pumping air as combustion heat falls away. The drop in boost depends on cut duration, pressure in the pipework and shaft speed at the shift. Road now defaults to **throttle curve 2** on turbocharged cars. Road upshifts under power request a **200 ms** cut, up from 150 ms. Road, the temporary launch limiter and RX3 retain their existing limiter behaviour.
+- **Launch control** has its own wastegate and exhaust heating settings. The car can build boost once the launch system is ready, even with stage ALS off. Releasing the handbrake ends launch heating. The launch torque cap follows its existing release conditions.
+- **Launch rpm now follows throttle demand on every turbocharged car.** Hold the handbrake, select neutral or disengage the clutch, then arm LC. During preparation the ECU skips some firing events. As demand rises, it skips fewer and raises the rpm target from the current idle to the selected preset. Full launch rpm requires 100% demand after the throttle curve. Boost can still be building when the dash shows **RELEASE OK**.
+  - In WRC17 LC2, the target starts at 2,400 rpm, reaches 4,800 rpm at half demand and tops out at 7,200 rpm. The torque percentage sets a ceiling. Below that ceiling the engine can deliver all the torque currently available.
+  - All 22 supplied setups now take their three launch speeds from the ECU and retain their torque settings. Custom launch speeds in existing player setups still take precedence.
+- [`engineMap.lua`](../../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua) uses BeamNG’s limiter trigger in Stage on turbocharged rally cars and in Wet and Race on RX1. At the limit, it holds throttle demand and briefly cuts ignition. The recovery threshold is **100 rpm** below the limit on the 1.6 L engines and remains **250 rpm** below it on the 2.0 L RX1. The cut ends at that threshold or after **0.10 seconds**, whichever comes first. An upshift already in progress keeps its full cut duration. Road and the naturally aspirated RX3 retain the stock limiter logic.
+  - **The WRC17 Stage limiter starts intervening at 8,350 rpm.** The ECU skips firing events more often as revs approach 8,500 rpm to reduce repeated large drops in rpm at full throttle. This extra control stays out of launch and shift cuts.
+  - Limiter and launch cuts suspend combustion torque for the affected physics steps, then restore the previous torque ceiling. This keeps those cuts out of the gear-change afterfire cooldown. Engine load changes and fuel in the exhaust still determine when the exhaust pops.
+- During an ignition cut, the engine keeps pumping air as combustion heat falls away. The drop in boost depends on cut duration, pressure in the pipework and shaft speed at the shift. Road now defaults to **throttle curve 2** on turbocharged cars. Road upshifts under power request a **200 ms** cut, up from 150 ms.
 
 ### Turbo telemetry
 
-The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lua) records ground speed, pedal input, throttle plate position, pressures on both sides of the throttle, shaft speed, wastegate opening, ALS heat input, launch state and ignition cuts at about 100 Hz. If the recorder and vehicle versions differ, it prompts you to reload the car with **Ctrl+R**. [`astralStageCsv.lua`](../../../lua/vehicle/extensions/astralStageCsv.lua) adds seven channels on turbocharged cars so you can match boost behaviour to individual corners. See the [recording instructions and channel guide](../../analytics/turbo_flow.md#录制与读数) in Chinese.
+The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lua) records 79 columns in v12, including ground speed, pedal input, throttle plate position, pressures on both sides of the throttle, shaft speed, wastegate opening, ALS heat input, launch state and ignition cuts at about 100 Hz. If the recorder and vehicle versions differ, it prompts you to reload the car with **Ctrl+R**. [`astralStageCsv.lua`](../../../lua/vehicle/extensions/astralStageCsv.lua) adds seven channels on turbocharged cars so you can match boost behaviour to individual corners. See the [recording instructions and channel guide](../../analytics/turbo_flow.md#录制与读数) in Chinese.
+
+Fixed a timing drift between Turbo and Stage CSVs on long runs. Turbo CSV now appends the solver interval `solver_dt_s` and the highest absolute manifold pressure within each sample interval `manifold_peak_abs_bar`. The Stage CSV ignition cut flag now includes launch preparation and launch limiter cuts on turbocharged cars.
 
 ## Engine and transmission
 
-- **Shorter lower gears for Type B.** Rally2 and WRC17 have revised first and second gears. Rally1 uses Type A first gear with revised ratios in second through fourth. All three retain their previous top gear. WRC16 now has a single six-speed set called **WRC**, with shift lights and automatic upshift points matched to it.
+- **All 1.6 L engines now use 1,200 rpm for both base and Road idle.** On MAP changes, the idle target moves at 2,000 rpm per second. In the WRC17 it takes 0.6 seconds to reach 2,400 rpm when switching from Road to Stage. The 2.0 L RX1 still idles at 1,000 rpm in Road.
+- **Revised engine and exhaust audio across the range.** The audio response rates for rising and falling rpm go from 100 to 40, and load response rates go from 40 to 20. This softens rapid pitch changes over kerbs while keeping the drop in revs audible during shifts. Updated the sustained afterfire sample and the exhaust mix. Launch audio now also reflects exhaust heating. On the WRC17, the delay before sustained afterfire on lift-off is now **100 ms**, bringing the first pop and the following burst closer together.
 
-- Revised the WRC17 high-rpm power curve and AWD drivetrain losses using 2021 tarmac stage telemetry. The [WRC17 comparison](../../analytics/rc1_2021_tarmac.md) and [Rally2 comparison](../../analytics/rc2_2021_tarmac.md) cover acceleration in the game and in real cars. Both reports are in Chinese.
+### Engine output
+
+Recalibrated the full-throttle torque curves for the new boost control. Peak torque remains **450 Nm** on the WRC17 and **870 Nm** on the RX1. The Rally2 Safari has a snorkel kit and is listed separately. The naturally aspirated RX3 is included for comparison.
+
+These figures come from the static crankshaft curves at standard atmospheric pressure (101.325 kPa). Power is in mechanical horsepower (1 hp ≈ 745.7 W), before drivetrain losses and excluding hybrid assistance. Power and torque peaks are taken independently.
+
+| Model | Peak power (hp) | Peak torque (Nm) |
+| --- | ---: | ---: |
+| Rally2 Balanced | 289.0 | 425.9 |
+| Rally2 Safari | 287.6 | 423.9 |
+| WRC Kit | 307.1 | 430.2 |
+| WRC16 (WRC Tribute) | 311.0 | 410.7 |
+| WRC17 | 379.8 | 450.0 |
+| Rally1 2022 HY | 378.7 | 443.9 |
+| Rally1 2025 ICE | 369.9 | 440.6 |
+| RX1 | 599.4 | 870.0 |
+| RX3 | 227.6 | 204.1 |
+
+### Gearboxes and drivetrain
+
+- **Shorter lower gears for Type B.** Rally2 and WRC17 have revised first and second gears. Rally1 uses Type A first gear with revised ratios in second through fourth. All three retain their previous top gear. WRC16 now has a single six-speed set called **WRC**, with shift lights and automatic upshift points matched to it.
+- Slightly reduced clutch lock-up stiffness on the five- and six-speed sequential gearboxes for gentler engagement.
+- Revised the WRC17 high-rpm power curve and AWD drivetrain losses using 2021 tarmac stage telemetry.
+
+### Rally1 hybrid system and launch procedure
 
 - **The 2022 Rally1 now has a working hybrid unit at the rear axle input.** The motor drives through a 32:12 reduction, with up to 180 Nm at the rotor and a 12,000 rpm limit. The 3.9 kWh battery starts at 80% charge. The AWD rear output now steps up shaft speed by 32/12, and the rear final drive reduces it by the same factor. The 2025 ICE retains its combustion-only setup, and the 80 kg test dummy is still available in the hybrid unit slot.
 
@@ -88,11 +126,11 @@ The new [`astralTurboCsv.lua`](../../../lua/vehicle/extensions/astralTurboCsv.lu
 
 Both presets use 100% for E-REGEN Brake on Map 3. The hybrid unit itself defaults to 80% on that map.
 
-- **How to earn a boost.** Energy going into the battery counts towards the next boost only when estimated front brake pressure is **above 5 bar** and throttle is **below 30%**. This replaces the fixed 10% brake input threshold. With the supplied Rally1 HY setups, 5 bar corresponds to about **12.72% pedal travel on gravel** and **13.18% on tarmac**. Outside these conditions the battery can still charge without advancing the counter.
+- **How to earn a boost.** Energy going into the battery counts towards the next boost only when estimated front brake pressure is **above 5 bar** and throttle is **below 30%**. This replaces the fixed 10% brake input threshold. With the supplied Rally1 HY setups, 5 bar corresponds to about **12.01% pedal travel on gravel** and **12.44% on tarmac**. Outside these conditions the battery can still charge without advancing the counter.
   - At 3 kJ of valid recovery the remaining allowance expires. At 30 kJ a new one becomes available. Deploying more than 0.5 kJ resets the recovery counter. The hybrid unit defaults to **200 kJ** per normal boost. The supplied gravel and tarmac setups use **220 kJ** and **200 kJ** respectively. Stage recovery stops at 80% charge, where a high-charge allowance also becomes available.
 
 - **Launch control gives you one second to release the clutch after the handbrake.** LC and the rear driveline disconnect use the same adjustable handbrake threshold (40% by default). The signal turns on at or above the threshold and off below it.
-  - Hold the handbrake and reach the selected launch rpm to see **RELEASE OK**. With the lever held, a dip below the limiter has its own one-second grace period before LC returns to **LAUNCH ARMED**.
+  - Hold the handbrake and reach the selected launch rpm to see **RELEASE OK**. At full throttle, a dip below the limiter has a one-second grace period. On turbocharged cars, lifting off with the handbrake held immediately returns the system to **LAUNCH ARMED** so you can build revs again.
   - Release the handbrake while **RELEASE OK** is displayed. The two-step limiter and launch ALS disengage immediately. The dash keeps showing **RELEASE OK** while you let the clutch bite. Cross 1.8 km/h within one second and the launch torque cap stays active until 10 km/h. If you stay at or below 1.8 km/h for the whole second, LC switches off. Pulling the handbrake again during that window while stopped re-arms LC.
 
 - **The 2022 Rally1 reserves 1,000 kJ for its first stage launch.** With E-KIT 2 or 3 selected, the hybrid controller grants the allowance once LC confirms the getaway, while launch control is still active, with a forward gear engaged, throttle applied and the foot brake released. Waiting on the clutch or letting the one-second window expire leaves the allowance available for a retry. At 80% battery charge the normal stage allowance can also be available, but the 1,000 kJ launch takes priority.
@@ -133,26 +171,30 @@ All figures are in mm of compression from the JBeam spawn position. Pairs read f
 | --- | ---: | ---: | ---: |
 | Rally2 Tarmac Balanced | None | 160 | 185 |
 | WRC17 Tarmac Balanced | 160 | 175 | 185 |
+| Rally2 Tarmac Catalunya | None | 164 / 162 | 185 |
+| WRC17 Tarmac Catalunya | 164 / 162 | 175 | 185 |
 | Rally1 2025 ICE Tarmac | 173 / 175 | 190 | 200 |
 | Rally1 2022 HY Tarmac | 175 / 173 | 190 | 200 |
 | Rally2 Gravel Balanced | 265 | 295 | 305 |
 | WRC17 Gravel Balanced | 280 | 315 | 325 |
 | Rally1 2022 HY Gravel | 220 | 250 | 260 |
+| RX1 | 270 | 295 | 305 |
+| RX3 | 155 / 160 | 175 | 185 |
 
 WRC17 and Rally1 tarmac use rubber stops rated at 640 N/mm front and 560 N/mm rear. All three gravel cars use 680 N/mm front and 620 N/mm rear. The guards can still scrape on heavy landings.
 
 ### Rebound stops and suspension geometry
 
 - **Hydraulic rebound stops** slow the wheels near full extension. This zone is now 5 mm on WRC17 tarmac, down from 15 mm, and 10 mm on WRC17 and Rally1 gravel, down from 20 mm.
-- - The linear tarmac valves offer a wider high-speed compression (HSC) adjustment range. With low-speed compression set to −12 and the piston moving at 1 m/s, each damper produces about 3.8 to 6.3 kN from the softest to the firmest setting. Tarmac wheels and brake discs spawn 5 mm lower, with shorter main spring installed lengths to compensate for static ride height.
+- The linear tarmac valves offer a wider high-speed compression (HSC) adjustment range. With low-speed compression set to −12 and the piston moving at 1 m/s, each damper produces about 3.8 to 6.3 kN from the softest to the firmest setting. Tarmac wheels and brake discs spawn 5 mm lower, with shorter main spring installed lengths to compensate for static ride height.
 
 - **Front alignment** has revised outer tie-rod pickup points and toe compensation. Several cars also have revised camber shim ranges. The setup sheet notes list the tie-rod correction for each shim step.
 - **Front caster** now adjusts through the length of the diagonal link on the lower control arm. The front alignment section under Subframes offers ±20 mm in 1 mm steps.
-- **RX1 and RX3** now turn the inside front wheel about 36° at full lock. On RX1, the front-left and rear-right hydraulic bump stops and their auxiliary springs now use the same travel reference as the other two corners. HBS travel displays 35–45 mm. The part defaults to 40 mm and the supplied preset uses 39 mm.
-- **RX3** has revised hub and upright positions to reduce positive front camber gain under compression. At both ends, the hydraulic bump stop engages at 160 mm of compression, rubber support starts at 175 mm and end-of-stroke protection starts at 185 mm. The preset adds a 0.4 mm camber shim at each end and runs about 1 mm of toe-out per front wheel.
+- **RX1 and RX3** now turn the inside front wheel about 36° at full lock. On RX1, the front-left and rear-right hydraulic bump stops and their auxiliary springs now use the same travel reference as the other two corners. HBS travel is adjustable from 30 to 40 mm. Both the part and the supplied setup default to 35 mm.
+- **RX3** has revised hub and upright positions to reduce positive front camber gain under compression. HBS travel is fixed at 30 mm front and 25 mm rear, starting at 155 and 160 mm of compression respectively. At both ends, rubber support starts at 175 mm and end-of-stroke protection starts at 185 mm. The preset adds a 0.4 mm camber shim at each end and runs about 1 mm of toe-out per front wheel.
 
 - **Revised how the guards carry a landing impact.** The shared full floor sits 8 mm higher at the rear row and 2 mm higher at the middle and front rows. Four chassis nodes above it moved up 10 mm to give the floor clearance at rest. Eight front guard supports engage earlier, with the left and right `fg2 → chs4` supports retaining their previous setting. Revised the bumper supports and vertical beams on the flexible front lips for WRC17 (including VO), Rally1, Rally2 (standard, VO and WRC Kit), RX1 and RX3 to reduce upward folding.
-  - With the same floor and chassis, changing the front guard supports alone brought the WRC17 tarmac Balanced front tyres’ second lift from **7.6 to 4.5 mm** on a front-first heavy landing. The time both tyres spent more than 2 mm off the ground fell from **51.5 to 17 ms** in total. Rally2 still peaked at about 16 mm in the same test. Neither car lifted both front tyres again in the 30 cm drop. [Guard tests and time traces (in Chinese)](../../analytics/suspension/wrc17-guard-mounts.md)
+  - With the same floor and chassis, changing the front guard supports alone brought the WRC17 tarmac Balanced front tyres’ second lift from **7.6 to 4.5 mm** on a front-first heavy landing. The time both tyres spent more than 2 mm off the ground fell from **51.5 to 17 ms** in total. Rally2 still peaked at about 16 mm in the same test. Neither car lifted both front tyres again in the 30 cm drop.
 
 - **The standard Rally2 front bumper stays attached more reliably where a steep descent meets flat ground.** Three mounts on each side now connect to the chassis rail. In the 100 km/h test at a sharp 16° transition, all 48 mounting beams held on Rally2 Balanced, Rally2 Croatia and RX3, including runs angled 3° to either side. The bumper still detached in the 40 km/h frontal impact test.
 
@@ -172,8 +214,9 @@ WRC17 and Rally1 tarmac use rubber stops rated at 640 N/mm front and 560 N/mm re
 
 ## Misc
 
+- Refreshed the default vehicle selector thumbnail and the thumbnails for all 22 configurations.
 - The vehicle selector now lists the hybrid gravel setup as **Rally1 2022 HY** and the combustion-only tarmac setup as **Rally1 2025 ICE**. The 2022 entry includes the full prototype background and hybrid specifications in all 13 supported languages.
-  - Added **Rally1 2022 HY - Tarmac** as an auxiliary configuration. Enable auxiliary configurations in the vehicle selector to find it. The tarmac HY runs #3M front and #3H rear anti-roll bars, while the ICE runs #3L front and #3M rear. Both use 35 Nm of front differential preload. Rear preload is 60 Nm on the HY and 40 Nm on the ICE. Updated vehicle thumbnails across the range.
+  - Added **Rally1 2022 HY - Tarmac** as an auxiliary configuration. Enable auxiliary configurations in the vehicle selector to find it. The tarmac HY runs #3M front and #3H rear anti-roll bars, while the ICE runs #3L front and #3M rear. Both use 35 Nm of front differential preload. Rear preload is 60 Nm on the HY and 40 Nm on the ICE.
 
 - **Catalunya** replaces Circuit on Rally2 and WRC17. The remaining Arctic preset is the WRC17, now without a livery in **Prototype Testing**.
 
@@ -193,21 +236,22 @@ WRC17 and Rally1 tarmac use rubber stops rated at 640 N/mm front and 560 N/mm re
 
 - **Bilingual setup sheets now cover all 22 presets.** [Rally2](../../setup/setup_sheet_rally2.xlsx) covers eight setups including the WRC Kit. [WRC17](../../setup/setup_sheet_wrc17.xlsx) covers eight including Arctic. [WRC16](../../setup/setup_sheet_wrc16.xlsx) has its own WRC Tribute sheet, [Rally1](../../setup/setup_sheet_rally1.xlsx) includes the ICE and both HY setups, and [RX](../../setup/setup_sheet_rx.xlsx) covers RX1 and RX3. Ride height, alignment and wheel loads come from bench measurements. Individual sheets note any exceptions to the standard test procedure.
   - **Export your own setup.** On Windows, keep the `docs/setup` folder intact and drag a WRC17, Rally2 or Rally1 `.pc` onto [Astral_setup_sheet.cmd](../../setup/Astral_setup_sheet.cmd). It runs the BeamNG physics console and saves an `.xlsx` in `current/setup_sheets` under your user folder by default. You can leave the game closed. No Python installation is required. The bench rejects stops with drifting ride height and averages the medians of the two stable tyre resting positions for ride height and alignment.
-  - **Full pedal pressure** appears directly above the brake balance bar. Changing the master cylinder bore or balance bar recalculates front and rear pressure in bar. The co-driver display still shows both circuits relative to full front pressure.
-  - All four wheels share a 32/38 mm four-piston caliper specification. The pressure estimate starts at **70 bar** for a 19 mm reference master cylinder, then applies the maximum pedal force setting, balance bar and master cylinder factors. Tarmac Balanced gives **40.7 / 22.1 bar** front/rear for Rally2 and **38.0 / 24.3 bar** for WRC17.
+  - All 20 rally sheets now use 90% maximum pedal force. RX1 stays at 90% and RX3 at 85%. **Full pedal pressure** appears directly above the brake balance bar. Changing the master cylinder bore or balance bar recalculates front and rear pressure in bar. The co-driver display still shows both circuits relative to full front pressure.
+  - All four wheels share a 32/38 mm four-piston caliper specification. The pressure estimate starts at **70 bar** for a 19 mm reference master cylinder, then applies the maximum pedal force setting, balance bar and master cylinder factors. Tarmac Balanced gives **43.1 / 23.4 bar** front/rear for Rally2 and **40.2 / 25.8 bar** for WRC17.
 
 - The [setup KPI workbook](../../setup/setup_kpi.xlsx) covers Rally2 and WRC17 on tarmac and gravel, plus RX1 and RX3. The tables show how spring and anti-roll bar choices change the front share of roll moment and the total roll angle under the same applied moment.
 
-- Updated the [spring and ride-height workbook](../../datasheet/springs_RH.xlsx) with measured preset heights and controlled comparisons for the hybrid unit, Safari equipment, spare wheels, crew, fuel and ballast. Heights are measured at the front and rear underbody reference points while coasting in neutral at 15 km/h.
+- **Option RH** in the [spring and ride-height workbook](../../datasheet/springs_RH.xlsx) puts gravel and tarmac side by side. Its 15 comparisons show changes in weight and front and rear ride height for lamps, spares, fuel, ballast, tools, equivalent hybrid weight, sump guards, underfloor protection and the Safari kit. **Preset RH** has been removed. The setup sheets carry the individual car measurements.
+  - The reference is WRC17 Balanced coasting in neutral at 15 km/h on level ground. Fitting the first spare lowers the rear by about 5.1 mm on gravel and 2.0 mm on tarmac. Underfloor comparisons exclude rear ballast. The Safari kit was measured separately on Rally2.
 
 - **Updated the supplied setups.**
   - **Rally1 2022 HY gravel** runs 22.5 N/mm springs at both ends, with 42 mm front and 54 mm rear platform offsets and #2L front and #3M rear anti-roll bars. The front differential uses 5+5 friction faces, rear preload is 65 Nm and rear rebound is set to −26.
   - **Rally2 and WRC17** share #2M front and #3M rear bars on Gravel Balanced. WRC17 Arctic uses the same bars. Finland runs #2L / #3M on Rally2 and #2M / #3H on WRC17. Both Finland setups drop the extra rear toe-in.
-  - **Rally1 2022 and 2025** have 7,000 / 7,500 / 8,000 rpm launch presets with engine torque limits of 75 / 100 / 100%.
+  - **Rally1 2022 and 2025** have 7,200 / 7,500 / 7,800 rpm launch presets with engine torque limits of 75 / 100 / 100%.
   - **Safari** uses Type A gearing, #1M front and #2H rear bars, and 60 / 80 Nm differential preload on both cars. Damper settings below read low-speed compression, high-speed compression and rebound.
-    - Rally2 runs −15c −6C −24R front and −13c −6C −28R rear, with both platforms at +21 mm.
-    - WRC17 runs −15c −15C −38R front and −13c −14C −40R rear, with platforms at +21 mm front and +24 mm rear.
-  - **RX1 and RX3** run #1H / #2M and #1L / #3M bars respectively. RX1 has a 70° front coast ramp and −22 front rebound. RX3 uses 65 Nm of front differential preload and −18 rear rebound.
+    - Rally2 runs −15c −8C −26R front and −13c −8C −32R rear, with both platforms at +21 mm.
+    - WRC17 runs −15c −17C −40R front and −13c −16C −44R rear, with platforms at +21 mm front and +24 mm rear.
+  - **RX1 and RX3** use #1M / #2M and #1L / #3M bars respectively. RX1 has a 70° front coast ramp and −26R / −22R rebound. RX3 uses 60 Nm of front differential preload and −20R rear rebound.
   - **Tarmac presets** have revised anti-roll bars and damper settings. Each pair below reads front / rear. The number identifies the bar size and the letter identifies the mounting point.
 
     | Tarmac setup | Rally2 preload (Nm) | WRC17 preload (Nm) | Rally2 ARBs | WRC17 ARBs |
@@ -218,5 +262,6 @@ WRC17 and Rally1 tarmac use rubber stops rated at 640 N/mm front and 560 N/mm re
     | Monte Carlo | 35 / 60 | 35 / 60 | #1H / #2H | #1H / #2H |
 
     For Catalunya, WRC17 uses 59 / 54 N/mm main springs and Rally2 gains 6 mm of rear spring platform height. Both Monte Carlo setups use 0.4 mm thinner front camber shims for more negative camber, with a target of 1 mm of toe-out per front wheel.
+    Both Catalunya setups use 21 / 23 mm of stop travel. Rally2 uses rubber stops and WRC17 uses HBS. Low-speed compression is −11c / −12c on Rally2 and −10c / −12c on WRC17. Rally1 ICE Tarmac uses −13c front low-speed compression and −16R rear rebound.
 
     The Rally2 WRC Kit runs #3L / #3M bars and 35 / 40 Nm differential preload. WRC16 (Rally2 WRC Tribute) runs #2H / #3M and 35 / 60 Nm.
