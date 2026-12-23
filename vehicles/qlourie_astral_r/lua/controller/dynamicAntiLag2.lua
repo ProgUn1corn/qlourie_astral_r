@@ -8,17 +8,8 @@ local armed, elapsed
 local names = {[0] = "Off", "Soft", "Medium", "Aggressive"}
 local level = 0
 
--- Invert the surge line at the planned overrun flow. Only the ECU aim is limited.
-local function surgeSpeed(map, flow)
-  for i = 2, #map do
-    local a, b = map[i - 1], map[i]
-    if flow <= b[2] then return linearScale(flow, a[2], b[2], a[1], b[1]) end
-  end
-  return map[#map][1]
-end
-
 -- Called by the turbo at the same fixed step as the shaft and both air volumes.
-local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempRatio, map)
+local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed)
   local e = electrics.values
   local running = engine.ignitionCoef > 0 and not engine.isStalled and not engine.isDisabled and engine.hasFuel
   local launch = running and (e.launchActive == 1 or e.launchActive == true)
@@ -43,7 +34,7 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
   if weight > 0 then
     local coast = v.data.eWasteGate.coastPressureRatio
     local flow = correctedPump / (1 + config.surgeMargin)
-    target = math.min(setting.shaftRPM, surgeSpeed(map, flow * (coast + setting.extraAirRatio)) * tempRatio)
+    target = math.min(setting.shaftRPM, surgeSpeed(flow * (coast + setting.extraAirRatio)) * tempRatio)
     if not cut then alsCoef = weight * clamp((target - shaftRPM) / config.speedBandRPM, 0, 1) end
     -- A spinning compressor still needs flow when the shaft no longer needs heat.
     local surgeAir = (s.correctedSurge or 0) / flow - coast

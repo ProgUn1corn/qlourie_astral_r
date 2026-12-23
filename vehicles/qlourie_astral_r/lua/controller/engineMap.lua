@@ -9,8 +9,6 @@ M.type = "auxiliary"
 
 local rpmToAV = 0.104719755
 
-local defaultSettings = {}
-
 local mapsById = {}
 local mapsByKey = {}
 local firstMapId, lastMapId
@@ -22,36 +20,34 @@ local stageSoftCut, firingAngle, skipFiring
 local preCutTorqueLimit
 local idleRamp
 
-local simpleControlButtons = {}
+local simpleControlButtons, signalButtons = {}, {}
 
 local stateData
 local stateDataNameActiveMode
 
-local function updateSimpleControlButton(buttonData)
-  local active = nil
-  if not buttonData.color then
+local function updateSimpleControlButton(button)
+  local active
+  if not button.color then
     active = activeDriveMode ~= nil and activeDriveMode.mapId ~= firstMapId
   end
-  extensions.ui_simplePowertrainControl.setButton(buttonData.id, buttonData.uiName, buttonData.icon, buttonData.currentColor, nil, buttonData.onClick, nil, active)
+  local color = button.off and button.offColor or button.color
+  extensions.ui_simplePowertrainControl.setButton(button.id, button.uiName, button.icon, color, nil, button.onClick, nil, active)
 end
 
 local function setSimpleControlButton(id, buttonUIName, icon, color, offColor, offColorElectric, onClick, remove)
   if remove then
-    simpleControlButtons[id] = nil
+    simpleControlButtons[id], signalButtons[id] = nil, nil
     extensions.ui_simplePowertrainControl.setButton(id, nil, nil, nil, nil, nil, true)
-  else
-    simpleControlButtons[id] = simpleControlButtons[id] or {}
-    simpleControlButtons[id].id = id
-    simpleControlButtons[id].uiName = buttonUIName
-    simpleControlButtons[id].icon = icon
-    simpleControlButtons[id].lastColor = nil
-    simpleControlButtons[id].currentColor = color
-    simpleControlButtons[id].color = color
-    simpleControlButtons[id].offColor = offColor or "343434"
-    simpleControlButtons[id].offColorElectric = offColorElectric
-    simpleControlButtons[id].onClick = onClick or string.format("controller.getController(%q).nextDriveMode()", M.name)
-    updateSimpleControlButton(simpleControlButtons[id])
+    return
   end
+  local button = {
+    id = id, uiName = buttonUIName, icon = icon, color = color,
+    offColor = offColor or "343434", offColorElectric = offColorElectric, off = false,
+    onClick = onClick or string.format("controller.getController(%q).nextDriveMode()", M.name)
+  }
+  simpleControlButtons[id] = button
+  signalButtons[id] = offColorElectric and button or nil
+  updateSimpleControlButton(button)
 end
 
 local function updateSimpleControlButtons()
@@ -177,13 +173,9 @@ local function applyDriveMode(mode, restoring)
     elseif setting.type == "simpleControlButton" then
       setSimpleControlButton(setting.buttonId, setting.uiName or mode.label, setting.icon, setting.color, setting.offColor, setting.offColorElectric, setting.onClick, setting.remove)
     elseif setting.type == "controller" then
-      local controller = controller.getController(setting.controllerName)
-      if controller and controller.setParameters then
-        local controllerSettings = deepcopy(setting)
-        controllerSettings.type = nil
-        controllerSettings.key = nil
-        controllerSettings.controllerName = nil
-        controller.setParameters(controllerSettings)
+      local receiver = controller.getController(setting.controllerName)
+      if receiver and receiver.setParameters then
+        receiver.setParameters(setting)
       end
     end
   end
@@ -196,11 +188,11 @@ local function updateGFX(dt)
     powertrain.getDevice("mainEngine"):cutIgnition(0.200)
   end
 
-  for _, buttonData in pairs(simpleControlButtons) do
-    local desiredColor = (electrics.values[buttonData.offColorElectric] and electrics.values[buttonData.offColorElectric] >= 1) and buttonData.offColor or buttonData.color
-    if desiredColor ~= buttonData.currentColor then
-      buttonData.currentColor = desiredColor
-      updateSimpleControlButton(buttonData)
+  for _, button in pairs(signalButtons) do
+    local off = (electrics.values[button.offColorElectric] or 0) >= 1
+    if off ~= button.off then
+      button.off = off
+      updateSimpleControlButton(button)
     end
   end
 end
@@ -298,6 +290,12 @@ local function setState(data)
   end
 end
 
+local function addSettings(settings, rows)
+  for _, setting in ipairs(tableFromHeaderTable(rows or {}) or {}) do
+    settings[setting.key or setting.controllerName or setting.type] = setting
+  end
+end
+
 local function init(jbeamData)
   stateData = {}
   stateDataNameActiveMode = M.name .. "ActiveMode"
@@ -311,15 +309,8 @@ local function init(jbeamData)
     end
   end
 
-  defaultSettings = {}
-  if jbeamData.defaultSettings then
-    local defaults = jbeamData.defaultSettings
-    local defaultSettingData = tableFromHeaderTable(defaults)
-    for _, v in pairs(defaultSettingData) do
-      local key = v.key or v.controllerName or v.type
-      defaultSettings[key] = v
-    end
-  end
+  local defaultSettings = {}
+  addSettings(defaultSettings, jbeamData.defaultSettings)
 
   local modeData = {}
   for k, v in pairs(jbeamData) do
@@ -350,10 +341,7 @@ local function init(jbeamData)
     firstMapId = math.min(firstMapId or id, id)
     lastMapId = math.max(lastMapId or id, id)
 
-    for _, setting in pairs(tableFromHeaderTable(mode.settings or {}) or {}) do
-      local settingsKey = setting.key or setting.controllerName or setting.type
-      map.settings[settingsKey] = setting
-    end
+    addSettings(map.settings, mode.settings)
   end
 end
 

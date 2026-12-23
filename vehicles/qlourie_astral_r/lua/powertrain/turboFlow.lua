@@ -26,13 +26,23 @@ local turbineRadius, turbineCapacity, exhaustJPerKg, coldWindage, hotWindage
 
 local function blend(a, b, t) return a + (b - a) * t end
 
+-- Columns 1 and 2 are corrected shaft speed and surge flow, respectively.
+local function compressorSegment(value, column)
+  local i = 2
+  while i < #compressorMap and value > compressorMap[i][column] do i = i + 1 end
+  local a, b = compressorMap[i - 1], compressorMap[i]
+  return a, b, linearScale(value, a[column], b[column], 0, 1), i == 2
+end
+
+local function surgeSpeed(flow)
+  local a, b, t, first = compressorSegment(flow, 2)
+  return blend(a[1], b[1], first and math.sqrt(t) or t)
+end
+
 -- Smooth shut-off head below surge. Reverse flow sees the backflow resistance of the impeller.
 local function compressor(speed, flow)
-  local i = 2
-  while i < #compressorMap and speed > compressorMap[i][1] do i = i + 1 end
-  local a, b = compressorMap[i - 1], compressorMap[i]
-  local t = min(1, (speed - a[1]) / (b[1] - a[1]))
-  if i == 2 then t = t * t end
+  local a, b, t, first = compressorSegment(speed, 1)
+  if first then t = t * t end
   local surge, peak = blend(a[2], b[2], t), blend(a[3], b[3], t)
   local peakEta = blend(a[8], b[8], t)
   local surgeEta = 0.86 * peakEta
@@ -116,7 +126,7 @@ local function intake(dt, ambient, rpm, load)
   local airT = powertrain.currentEnvTemperature
   local tempRatio = math.sqrt(airT / 302.78)
   local correctedPump = pump * 96180 * tempRatio / chargeRT
-  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, demand, correctedPump, tempRatio, compressorMap)
+  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed)
   -- The physical plate already has its own travel limit. Aim at the ECU request on opening.
   if state.launchControl or (not engine.revLimiterActive and not state.ignitionCut and engine.ignitionCoef > 0) then
     demand = max(demand, pedal)
