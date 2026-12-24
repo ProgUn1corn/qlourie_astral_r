@@ -79,14 +79,14 @@
 	"rally1MGUSound": {
 		"soundNode:": ["hybrid1"],
 		"sampleName": "Astral_Rally1_MGU",
-		"mainGain": -6,
+		"mainGain": -9,
 		"offLoadGain": 0.14,
 		"onLoadGain": 0.76,
 	},
 	"rally1RoadEVSound": {
 		"soundNode:": ["hybrid1"],
 		"sampleName": "ElectricMotor_02",
-		"mainGain": -4.5,
+		"mainGain": -0,
 		"offLoadGain": 0.30,
 		"onLoadGain": 1,
 		"fadeStartKmh": 30,

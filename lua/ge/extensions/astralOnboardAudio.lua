@@ -2,6 +2,8 @@ local M = {}
 local vehicleId, cameraName, cameraNode, gain
 local emitter
 local rpm, fullThrottle, replay
+local fullThrottleSince
+local simTime = 0
 
 local function release()
   if emitter and simObjectExists(emitter) then emitter:delete() end
@@ -11,6 +13,7 @@ end
 local function clear()
   release()
   vehicleId, cameraName, cameraNode, gain = nil, nil, nil, nil
+  fullThrottleSince, simTime = nil, 0
 end
 
 local function bind(id)
@@ -38,6 +41,7 @@ function M.sample(id, engineRPM, pedal, fromReplay)
     bind(id)
   end
   rpm, fullThrottle, replay = math.abs(engineRPM), pedal >= 1, fromReplay
+  if not fullThrottle then fullThrottleSince = nil end
 end
 
 local function createEmitter(position)
@@ -56,8 +60,14 @@ local function createEmitter(position)
   return sound
 end
 
-function M.onPreRender()
+function M.onPreRender(_, dtSim)
   if not vehicleId then return end
+  local now = replay and core_replay.getPositionSeconds() or simTime + dtSim
+  if fullThrottle and (not fullThrottleSince or now < simTime) then
+    fullThrottleSince = now
+  end
+  simTime = now
+
   local vehicle = be:getPlayerVehicle(0)
   if not vehicle or vehicle:getID() ~= vehicleId or core_camera.getActiveCamName(0) ~= cameraName then
     if emitter then release() end
@@ -70,7 +80,7 @@ function M.onPreRender()
     emitter:setPosition(position)
   end
   local pitch = rpm / 6000
-  local muted = fullThrottle or (replay and core_replay.state.paused)
+  local muted = (fullThrottleSince and now - fullThrottleSince >= 1) or (replay and core_replay.state.paused)
   emitter:setVolumePitchCT(muted and 0 or gain * pitch, pitch > 0 and pitch or 1, 0, 0)
 end
 

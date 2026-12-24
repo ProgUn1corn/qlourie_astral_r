@@ -152,7 +152,7 @@
     "$fuel":40,
     "$hbRelease":0.4,
     "$lsdpreload_F":35,
-    "$lsdpreload_R":40,
+    "$lsdpreload_R":60,
     "$maxPressure":0.90,
     "$pwrStrMul":1,
     "$rearPSI":29,

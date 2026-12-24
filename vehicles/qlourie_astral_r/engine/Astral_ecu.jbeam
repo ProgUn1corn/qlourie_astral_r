@@ -44,8 +44,8 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
-		"cyclicIdleCutProbability":0.80,
+		"cyclicIdleThrottle":0.10,
+		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -197,7 +197,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -309,8 +309,8 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
-		"cyclicIdleCutProbability":0.80,
+		"cyclicIdleThrottle":0.10,
+		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -461,7 +461,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -571,8 +571,8 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
-		"cyclicIdleCutProbability":0.80,
+		"cyclicIdleThrottle":0.10,
+		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -723,7 +723,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -834,7 +834,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
+		"cyclicIdleThrottle":0.10,
 		"cyclicIdleCutProbability":0.70,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -986,7 +986,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -1098,8 +1098,8 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
-		"cyclicIdleCutProbability":0.80,
+		"cyclicIdleThrottle":0.10,
+		"cyclicIdleCutProbability":0.75,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -1251,7 +1251,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -1356,8 +1356,8 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.20,
-		"cyclicIdleCutProbability":0.80,
+		"cyclicIdleThrottle":0.10,
+		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
 			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
@@ -1480,7 +1480,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 6,
+		"eqLowGain": 3,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
