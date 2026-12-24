@@ -75,7 +75,7 @@ local function regulate(dt, inlet, manifold, demand, s)
   if s.alsWeight > 0 then
     -- Shaft control replaces boost tracking on overrun, with the full-load pressure as a ceiling.
     local relief = clamp(1.1 * (inlet - ambient - s.inletCeilingPa) * 1e-5, 0, 1)
-    command = command + s.alsWeight * (relief - command)
+    command = command + s.alsAirWeight * (relief - command)
   end
   if s.launch or manifoldTarget <= 0 or s.alsWeight > 0 then
     integral = 0

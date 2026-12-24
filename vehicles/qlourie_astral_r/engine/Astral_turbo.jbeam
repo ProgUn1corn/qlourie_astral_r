@@ -529,7 +529,7 @@
 		"maxTurboRPM":190000,
 		"impellerRadiusMm":29,
 		"turbineRadiusMm":27.35,
-		"turbineCapacity":0.08,
+		"turbineCapacity":"$=$components.engine.rally2Block and 0.094 or 0.08",
 
 		// turboFlow - intake and throttle
 		"ductAreaOverLength":0.00085,

@@ -173,7 +173,8 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
-		"sustainedAfterFireDelay": 0.1,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -247,6 +248,8 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":true,
+		"throttleAirShare":0.30,
+		"highSpeedAirShare":[139100,155400,0.60],
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2800,
@@ -255,9 +258,9 @@
 		"speedBandRPM":2500,
 		"surgeMargin":0.30,
 		"levels":[
-			{"shaftRPM":85000, "extraAirRatio":0.42},
-			{"shaftRPM":105000, "extraAirRatio":0.60},
-			{"shaftRPM":125000, "extraAirRatio":0.85}
+			{"shaftRPM":75000, "extraAirRatio":2.4, "overrunHeatW":24000, "overrunHeatW90kPa":32000, "maxHeatCoef":0.60},
+			{"shaftRPM":105000, "extraAirRatio":2.4, "overrunHeatW":40000, "maxHeatCoef":0.70},
+			{"shaftRPM":128000, "extraAirRatio":2.4, "overrunHeatW":56000, "maxHeatCoef":1.00}
 		]
 	},
 },
@@ -434,6 +437,8 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -515,9 +520,9 @@
 		"speedBandRPM":2500,
 		"surgeMargin":0.30,
 		"levels":[
-			{"shaftRPM":85000, "extraAirRatio":0.41},
-			{"shaftRPM":105000, "extraAirRatio":0.55},
-			{"shaftRPM":123000, "extraAirRatio":0.70}
+			{"shaftRPM":75000, "extraAirRatio":0.85, "overrunHeatW":20000, "overrunHeatW90kPa":27000, "maxHeatCoef":0.60},
+			{"shaftRPM":102000, "extraAirRatio":0.85, "overrunHeatW":36000, "maxHeatCoef":0.70},
+			{"shaftRPM":126000, "extraAirRatio":0.85, "overrunHeatW":54000, "maxHeatCoef":1.00}
 		]
 	},
 },
@@ -694,6 +699,8 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -775,9 +782,9 @@
 		"speedBandRPM":2500,
 		"surgeMargin":0.30,
 		"levels":[
-			{"shaftRPM":85000, "extraAirRatio":0.41},
-			{"shaftRPM":105000, "extraAirRatio":0.55},
-			{"shaftRPM":123000, "extraAirRatio":0.70}
+			{"shaftRPM":75000, "extraAirRatio":0.8, "overrunHeatW":20000, "overrunHeatW90kPa":27000, "maxHeatCoef":0.60},
+			{"shaftRPM":102000, "extraAirRatio":0.8, "overrunHeatW":36000, "maxHeatCoef":0.70},
+			{"shaftRPM":126000, "extraAirRatio":0.8, "overrunHeatW":54000, "maxHeatCoef":1.00}
 		]
 	},
 },
@@ -955,6 +962,8 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -1032,15 +1041,15 @@
 		"freshAirValve":false,
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
-		"startRPM":2300,
+		"startRPM":2800,
 		"fullEffectRPM":3700,
 		"timeoutSeconds":10,
 		"speedBandRPM":2500,
 		"surgeMargin":0.16,
 		"levels":[
-			{"shaftRPM":90000, "extraAirRatio":0.30},
-			{"shaftRPM":110000, "extraAirRatio":0.48},
-			{"shaftRPM":130000, "extraAirRatio":0.70}
+			{"shaftRPM":82000, "extraAirRatio":0.85, "overrunHeatW":23000, "overrunHeatW90kPa":30000, "maxHeatCoef":0.60},
+			{"shaftRPM":108000, "extraAirRatio":0.85, "overrunHeatW":32000, "maxHeatCoef":0.70},
+			{"shaftRPM":133000, "extraAirRatio":0.85, "overrunHeatW":46000, "maxHeatCoef":0.90}
 		]
 	},
 },
@@ -1218,6 +1227,8 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 1.4,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -1289,6 +1300,8 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":true,
+		"throttleAirShare":0.35,
+		"highSpeedAirShare":[133600,151100,0.75],
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2600,
@@ -1297,9 +1310,9 @@
 		"speedBandRPM":2500,
 		"surgeMargin":0.16,
 		"levels":[
-			{"shaftRPM":90000, "extraAirRatio":0.30},
-			{"shaftRPM":110000, "extraAirRatio":0.48},
-			{"shaftRPM":130000, "extraAirRatio":0.70}
+			{"shaftRPM":82000, "extraAirRatio":2.4, "overrunHeatW":21000, "overrunHeatW90kPa":28000, "maxHeatCoef":0.60},
+			{"shaftRPM":110000, "extraAirRatio":2.4, "overrunHeatW":35000, "maxHeatCoef":0.70},
+			{"shaftRPM":133000, "extraAirRatio":2.4, "overrunHeatW":49000, "maxHeatCoef":1.00}
 		]
 	},
 },
@@ -1442,7 +1455,9 @@
 		],
 		// exhaust
 		"$*instantAfterFireCoef": 20,
-		"$*sustainedAfterFireCoef": 100,
+		"$*sustainedAfterFireCoef": 3,
+		"afterFireAudibleThresholdSustained": 15000,
+		"overrunAfterFireCoef": 2,
 		"$*sustainedAfterFireTime": 6,
 		"$*instantAfterFireVolumeCoef":0.35,
 		"$*sustainedAfterFireVolumeCoef":0.35,,
@@ -1510,6 +1525,8 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":true,
+		"throttleAirShare":0.30,
+		"highSpeedAirShare":[120000,135000,0.35],
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2700,
@@ -1518,9 +1535,9 @@
 		"speedBandRPM":2500,
 		"surgeMargin":0.16,
 		"levels":[
-			{"shaftRPM":88000, "extraAirRatio":0.80},
-			{"shaftRPM":102000, "extraAirRatio":1.15},
-			{"shaftRPM":119000, "extraAirRatio":1.55}
+			{"shaftRPM":88000, "extraAirRatio":1.5, "overrunHeatW":48000, "overrunHeatW90kPa":62000, "maxHeatCoef":0.60},
+			{"shaftRPM":102000, "extraAirRatio":2.4, "overrunHeatW":80000, "maxHeatCoef":0.70},
+			{"shaftRPM":122000, "extraAirRatio":3.0, "overrunHeatW":112000, "maxHeatCoef":1.00}
 		]
 	},
 }

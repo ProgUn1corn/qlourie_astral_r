@@ -9,7 +9,7 @@ local names = {[0] = "Off", "Soft", "Medium", "Aggressive"}
 local level = 0
 
 -- Called by the turbo at the same fixed step as the shaft and both air volumes.
-local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed)
+local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed, mapEndRPM)
   local e = electrics.values
   local running = engine.ignitionCoef > 0 and not engine.isStalled and not engine.isDisabled and engine.hasFuel
   local launch = running and (e.launchActive == 1 or e.launchActive == true)
@@ -27,18 +27,39 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
     armed = elapsed < config.timeoutSeconds
   end
 
+  s.overrunHeatW, s.heatCap = 0, 0
+  local shaftControl = not launch and setting and setting.overrunHeatW ~= nil
   if armed and correctedPump > 0 then
-    weight = speed * linearScale(math.max(pedal, demand), config.fullEffectThrottle, config.armThrottle, 1, 0)
+    local rpmWeight = shaftControl and 1 or speed
+    local input = shaftControl and pedal or math.max(pedal, demand)
+    weight = rpmWeight * linearScale(input, config.fullEffectThrottle, config.armThrottle, 1, 0)
   end
   local cut = engine.stageLimiterCut or engine.ignitionCutTime > 0
+  s.alsAirWeight = weight
   if weight > 0 then
     local coast = v.data.eWasteGate.coastPressureRatio
     local flow = correctedPump / (1 + config.surgeMargin)
     target = math.min(setting.shaftRPM, surgeSpeed(flow * (coast + setting.extraAirRatio)) * tempRatio)
-    if not cut then alsCoef = weight * clamp((target - shaftRPM) / config.speedBandRPM, 0, 1) end
+    if not cut then
+      local maxHeat = not launch and setting.maxHeatCoef or 1
+      local speedError = (target - shaftRPM) / config.speedBandRPM
+      alsCoef = weight * clamp(speedError, 0, maxHeat)
+      if shaftControl then
+        local watts = setting.overrunHeatW
+        if setting.overrunHeatW90kPa then
+          watts = linearScale(powertrain.currentEnvPressure, 90000, 101325, setting.overrunHeatW90kPa, watts)
+        end
+        s.overrunHeatW = weight * watts
+        s.heatCap = weight * maxHeat
+      end
+    end
     -- A spinning compressor still needs flow when the shaft no longer needs heat.
     local surgeAir = (s.correctedSurge or 0) / flow - coast
-    extra = math.min(weight * setting.extraAirRatio, math.max(surgeAir, alsCoef * setting.extraAirRatio))
+    local burnAir = shaftControl and alsCoef or alsCoef * setting.extraAirRatio
+    if shaftControl then
+      s.alsAirWeight = linearScale(shaftRPM, config.levels[1].shaftRPM, mapEndRPM, weight, 1)
+    end
+    extra = math.min(s.alsAirWeight * setting.extraAirRatio, math.max(surgeAir, burnAir))
   end
 
   local heat = alsCoef
@@ -52,8 +73,13 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
   s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
   s.launch, s.alsWeight, s.heatDemand = launch, weight, heat
   e.alsCoef = alsCoef
-  s.extraAirRatio = config.freshAirValve and 0 or extra
-  s.freshAirRatio = config.freshAirValve and extra or 0
+  local throttleShare = not launch and config.throttleAirShare or 0
+  local split = config.highSpeedAirShare
+  if shaftControl and split then
+    throttleShare = linearScale(shaftRPM, split[1], split[2], throttleShare, split[3])
+  end
+  s.freshAirRatio = config.freshAirValve and extra * (1 - throttleShare) or 0
+  s.extraAirRatio = extra - s.freshAirRatio
   s.targetRPM = target
   e.stageAlsTargetRPM, e.boostTargetTurboRPM = s.targetRPM, s.targetRPM
   if s.hot then e.alsState = "hot"

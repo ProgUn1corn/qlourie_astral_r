@@ -509,6 +509,9 @@
 		"value":5100,
 	},
 	"slotType" : "Astral_block",
+	"components": {
+		"engine": {"rally2Block":true}
+	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_engine_alternator", ["Astral_engine"]],

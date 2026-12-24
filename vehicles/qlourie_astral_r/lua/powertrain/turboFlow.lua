@@ -126,7 +126,8 @@ local function intake(dt, ambient, rpm, load)
   local airT = powertrain.currentEnvTemperature
   local tempRatio = math.sqrt(airT / 302.78)
   local correctedPump = pump * 96180 * tempRatio / chargeRT
-  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed)
+  local mapEndRPM = compressorMap[#compressorMap][1]
+  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed, mapEndRPM)
   -- The physical plate already has its own travel limit. Aim at the ECU request on opening.
   if state.launchControl or (not engine.revLimiterActive and not state.ignitionCut and engine.ignitionCoef > 0) then
     demand = max(demand, pedal)
@@ -144,7 +145,7 @@ local function intake(dt, ambient, rpm, load)
   local command
   command, state.feedbackPa, state.mapWeight = M.regulate(dt, inlet, manifold, demand, state)
   -- Open the gate across the last speed band. Never overwrite the integrated shaft speed.
-  command = max(command, linearScale(M.turboAV * avToRPM, compressorMap[#compressorMap][1], maxRPM, 0, 1))
+  command = max(command, linearScale(M.turboAV * avToRPM, mapEndRPM, maxRPM, 0, 1))
   state.command = command
   local sonic = throat * ambient / math.sqrt(airT)
   local combustionJPerKg = exhaustJPerKg * load * (exhaustCurve[rpm] or 0)
@@ -157,7 +158,7 @@ local function intake(dt, ambient, rpm, load)
   if openingPlate and state.freshFlow > freshRequest * 1000 then
     transferFlow = (state.freshFlow + state.engineFlow) * 0.001
   end
-  local freshSum, heatSum, exhaustSum = 0, 0, 0
+  local freshSum, heatSum, exhaustSum, availableSum = 0, 0, 0, 0
   local exhaustT = chargeTemperatureK + combustionJPerKg / exhaustCp
   local heatLimitK = state.launch and spec.launchExhaustK or alsMaxTemperatureK
   local heatLimitJPerKg = exhaustCp * (heatLimitK - chargeTemperatureK)
@@ -208,7 +209,11 @@ local function intake(dt, ambient, rpm, load)
     local combustionW = cyl * combustionJPerKg
     local availableW = min(spec.maxAntilagPower, max(0, exhaustFlow * heatLimitJPerKg - combustionW))
     local heat = state.heatDemand * availableW
+    if state.overrunHeatW > 0 then
+      heat = max(heat, min(state.overrunHeatW, state.heatCap * availableW))
+    end
     exhaustT = chargeTemperatureK + (exhaustFlow > 0 and (combustionW + heat) / (exhaustFlow * exhaustCp) or 0)
+    availableSum = availableSum + availableW
     local wind = (windCold * p1 + windHot / exhaustT) * av^2
     local drag = (av > 0 and power / av or 0) + wind
     local friction = spec.frictionCoef * av * wear * frictionDamage
@@ -231,6 +236,10 @@ local function intake(dt, ambient, rpm, load)
     torqueSum, dragSum, bearingSum = torqueSum + turbine, dragSum + drag, bearingSum + friction
     watts, windSum, cylSum = watts + power, windSum + wind, cylSum + cyl
     reverse, minFlow, maxFlow = reverse - min(massFlow, 0), min(minFlow, massFlow), max(maxFlow, massFlow)
+  end
+  if state.overrunHeatW > 0 and availableSum > 0 then
+    state.heatDemand = heatSum / availableSum
+    electrics.values.alsCoef = state.heatDemand
   end
   M.turboAV = av
   state.manifoldPeakPa = peakManifold
@@ -269,6 +278,7 @@ local function updateFixedStep(dt)
   local pumping = ambient * state.extraAirRatio * displacementLitres * 0.001 / (4 * math.pi)
   engine:setAntilagCoef(engine.engineBrakeTorque > 0 and pumping / engine.engineBrakeTorque or 0)
   e.alsActive = e.alsCoef > 0 and state.heatW > 0
+  M.alsHeatRatio = e.alsActive and state.heatW / spec.maxAntilagPower or 0
 
   local gauge = manifold - ambient
   -- Stock engine torque already includes throttling. Keep only the turbo's own low-speed loss.
@@ -334,6 +344,7 @@ local function reset()
   flutter, previousDP = false, 0
   wear, frictionDamage, turbineHealth = 1, 1, 1
   M.launchExhaustLoad, M.lastIgnitionCut = 0, false
+  M.alsHeatRatio = 0
   state = {freshFlow = 0, surging = false, turbine = 0, friction = 0, drag = 0}
   inlet, manifold, massFlow = nil, nil, 0
   e.turboBoost, e.turboBoostMax = 0, ratedBoostPa(powertrain.currentEnvPressure) / psiToPa

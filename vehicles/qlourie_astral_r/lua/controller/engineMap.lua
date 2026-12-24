@@ -18,6 +18,7 @@ local roadGearbox, roadShiftEngine
 local roadCutTime = 0.200
 local shiftPoints, stageShiftPoints
 local stageSoftCut, firingAngle, skipFiring
+local baseSustainedAfterFireCoef, overrunAfterFireCoef
 local preCutTorqueLimit
 local idleRamp
 
@@ -71,6 +72,7 @@ local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   local limited = engine:astralStockLimiter(engineAV, throttle, dt)
   local cut = wasActive or engine.revLimiterActive
   local stage = not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
+  engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
   if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, cut) end
 
   local chance = stageSoftCut and stageSoftCut[math.floor(engineAV / rpmToAV)]
@@ -87,6 +89,18 @@ local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   end
   if not (stage and cut) then
     if engine.stageLimiterCut then releaseStageCut(engine) end
+    if stage and engine.ignitionCutTime <= 0 then
+      local alsFuel = baseSustainedAfterFireCoef * engine.turbocharger.alsHeatRatio
+      if overrunAfterFireCoef then
+        engine.sustainedAfterFireCoef = overrunAfterFireCoef * (electrics.values.manifoldPressurePa or 0) / powertrain.currentEnvPressure
+        -- ALS supplies fuel per second, independently of the engine's residual fuel timer.
+        if engine.instantEngineLoad <= 0 then
+          engine.sustainedAfterFireFuel = engine.sustainedAfterFireFuel + alsFuel * engine.maxAV
+        end
+      else
+        engine.sustainedAfterFireCoef = alsFuel
+      end
+    end
     return limited
   end
 
@@ -137,6 +151,9 @@ local function applyDriveMode(mode, restoring)
         if engine.astralStockLimiter then
           firingAngle = 0
           releaseStageCut(engine)
+          baseSustainedAfterFireCoef = engineData.sustainedAfterFireCoef or 0
+          overrunAfterFireCoef = engineData.overrunAfterFireCoef
+          engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
           engine.applyRevLimiter = isRoad and engine.astralStockLimiter or applyIgnitionLimiter
         end
         if mode.torquePercent or engine.astralMapTorqueLimit then

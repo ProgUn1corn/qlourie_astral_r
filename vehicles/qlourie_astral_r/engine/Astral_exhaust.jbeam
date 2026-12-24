@@ -6,6 +6,9 @@
 		"value":1,
 	},
 	"slotType" : "Astral_exhaust",
+	"mainEngine": {
+		"sustainedAfterFireDelay": 0.1,
+	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_exhaust", ["Astral_chassis", "Astral_exhaust"]],
