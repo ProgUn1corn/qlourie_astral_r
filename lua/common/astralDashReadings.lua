@@ -29,15 +29,17 @@ local function driver(e, view)
   if page == "stage" or page == "road" then
     local fitted = e.astralHybridFitted == 1
     data.hybridKit = fitted and e.astralHybridKitMap or nil
-    data.hybridRegen = fitted and e.astralHybridRegenMap or nil
-    data.hybridBoost = fitted and e.astralHybridBoostMap or nil
     data.gear, data.rpm = e.gearIndex or 0, math.floor((e.rpm or 0) + 0.5)
     data.map, data.color = e.engineMapNumber or 0, view.color
     if page == "stage" then
       data.modeTitle = view.modeTitle
+      data.hybridRegen = fitted and e.astralHybridRegenMap or nil
+      data.hybridBoost = fitted and e.astralHybridBoostMap or nil
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
       data.centerDiffThrottleMap, data.centerDiffBrakeMap = e.centerDiffThrottleMap, e.centerDiffBrakeMap
     else
+      data.rpmLimit = e.engineMapRevLimit
+      data.hybridSOC = fitted and e.astralHybridSOC and math.floor(e.astralHybridSOC * 100 + 0.5) or nil
       data.speed, data.imperial = displaySpeed(e, view), view.imperial
       data.coolant = math.floor((e.watertemp or 0) + 0.5)
       data.fuel = string.format("%.1f", e.fuelVolume or 0)

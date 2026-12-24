@@ -14,7 +14,8 @@ local mapsByKey = {}
 local firstMapId, lastMapId
 
 local activeDriveMode = nil
-local roadGearbox
+local roadGearbox, roadShiftEngine
+local roadCutTime = 0.200
 local shiftPoints, stageShiftPoints
 local stageSoftCut, firingAngle, skipFiring
 local preCutTorqueLimit
@@ -96,7 +97,16 @@ local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
   return throttle
 end
 
+-- Re-engage in the first half of the cut. The pedal can always open the clutch further.
+local function updateRoadClutch()
+  local engagement = linearScale(roadShiftEngine.ignitionCutTime, roadCutTime, roadCutTime * 0.5, 0, 1)
+  local ratio = math.min(engagement, controller.mainController.clutchRatio)
+  electrics.values.clutchRatio, electrics.values.clutch = ratio, 1 - ratio
+  if engagement >= 1 then roadShiftEngine = nil end
+end
+
 local function updateFixedStep(dt)
+  if roadShiftEngine then updateRoadClutch() end
   if not idleRamp then return end
   local engine = idleRamp.engine
   local step = idleRamp.rate * dt
@@ -107,6 +117,7 @@ end
 local function applyDriveMode(mode, restoring)
   local isRoad = mode.mapId == 0
   roadGearbox = isRoad and powertrain.getDevice("gearbox") or nil
+  if restoring or not isRoad then roadShiftEngine = nil end
   for _, setting in pairs(mode.settings) do
     if setting.type == "engine" then
       local engine = powertrain.getDevice(setting.name)
@@ -122,6 +133,7 @@ local function applyDriveMode(mode, restoring)
           engine.idleAV = target
         end
         engine.revLimiterAV = maxRPM * rpmToAV
+        electrics.values.engineMapRevLimit = maxRPM
         if engine.astralStockLimiter then
           firingAngle = 0
           releaseStageCut(engine)
@@ -183,10 +195,16 @@ end
 
 local function updateGFX(dt)
   -- The stock sequential controller requests its cut before the gearbox engages the next gear.
-  if roadGearbox and roadGearbox.targetGearIndex and roadGearbox.gearIndex > 0
-    and roadGearbox.targetGearIndex > roadGearbox.gearIndex and controller.mainController.throttle > 0 then
-    powertrain.getDevice("mainEngine"):cutIgnition(0.200)
+  if roadGearbox and roadGearbox.targetGearIndex then
+    roadShiftEngine = nil
+    if roadGearbox.gearIndex > 0 and roadGearbox.targetGearIndex > roadGearbox.gearIndex and controller.mainController.throttle > 0 then
+      local engine = powertrain.getDevice("mainEngine")
+      engine:cutIgnition(roadCutTime)
+      if engine.ignitionCoef > 0 then roadShiftEngine = engine end
+    end
   end
+  -- The main controller republishes the pedal ratio every graphics frame.
+  if roadShiftEngine then updateRoadClutch() end
 
   for _, button in pairs(signalButtons) do
     local off = (electrics.values[button.offColorElectric] or 0) >= 1

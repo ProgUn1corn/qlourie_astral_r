@@ -84,7 +84,7 @@ local function ratedBoostPa(ambient)
   return baseBoostPa
 end
 
--- Road requests zero boost. RX Wet and Race retain their gauge-pressure calibration.
+-- Road and RX Wet specify gauge pressure in psi before the full-load RPM curve.
 function M.getFullLoadBoostPa(rpm, ambient, mapBoostPsi)
   local rated = ratedBoostPa(ambient)
   local target = (mapBoostPsi and mapBoostPsi * psiToPa or rated) * (fullLoad[rpm] or fullLoadEnd)

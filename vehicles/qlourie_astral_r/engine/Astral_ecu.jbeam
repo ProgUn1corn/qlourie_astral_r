@@ -136,10 +136,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -397,10 +397,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -657,10 +657,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -918,10 +918,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":5500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}]
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -1180,10 +1180,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}]
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -1406,10 +1406,10 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$=$components.ECU.alsLevels[$engineMapALS1 + 1]"}],
-					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
+					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],
 					["simpleControlButton", {"buttonId":"als", "icon":"astral_map_0","color":"BBBBBB"}]
 				]
@@ -1631,7 +1631,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":2}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],

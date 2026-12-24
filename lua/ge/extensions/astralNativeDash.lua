@@ -9,11 +9,8 @@ local night = {background = black, ink = white, label = "#bcc5ca", line = "#5961
 local day = {background = "#f5f5f1", ink = black, label = "#48545b", line = "#89959c", divider = "#89959c",
   accent = "#006783", track = "#c6ced2", green = "#16703b", blue = "#215caf"}
 local hybridLampColors = {regen = "#69D4F2", deploy = "#FFAB6C"}
-local hybridSelectors = {
-  {key = "hybridKit",   label = "E-KIT",   color = "#BDC8CD", dayColor = day.label},
-  {key = "hybridRegen", label = "E-REGEN", color = hybridLampColors.regen, dayColor = day.accent},
-  {key = "hybridBoost", label = "E-BOOST", color = hybridLampColors.deploy, dayColor = "#934300"},
-}
+local rpmBarWidth, rpmCells, rpmGap = 736, 10, 4
+local rpmCellWidth = (rpmBarWidth - (rpmCells - 1) * rpmGap) / rpmCells
 local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
 -- Glyphs from BeamNG's bngIcons font, in Road header order.
 local roadIndicators = {
@@ -106,24 +103,33 @@ local function build(page, hybrid, centerDiff, palette, offset)
       add(icon, indicator.signal)
     end
     add(box(32, 76, 736, 2, line))
-    add(box(510, 92, 1, 242, palette.divider))
-    add(box(32, 350, 736, 2, line))
+    add(box(510, 92, 1, 214, palette.divider))
     add(text("", 32, 90, 285, 40, 32, "left", label), "unit")
     if hybrid then
-      add(text("", 22, 148, 298, 192, 160, "left"), "speed")
-      for i, selector in ipairs(hybridSelectors) do
-        local y = 110 + (i - 1) * 80
-        local ink = palette == day and selector.dayColor or selector.color
-        add(text(selector.label, 332, y + 5, 134, 36, 29, "left", ink))
-        add(text("", 467, y, 28, 49, 40, "right", ink), selector.key)
-      end
+      local socColor = palette == day and "#644197" or "#d0b4fa"
+      add(text("", 23, 140, 300, 180, 148, "left"), "speed")
+      add(text("E-KIT", 336, 90, 164, 40, 32, "left", label))
+      add(text("", 334, 120, 166, 88, 72, "left"), "kit")
+      add(text("SOC", 336, 200, 164, 40, 32, "left", socColor))
+      add(text("", 334, 237, 168, 74, 60, "left", socColor), "soc")
     else
-      add(text("", 20, 126, 462, 244, 202, "left"), "speed")
+      add(text("", 20, 116, 462, 218, 180, "left"), "speed")
     end
-    add(text("GEAR", 536, 89, 232, 40, 32, "left", label))
-    add(text("", 536, 124, 232, 96, 80, "left"), "gear")
-    add(text("RPM", 536, 218, 232, 40, 32, "left", label))
-    add(text("", 536, 254, 232, 96, 80, "left"), "rpm")
+    add(text("GEAR", 536, 90, 232, 40, 32, "left", label))
+    add(text("", 534, 120, 234, 88, 72, "left"), "gear")
+    add(text("RPM", 536, 200, 232, 40, 32, "left", label))
+    add(text("", 534, 230, 234, 88, 72, "left"), "rpm")
+    -- Equal cells represent the same fraction of the active Road limiter on every car.
+    local pitch = rpmCellWidth + rpmGap
+    local yellowX = 32 + (rpmCells - 4) * pitch
+    local redX = 32 + (rpmCells - 2) * pitch
+    add(box(32, 324, yellowX - 32, 20, palette.accent))
+    add(box(yellowX, 324, redX - yellowX, 20, palette == day and "#e8ae00" or yellow))
+    add(box(redX, 324, 32 + rpmBarWidth - redX, 20, red))
+    add(box(32, 324, rpmBarWidth, 20, palette.track), "rpmMask")
+    for i = 1, rpmCells - 1 do
+      add(box(32 + i * pitch - rpmGap, 324, rpmGap, 20, palette.background))
+    end
     add(text("COOLANT_°C", 32, 360, 365, 40, 32, "left", label))
     add(text("FUEL_L", 412, 360, 350, 40, 32, "left", label))
     add(text("", 32, 394, 360, 80, 64, "left"), "coolant")
@@ -343,10 +349,15 @@ local function appendPage(d, offset)
       f.gear.color = d.red and black or palette.ink
       f.rpm.color = d.yellow and black or palette.ink
     else
+      -- Older replays do not include the active map limit.
+      local fraction = d.rpmLimit and d.rpm / d.rpmLimit or 0
+      local cells = rpmCells * math.min(1, math.max(0, fraction))
+      local gaps = math.min(math.floor(cells), rpmCells - 1)
+      local filled = math.floor(cells * rpmCellWidth + 0.5) + gaps * rpmGap
+      f.rpmMask.style.left, f.rpmMask.style.width = 32 + filled, rpmBarWidth - filled
       if hybrid then
-        for _, selector in ipairs(hybridSelectors) do
-          f[selector.key].text = tostring(d[selector.key])
-        end
+        f.kit.text = tostring(d.hybridKit)
+        f.soc.text = d.hybridSOC and d.hybridSOC .. "%" or "--"
       end
       for _, indicator in ipairs(roadIndicators) do
         f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""

@@ -39,11 +39,13 @@ local function updateGFX(dt)
 
   local profileIndex = min(max(floor(gearIndex) + 1, 1), #lightProfiles)
   local profile = lightProfiles[profileIndex]
-  local isOverMaxRPM = rpm >= profile.maxRPM
+  -- Road keeps the stall warning but does not signal upshifts.
+  local showShift = gearIndex >= 0 and electrics.values.engineMapNumber ~= 1
+  local isOverMaxRPM = showShift and rpm >= profile.maxRPM
   local shiftFlashing = isOverMaxRPM and flashOnShift
 
   for _, v in ipairs(profile.steps) do
-    local lit = gearIndex >= 0 and not shiftFlashing and rpm >= v.startRPM
+    local lit = showShift and not shiftFlashing and rpm >= v.startRPM
       and (keepLowerLEDsOn or rpm < v.endRPM or isOverMaxRPM)
     electrics.values[v.electricsName] = lit and 1 or 0
   end

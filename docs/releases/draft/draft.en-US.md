@@ -34,9 +34,15 @@
 
 - The RX1 and RX3 now have a centre safety net to the driver’s right. The middle of the net can flex as the car moves. Both cars default to the new **TypeB** onboard camera, which looks over the driver’s right shoulder to show the wheel, instruments and road ahead. The original **TypeA** setup with two onboard views remains available.
 
-- Rally and RX shift lights now come on in sequence from blue to yellow to red. Red comes on about **250 rpm** before the recommended upshift. The full row stays lit at the shift point and flashes if the engine stalls.
+- **Road (MAP 1) turns off the upshift lights but keeps the flashing stall warning.** In Stage on rally cars and in Wet and Race on RX cars, the shift lights come on in sequence from blue to yellow to red. Red comes on about **250 rpm** before the recommended upshift. The full row stays lit at the shift point.
 
 - Added matching day and night themes to the cockpit and replay dashboards. Press **Shift + Backslash** to switch both displays. The light theme uses an off-white background. Both instrument-screen materials also have a rougher finish to soften reflections.
+
+- **The Road dashboard now has a ten-segment rev bar** below the speed, gear and rpm readouts. Each segment covers 10% of the current rev limit. The first six are blue, the next two yellow and the last two red. The Rally1 HY shows the **E-KIT** setting and battery **SOC** next to the speed readout.
+
+| Rally2, day | Rally1 HY, night |
+| --- | --- |
+| ![Road by day at 6,500 rpm](./9.png) | ![Road at night at 7,500 rpm](./10.png) |
 
 ## Rewritten turbo and anti-lag system
 
@@ -49,7 +55,8 @@ All turbocharged cars share the same Lua code. JBeam supplies the hardware param
 - The new [`turboFlow.lua`](../../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua) calculates how the turbo responds to changes in load. Exhaust gas drives the turbine. The compressor draws power from the shaft, which also loses energy to bearing friction and aerodynamic drag. The compressor map gives pressure ratio and efficiency at the current shaft speed and airflow. The restrictor and pipework affect how much air reaches the throttle.
 - **The model tracks pressure on each side of the throttle separately.** The throttle plate uses the engine’s opening and closing rates. Its effective opening and the pressure difference across it determine airflow into the manifold. The controls update every 10 ms, with airflow, pressure and shaft speed calculated in steps of about 0.5 ms.
 - **The co-driver display now shows absolute manifold pressure as `P_ABS_bar` in live driving and replays.** With 0.98 bar of atmospheric pressure, 1.50 bar of boost reads 2.48 bar absolute. The reading can fall below atmospheric pressure on lift-off. Older replays without this channel show `--`. The boost gauge and gauge-pressure channels in the CSVs still read relative to local atmospheric pressure.
-- **Rally cars now use a 2.50 bar absolute manifold pressure limit.** The ECU calculates the boost request from local atmospheric pressure and leaves 12 mbar for the throttle and wastegate to respond. Gauge boost can exceed 1.50 bar at altitude. The restrictor, compressor and turbo speed determine how much pressure the engine can recover. Road still requests zero boost. RX1 retains separate Wet and Race gauge pressure targets.
+- **Rally cars now use a 2.50 bar absolute manifold pressure limit.** The ECU calculates the boost request from local atmospheric pressure and leaves 12 mbar for the throttle and wastegate to respond. Gauge boost can exceed 1.50 bar at altitude. The restrictor, compressor and turbo speed determine how much pressure the engine can recover. RX1 retains separate Wet and Race gauge pressure targets.
+  - **The base full-load boost target in Road rises from zero to 0.50 bar above atmospheric pressure** on turbocharged cars. The request still varies with engine speed, throttle and BOOST LEVEL. Revving in neutral at a standstill still limits the request to about 0.10 bar.
 - When the wheels regain grip and revs fall sharply, the throttle meters air to match cylinder demand. This reduces pressure overshoot. Only the upstream pressure target includes the pressure drop across the throttle. Rally cars calculate the extra torque from boost relative to ambient pressure so the engine’s air density correction does not reduce the boost contribution twice.
 - Manifold boost contributes to engine torque. Turbo whine follows shaft speed, while the volume of intake hiss and flutter depends on pressure upstream of the throttle. Removed the old boost lookup curve and pressure rate setting.
 - Reverse airflow can produce flutter. After an RX1 upshift, flutter now ends when the restrictor reaches its flow limit, the manifold refills and the shaft stops slowing down.
@@ -70,6 +77,7 @@ All turbocharged cars share the same Lua code. JBeam supplies the hardware param
   - **The WRC17 Stage limiter starts intervening at 8,350 rpm.** The ECU skips firing events more often as revs approach 8,500 rpm to reduce repeated large drops in rpm at full throttle. This extra control stays out of launch and shift cuts.
   - Limiter and launch cuts suspend combustion torque for the affected physics steps, then restore the previous torque ceiling. This keeps those cuts out of the gear-change afterfire cooldown. Engine load changes and fuel in the exhaust still determine when the exhaust pops.
 - During an ignition cut, the engine keeps pumping air as combustion heat falls away. The drop in boost depends on cut duration, pressure in the pipework and shaft speed at the shift. Road now defaults to **throttle curve 2** on turbocharged cars. Road upshifts under power request a **200 ms** cut, up from 150 ms.
+  - On a powered Road upshift, the clutch re-engages progressively over the first **100 ms** of the cut. The driver can still disengage it further with the pedal. The shift leaves the throttle request alone. Clutch control on downshifts and competition maps is unchanged.
 
 ### Turbo telemetry
 
@@ -80,6 +88,7 @@ Fixed a timing drift between Turbo and Stage CSVs on long runs. Turbo CSV now ap
 ## Engine and transmission
 
 - **All 1.6 L engines now use 1,200 rpm for both base and Road idle.** On MAP changes, the idle target moves at 2,000 rpm per second. In the WRC17 it takes 0.6 seconds to reach 2,400 rpm when switching from Road to Stage. The 2.0 L RX1 still idles at 1,000 rpm in Road.
+- **Road now limits engine speed to 1,000 rpm below the competition limit.** The Rally2 and WRC Kit run to **6,500 rpm** in Road. The WRC16, WRC17, Rally1, RX1 and RX3 run to **7,500 rpm**. Arcade mode scales its high-load upshift and downshift points to the Road limit and restores them when you switch back to a competition map.
 - **Revised engine and exhaust audio across the range.** The audio response rates for rising and falling rpm go from 100 to 40, and load response rates go from 40 to 20. This softens rapid pitch changes over kerbs while keeping the drop in revs audible during shifts. Updated the sustained afterfire sample and the exhaust mix. Launch audio now also reflects exhaust heating. On the WRC17, the delay before sustained afterfire on lift-off is now **100 ms**, bringing the first pop and the following burst closer together.
 
 ### Engine output
@@ -140,7 +149,7 @@ Both presets use 100% for E-REGEN Brake on Map 3. The hybrid unit itself default
 
 - **The Astral Hybrid HUD** keeps the same layout on Road and Stage. The header shows **ICE / HY / EV** and the selected KIT. **BOOST** and **REGEN** show the selected maps and live battery power in kW. The lavender **SOC** bar shows the battery charge.
   - **On Stage, the column backgrounds replace the two thin energy bars.** Blue fills **REGEN** from the bottom up as valid recovery accumulates. At 30 kJ it stays full even after charging stops, until deployment clears the counter. During boost, orange fills **BOOST** to show the remaining allowance and recedes from the top down as the motor uses it. The text changes colour where the fill passes behind it.
-- The hybrid buttons show **BST, REG and KIT** in black on white. Map numbers 1–3 sit above them on orange, blue and grey backgrounds respectively. The default Neo X bindings cycle KIT and step BOOST and REGEN up or down. All three selectors are bindable. The cockpit display shows recovery, deployment and the three map selections, with hybrid status also available in replay.
+- The hybrid buttons show **BST, REG and KIT** in black on white. Map numbers 1–3 sit above them on orange, blue and grey backgrounds respectively. The default Neo X bindings cycle KIT and step BOOST and REGEN up or down. All three selectors are bindable. The Stage dashboard shows E-BOOST and E-REGEN on either side of the gear and E-KIT below the rpm readout. The bars along both edges show recovery progress or the remaining boost allowance. Hybrid status is also available in replay.
 
 The examples below use KIT 3, REGEN 3 and BOOST 2 with a 180 kJ allowance. The HUD and driver display show the same state in each row.
 
