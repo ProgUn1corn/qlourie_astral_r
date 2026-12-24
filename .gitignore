@@ -19,6 +19,7 @@
 !/lua/common/astralBrakePressure.lua
 !/lua/common/astralDashReadings.lua
 !/lua/ge/extensions/astralNativeDash.lua
+!/lua/ge/extensions/astralOnboardAudio.lua
 !/lua/vehicle/controller/vehicleController/shiftLogic/astralSequential.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua

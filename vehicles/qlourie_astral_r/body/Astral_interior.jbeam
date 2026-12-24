@@ -194,8 +194,12 @@
 		["Astral_onboard1", ["Astral_chassis_F","Astral_rollcage"]],
 		["Astral_onboard2", ["Astral_chassis_F","Astral_rollcage"]],
 	],
+	"controller": [
+		["fileName"],
+		["alternatorWhine", {"camera":"POV1", "gainDb":-18}]
+	],
 	"camerasInternal":[
-		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:", "options"],
+		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
 		{"nodeWeight":0.13},
 		{"selfCollision":false},
 		{"collision":false},
@@ -203,10 +207,10 @@
 		{"beamStrength":"FLT_MAX"},
 		{"beamSpring":151000},
 		{"beamDamp":9},
-		["POV1", -0.501, -0.514, 1.026, 45, "a53","a21","a85","a87","a80","a84", {"idRef:":"a17","idBack:":"onboardref1","idUp:":"cup"}]
+		["POV1", -0.501, -0.514, 1.026, 45, "a53","a21","a85","a87","a80","a84", {"idRef:":"a17","idBack:":"onboardref1","idUp:":"cup"}],
 		{"beamSpring":151000},
 		{"beamDamp":3},
-		["POV2", -0.055, -0.408, 1.125, 40, "a81","a82","a80","a83","a85","a86"]
+		["POV2", -0.055, -0.408, 1.125, 40, "a81","a82","a80","a83","a85","a86", {"isInside":true}],
 		["FX", 0.825, -0.63, 0.925, 54, "a87","dh3l","d8l","d0l","d6l","d5l", {"idRef:":"d4l","idBack:":"d0l","idUp:":"dh2l"}]
 	],
 	"nodes": [
@@ -587,7 +591,7 @@
 		{"beamSpring":2500},
 		{"beamDamp":250},
 		["driver", 0.330, 0.166, 1.025, 46, "a11","a10","a23","a22","a83","a80", {"cockpitCamera":true}]
-		["copilot", -0.330, 0.166, 0.969, 46, "a8","a9","a20","a21","a80","a83"],
+		["copilot", -0.330, 0.166, 0.969, 46, "a8","a9","a20","a21","a80","a83",{"isInside":true}],
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],

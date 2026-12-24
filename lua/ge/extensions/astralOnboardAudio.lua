@@ -1,0 +1,88 @@
+local M = {}
+local vehicleId, cameraName, cameraNode, gain
+local emitter
+local rpm, fullThrottle, replay
+
+local function release()
+  if emitter and simObjectExists(emitter) then emitter:delete() end
+  emitter = nil
+end
+
+local function clear()
+  release()
+  vehicleId, cameraName, cameraNode, gain = nil, nil, nil, nil
+end
+
+local function bind(id)
+  local model = core_vehicle_manager.getVehicleData(id)
+  local data = model and model.vdata
+  if not data or not data.cameras then return end
+  for _, config in pairs(data.controller or {}) do
+    if config.fileName == "alternatorWhine" then
+      for _, cam in pairs(data.cameras.onboard or {}) do
+        if cam.name == config.camera and cam.camNodeID then
+          vehicleId, cameraName, cameraNode = id, "onboard." .. cam.name, cam.camNodeID
+          gain = 10 ^ (config.gainDb / 20)
+          return
+        end
+      end
+    end
+  end
+end
+
+-- The microphone belongs to the current view, even if another camera recorded the run.
+function M.sample(id, engineRPM, pedal, fromReplay)
+  if fromReplay ~= (core_replay.getState() == "playback") then return end
+  if id ~= vehicleId then
+    clear()
+    bind(id)
+  end
+  rpm, fullThrottle, replay = math.abs(engineRPM), pedal >= 1, fromReplay
+end
+
+local function createEmitter(position)
+  local sound = Sim.upcast(createObject("SFXEmitter"))
+  sound.canSave = false
+  sound:setTransform(MatrixF(true))
+  sound:setField("filename", 0, "art/sound/engine/alternator_whine_6000.wav")
+  sound:setField("sourceGroup", 0, "AudioChannelPower")
+  sound.is3D = true
+  sound.isLooping = true
+  sound.playOnAdd = false
+  sound.volume = 0
+  sound:registerObject("AstralOnboard_" .. Engine.generateUUID())
+  sound:setPosition(position)
+  sound:play()
+  return sound
+end
+
+function M.onPreRender()
+  if not vehicleId then return end
+  local vehicle = be:getPlayerVehicle(0)
+  if not vehicle or vehicle:getID() ~= vehicleId or core_camera.getActiveCamName(0) ~= cameraName then
+    if emitter then release() end
+    return
+  end
+  local position = vehicle:getPosition() + vehicle:getNodePosition(cameraNode)
+  if not emitter then
+    emitter = createEmitter(position)
+  else
+    emitter:setPosition(position)
+  end
+  local pitch = rpm / 6000
+  local muted = fullThrottle or (replay and core_replay.state.paused)
+  emitter:setVolumePitchCT(muted and 0 or gain * pitch, pitch > 0 and pitch or 1, 0, 0)
+end
+
+function M.onReplayCoreEvent(event)
+  if event.event == "playbackStarted" or event.event == "playbackStopped" or event.event == "loadedFileChanged" then clear() end
+end
+
+function M.onVehicleDestroyed(id)
+  if id == vehicleId then clear() end
+end
+
+M.onVehicleSpawned = M.onVehicleDestroyed
+M.onClientEndMission = clear
+M.onExtensionUnloaded = clear
+return M

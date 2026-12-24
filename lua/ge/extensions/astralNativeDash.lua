@@ -253,6 +253,10 @@ function M.updateReplay(filename, json)
   end
 
   local e = jsonDecode(json)
+  if e.rpm and e.throttle_input then
+    local audio = extensions.astralOnboardAudio or extensions.use("astralOnboardAudio")
+    audio.sample(id, e.rpm, e.throttle_input, true)
+  end
   local view = e.astralDashView
   if not view or not view.page then
     -- Old recordings contain the ECU readings but omit the display controller's local page selections.
