@@ -320,19 +320,20 @@
 		// --DIFFUSER DOWNFORCE--
 		// ground effect
 		{"optional":true},
-		{"dragCoef":40},
+		{"dragCoef":40,"skinDragCoef":"$=$components.aero.diffuserSkinDrag"},
 		{"liftCoef":"$=5+$components.guards.diffuserDownforceAdd","stallAngle":0.18}
 		{"breakGroup":["rbr"]},
 		["rh2r", "rdfr", "rh2l"],
 		{"breakGroup":["rbl"]},
 		["rh2r", "rdfl", "rh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":"","stallAngle":""},
 		{"optional":false},
 	],
 	"components": {
 		"bumpers":{
+			"gravelDiffuserZOffset":0.008,
 			"rearflap":"Astral_flap_R",
 		},
 	}

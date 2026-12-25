@@ -505,8 +505,8 @@
 		// --REAR DIFFUSER AERO NODES--
 		{"nodeWeight":1},
 		{"group":[""]},
-		["rdfr", -0.628, 0.610, 0.313, {"selfCollision":false, "collision":false}],
-		["rdfl",  0.628, 0.610, 0.313, {"selfCollision":false, "collision":false}],
+		["rdfr", "$=-$components.bumpers.gravelDiffuserHalfWidth", 0.610, "$=0.326+$components.bumpers.gravelDiffuserZOffset", {"selfCollision":false, "collision":false}],
+		["rdfl",  "$=$components.bumpers.gravelDiffuserHalfWidth", 0.610, "$=0.326+$components.bumpers.gravelDiffuserZOffset", {"selfCollision":false, "collision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -856,6 +856,7 @@
 		{"brakeVentingCoef":false},
 	],
 	"components": {
+		"aero":{"diffuserSkinDrag":10,"wrc17GravelRear":true},
 		"brakes":{
 			"ductMeshRL":"Astral_brakeduct_r8_L",
 			"ductMeshRR":"Astral_brakeduct_r8_R",

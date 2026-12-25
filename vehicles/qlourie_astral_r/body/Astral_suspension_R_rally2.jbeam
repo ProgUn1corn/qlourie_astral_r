@@ -447,8 +447,8 @@
 		// --REAR DIFFUSER AERO NODES--
 		{"nodeWeight":1},
 		{"group":[""]},
-		["rdfr", -0.628, 0.660, 0.343, {"selfCollision":false, "collision":false}],
-		["rdfl",  0.628, 0.660, 0.343, {"selfCollision":false, "collision":false}],
+		["rdfr", -0.628, 0.660, "$=0.302+$components.bumpers.gravelDiffuserZOffset", {"selfCollision":false, "collision":false}],
+		["rdfl",  0.628, 0.660, "$=0.302+$components.bumpers.gravelDiffuserZOffset", {"selfCollision":false, "collision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -778,6 +778,7 @@
 		{"brakeVentingCoef":false},
 	],
 	"components": {
+		"aero":{"diffuserSkinDrag":10},
 		"brakes":{
 			"ductMeshR":"Astral_duct_R",
 			"ductMeshRG":"Astral_chassis_R",

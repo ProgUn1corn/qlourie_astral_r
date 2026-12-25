@@ -508,8 +508,8 @@
 		// --FRONT LIP AERO NODES--
 		{"nodeWeight":0.5},
 		{"group":""},
-		["spl",  0.598, -1.953, 0.310, {"selfCollision":false}],
-		["spr", -0.598, -1.953, 0.310, {"selfCollision":false}],
+		["spl",  0.598, -1.953, "$=0.290+$components.bumpers.gravelLipZOffset", {"selfCollision":false}],
+		["spr", -0.598, -1.953, "$=0.290+$components.bumpers.gravelLipZOffset", {"selfCollision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -866,6 +866,7 @@
 		{"brakeVentingCoef":false}
 	],
 	"components": {
+		"aero":{"lipSkinDrag":15},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f3",
 			"ductPosY":-1.287,

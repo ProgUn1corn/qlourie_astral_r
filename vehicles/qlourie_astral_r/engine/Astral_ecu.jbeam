@@ -1569,28 +1569,18 @@
 		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4000, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
 		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
 		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
-		["$launchTorque1", "range", "%", "Launch Control Maps", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
-		["$launchTorque2", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
-		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
 	],
 	"slotType" : "Astral_enginemanagement_1",
 	"controller": [
 		["fileName"],
 		["launchControl"],
-		["engineMap"],
-		["throttleMap", {
-			"tMap":2,
-			"maps":[
-				{"name":"Progressive", "a":0, "k":-0.95},
-				{"name":"Subtle Linear", "a":0.25, "k":-0.75}
-			]
-		}]
+		["engineMap"]
 	],
 	"launchControl": {
 		"presets": [
-			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
-			{"rpm":"$launchRPM2", "torquePercent":"$launchTorque2"},
-			{"rpm":"$launchRPM3", "torquePercent":"$launchTorque3"}
+			{"rpm":"$launchRPM1"},
+			{"rpm":"$launchRPM2"},
+			{"rpm":"$launchRPM3"}
 		]
 	},
 	"actionsEnabled": [
@@ -1621,7 +1611,6 @@
 				"torquePercent": "$engineMapTorque2",
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":1}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate"}],
 					["controller", {"controllerName":"gauge", "modeName": "Wet", "modeColor": "00CCFF"}],
@@ -1634,7 +1623,6 @@
 				"torquePercent": "$engineMapTorque3",
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["controller", {"controllerName":"launchControl", "isAllowed":true}],
 					["controller", {"controllerName":"eWasteGate"}],
 					["controller", {"controllerName":"gauge", "modeName": "Race", "modeColor": "FF2701"}],
@@ -1647,7 +1635,6 @@
 				"torquePercent": "$engineMapTorque1",
 				"settings": [
 					["type"],
-					["controller", {"controllerName":"throttleMap", "tMap":2}],
 					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],

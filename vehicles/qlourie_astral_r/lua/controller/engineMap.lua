@@ -8,6 +8,7 @@ local M = {}
 M.type = "auxiliary"
 
 local rpmToAV = 0.104719755
+local avToRPM = 1 / rpmToAV
 
 local mapsById = {}
 local mapsByKey = {}
@@ -20,6 +21,7 @@ local shiftPoints, stageShiftPoints
 local stageSoftCut, firingAngle, skipFiring
 local baseSustainedAfterFireCoef, overrunAfterFireCoef
 local preCutTorqueLimit
+local netTorqueLimit
 local idleRamp
 
 local simpleControlButtons, signalButtons = {}, {}
@@ -66,11 +68,38 @@ local function releaseStageCut(engine)
   engine.stageLimiterCut = false
 end
 
-local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
+local function checkRevLimiter(engine, engineAV, throttle, dt)
   -- The stock limiter also cuts on the step that clears revLimiterActive.
   local wasActive = engine.revLimiterActive
   local limited = engine:astralStockLimiter(engineAV, throttle, dt)
-  local cut = wasActive or engine.revLimiterActive
+  return limited, wasActive or engine.revLimiterActive
+end
+
+-- combustionEngine caps gross torque before friction and load-dependent engine braking.
+local function grossTorqueLimit(engine, engineAV)
+  if not netTorqueLimit then return math.huge end
+  local friction = engine.friction * engine.wearFrictionCoef * engine.damageFrictionCoef
+    + engine.dynamicFriction * engine.wearDynamicFrictionCoef * engine.damageDynamicFrictionCoef * math.abs(engineAV)
+  local torque = (engine.torqueCurve[math.floor(engineAV * avToRPM)] or 0) * engine.intakeAirDensityCoef
+  local fullLoad = (torque - friction) * engine.outputTorqueState
+  local limit = netTorqueLimit + friction
+  if limit >= fullLoad then return limit end
+  local brake = engine.engineBrakeTorque
+  return limit + brake * (fullLoad - limit) / (fullLoad + brake)
+end
+
+local function applyMapLimiter(engine, engineAV, throttle, dt)
+  local limited, cut = checkRevLimiter(engine, engineAV, throttle, dt)
+  if cut and electrics.values.launchArmed == 1 then
+    engine.maxTorqueLimit = 0
+    return throttle
+  end
+  engine.maxTorqueLimit = grossTorqueLimit(engine, engineAV)
+  return limited
+end
+
+local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
+  local limited, cut = checkRevLimiter(engine, engineAV, throttle, dt)
   local stage = not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
   engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
   if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, cut) end
@@ -148,20 +177,17 @@ local function applyDriveMode(mode, restoring)
         end
         engine.revLimiterAV = maxRPM * rpmToAV
         electrics.values.engineMapRevLimit = maxRPM
-        if engine.astralStockLimiter then
+        if mode.torquePercent then
+          netTorqueLimit = mode.torquePercent < 100 and engine.maxTorque * mode.torquePercent / 100 or nil
+          engine.astralStockLimiter = engine.astralStockLimiter or engine.applyRevLimiter
+          engine.applyRevLimiter = applyMapLimiter
+        elseif engine.astralStockLimiter then
           firingAngle = 0
           releaseStageCut(engine)
           baseSustainedAfterFireCoef = engineData.sustainedAfterFireCoef or 0
           overrunAfterFireCoef = engineData.overrunAfterFireCoef
           engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
           engine.applyRevLimiter = isRoad and engine.astralStockLimiter or applyIgnitionLimiter
-        end
-        if mode.torquePercent or engine.astralMapTorqueLimit then
-          local percent = mode.torquePercent or 100
-          engine.astralMapTorqueLimit = percent < 100 and engine.maxTorque * percent / 100 or math.huge
-          if electrics.values.launchTorqueActive ~= 1 then
-            engine.maxTorqueLimit = engine.astralMapTorqueLimit
-          end
         end
         if shiftPoints then
           local scale = roadGearbox and maxRPM / engine.maxRPM or 1

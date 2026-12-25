@@ -350,7 +350,8 @@
 		["w2l", "w2m", "w4l"],
 		// bottom wing
 		{"group":["Astral_wing_low"]},
-		{"liftCoef":200,"stallAngle":0.29}
+		{"dragCoef":110,"skinDragCoef":16},
+		{"liftCoef":158.5,"stallAngle":0.233},
 		["w5r", "w8r", "w6r"],
 		["w5r", "w7r", "w8r"],
 		["w6r", "w4m", "w3m"],
@@ -361,7 +362,8 @@
 		["w6l", "w3m", "w4m"],
 		["w6l", "w4m", "w8l"],
 		// winglet
-		{"liftCoef":180,"stallAngle":0.39}
+		{"dragCoef":180,"skinDragCoef":0},
+		{"liftCoef":180,"stallAngle":0.39},
 		{"group":["Astral_winglet"]},
 		["wl1r", "ep1r", "w5r"],
 		["wl2r", "ep1r", "wl1r"],

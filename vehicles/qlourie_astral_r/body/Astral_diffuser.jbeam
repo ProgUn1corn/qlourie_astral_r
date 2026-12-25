@@ -12,6 +12,9 @@
 		"value":10000
 	},
 	"slotType" : "Astral_diffuser",
+	"components": {
+		"bumpers":{"gravelDiffuserHalfWidth":0.755},
+	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_diffuser", ["Astral_diffuser"]],
@@ -150,14 +153,18 @@
 		// --DIFFUSER DOWNFORCE--
 		// ground effect
 		{"optional":true},
-		{"dragCoef":46},
-		{"liftCoef":"$=36+$components.guards.diffuserDownforceAdd","stallAngle":0.31}
+		{
+			"dragCoef":"$=$components.aero.wrc17GravelRear and 5 or 46",
+			"skinDragCoef":"$=$components.aero.wrc17GravelRear and 92 or $components.aero.diffuserSkinDrag",
+			"liftCoef":"$=($components.aero.wrc17GravelRear and 10 or 36)+$components.guards.diffuserDownforceAdd",
+			"stallAngle":"$=$components.aero.wrc17GravelRear and 0.13 or 0.31"
+		},
 		{"breakGroup":["rbr","diffuser_R"]},
 		["rh2r", "rdfr", "rh2l"],
 		{"breakGroup":["rbl","diffuser_L"]},
 		["rh2r", "rdfl", "rh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0},
 		{"optional":false},
 	]

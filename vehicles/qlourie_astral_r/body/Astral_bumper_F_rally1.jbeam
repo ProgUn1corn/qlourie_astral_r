@@ -448,20 +448,21 @@
 		["fbe1l", "fb3l", "fb7l"],
 		// fender
 		{"dragCoef":40},
-		{"liftCoef":240,"stallAngle":1.28}
-		{"breakGroup":["fbr","ffender3r"]},
+		{"stallAngle":1.28},
+		{"breakGroup":["fbr","ffender3r"], "liftCoef":120},
 		["fe6r", "fbe2r", "fbe1r"],
 		["fe6r", "fbe1r", "fe3r"],
-		{"breakGroup":""},
+		{"breakGroup":"fbr", "liftCoef":280},
 		["fbe2r", "fbe3r", "fb7r"],
 		["fbe2r", "fb7r", "fbe1r"],
 		// *
-		{"breakGroup":["fbl","ffender3l"]},
+		{"breakGroup":["fbl","ffender3l"], "liftCoef":120},
 		["fe6l", "fbe1l", "fbe2l"],
 		["fe6l", "fe3l", "fbe1l"],
-		{"breakGroup":""},
+		{"breakGroup":"fbl", "liftCoef":280},
 		["fbe2l", "fb7l", "fbe3l"],
 		["fbe2l", "fbe1l", "fb7l"],
+		{"breakGroup":""},
 		// downforce
 		{"dragCoef":60},
 		{"liftCoef":240,"stallAngle":0.96}
@@ -483,6 +484,7 @@
 	],
 	"components": {
 		"lights":{"cornerLampMounts":true},
+		"bumpers":{"gravelLipZOffset":-0.031},
 		"guards":{
 			"sumpGuardMesh":"Astral_splitterguard",
 		},

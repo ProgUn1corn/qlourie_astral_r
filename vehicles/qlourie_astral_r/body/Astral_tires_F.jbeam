@@ -49,10 +49,10 @@
 		{"wheelReinfBeamSpring":22800,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":109500,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamSpring":120000,"wheelTreadBeamDamp":65},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
 
-		{"wheelTreadReinfBeamSpring":182000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamSpring":200000,"wheelTreadReinfBeamDamp":65},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
 
 		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},

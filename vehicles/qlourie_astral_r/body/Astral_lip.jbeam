@@ -160,14 +160,14 @@
 		// ground effect
 		{"groundModel":"metal"},
 		{"optional":true},
-		{"dragCoef":48},
+		{"dragCoef":48,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":48,"stallAngle":0.315}
 		{"breakGroup":["fbl","lip_L","splitter_L"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr","lip_R","splitter_R"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 		{"optional":false}
 	]
@@ -334,14 +334,14 @@
 		// ground effect
 		{"groundModel":"metal"},
 		{"optional":true},
-		{"dragCoef":48},
+		{"dragCoef":48,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":46,"stallAngle":0.315}
 		{"breakGroup":["fbl","lip_L","splitter_L"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr","lip_R","splitter_R"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 		{"optional":false}
 	]
@@ -532,14 +532,14 @@
 		// --FRONT SPLITTER DOWNFORCE--
 		// ground effect
 		{"groundModel":"metal"},
-		{"dragCoef":64},
+		{"dragCoef":64,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":36,"stallAngle":0.27}
 		{"breakGroup":["fbl"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 	]
 },
@@ -729,14 +729,14 @@
 		// --FRONT SPLITTER DOWNFORCE--
 		// ground effect
 		{"groundModel":"metal"},
-		{"dragCoef":64},
+		{"dragCoef":64,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":42,"stallAngle":0.27}
 		{"breakGroup":["fbl"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 	]
 },
@@ -928,14 +928,14 @@
 		// ground effect
 		{"groundModel":"metal"},
 		{"optional":true},
-		{"dragCoef":64},
+		{"dragCoef":64,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":34,"stallAngle":0.27}
 		{"breakGroup":["fbl"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 		{"optional":false}
 	]
@@ -1130,7 +1130,7 @@
 		{"groundModel":"metal"},
 		{"optional":true},
 		{"dragCoef":48},
-		{"liftCoef":48,"stallAngle":0.27}
+		{"liftCoef":55,"stallAngle":0.35}
 		{"breakGroup":["fbl"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr"]},
@@ -1302,14 +1302,14 @@
 		// ground effect
 		{"groundModel":"metal"},
 		{"optional":true},
-		{"dragCoef":48},
+		{"dragCoef":48,"skinDragCoef":"$=$components.aero.lipSkinDrag"},
 		{"liftCoef":48,"stallAngle":0.315}
 		{"breakGroup":["fbl","lip_L","splitter_L"]},
 		["fh2r", "spl", "fh2l"],
 		{"breakGroup":["fbr","lip_R","splitter_R"]},
 		["fh2r", "spr", "fh2l"],
 		{"breakGroup":""},
-		{"dragCoef":0},
+		{"dragCoef":0,"skinDragCoef":0},
 		{"liftCoef":0,"stallAngle":0}
 		{"optional":false}
 	]

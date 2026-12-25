@@ -379,6 +379,7 @@
 		{"brakeVentingCoef":false},
 	],
 	"components": {
+		"aero":{"rally2Front":true},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f4",
 			"ductPosY":-1.287,
@@ -457,8 +458,8 @@
 		// --FRONT LIP AERO NODES--
 		{"nodeWeight":0.5},
 		{"group":""},
-		["spl",  0.598, -1.953, 0.334, {"selfCollision":false, "collision":false}],
-		["spr", -0.598, -1.953, 0.334, {"selfCollision":false, "collision":false}],
+		["spl",  0.598, -1.953, "$=0.265+$components.bumpers.gravelLipZOffset", {"selfCollision":false, "collision":false}],
+		["spr", -0.598, -1.953, "$=0.265+$components.bumpers.gravelLipZOffset", {"selfCollision":false, "collision":false}],
 
 		// --HUB--
 		// hub mounting points for control arm
@@ -797,6 +798,7 @@
 		{"brakeVentingCoef":false}
 	],
 	"components": {
+		"aero":{"lipSkinDrag":10,"rally2Front":true},
 		"brakes":{
 			"ductMesh":"Astral_brakeduct_f3",
 			"ductPosY":-1.287,

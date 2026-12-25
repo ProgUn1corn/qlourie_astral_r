@@ -146,8 +146,10 @@
 		// fender shape
 		["fe1r", "fe7r", "fe8r"],
 		["fe1r", "fe8r", "fe4r"],
+		{"liftCoef":"$=$components.aero.rally2Front and 115 or 12", "stallAngle":"$=$components.aero.rally2Front and 0.45 or 0.58"},
 		["fe1r", "fe5r", "fe2r"],
 		["fe4r", "fe5r", "fe1r"],
+		{"liftCoef":"","stallAngle":""},
 		["fe2r", "fe6r", "fe3r"],
 		["fe2r", "fe5r", "fe6r"],
 		["fe1r", "fe7r", "fe2r"],
@@ -459,8 +461,10 @@
 		// fender shape
 		["fe1l", "fe8l", "fe7l"],
 		["fe1l", "fe4l", "fe8l"],
+		{"liftCoef":"$=$components.aero.rally2Front and 115 or 12", "stallAngle":"$=$components.aero.rally2Front and 0.45 or 0.58"},
 		["fe1l", "fe2l", "fe5l"],
 		["fe4l", "fe1l", "fe5l"],
+		{"liftCoef":"","stallAngle":""},
 		["fe2l", "fe3l", "fe6l"],
 		["fe2l", "fe6l", "fe5l"],
 		["fe1l", "fe2l", "fe7l"],

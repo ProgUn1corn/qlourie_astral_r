@@ -42,6 +42,12 @@
 		"astral_rally_led_lower":{"simpleFunction":{"highbeam":0.6}, "off":"astral_led_off", "on":"astral_rally_led_on", "on_intense":"astral_rally_led_on"}
 	},
 	"components": {
+		"aero":{"lipSkinDrag":0,"diffuserSkinDrag":0,"wrc17GravelRear":false,"rally2Front":false},
+		"bumpers":{
+			"gravelLipZOffset":0,
+			"gravelDiffuserZOffset":0,
+			"gravelDiffuserHalfWidth":0.628,
+		},
 		"guards":{
 			"sumpGuardMesh":"",
 			"diffuserDownforceAdd":0,

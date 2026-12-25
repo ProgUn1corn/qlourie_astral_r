@@ -378,7 +378,7 @@ local function appendPage(d, offset)
     f.launchTitle.text = (d.state == "ready" or d.state == "releasing") and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
     f.panel.color = d.lit and red or palette.background
     f.preset.text = "LC " .. d.preset
-    f.torquePercent.text = string.format("TQ %d%%", d.torquePercent)
+    f.torquePercent.text = d.torquePercent and string.format("TQ %d%%", d.torquePercent) or "RPM"
     f.limit.text = tostring(d.limit)
   elseif d.page == "map" then
     f.value.text = "MAP " .. d.map
