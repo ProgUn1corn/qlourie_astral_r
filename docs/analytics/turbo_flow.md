@@ -1,23 +1,98 @@
 # Astral 涡轮、偏时点火与发车控制
 
-**开车时记住三个问题就够了。涡轮还转得快吗？节气门前还存着多少空气？这会儿有多少空气能进发动机？** 松油时，三个答案可以完全不同。
+**为什么重新踩油门时，歧管压力已经上升，涡轮却还在掉转？** 要看清这件事，先分开看涡轮轴速、节气门前的压力和进气歧管里的压力。
 
-[一脚油门的实录](#先看一脚油门)　[逐段查 Lua](#一次计算经过哪些-lua)　[发车操作](#发车换挡和限转)　[代码审查](#哪些代码值得保留)　[录制与读数](#录制与读数)
+[涡轮是怎么工作的](#涡轮是怎么工作的)　[一脚油门的实录](#先看一脚油门)　[逐段查 Lua](#一次计算经过哪些-lua)　[发车操作](#发车换挡和限转)　[代码审查](#哪些代码值得保留)　[录制与读数](#录制与读数)
 
 [涡轮硬件](../../vehicles/qlourie_astral_r/engine/Astral_turbo.jbeam)　[ECU 标定](../../vehicles/qlourie_astral_r/engine/Astral_ecu.jbeam)　[发动机与限转](../../vehicles/qlourie_astral_r/engine/Astral_engine.jbeam)　[参数说明](#调一个参数会改变什么)　[早期离线对照](#离线对照)
 
 ## 涡轮是怎么工作的
 
-把涡轮想成一根轴两头各装一个风车。排气吹动热端，冷端跟着转，把新鲜空气压进中冷器和管路。管路尽头有扇小门，叫**节气门**。门后的小空间叫**进气歧管**，四个气缸轮流从这里吸气。
+把涡轮想成一根轴连着两个风扇。排气吹动一头的**涡轮机**。轴带动另一头的**压气机**，把外面的空气压进进气管。两头转得一样快，空气和废气各走各的路。
 
-1. **踩油门。** 你说想要多大动力，ECU 按当前模式翻译这句话。门开大，存好的空气先冲进歧管。发动机做功变多，排气再把涡轮吹得更快。
-2. **稳住油门。** 压力快够了，废气旁通阀（WG）让一部分排气绕过热端。节气门管眼前能进多少气，WG 管后面还有多少力推着涡轮转。
-3. **收油刹车。** 门关小了，气缸还在吸气。门后很快出现负表压，门前却可能还有增压。涡轮有惯性，同时还得花力气压空气，所以它会慢慢掉转。
-4. **开着 ALS 进弯。** 如果轴速低于目标，偏时点火系统（ALS）在排气一侧补热，帮涡轮保留转速。有的车让空气穿过气缸，有的车另开一条气路。下次给油，两台车即使同样跟脚，收油时的压力表也可能差很多。
-5. **拉手刹准备发车。** ECU 允许空气通过，同时让部分做功机会空过去。这样曲轴可以暂时慢转，排气端仍有机会积累能量。油门踩得越深，允许的转速越高。等你松手刹，先撤发车转速限制，车开起来后再撤起步扭矩限制。
-6. **听到声音。** 收油时扑扑的气流声、涡轮啸叫和排气放炮各有来源。判断发生了什么，要分别看压气机有没有反流、轴转得多快、发动机负荷和点火怎么变化。
+拿 WRC17 举例。进气路上有一扇能开合的门，叫**节气门**。门前和门后都能存空气。
 
-所有涡轮车共用下文流程，各车的零件、尺寸和控制表有区别。RX3 自然吸气，沿用原有进气和发车限转方式，不走涡轮、收油 ALS 和循环怠速。
+```text
+外界空气 → 36 mm 限流器 → 压气机
+                         ↓
+                  中冷器和管路（7 L）
+                         ↓
+                    节气门（48 mm）
+                         ↓
+                   进气歧管（2.6 L）
+                         ↓
+                        气缸
+                         ↓
+                    排气分成两路
+                  ↙              ↘
+               涡轮机       废气旁通阀（WG）
+                  ↘              ↙
+                       排气管
+```
+
+7 L 和 2.6 L 是模型用来计算储气量的有效容积。图里先画主气路。收油时，WRC17 还有一条补气管可用。
+
+读表时先看零点。**绝压**从真空算起，**表压**以当地大气压为零。副驾仪表显示歧管绝压。假如当地气压是 1.00 bar，副驾显示 0.70 bar，就相当于 −0.30 bar 表压。
+
+### 出弯踩油门，动力为什么分两步回来？
+
+节气门打开后，管路里存着的空气先流进歧管。气缸吸到更多空气，配上更多燃油，发动机就能多做功。排气接着把涡轮吹得更快，压气机才有能力持续送入更多空气。
+
+这两步可以先后发生。在[早期 Rally2 实录](#先看一脚油门)里，重新加油后约 80 ms，歧管压力已经升了 0.62 bar，涡轮却还在掉转。短暂收油后，门前往往还有余压。长时间收油后，管路要重新充气，转子也要重新加速。这两件事都需要时间，代码没有给油门另加等待时间。
+
+**只看涡轮转速，算不出增压。** 同样转到 120,000 rpm，气缸每秒吸走的空气可以不同。模型用轴速和流量一起查压气机图，得到压比和效率。压比是出口绝压除以入口绝压。至于歧管压力，还得看节气门放进多少空气、气缸吸走多少空气。
+
+### 直线上稳住油门，谁管增压？
+
+节气门管进气。废气旁通阀（WG）管排气。WG 开得越大，绕过涡轮机的废气越多，推动转子的力通常就越小。它没有把进气管里的压缩空气直接放掉。
+
+WRC17 在赛段模式下全油门加速时，控制器先按发动机转速查一个起始开度，再根据实际压力调整。
+
+| 发动机转速 rpm | 2,500 | 3,000 | 4,000 | 5,000 | 6,000 |
+|---|---:|---:|---:|---:|---:|
+| WG 预估开度 | 4% | 13% | 23.5% | 30.5% | 34.8% |
+
+节气门开得小时，WG 主要看门前压力。开得大时，它更多地看歧管压力。以 WRC17 为例，歧管绝压上限设为 2.50 bar，控制器给满负荷目标留出 0.012 bar 余量。当地气压为 1.00 bar 时，2.488 bar 绝压相当于 +1.488 bar 表压。实际峰值还要看记录。
+
+### 刹车收油，为什么表压能很低，涡轮还转得很快？
+
+节气门关小后，气缸仍在吸气。门后的压力很快下降，门前还能留住一部分压缩空气。涡轮靠惯性继续转。转动惯量越大，同样的力矩就越难让它加速或减速。即使 WG 全关，排气提供的力如果抵不过压气机负载、空气阻力和轴承摩擦，涡轮照样会掉转。
+
+| 驾驶动作 | 节气门前 | 歧管内 | 涡轮轴速 |
+|---|---|---|---|
+| 直线持续全油门 | 有增压 | 接近节前压力，略有损失 | 高 |
+| 刚收油 | 还有余压 | 迅速下降，可能低于大气压 | 短时间内仍然很高 |
+| 关掉 ALS，持续收油 | 余压逐渐消退 | 气缸持续抽气，通常为负表压 | 继续下降 |
+| 趁还有余压重新给油 | 存气流出，压力可能先降 | 压力先回升 | 可能先降后升 |
+
+### 开着 ALS 进弯，三档差在哪？
+
+偏时点火系统（ALS）在收油时给排气侧补气、补热，让涡轮少掉一些转速。下次踩油门，压气机就能更早跟上。刹车踩得重，通常也伴随迅速收油。程序看的是油门请求、转速和车辆状态，刹车力度不直接决定补热功率。
+
+WRC17 的默认设置如下。轴速一栏是控制器能设的最高目标，实际转速可以高于它。后两栏说明收油时怎样补热。
+
+| 模式 | 油门曲线 | ALS | 目标轴速上限 rpm | 标准气压下的基础补热 | 最多可用多少补热能力 |
+|---|---:|---|---:|---:|---:|
+| MAP 2 | 1 | 关 | — | 0 kW | 0% |
+| MAP 3 | 2 | 弱 | 75,000 | 24 kW | 60% |
+| MAP 4 | 2 | 中 | 105,000 | 40 kW | 70% |
+| MAP 5 | 3 | 强 | 128,000 | 56 kW | 100% |
+
+比如选弱档，刚收油时轴速还有 140,000 rpm。此时无需为追赶目标额外加热，但仍可以保留基础补热。等轴速跌到目标以下，控制器才会按差多少转来增加补热。排气流量小或温度高时，实际能补的热量也会变少。[下面用一组数字算一遍](#als-如何介入)。
+
+WRC17 还能从节气门前分一股空气，沿独立补气管直接送到排气侧。Rally2 和 Rally1 让补气经过气缸，收油时需要把节气门多开一点。因此两台车重新给油时可以同样跟脚，收油时的歧管压力却相差很大。
+
+### 听到响声，能判断 ALS 在做什么吗？
+
+- **进气侧的扑扑声（Flutter）**和压气机反流有关。空气开始往回流，且门前还有余压时，模型就进入扑动状态。气流恢复稳定后，扑动声停止。
+- **涡轮啸叫**的音高跟随轴速。仅凭车载录音里的高频声，很难把涡轮与发电机、齿轮的声音分开。
+- **排气放炮**既可能来自发动机收油后的余燃，也可能有 ALS 补热的贡献。关掉 ALS 仍可能听见放炮。要看 ALS 实际补了多少热，查记录里的 `als_heat_kw`，同时排除发车阶段。
+
+### 最后，发动机能多出多少力？
+
+BeamNG 已经算过收小油门带来的动力损失。`turboFlow.lua` 只把增压带来的变化交还发动机。例如节前有 +0.90 bar，歧管却只有 −0.50 bar，增压扭矩倍率就是 1。此时门前存着的空气还没给发动机增加扭矩。等歧管建立正压，倍率才会上升。车轮最终能得到多少力，还要经过离合器、变速箱和差速器。
+
+发车时，控制器还会限制转速，允许部分空气继续流动。此时看到的补热可以来自发车控制。具体过程见[发车、换挡和限转](#发车换挡和限转)。RX3 是自然吸气车，只用发车限转，不走这套涡轮和 ALS 计算。
 
 ## 先看一脚油门
 
@@ -36,25 +111,25 @@
 
 ## 一次计算经过哪些 Lua
 
-遇到具体问题可以从下表直接点进函数。前两行负责传递驾驶意图，第三行起是涡轮每个计算周期的反馈过程。发车和赛段限转会改变送进这套计算的负荷。
+遇到具体问题可以从下表直接点进函数。前两行负责传递驾驶意图，接下来几行说明涡轮怎样计算气流、压力和转速。发车和赛段限转会改变送进这套计算的负荷。
 
 | 开车时发生什么 | 代码入口 | 输入、判断和输出 |
 |---|---|---|
-| 选 Road、Stage 或比赛模式 | [engineMap.applyDriveMode](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L107) 和 [setDriveMode](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L204) | 读取 ECU 的模式表，分发怠速、限转、踏板曲线、增压、ALS 和发车许可。内部编号从 0 起，仪表从 MAP 1 起。 |
+| 选 Road、Stage 或比赛模式 | [engineMap.applyDriveMode](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L160) 和 [setDriveMode](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L265) | 读取 ECU 的模式表，分发怠速、限转、踏板曲线、增压、ALS 和发车许可。内部编号从 0 起，仪表从 MAP 1 起。 |
 | 踩下踏板 | [throttleMap.calculateThrottleMap](../../vehicles/qlourie_astral_r/lua/controller/throttleMap.lua#L11) 和 [updateGFX](../../vehicles/qlourie_astral_r/lua/controller/throttleMap.lua#L24) | 把驾驶控制器的踏板输入映射成油门请求。原厂发动机再处理怠速、限转和油门变化率。 |
-| 确认刚才有没有做功 | [turboFlow.updateFixedStep](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L251) | 读取当下气压、转速和前后两次瞬时负荷。换挡、赛段限转或发车跳火会撤掉该次正常燃烧的排气热量。 |
+| 确认刚才有没有做功 | [turboFlow.updateFixedStep](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L260) | 读取当下气压、转速和前后两次瞬时负荷。换挡、赛段限转或发车跳火会撤掉该次正常燃烧的排气热量。 |
 | 松油时要不要保转 | [turboFlow.intake](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L123) 调 [dynamicAntiLag2.request](../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua#L12) | 先算气缸能吸多少，再根据油门、车速、挡位、发车状态、轴速和温度算补气量、气路与补热请求。 |
 | 要求多少压力 | [turboFlow.getFullLoadBoostPa](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L88) 和 [eWasteGate2.fullBoostPa](../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua#L22) | 读取硬件限制和转速曲线，考虑环境气压、低流量保护、驾驶员微调及空挡空转。 |
 | 两边压力要分别到多少 | [eWasteGate2.pressureTargets](../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua#L45) | 节前预留全开压损，歧管考虑部分油门真空及经过气缸的 ALS 补气。给出的都是目标。 |
-| 分多少排气绕开涡轮 | [eWasteGate2.regulate](../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua#L58) 和 [轴速保护](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L147) | 从旁通表起算，结合实测压差、充气速度和累积偏差修正。收油保转时侧重防止节前过压。接近轴速上限时进一步开阀。 |
-| 进来了多少空气 | [compressor](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L43)、[throttleValve](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L101) 和 [进气计算](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L172) | 查压气机图，计算限流、管内流动、独立补气及蝶阀过气量。两边各自按进出气量更新压力，允许气流反向。 |
-| 轴到底加速还是减速 | [turbineTorque](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L117) 和 [转子计算](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L203) | 排气经过涡轮提供驱动力，压气机做功、风阻和轴承摩擦消耗它。净扭矩除以惯量决定下一步轴速。 |
-| 车轮能得到多少动力 | [torqueCoef](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L95) 和 [发动机回写](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L266) | 把补热折为耗油，把额外进气折为发动机制动变化，把实际增压折为发动机倍率。发动机和传动系统继续计算曲轴及轮端扭矩。 |
-| 按 LC、补油、松手刹 | [launchControl.setState](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L101)、[cycleIgnition](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L43) 和 [updateFixedStep](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L187) | 状态决定谁管转速和扭矩。每次做功机会再判断点火、跳火或断油，发车补热交给 ALS 模块与涡轮计算。 |
-| 赛段顶转或升挡 | [engineMap.applyIgnitionLimiter](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L67) 和 [Road 升挡](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L184) | 原厂判断硬限转，WRC17 另有接近红线的渐进跳火。换挡保留原厂的断火通道。 |
-| 听声音、看表 | [进气与扑动声](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L283)、[发车排气负荷](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L95)、[副驾读数](../../lua/common/astralDashReadings.lua#L78) 和 [记录器](../../lua/vehicle/extensions/astralTurboCsv.lua#L29) | 气流决定扑动状态，轴速影响啸叫。排气声由原厂发动机结算。副驾读歧管绝压，CSV 同时保留绝压和表压。 |
+| 分多少排气绕开涡轮 | [eWasteGate2.regulate](../../vehicles/qlourie_astral_r/lua/controller/eWasteGate2.lua#L58) 和 [轴速保护](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L148) | 从旁通表起算，结合实测压差、充气速度和累积偏差修正。收油保转时侧重防止节前过压。接近轴速上限时进一步开阀。 |
+| 进来了多少空气 | [compressor](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L43)、[throttleValve](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L101) 和 [进气计算](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L173) | 查压气机图，计算限流、管内流动、独立补气及蝶阀过气量。两边各自按进出气量更新压力，允许气流反向。 |
+| 轴到底加速还是减速 | [turbineTorque](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L117) 和 [转子计算](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L217) | 排气经过涡轮提供驱动力，压气机做功、风阻和轴承摩擦消耗它。净扭矩除以惯量决定下一步轴速。 |
+| 涡轮怎样影响扭矩 | [torqueCoef](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L95) 和 [发动机回写](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L275) | 把补热折为耗油，把额外进气折为发动机制动变化，把实际增压折为发动机倍率。发动机和传动系统继续计算曲轴及轮端扭矩。 |
+| 按 LC、补油、松手刹 | [launchControl.setState](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L108)、[cycleIgnition](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L43) 和 [updateFixedStep](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L194) | 状态决定谁管转速和扭矩。每次做功机会再判断点火、跳火或断油，发车补热交给 ALS 模块与涡轮计算。 |
+| 赛段顶转或升挡 | [engineMap.applyIgnitionLimiter](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L101) 和 [Road 升挡](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L239) | 原厂判断硬限转，WRC17 另有接近红线的渐进跳火。换挡保留原厂的断火通道。 |
+| 听声音、看表 | [进气与扑动声](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L302)、[发车排气负荷](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L102)、[副驾读数](../../lua/common/astralDashReadings.lua#L80) 和 [记录器](../../lua/vehicle/extensions/astralTurboCsv.lua#L29) | 气流决定扑动状态，轴速影响啸叫。[收油放炮](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L119)同时考虑发动机余燃和 ALS 补热，原厂发动机结算声音。副驾读歧管绝压，CSV 同时保留绝压和表压。 |
 
-**从零件找到文件。** `mainEngine.turbochargerLuaFileName` 指向 `powertrain/turboFlow`。ECU 和按键保留 `dynamicAntiLag`、`eWasteGate` 两个实例名，载入的文件名末尾有 2。[astralSequential](../../lua/vehicle/controller/vehicleController/shiftLogic/astralSequential.lua) 沿用原厂序列变速箱，向发动机模式控制提供换挡点。[astralGauges](../../vehicles/qlourie_astral_r/lua/controller/astralGauges.lua) 管仪表页面，[astralNativeDash](../../lua/ge/extensions/astralNativeDash.lua#L135) 负责显示。副驾直接读 `manifoldPressurePa`，原厂兼容信号 `turboBoost` 仍是 psi 表压。
+**从零件找到文件。** `mainEngine.turbochargerLuaFileName` 指向 `powertrain/turboFlow`。ECU 和按键保留 `dynamicAntiLag`、`eWasteGate` 两个实例名，载入的文件名末尾有 2。[astralSequential](../../lua/vehicle/controller/vehicleController/shiftLogic/astralSequential.lua) 沿用原厂序列变速箱，向发动机模式控制提供换挡点。[astralGauges](../../vehicles/qlourie_astral_r/lua/controller/astralGauges.lua) 管仪表页面，[astralNativeDash](../../lua/ge/extensions/astralNativeDash.lua#L141) 负责显示。副驾直接读 `manifoldPressurePa`，原厂兼容信号 `turboBoost` 仍是 psi 表压。
 
 **时间尺度。** BeamNG 的发动机物理以 2,000 Hz 运行。原厂发动机约每 10 ms 调一次涡轮，控制目标和负荷在这一层更新。涡轮内部再把这段时间分成约 20 个小步，推进气流、压力、旁通阀和转子。每个小步约 0.5 ms。CSV 通常每 10 ms 一行，能保留子步峰压，无法逐次还原每次做功。声画另按帧更新。
 
@@ -100,7 +175,7 @@
 
 ### 三套硬件
 
-表中未由上面资料直接给出的数值，均为工程估算或项目标定。TR25B 中的双值依次对应 32、33 mm，TR25A 对应 35、36 mm。排量取自发动机零件，直径与参考排气热功率取自限流器零件。三套涡轮共用的流量系数、进气温度、涡轮效率与速比、ALS 温度上限和补热效率集中在 `turboFlow.lua` 开头。
+表中未由上面资料直接给出的数值，均为工程估算或项目标定。在限流器与排气热功率这两行中，TR25B 的双值依次对应 32、33 mm，TR25A 对应 35、36 mm。排量取自发动机零件，直径与参考排气热功率取自限流器零件。三套涡轮共用的流量系数、进气温度、涡轮效率与速比、ALS 温度上限和补热效率集中在 `turboFlow.lua` 开头。
 
 | 参数 | TR25B | TR25A | TR45A | 作用 |
 |---|---:|---:|---:|---|
@@ -111,7 +186,7 @@
 | `frictionCoef` | 0.0000025 | 0.0000027 | 0.0000033 | 轴承阻力矩随角速度线性增加 |
 | `maxTurboRPM` | 190,000 | 175,000 | 160,000 | 轴速保护打开 WG 的终点 |
 | `maxExhaustPower`，kW | 187 / 199 | 224 / 237 | 395 | 参考流量下的排气热功率，JBeam 用 W |
-| `turbineCapacity` | 0.080 | 0.094 | 0.104 | 同一排气流量下决定估算膨胀比 |
+| `turbineCapacity` | Rally2 与 Kit 0.094，WRC16 0.080 | 0.094 | 0.104 | 同一排气流量下决定估算膨胀比。TR25B 按[缸体](../../vehicles/qlourie_astral_r/engine/Astral_turbo.jbeam#L532)选择 |
 | `chargePipeLitres` / `manifoldLitres` | 6 / 2.34 | 7 / 2.6 | 8 / 3.2 | 蝶阀前后两个有效容积 |
 | `ductAreaOverLength`，m | 0.00085 | 0.00100 | 0.00140 | 管截面积除以有效长度，影响气流加减速 |
 | `throttleBoreMm` / `closedThrottleArea` | 44 / 0.03 | 48 / 0.03 | 56 / 0.02 | 口径与最小有效面积占比 |
@@ -139,9 +214,9 @@
 
 - 拉力车用 `换算压力 = 有效压力 / 当地气压 × 101325 Pa`，配合原厂对空气密度的处理。RX1 直接取有效压力。所有压力先换成 Pa。
 - `倍率 = 1 + 0.0000087 × engineDef 第二列 × 换算压力`。第二列是项目动力标定，第三列控制排气供能，互不替代。
-- [静态动力图](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L380) 在 101,325 Pa 下取全负荷目标，使用同一倍率函数。实际驾驶用当时算出的压力。静态曲线不能用来判断建压有多快。
+- [静态动力图](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L391) 在 101,325 Pa 下取全负荷目标，使用同一倍率函数。实际驾驶用当时算出的压力。静态曲线不能用来判断建压有多快。
 
-**声音和损伤。** 啸叫音高跟轴速走，进气嘶声取决于节前余压。压气机反流且节前有余压才进入扑动状态，气流恢复条件见 [turboFlow](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L220)。热损伤使用 BeamNG 排气、机油和冷却液温度之和，与模型估算的排气温度 K 分开。模型未单独求解泄压阀或回流阀的阀芯运动。
+**声音和损伤。** 啸叫音高跟轴速走，进气嘶声取决于节前余压。压气机反流且节前有余压才进入扑动状态，气流恢复条件见 [turboFlow](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L226)。热损伤使用 BeamNG 排气、机油和冷却液温度之和，与模型估算的排气温度 K 分开。模型未单独求解泄压阀或回流阀的阀芯运动。
 
 ### 调一个参数会改变什么
 
@@ -187,32 +262,54 @@
 
 `freshAirValve` 选择补气路径，两种路径共用转子、热量和进气方程。
 
-- **经过气缸。** Rally2、WRC Kit 和两款 Rally1 让蝶阀多开一点，空气经过气缸流向排气端，歧管真空减小，发动机制动也减弱。以 Rally2 为例，若松油时强档额外气量比用足 0.70，在 1 bar 环境下，0.25 加 0.70 得到约 0.95 bar 绝压，即 −0.05 bar 表压。补气请求实际会变化。
-- **独立补气。** WRC16、WRC17 和 RX1 从节前直接分出一股空气送到排气端。实际流量受压差与排气通流能力限制。歧管仍可接近 0.25 bar 绝压，即 −0.75 bar 表压。绕过活塞的这股空气也不会带来相同的发动机制动减免。
+- **全部经过气缸。** Rally2、WRC Kit 和两款 Rally1 让节气门多开一点。空气经过气缸流向排气端，歧管真空减小，发动机制动也减弱。比如当地气压为 1 bar，完全收油，基础歧管目标为 0.25 bar 绝压。若经过气缸的额外气量比为 0.70，目标就升到 0.95 bar 绝压，即 −0.05 bar 表压。0.70 只是算例，实际补气请求会变。
+- **分两路补气。** WRC16、WRC17 和 RX1 还可以让一部分空气从节气门前直达排气侧。以 [WRC17](../../vehicles/qlourie_astral_r/engine/Astral_ecu.jbeam#L249) 为例，通常把补气请求的 30% 分给气缸，70% 交给独立补气管。轴速从 139,100 升到 155,400 rpm 时，经过气缸的比例逐步提高到 60%。实际通过独立管路的流量还受压差和排气侧通流能力限制。绕过气缸的部分不会直接抬高歧管压力。
 
 WRC16 和 WRC17 的补气路径参考 [2016 年 WRC 规则](https://www.fia.com/sites/default/files/255a_2016.pdf)和 [2021 年 WRC 规则](https://api.fia.com/sites/default/files/255a_2021_wmsc_2021.03.05.pdf#page=24)。采用哪条气路属于本车设计选择，无法据此还原每家厂队的装车细节。Rally2 的选择也不能推广到所有 R5 和 Rally2。
 
-| 车型 | 涡轮和限流器 | 全目标起点 rpm | 独立补气 | ALS 起效至全效 rpm | 三档轴速上限，千 rpm | 三档额外气量比 | 喘振余量 |
-|---|---|---:|---|---|---|---|---:|
-| Rally2 | TR25B 32 mm | 4,750 | 关 | 2,300～3,700 | 90 / 110 / 130 | 0.30 / 0.48 / 0.70 | 16% |
-| WRC Kit | TR25B 33 mm | 4,750 | 关 | 2,300～3,700 | 90 / 110 / 130 | 0.30 / 0.48 / 0.70 | 16% |
-| WRC16 | TR25B 33 mm | 4,750 | 开 | 2,600～3,300 | 90 / 110 / 130 | 0.30 / 0.48 / 0.70 | 16% |
-| WRC17 | TR25A 36 mm | 5,500 | 开 | 2,800～3,300 | 85 / 105 / 125 | 0.42 / 0.60 / 0.85 | 30% |
-| Rally1 HY | TR25A 36 mm | 5,500 | 关 | 2,800～3,300 | 85 / 105 / 123 | 0.41 / 0.55 / 0.70 | 30% |
-| Rally1 ICE | TR25A 35 mm | 5,500 | 关 | 2,800～3,300 | 85 / 105 / 123 | 0.41 / 0.55 / 0.70 | 30% |
-| RX1 | TR45A 45 mm | 2,100 | 开 | 2,700～3,300 | 88 / 102 / 119 | 0.80 / 1.15 / 1.55 | 16% |
+| 车型 | 涡轮和限流器 | 满增压目标起点 rpm | 独立补气 | 收油起效 / 发车补热全效 rpm | 额外气量比上限 | 喘振余量 |
+|---|---|---:|---|---|---|---:|
+| Rally2 | TR25B 32 mm | 4,750 | 关 | 2,800 / 3,700 | 0.85 | 16% |
+| WRC Kit | TR25B 33 mm | 4,750 | 关 | 2,800 / 3,700 | 0.85 | 16% |
+| WRC16 | TR25B 33 mm | 4,750 | 开 | 2,600 / 3,300 | 2.40 | 16% |
+| WRC17 | TR25A 36 mm | 5,500 | 开 | 2,800 / 3,300 | 2.40 | 30% |
+| Rally1 HY | TR25A 36 mm | 5,500 | 关 | 2,800 / 3,300 | 0.80 | 30% |
+| Rally1 ICE | TR25A 35 mm | 5,500 | 关 | 2,800 / 3,300 | 0.85 | 30% |
+| RX1 | TR45A 45 mm | 2,100 | 开 | 2,700 / 3,300 | 1.50 / 2.40 / 3.00 | 16% |
 
-全目标起点表示 `fullThrottleBoostByRPM` 首次达到 1，实际到压还取决于负荷与转子能量。`extraAirRatio` 按当前转速、环境压力下的气缸参考流量计，1.55 表示请求额外 1.55 倍参考流量，不代表阀门开到 155%。这些轴速和气量都是项目标定。
+满增压目标起点指 `fullThrottleBoostByRPM` 首次达到 1 的发动机转速。实际何时到压还取决于负荷和轴速。`extraAirRatio` 以当前发动机转速、环境压力下的气缸参考流量为单位。2.40 表示最多请求这份参考流量的 2.4 倍。单值表示三档相同。RX1 按弱、中、强列出标定，原车菜单只开放弱和强两档。
 
 ### ALS 如何介入
 
-1. 发动机运行、有油、在挡、地速超过 0.5 m/s，未过热，已选有效 ALS 档，且不在 Road、等待手刹或发车控制中。高于起效转速、映射请求达到 25% 后进入待命。请求连续低于 25% 达 10 秒会退出。
-2. 收油时取映射请求和发动机当前油门需求中较大者。由 25% 降至 5% 时，ALS 权重逐步升高，再乘上发动机转速对应的起效比例。踩刹车本身不会把增压清零。
-3. 用计划的修正流量除以 `1 + surgeMargin`，沿[压气机低流量边界](#低流量反查能差多少)反查修正轴速。换算回实际温度下的目标后，与本档 `shaftRPM` 取较小值。即使选最强档，低转气量有限时也未必能维持表中轴速。
-4. `alsCoef = 权重 × clamp((目标轴速 − 实际轴速) / 2500, 0, 1)`。例如权重为 1，距目标还差 1,250 rpm 时请求一半补热，达到目标后停止请求。赛段限转和换挡断火期间暂停这一路补热。仍在高速旋转的压气机可能需要额外空气，所以补气也要参考当前喘振边界。
-5. 实际热功率受 `maxAntilagPower`、排气流量和 `alsMaxTemperatureK` 限制。用 `alsHeatEfficiency` 折算额外耗油。只有经过气缸的额外气量才折算成发动机制动的减少量。`als_coef` 表示赛段请求，`als_heat_kw` 是实际补热，还可能来自发车。两者都不能直接换算成放炮次数。
+1. **待命。** 发动机正常运转、有油、未过热，车辆在挡且地速超过 0.5 m/s。选好 ALS 档位，退出 Road 和发车控制。发动机转速超过 `startRPM`，映射后的油门请求达到 25% 时，ALS 进入待命。油门请求持续低于 25% 达 10 秒，或转速降到起效点及以下，ALS 退出待命。
+2. **收油。** 油门请求从 25% 降到 5% 时，补热权重从零升到 100%。现有各车的收油标定直接用映射后的请求。发车补热另按发动机转速从 `startRPM` 到 `fullEffectRPM` 逐步加大。上表的两个转速分别对应这两个参数。
+3. **定轴速目标。** 在同一轴速下，气量太小，压气机就容易反流。控制器先留出防止反流的余量，再从[压气机图反查](#低流量反查能差多少)这股气流能支持的轴速。温度修正后，与本档的 `shaftRPM` 取较小值。气量不足时，目标会低于表中的上限。
+4. **算补热。** [dynamicAntiLag2.request](../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua#L42) 分别提出基础补热和追赶轴速需要的补热。[turboFlow](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L207) 根据排气流量、温度余量和硬件功率上限算出当前可用功率。两种请求各自受本档上限约束，最终**取较大值，不相加**。赛段限转断火或换挡断火时暂停这部分补热。
+5. **算补气。** 即使不用追赶轴速，仍在高速旋转的压气机也需要气流。控制器会为减少反流保留补气。重新加油时，随着气缸流量增加，独立补气逐步退出。只有经过气缸的那部分补气会减弱发动机制动。
 
-拉力预设通常为 MAP 1 Road、MAP 2 关闭 ALS、MAP 3/4/5 对应弱、中、强。RX1 的选择表为 `[0, 1, 3]`，可用关闭、弱、强，保留 Wet 和 Race 的不同压力。切换模式还可能改变油门曲线或扭矩限制。比较 ALS 必须先固定油门曲线和负荷。
+**各车的收油标定**来自 [Astral_ecu.jbeam](../../vehicles/qlourie_astral_r/engine/Astral_ecu.jbeam)。每组三个数按弱、中、强排列。基础补热按标准气压 101.325 kPa 列出。环境气压从 101.325 降到 90 kPa 时，弱档基础补热线性过渡到最后一列。气压再降时沿用该列。
+
+| 车型 | 目标上限，千 rpm | 基础补热 kW | 本档可用比例上限 | 90 kPa 弱档 kW |
+|---|---|---|---|---:|
+| Rally2 / WRC Kit | 82 / 108 / 133 | 23 / 32 / 46 | 60% / 70% / 90% | 30 |
+| WRC16 | 82 / 110 / 133 | 21 / 35 / 49 | 60% / 70% / 100% | 28 |
+| WRC17 | 75 / 105 / 128 | 24 / 40 / 56 | 60% / 70% / 100% | 32 |
+| Rally1 HY / ICE | 75 / 102 / 126 | 20 / 36 / 54 | 60% / 70% / 100% | 27 |
+| RX1 | 88 / 102 / 122 | 48 / 80 / 112 | 60% / 70% / 100% | 62 |
+
+**算例。** 假设 WRC17 在标准气压下开弱档，已经完全收油，补热权重为 100%。气量允许目标达到 75,000 rpm。假设此时排气还能接受 100 kW 的热功率，弱档最多可用其中的 60%，即 60 kW。
+
+| 实际轴速 | 距目标还差多少 | 基础补热 | 按轴速差请求的补热 | 最终补热 |
+|---:|---:|---:|---:|---:|
+| 140,000 rpm | 已超过目标 | 24 kW | 0 kW | 24 kW |
+| 73,750 rpm | 1,250 rpm | 24 kW | 100 × 1,250 / 2,500 = 50 kW | 50 kW |
+| 72,500 rpm | 2,500 rpm | 24 kW | 算得 100 kW，限到 60 kW | 60 kW |
+
+2,500 rpm 来自 `speedBandRPM`。同样的弱档，如果排气只能再接受 20 kW，本档上限就降到 12 kW。此时连基础补热也只能给 12 kW。这是按配置计算的例子，实际驾驶时可用功率一直在变。
+
+看记录时，`als_heat_kw` 是实际补热功率，也会计入发车补热。正常收油且有可用热功率时，`als_coef` 表示实际用了其中多少。排气放炮另用 `alsHeatRatio`，分母是这台涡轮的硬件补热上限。上表第一行里，`als_coef` 是 24%，WRC17 的 `alsHeatRatio` 则是 24 / 130，约 18.5%。
+
+拉力预设通常为 MAP 1 Road、MAP 2 关闭 ALS、MAP 3/4/5 对应弱、中、强。RX1 的选择表为 `[0, 1, 3]`，可用关闭、弱、强。Wet 和 Race 的压力目标也不同。切换模式还可能改变油门曲线或扭矩限制。比较 ALS 必须先固定油门曲线和负荷。
 
 默认配置在控制器输入 50% 时，经过油门曲线后的请求如下。用 MAP 3 和 4 比较最方便，两者原本就选同一条曲线。RX1 如果直接比较 Wet 与 Race，会同时改变曲线、ALS 和增压目标。
 
@@ -225,41 +322,44 @@ WRC16 和 WRC17 的补气路径参考 [2016 年 WRC 规则](https://www.fia.com/
 
 ### 发车、换挡和限转
 
-**用 WRC17 的 LC2 跑一遍。** MAP 1 的怠速为 1,200 rpm。切到赛段后，[怠速控制](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L99)按每秒 2,000 rpm 把目标移到 2,400 rpm，走完需要 0.60 秒。实际转速还会受离合、曲轴惯量和发动机负荷影响。
+**用 WRC17 的 LC2 跑一遍。** MAP 1 的怠速为 1,200 rpm。切到赛段后，[怠速控制](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L151)按每秒 2,000 rpm 把目标移到 2,400 rpm，走完需要 0.60 秒。实际转速还会受离合、曲轴惯量和发动机负荷影响。
 
 | 驾驶动作 | 状态 | ECU 做什么 |
 |---|---|---|
 | 停车选档并开启 LC | `standby` | 必须允许发车且车速不超过 1.8 km/h。手刹还没拉够时先等待。若已拉够，直接进入下一行。 |
-| 拉住手刹，空挡或离合未完全接合 | `armed` | 默认手刹阈值 40%。装上临时限转和起步扭矩上限。准备阶段至少给原厂发动机 0.20 的油门命令，按做功机会决定是否跳火。 |
+| 拉住手刹，空挡或离合未完全接合 | `armed` | 默认手刹阈值 40%。装上临时限转和起步扭矩上限。准备阶段至少给原厂发动机 0.10 的油门命令，按做功机会决定是否跳火。 |
 | 逐渐加油 | `armed` | 映射后的请求 d 从 0 到 1，转速目标从当前怠速走到 LC2 的 7,200 rpm。请求 50% 时目标 4,800 rpm。点火越连贯，转速通常升得越快。 |
 | 全请求并碰到临时限转 | `ready` | 仪表显示 RELEASE OK。原厂判断何时限转，控制器在需要时暂停做功，允许进气和排气补热。赛段 ALS 关掉也能建立增压。 |
 | 仍拉手刹，松一下油门 | `ready → armed` | 涡轮车请求低于 100% 即回到准备段。若仍全请求，只是被离合负载拖低转速，则允许低于限转最多 1 秒。 |
 | 已就绪，松手刹 | `releasing / launching` | 立刻撤临时限转和发车补热。停车时给 1 秒接合离合，移动后转入起步。保留扭矩上限至 10 km/h。原地超时或主动取消会退出。 |
 
-**准备段有两种空过去的机会。** [cycleIgnition](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L43) 每半圈判断一次。超过随油门变化的目标时，按断油处理，该段不计入排气补热。未超过目标且达到发动机基础怠速时，才按 `cyclicIdleCutProbability × (1−d)` 抽取跳火机会。WRC17 松油时概率为 80%，请求到 50% 时降为 40%，全请求时退出这套抽取。0.20 的最低油门命令不代替驾驶员请求，也不代表蝶阀实际面积。
+**准备阶段分两种情况。** [cycleIgnition](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L43) 每半圈判断一次。超过随油门变化的目标时，按断油处理，该段不计入排气补热。未超过目标且达到发动机基础怠速时，才按 `cyclicIdleCutProbability × (1−d)` 的概率跳过这次点火。WRC17 松油时跳火概率为 82%，请求到 50% 时降为 41%，全请求时停止随机跳火。0.10 是最低油门命令。目标转速仍按驾驶员映射后的请求计算，节气门实际开度由进气模型计算。
 
 [applyLaunchIdle](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L58) 用临时的零做功扭矩上限模拟这两类中断。只有允许补燃的跳火时间才累计进 `launchLateBurnTime`，再按这一计算周期内的占比和转速提出补热请求。`ready` 用转速权重乘油门请求。两者都受温度、流量和最大功率限制。这里没有逐缸计算喷油量、点火提前角或爆响次数。
 
-**发车扭矩百分比是上限。** WRC17 的发动机峰值取 450 Nm 时，LC1 限 337.5 Nm，LC2 限 405 Nm，LC3 不额外限制。若当下只能产生 390 Nm，LC2 仍允许 390 Nm。踩到结合点、转速回落后发动机可能进入更高扭矩区，此时上限才会明显介入。零做功只持续到这次中断结束，恢复时要取回原来的上限。RX3 起步时临时采用 LC 上限，结束后恢复 MAP 上限。
+**发车扭矩百分比是上限。** WRC17 的发动机峰值取 450 Nm 时，LC1 限 337.5 Nm，LC2 限 405 Nm，LC3 不额外限制。若当下只能产生 390 Nm，LC2 仍允许 390 Nm。踩到结合点、转速回落后发动机可能进入更高扭矩区，此时上限才会明显介入。零做功只持续到这次中断结束，恢复时要取回原来的上限。
+
+**RX3 只选发车转速。** 它没有涡轮、发车随机跳火或单独的 LC 扭矩上限。踏板不经过可切换的油门曲线。发车时，[applyMapLimiter](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L91) 在选定转速用断火限转。松手刹起步后撤销临时限转。Road、Wet、Race 的默认净扭矩上限分别是发动机峰值的 50%、80%、100%。
 
 | 随车配置 | Road / 赛段或比赛怠速 rpm | LC1 / LC2 / LC3 转速 rpm | LC1 / LC2 / LC3 扭矩 % | 准备段零请求跳火概率 |
 |---|---:|---:|---:|---:|
 | Rally2、WRC Kit | 1,200 / 1,800 | 6,000 / 6,500 / 6,900 | 75 / 90 / 100 | 70% |
-| WRC16 | 1,200 / 2,100 | 6,500 / 7,000 / 7,500 | 75 / 90 / 100 | 80% |
-| WRC17 | 1,200 / 2,400 | 6,900 / 7,200 / 7,500 | 75 / 90 / 100 | 80% |
-| Rally1 HY、ICE | 1,200 / 2,300 | 7,200 / 7,500 / 7,800 | 75 / 100 / 100 | 80% |
-| RX1 | 1,000 / 2,200 | 5,700 / 5,900 / 6,200 | 50 / 75 / 100 | 80% |
-| RX3 | 1,200 / 1,400 | 6,000 / 6,500 / 6,900 | 50 / 75 / 100 | 无循环怠速 |
+| WRC16 | 1,200 / 2,100 | 6,500 / 7,000 / 7,500 | 75 / 90 / 100 | 75% |
+| WRC17 | 1,200 / 2,400 | 6,900 / 7,200 / 7,500 | 75 / 90 / 100 | 82% |
+| Rally1 HY、ICE | 1,200 / 2,300 | 7,200 / 7,500 / 7,800 | 75 / 100 / 100 | 82% |
+| RX1 | 1,000 / 2,200 | 5,700 / 5,900 / 6,200 | 50 / 75 / 100 | 82% |
+| RX3 | 1,200 / 1,400 | 6,000 / 6,500 / 6,900 | 沿用 MAP | 无循环怠速 |
 
 22 份随车配置从 [ECU](../../vehicles/qlourie_astral_r/engine/Astral_ecu.jbeam) 继承三个发车转速。玩家另存的配置若写有 `$launchRPM1` 等值，会继续覆盖默认值。1.6 L 基础怠速为 1,200 rpm，RX1 的 2.0 L 基础怠速为 800 rpm。跳火逻辑读取基础值，随踏板变化的目标则从当前模式的怠速起算。
 
 ### 为什么换挡、顶转和发车听起来不一样
 
 - **换挡。** 原厂变速箱请求 `cutIgnition`。Road 在带油门升挡时还会请求 0.200 秒的断火，并在 Road 关闭排气放炮。这个数是断火请求时长，换挡总时长还要看变速箱。
-- **赛段限转。** [engineMap](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L67) 先调用原厂 `timeBased` 判断，再在该停火的物理步保留油门、把做功扭矩上限置零。这样能保留进气，也能让原厂从真实负荷变化判断放炮。Rally2 和 WRC Kit 在 7,500 rpm 硬限转，WRC16、WRC17、Rally1 和 RX1 在 8,500 rpm。1.6 L 的回落量为 100 rpm，RX1 为 250 rpm，时间上限都为 0.10 秒，哪个先到就按哪个恢复。Road 和 RX3 沿用原厂限转。
+- **赛段限转。** [engineMap](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L101) 先调用原厂 `timeBased` 判断，再在该停火的物理步保留油门、把做功扭矩上限置零。这样能保留进气，也能让原厂从真实负荷变化判断放炮。Rally2 和 WRC Kit 在 7,500 rpm 硬限转，WRC16、WRC17、Rally1 和 RX1 在 8,500 rpm。1.6 L 的回落量为 100 rpm，RX1 为 250 rpm，时间上限都为 0.10 秒，哪个先到就按哪个恢复。涡轮车的 Road 以及 RX3 非发车状态沿用原厂限转判断和油门处理。
 - **WRC17 接近红线时。** 另有 [stageSoftCut](../../vehicles/qlourie_astral_r/engine/Astral_ecu.jbeam#L75)，从 8,350 rpm 的 0%，经 8,400 的 15%、8,450 的 35%，到 8,500 的 100%。每次做功机会按当前转速插值判断。临时限转、起步扭矩控制和已有换挡断火期间不叠加这条软限转。
-- **放炮。** 原厂 `combustionEngine.lua` 根据转速、瞬时负荷下降及先前负荷等条件估算余燃。换挡断火会让这份余燃进入换挡通道，`combustionEngineThermals.lua` 对该通道有单独的冷却时间。发车和赛段的模拟跳火不额外请求换挡断火。WRC17 的 `sustainedAfterFireDelay = 0.10` 秒只管持续余燃的延迟。跳过一次点火不保证听见一声炮。
-- **声音与动力。** 发车使用 [updateLaunchSounds](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L95) 把排气中释放的能量计入交给原厂混音的负荷，退出准备和就绪时恢复原函数。这个声音负荷不会反写曲轴扭矩。
+- **收油放炮。** 涡轮车在赛段模式正常收油时，[engineMap](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L119) 保留发动机自身的余燃，按 `overrunAfterFireCoef × 歧管绝压 / 当地气压` 调整连续放炮系数。瞬时负荷降到零或以下时，程序还会按实际 ALS 补热比例增加排气余燃量。关掉 ALS 只会撤掉后一项。共用[排气零件](../../vehicles/qlourie_astral_r/engine/Astral_exhaust.jbeam#L10)把持续余燃延迟设为 0.10 秒。原厂还要判断余燃量能否达到发声阈值。
+- **断火声音。** 原厂 `combustionEngine.lua` 根据转速和负荷变化估算余燃。换挡断火会把余燃送进单独的换挡通道，`combustionEngineThermals.lua` 对该通道有自己的冷却时间。发车和赛段限转的模拟跳火不额外请求换挡断火。跳过一次点火不保证听见一声炮。
+- **声音与动力。** 发车使用 [updateLaunchSounds](../../vehicles/qlourie_astral_r/lua/controller/launchControl.lua#L102) 把排气中释放的能量计入交给原厂混音的负荷，退出准备和就绪时恢复原函数。这个声音负荷不会反写曲轴扭矩。
 
 ### 发车按钮按下后，发动机在做什么
 
@@ -293,9 +393,9 @@ i20 R5 手册第 19 页写到手刹和发车键操作完成后转速上升，随
 
 | 结论 | 证据和取舍 |
 |---|---|
-| 正查和反查共用压气机图 | [正查](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L43)和[反查](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L37)共用分段。第一段正查用平方，反查用平方根，往后的段都用直线。[ALS](../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua#L37)用反查结果限制目标轴速，实际轴速仍由转子受力决定。 |
-| 只检查随信号变色的按钮 | 7 套 ECU 的 31 个模式都使用固定颜色。[模式按钮](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L37)在切换和界面重绘时更新。只有注册了电信号的按钮才逐帧检查颜色。 |
-| 切换时共用设置 | [初始化](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L293)时先读默认设置，再应用各模式的覆盖项。[切换模式](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L175)时，踏板、发车、ALS、旁通阀和仪表直接读取各自的设置。接收端应把传入的表当作只读数据。 |
+| 正查和反查共用压气机图 | [正查](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L43)和[反查](../../vehicles/qlourie_astral_r/lua/powertrain/turboFlow.lua#L37)共用分段。第一段正查用平方，反查用平方根，往后的段都用直线。[ALS](../../vehicles/qlourie_astral_r/lua/controller/dynamicAntiLag2.lua#L42)用反查结果限制目标轴速，实际轴速仍由转子受力决定。 |
+| 只检查随信号变色的按钮 | 7 套 ECU 的 31 个模式都使用固定颜色。[模式按钮](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L32)在切换和界面重绘时更新。只有注册了电信号的按钮才逐帧检查颜色。 |
+| 切换时共用设置 | [初始化](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L360)时先读默认设置，再应用各模式的覆盖项。[切换模式](../../vehicles/qlourie_astral_r/lua/controller/engineMap.lua#L164)时，踏板、发车、ALS、旁通阀和仪表直接读取各自的设置。接收端应把传入的表当作只读数据。 |
 | 保留两种发车状态信号 | `launchActive` 管手刹释放前的临时限转和补热，`launchTorqueActive` 还覆盖离合接合和起步。合并会提前解除扭矩上限，或让车开出去后仍在按发车转速限转。混动也要区分等待和已起步。 |
 | 保留限转前后两次判断 | 原厂 `revLimiterTimeMethod` 在复位标志的那一步仍返回限转输出。只读调用后的标志会漏掉最后一个物理步。跳火前保存的扭矩上限与进入发车前保存的上限也有不同的恢复时机。 |
 | 保留两处储气、轴速和补气交接 | 它们分别解释短收油后的余压、重新给油初期的流动方向和不同气路的发动机制动。只存一个增压数值会丢掉前面实录中的先后关系。 |
@@ -308,9 +408,9 @@ i20 R5 手册第 19 页写到手刹和发车键操作完成后转速上升，随
 
 **平方的适用范围。** 同一叶轮在相似工况下，单位质量空气获得的能量近似随轴速平方变化。低压比时可据此估算压比超过 1 的部分，见[压气机相似律](https://docs.aft.com/xstream/Content/AffinityLaws.html)和 [NASA 压气机功与压比](https://www.grc.nasa.gov/www/K-12/BGP/compth.html)。模型把同一权重也用于第一段的流量坐标和效率，这是对缺失数据的近似。[Leufvén 论文图 7](https://www.vehicular.isy.liu.se/en/Publications/PhD/13_PhD_1516_OL.pdf#page=175)对压比曲线斜率为零处的流量拟合得到指数 2.02，样本来自最高修正轴速的 60% 以上。TR25B 的第一段只到图上最高轴速的 34%，低速喘振边界仍缺实测数据。
 
-**离线对照。** 用修改前后的 `request` 和 BeamNG 的 `createCurve` 计算目标，另用二分法反解 `compressor` 核对结果。进气温度固定为压气机图的参考温度 302.78 K，先用 60% 映射请求让 ALS 待命，再令请求和发动机油门都归零。在挡、无断火、无发车、未过热。
+**历史离线对照。** 这轮试验早于现行的收油基础补热标定。表中两列目标只比较当时的反查算法，不能用来预测当前车辆的补热比例。以下用修改前后的 `request` 和 BeamNG 的 `createCurve` 计算目标，另用二分法反解 `compressor` 核对结果。进气温度固定为压气机图的参考温度 302.78 K，先用 60% 映射请求让 ALS 待命，再令请求和发动机油门都归零。在挡、无断火、无发车、未过热。
 
-| 工况 | 假设当前轴速 rpm | 原目标 rpm | 现目标 rpm | 补热请求占比，原值 → 现值 |
+| 工况 | 假设当前轴速 rpm | 线性反查 rpm | 平方根反查 rpm | 当时的补热请求，线性 → 平方根 |
 |---|---:|---:|---:|---:|
 | Rally2，2,500 rpm，弱 | 50,000 | 45,049 | 53,569 | 0 → 14.3% |
 | Rally2，2,500 rpm，中 | 50,000 | 59,792 | 61,715 | 14.3% → 14.3% |
@@ -323,7 +423,7 @@ i20 R5 手册第 19 页写到手刹和发车键操作完成后转速上升，随
 
 **目标和实际轴速要分开看。** 这些结果只说明控制器要求多少补热。判断实际回压是否更快，需对照低转弱 ALS 的 `turbo_target_rpm`、`turbo_rpm`、`als_heat_kw` 和压气机反流。
 
-**本轮验证范围。** 22 份配置各按三个 LC 预设做了 66 组离线控制器检查，覆盖了扭矩上限交接、模式切换、限转恢复、换挡重叠、复位和 RX3 的分支。检查用模拟的发动机接口与原厂判断表达式，不能验证游戏里的混音或整车加速。本轮整车台架只用于选装件车高。
+**当时的验证范围。** 22 份配置各按三个 LC 预设做了 66 组离线控制器检查，覆盖了扭矩上限交接、模式切换、限转恢复、换挡重叠、复位和 RX3 的分支。检查用模拟的发动机接口与原厂判断表达式，不能验证游戏里的混音或整车加速。当时的整车台架只用于选装件车高。
 
 ## 历史试验
 
@@ -544,7 +644,7 @@ extensions.astralTurboCsv.start()
 | 同一脚油门是否真给了同一请求 | `throttle_input` 为踏板，`requested_throttle` 为发动机请求，`throttle_plate` 为 BeamNG 处理后的需求。`throttle_actual` 为模型蝶阀实际行程，`throttle_area` 为有效面积比例。 |
 | 压力先从哪来 | 结合 `inlet_gauge_bar`、`manifold_gauge_bar`、`turbo_rpm`、`compressor_g_s` 和 `cylinder_g_s`。带 `abs` 的通道为绝压。 |
 | WG 在控制哪个压力 | `boost_target_bar` 与 `wg_feedback_bar` 按 `wg_map_weight` 对应同一个混合测点。看单独目标用 `inlet_target_bar`、`manifold_target_bar`。`wg_request` 为请求，`wg_open` 为实际开度。 |
-| ALS 有无介入 | `als_state`、`als_weight`、`turbo_target_rpm`、`als_heat_kw`、`fresh_air_g_s`。结合 `als_coef` 与 `launch_state` 区分收油保转和发车补热。 |
+| ALS 有无介入 | `als_state`、`als_weight`、`turbo_target_rpm`、`als_heat_kw`、`fresh_air_g_s`。`als_coef` 看收油补热占当前可用功率的比例。用 `launch_state` 排除发车补热。 |
 | 换挡和限转有没有重叠 | `gear`、`ignition_cut`、`rev_limiter_active`、`launch_state` 及 `exhaust_coef_used`。 |
 | 是压气机反流还是负荷变化 | `surge_line_g_s` 为当前轴速下折回实际单位的喘振线流量，结合 `compressor_min_g_s`、`compressor_reverse_g_s` 和物理状态 `compressor_surge` 看。它不代表声卡输出。 |
 | 回踩时补气怎样退出 | `als_air_transfer` 为 1 时，原先旁路的空气正由气缸接替。对照 `fresh_air_g_s`、`cylinder_g_s` 和 `als_heat_kw`。 |

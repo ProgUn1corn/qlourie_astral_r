@@ -24,6 +24,15 @@
 
 - TerraStride branding now appears on the tyre sidewalls and body decals. The sidewall panels are shorter to fit the lettering. The lower diveplanes carry larger white logos, and the red rear-bumper decals follow the bumper surface more closely. The [editable wordmark](../../../ui/astral_artwork/source/terrastride.svg) is included.
 
+## Aerodynamics
+
+- **Rear downforce on the gravel WRC17 now drops in a high-speed slide.** We retuned the rear wing and the gravel diffuser. At 180 km/h and 15° of sideslip, the gravel car went from 210 N more rear downforce than in a straight line to 81 N less. On tarmac, the gain fell from 47 N to 9 N. The aerodynamic restoring moment of the whole car stayed close to its previous value on both setups.
+- **The Rally1, Rally2 and RX1 now distribute aerodynamic loads differently across the front end.** Air resists sideways motion more strongly but exerts less torque to turn the nose back towards the direction of travel. In the same test, the restoring moment fell from 875 to 763 N m on the gravel Rally1 HY and from 416 to 360 N m on the gravel Rally2.
+- The Rally1 front bumper and its joint with the fender now generate aerodynamic forces separately. Losing a fender leaves the main bumper surface producing downforce if it is still attached.
+- Revised drag at the front lip and underbody on gravel setups and reduced drag from the mud flaps. When swapping suspension, the lip and diffuser mounts now account for differences in knuckle geometry. Changes in ride height still affect downforce.
+
+The **Yaw** sheet in the [aerodynamics workbook](../../datasheet/aerodynamics.xlsx) covers straight runs, moving sideslip and stationary wind tests. The moments quoted here are about the vertical axis of the test surface. The sheet also lists Aero Debug readings about the car’s own vertical axis, which tilts as the car rolls.
+
 ## Cockpit and mirrors
 
 - Rebuilt both the Rally2 and WRC17 wing mirrors. The housings retain their rounded tips, with the edges of the glass tucked inside the frames. With **Detailed Mirrors** off, the glass on each side uses revised reflection materials and UV mapping.
