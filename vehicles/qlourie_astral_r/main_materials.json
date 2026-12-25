@@ -457,9 +457,9 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"clearCoatFactor": 0,
 				"clearCoatRoughnessFactor": 0,
-				"diffuseColor": [ 1.000, 0.882, 0.882, 1 ],
-				"roughnessFactor": 0.75,
-				"metallicFactor": 1,
+				"diffuseColor": [ 0.941, 0.784, 0.824, 1 ],
+				"roughnessFactor": 0.85,
+				"metallicFactor": 0.5,
 				"useAnisotropic": true
 			},
 			{

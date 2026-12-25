@@ -49,10 +49,10 @@
 		{"wheelReinfBeamSpring":22800,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":120000,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamSpring":121000,"wheelTreadBeamDamp":65},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
 
-		{"wheelTreadReinfBeamSpring":200000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamSpring":199000,"wheelTreadReinfBeamDamp":65},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
 
 		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
@@ -69,7 +69,7 @@
 
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
-		{"slidingFrictionCoef":1.14},
+		{"slidingFrictionCoef":1.15},
 		{"stribeckExponent":1.25},
 		{"stribeckVelMult":1.0},
 		{"treadCoef":0.90},
@@ -146,10 +146,10 @@
 		{"wheelReinfBeamSpring":22000,"wheelReinfBeamDamp":200},
 		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
 
-		{"wheelTreadBeamSpring":115000,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamSpring":114514,"wheelTreadBeamDamp":65},
 		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
 
-		{"wheelTreadReinfBeamSpring":176000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamSpring":196000,"wheelTreadReinfBeamDamp":65},
 		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
 
 		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
@@ -166,7 +166,7 @@
 
 		// groundmodel friction multipliers
 		{"frictionCoef":1.0},
-		{"slidingFrictionCoef":1.12},
+		{"slidingFrictionCoef":1.14},
 		{"stribeckExponent":1.25},
 		{"stribeckVelMult":1.0},
 		{"treadCoef":0.88},

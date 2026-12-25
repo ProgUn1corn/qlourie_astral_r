@@ -197,7 +197,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -461,7 +461,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -723,7 +723,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -986,7 +986,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -1251,7 +1251,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
@@ -1480,7 +1480,7 @@
 		"highShelfFreq": 2500,
 
 		"eqLowFreq": 250,
-		"eqLowGain": 3,
+		"eqLowGain": 1,
 		"eqLowWidth": 0.1,
 
 		"eqHighFreq": 10000,
