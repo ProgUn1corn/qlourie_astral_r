@@ -136,7 +136,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -400,7 +400,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -662,7 +662,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -925,7 +925,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":6500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":6500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -1189,7 +1189,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$engineMapALS1"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -1419,7 +1419,7 @@
 				"settings": [
 					["type"],
 					["controller", {"controllerName":"throttleMap", "tMap":"$engineMapThrottle1"}],
-					["engine", {"name":"mainEngine", "idleRPM":1000, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"dynamicAntiLag", "ALS":"$=$components.ECU.alsLevels[$engineMapALS1 + 1]"}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":7.252}],
@@ -1635,7 +1635,7 @@
 				"torquePercent": "$engineMapTorque1",
 				"settings": [
 					["type"],
-					["engine", {"name":"mainEngine", "idleRPM":1200, "idleRPMRoughness":50, "maxRPM":7500}],
+					["engine", {"name":"mainEngine", "idleRPMRoughness":50, "maxRPM":7500}],
 					["controller", {"controllerName":"launchControl", "isAllowed":false}],
 					["controller", {"controllerName":"eWasteGate", "mapBoostPsi":0}],
 					["controller", {"controllerName":"gauge", "modeName": "Road", "modeColor": "BBBBBB"}],

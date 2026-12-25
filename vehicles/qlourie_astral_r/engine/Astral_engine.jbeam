@@ -267,7 +267,7 @@
 		"revLimiterType":"timeBased",
 		"revLimiterCutTime":0.10,
 		"revLimiterMaxRPMDrop":250,
-		"idleRPM":800
+		"idleRPM":1200
 		"idleRPMRoughness":200
 		"maxRPM":7500,
 		"inertia":0.090

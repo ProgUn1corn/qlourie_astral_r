@@ -83,6 +83,7 @@
 !/.codex/agents/research.toml
 !/.codex/agents/lua_engineer.toml
 !/.codex/agents/bulk_editor.toml
+!/.codex/agents/ste_reviewer.toml
 !/.codex/agents/excel_operator.toml
 !/.codex/agents/git_operator.toml
 /.tmp/
