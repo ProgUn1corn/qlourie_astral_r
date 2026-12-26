@@ -116,7 +116,7 @@
     "tire_R_18x8":"Astral_wheels_R_235_40_18_monte"
   },
   "vars":{
-    "$arbPoint_F":3,
+    "$arbPoint_F":2,
     "$arbPoint_R":3,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
@@ -155,7 +155,7 @@
     "$lrsShim_F":0,
     "$lrsShim_R":0,
     "$lsdpreload_F":35,
-    "$lsdpreload_R":60,
+    "$lsdpreload_R":50,
     "$maxPressure":0.90,
     "$pwrStrMul":1,
     "$rearPSI":29,

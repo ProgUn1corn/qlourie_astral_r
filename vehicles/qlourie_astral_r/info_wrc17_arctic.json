@@ -35,5 +35,6 @@
     "max":2021,
     "min":2017
   },
-  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting"
+  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting",
+  "isAuxiliary":true
 }

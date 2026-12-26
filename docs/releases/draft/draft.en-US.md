@@ -2,6 +2,8 @@
 
 **English** | [简体中文](./draft.zh-CN.md)
 
+**We compared test results, data from real rally cars and driving impressions for this release.** We used `console.x64.exe` to run repeated bench tests with the native physics engine in BeamNG.drive. We measured acceleration times, suspension travel, downforce and drag. We used data from real cars to adjust acceleration in the simulation. We then drove 21 configurations to check how each car accelerated out of corners, recovered from slides and landed after jumps.
+
 **You can leave the service area on electric power in the 2022 Rally1.** On a stage, the car can use energy from braking to give you motor boost.
 
 We rewrote the code for turbocharging and anti-lag. We also fixed a sudden rise in spring force when the suspension reached the bump stops.
@@ -409,7 +411,7 @@ The Strata G and GX have new tread stiffness and damping settings. The effect of
 - The vehicle selector has a new default thumbnail and new thumbnails for all 22 setups.
 - The gravel hybrid now appears as **Rally1 2022 HY**. The tarmac car with only a combustion engine appears as **Rally1 2025 ICE**. All 13 translations for the 2022 car again include the full prototype history and hybrid specifications.
 - To find the new **Rally1 2022 HY - Tarmac**, show auxiliary configurations in the vehicle selector.
-- The Rally2 and WRC17 Circuit setups now have the name **Catalunya**. Only the WRC17 keeps the Arctic setup. It now appears under **Prototype Testing** without a livery.
+- The Rally2 and WRC17 Circuit setups now have the name **Catalunya**. Only the WRC17 has an Arctic setup. It has no livery. Show auxiliary configurations in the vehicle selector. Then open **Prototype Testing**.
 - The setup sheets list the new factory settings for the affected rally and RX cars.
 
 - The optional Rally2 **(Occupant Test)** seat works with the standard BeamNG occupant system. In free roam, you can add a co-driver manually. Push **C** to select the 46° co-driver view. The default setups keep their original crew and seats.

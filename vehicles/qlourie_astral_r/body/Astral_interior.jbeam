@@ -52,7 +52,7 @@
 		{"beamStrength":"FLT_MAX"},
 		{"beamSpring":1001000},
 		{"beamDamp":150},
-		["neardash", 0.330, -0.528, 0.985, 56, "a85","a87","a83","a82","chsc2","a19"],
+		["neardash", 0.330, -0.528, 0.985, 56, "a85","a87","a83","a82","chsc2","a19", {"isInside":true}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -1022,7 +1022,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 2.0
+		"shiftSoundVolumeSequentialGearDown": 1.8
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
@@ -1058,7 +1058,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 2.0
+		"shiftSoundVolumeSequentialGearDown": 1.8
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
