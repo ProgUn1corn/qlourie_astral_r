@@ -71,8 +71,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
-		"stageSoftCut":[[8350,0], [8400,0.15], [8450,0.35], [8500,1]],
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2400, "idleRPMRoughness":600}]
@@ -336,7 +334,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2300, "idleRPMRoughness":600}]
@@ -598,7 +595,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2300, "idleRPMRoughness":600}]
@@ -861,7 +857,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":1800, "idleRPMRoughness":400}]
@@ -1125,7 +1120,6 @@
 		["selectEngineMap5"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2100, "idleRPMRoughness":600}]
@@ -1381,7 +1375,6 @@
 		["selectEngineMap3"],
 	],
 	"engineMap": {
-		"stageIgnitionLimiter":true,
 		"defaultSettings": [
 			["type"],
 			["engine", {"name":"mainEngine", "idleRPM":2200, "idleRPMRoughness":600}]

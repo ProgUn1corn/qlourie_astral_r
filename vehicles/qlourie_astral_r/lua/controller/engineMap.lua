@@ -18,9 +18,7 @@ local activeDriveMode = nil
 local roadGearbox, roadShiftEngine
 local roadCutTime = 0.200
 local shiftPoints, stageShiftPoints
-local stageSoftCut, firingAngle, skipFiring
 local baseSustainedAfterFireCoef, overrunAfterFireCoef
-local preCutTorqueLimit
 local netTorqueLimit
 local idleRamp
 
@@ -60,21 +58,6 @@ local function updateSimpleControlButtons()
   end
 end
 
-local function releaseStageCut(engine)
-  if preCutTorqueLimit then
-    engine.maxTorqueLimit = preCutTorqueLimit
-    preCutTorqueLimit = nil
-  end
-  engine.stageLimiterCut = false
-end
-
-local function checkRevLimiter(engine, engineAV, throttle, dt)
-  -- The stock limiter also cuts on the step that clears revLimiterActive.
-  local wasActive = engine.revLimiterActive
-  local limited = engine:astralStockLimiter(engineAV, throttle, dt)
-  return limited, wasActive or engine.revLimiterActive
-end
-
 -- combustionEngine caps gross torque before friction and load-dependent engine braking.
 local function grossTorqueLimit(engine, engineAV)
   if not netTorqueLimit then return math.huge end
@@ -88,56 +71,35 @@ local function grossTorqueLimit(engine, engineAV)
   return limit + brake * (fullLoad - limit) / (fullLoad + brake)
 end
 
-local function applyMapLimiter(engine, engineAV, throttle, dt)
-  local limited, cut = checkRevLimiter(engine, engineAV, throttle, dt)
-  if cut and electrics.values.launchArmed == 1 then
-    engine.maxTorqueLimit = 0
-    return throttle
-  end
-  engine.maxTorqueLimit = grossTorqueLimit(engine, engineAV)
-  return limited
-end
-
-local function applyIgnitionLimiter(engine, engineAV, throttle, dt)
-  local limited, cut = checkRevLimiter(engine, engineAV, throttle, dt)
-  local stage = not engine.isTempRevLimiterActive and electrics.values.launchTorqueActive ~= 1
-  engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
-  if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, cut) end
-
-  local chance = stageSoftCut and stageSoftCut[math.floor(engineAV / rpmToAV)]
-  if chance and chance > 0 and stage and not cut and throttle > 0 and engine.ignitionCutTime <= 0 then
-    -- One firing opportunity per half turn on the four-cylinder engine.
-    firingAngle = firingAngle - engineAV * dt
-    if firingAngle <= 0 then
-      firingAngle = firingAngle + math.pi
-      skipFiring = math.random() < chance
+local function applyEngineMap(engine, engineAV, throttle, dt)
+  local wasActive = engine.revLimiterActive
+  local limited = engine:baseRevLimiter(engineAV, throttle, dt)
+  local hardCut = wasActive or engine.revLimiterActive
+  if activeDriveMode.torquePercent then
+    if hardCut and electrics.values.launchArmed == 1 then
+      engine.maxTorqueLimit = 0
+      return throttle
     end
-    cut = skipFiring
-  else
-    firingAngle = 0
-  end
-  if not (stage and cut) then
-    if engine.stageLimiterCut then releaseStageCut(engine) end
-    if stage and engine.ignitionCutTime <= 0 then
-      local alsFuel = baseSustainedAfterFireCoef * engine.turbocharger.alsHeatRatio
-      if overrunAfterFireCoef then
-        engine.sustainedAfterFireCoef = overrunAfterFireCoef * (electrics.values.manifoldPressurePa or 0) / powertrain.currentEnvPressure
-        -- ALS supplies fuel per second, independently of the engine's residual fuel timer.
-        if engine.instantEngineLoad <= 0 then
-          engine.sustainedAfterFireFuel = engine.sustainedAfterFireFuel + alsFuel * engine.maxAV
-        end
-      else
-        engine.sustainedAfterFireCoef = alsFuel
-      end
-    end
+    if not engine.revLimiterIgnitionCut then engine.maxTorqueLimit = grossTorqueLimit(engine, engineAV) end
     return limited
   end
 
-  -- BeamNG routes cutIgnition through the gearbox afterfire cooldown.
-  preCutTorqueLimit = preCutTorqueLimit or engine.maxTorqueLimit
-  engine.maxTorqueLimit = 0
-  engine.stageLimiterCut = true
-  return throttle
+  engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
+  if engine.astralLaunchIdle then return engine.astralLaunchIdle(engineAV, throttle, dt, limited, hardCut) end
+  if activeDriveMode.mapId == 0 or engine.revLimiterIgnitionCut or engine.ignitionCutTime > 0
+    or engine.isTempRevLimiterActive or electrics.values.launchTorqueActive == 1 then return limited end
+
+  local alsFuel = baseSustainedAfterFireCoef * engine.turbocharger.alsHeatRatio
+  if overrunAfterFireCoef then
+    engine.sustainedAfterFireCoef = overrunAfterFireCoef * (electrics.values.manifoldPressurePa or 0) / powertrain.currentEnvPressure
+    -- ALS supplies fuel per second, independently of the engine's residual fuel timer.
+    if engine.instantEngineLoad <= 0 then
+      engine.sustainedAfterFireFuel = engine.sustainedAfterFireFuel + alsFuel * engine.maxAV
+    end
+  else
+    engine.sustainedAfterFireCoef = alsFuel
+  end
+  return limited
 end
 
 -- Re-engage in the first half of the cut. The pedal can always open the clutch further.
@@ -175,19 +137,20 @@ local function applyDriveMode(mode, restoring)
           idleRamp = nil
           engine.idleAV = target
         end
+        if engine.resetProgressiveLimiter then engine:resetProgressiveLimiter() end
+        engine.revLimiterRPM = maxRPM
         engine.revLimiterAV = maxRPM * rpmToAV
         electrics.values.engineMapRevLimit = maxRPM
         if mode.torquePercent then
           netTorqueLimit = mode.torquePercent < 100 and engine.maxTorque * mode.torquePercent / 100 or nil
-          engine.astralStockLimiter = engine.astralStockLimiter or engine.applyRevLimiter
-          engine.applyRevLimiter = applyMapLimiter
-        elseif engine.astralStockLimiter then
-          firingAngle = 0
-          releaseStageCut(engine)
+        elseif engine.turbocharger.isExisting then
           baseSustainedAfterFireCoef = engineData.sustainedAfterFireCoef or 0
           overrunAfterFireCoef = engineData.overrunAfterFireCoef
           engine.sustainedAfterFireCoef = baseSustainedAfterFireCoef
-          engine.applyRevLimiter = isRoad and engine.astralStockLimiter or applyIgnitionLimiter
+        end
+        if (mode.torquePercent or engine.turbocharger.isExisting) and not engine.baseRevLimiter then
+          engine.baseRevLimiter = engine.applyRevLimiter
+          engine.applyRevLimiter = applyEngineMap
         end
         if shiftPoints then
           local scale = roadGearbox and maxRPM / engine.maxRPM or 1
@@ -360,15 +323,6 @@ end
 local function init(jbeamData)
   stateData = {}
   stateDataNameActiveMode = M.name .. "ActiveMode"
-  stageSoftCut = jbeamData.stageSoftCut and createCurve(jbeamData.stageSoftCut)
-
-  if jbeamData.stageIgnitionLimiter then
-    local engine = powertrain.getDevice("mainEngine")
-    if engine.turbocharger.isExisting and (engine.revLimiterType == "timeBased" or engine.revLimiterType == "rpmDrop") then
-      engine.astralStockLimiter = engine.astralStockLimiter or engine.applyRevLimiter
-      engine.astralReleaseStageCut = releaseStageCut
-    end
-  end
 
   local defaultSettings = {}
   addSettings(defaultSettings, jbeamData.defaultSettings)

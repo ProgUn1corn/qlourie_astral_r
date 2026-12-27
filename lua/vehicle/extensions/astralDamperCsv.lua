@@ -2,6 +2,7 @@ local M = {}
 
 local run
 
+local BEAM_SUPPORT = 7
 local stopOrder = {"hbs", "bump_assist", "rubber_bump", "piston_end", "rubber_rebound", "hrs"}
 local floorOrder = {"fg1","fg2","fg3","fg4","cg1","cg2","cg3","rg1","rg2","rg3","tunnel","lip","bumper","skirt"}
 local slipSpeedMin = 1 -- m/s
@@ -26,30 +27,28 @@ local function cornerSetup(name, named, wheel)
     spring = named["spring_"..name], wheel = wheel, stops = {}}
   if not c.damper then return end
   local top, piston, hub = axle.."s1"..side, axle.."s2"..side, axle.."h2"..side
-  local roles, pistonBumps = {}, {}
+  local roles = {}
   for _, b in pairs(v.data.beams) do
     local a, z = v.data.nodes[b.id1], v.data.nodes[b.id2]
     if z.name == top then a,z = z,a end
     if a.name == top then
       c.top = a.cid
       local short, long = b.shortBoundRange, b.longBoundRange
-      if short and long then
+      if z.name == piston and b.beamType == BEAM_SUPPORT then
+        roles.piston_end = b
+      elseif short and long then
         if z.name == hub then
           if b.name == "bumpstop_"..name then roles.hbs = b
           elseif long == 0 and (b.precompressionRange or 0) < 0 then roles.hrs = b end
         elseif z.name == piston then
           -- A 1 m bound disables that side.
-          if b.name == "bumpstop_"..name then roles.rubber_bump = b
-          elseif short >= 1 and long < 1 then roles.rubber_rebound = b
-          elseif long >= 1 and short < 1 then pistonBumps[#pistonBumps+1] = b
-          elseif short > 0 and short < 1 and long < 1 then roles.piston_end = b end
+          if short >= 1 and long < 1 then roles.rubber_rebound = b
+          elseif long >= 1 and short < 1 then
+            if b.beamLimitDamp == 0 then roles.bump_assist = b else roles.rubber_bump = b end
+          end
         end
       end
     end
-  end
-  table.sort(pistonBumps,function(a,b) return a.beamLimitSpring > b.beamLimitSpring end)
-  for _, b in ipairs(pistonBumps) do
-    if not roles.rubber_bump then roles.rubber_bump = b else roles.bump_assist = b end
   end
   c.piston = roles.piston_end
   local setup = {damper = beamSetup(c.damper), stops = {}}
@@ -60,7 +59,7 @@ local function cornerSetup(name, named, wheel)
     if b then
       local rebound = role == "rubber_rebound" or role == "hrs"
       c.stops[#c.stops+1] = {role=role, id=b.cid, direction=rebound and -1 or 1,
-        entry=rebound and b.longBoundRange or b.shortBoundRange}
+        entry=rebound and b.longBoundRange or b.shortBoundRange or 0}
       setup.stops[role] = beamSetup(b)
     end
   end
@@ -222,9 +221,9 @@ local function start(label, jump)
       validity="wheel slip requires tread-road contact this sample or positive last graphics-frame wheel load; angles need planar speed >= 1 m/s, long slip needs abs(longitudinal speed) >= 1 m/s",
       surface="strongest recognised tread-road contact in the sample window, otherwise last loaded graphics-frame material; load_gfx_N is the last native graphics-frame wheel load"},
     forceSign="signed axial N: compression negative, tension positive",
-    strokeZero="positive compression: shaft = h2-s1, piston = s2-s1, relative to each beam rest length; hub = assembled wheel center travel along chassis up",
+    strokeZero="Compression is positive. Shaft travel uses the h2-s1 rest length. Piston travel uses the initial s2-s1 distance. Hub travel is measured along the vertical axis of the chassis.",
     velocitySign="positive extension in m/s",
-    limits="in_mm = distance inside that stop from its own nominal entry; piston_end force includes the extension failsafe beyond longBoundRange",
+    limits="Columns ending in _in_mm show travel past each stop. The piston_end_in_mm columns show how far the piston travels past its compression limit.",
     contact="mean_N and peak_N use recognised road normals, tread only for tyres; body_unclassified may include self-contact",
     jump="contact_up_N averages world Z normal force including rim and sidewall contacts, unfiltered by material; other includes unassigned nodes. Road angles use the resultant wheel contact normal. Pitch uses the tower axis."}
   r.ref = v.data.refNodes[0]
@@ -236,6 +235,7 @@ local function start(label, jump)
     if c then
       r.top[name] = c.top
       setup.corners[name] = data
+      if c.piston then c.pistonZero = original(c.piston.id1):distance(original(c.piston.id2)) end
       if c.wheel then data.nominalTireRadius_m = c.wheel.radius end
       r.corners[#r.corners+1] = c
       if c.wheel and c.top then
@@ -345,7 +345,7 @@ function M.onPhysicsStep(dt)
     rowValue(row,1000*(obj:getBeamRestLength(id)-obj:getBeamLength(id)),"%.3f")
     if c.piston then
       local p = c.piston.cid
-      rowValue(row,1000*(obj:getBeamRestLength(p)-obj:getBeamLength(p)))
+      rowValue(row,1000*(c.pistonZero-obj:getBeamLength(p)))
       rowValue(row,obj:getBeamVelocity(p),"%.6f")
     end
     local hub

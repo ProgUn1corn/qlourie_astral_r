@@ -41,4 +41,4 @@ Use the language selector on the first preset tab to switch between English and 
 ## 手册与版本
 
 - [车辆手册](manual/MANUAL.md) 编写中。已发布的操作说明见[历次更新](releases/README.md)。
-- 下一版草稿尚未发布。[简体中文](releases/draft/draft.zh-CN.md) / [English](releases/draft/draft.en-US.md) / [发布检查表](releases/draft/release_checklist.md)
+- 26.12.27 更新说明 [简体中文](releases/26.12.27/26.12.27.zh-CN.md) / [English](releases/26.12.27/26.12.27.en-US.md)

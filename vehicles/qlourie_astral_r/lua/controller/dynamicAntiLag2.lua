@@ -33,7 +33,7 @@ local function request(dt, s, rpm, shaftRPM, pedal, demand, correctedPump, tempR
     local input = shaftControl and pedal or math.max(pedal, demand)
     weight = rpmWeight * linearScale(input, config.fullEffectThrottle, config.armThrottle, 1, 0)
   end
-  local cut = engine.stageLimiterCut or engine.ignitionCutTime > 0
+  local cut = engine.revLimiterIgnitionCut or engine.ignitionCutTime > 0
   s.alsAirWeight = weight
   if weight > 0 then
     local coast = v.data.eWasteGate.coastPressureRatio

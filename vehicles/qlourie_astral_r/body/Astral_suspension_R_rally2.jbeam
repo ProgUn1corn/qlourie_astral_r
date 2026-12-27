@@ -230,25 +230,16 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["rh2r", "rs1r", {"pressurePSI":"$dampGas_R","surface":0.00025447,"volumeCoef":0}], // shaft rod diameter 18mm
 		["rh2l", "rs1l", {"pressurePSI":"$dampGas_R","surface":0.00025447,"volumeCoef":0}],
+		// bottom out
+		{"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":100},
+		{"beamSpring":6501000,"beamDamp":1000},
+		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
+		["rs2r","rs1r", {"precompressionRange":-0.185,"dampCutoffHz":500}],
+		["rs2l","rs1l", {"precompressionRange":-0.185,"dampCutoffHz":500}],
 		// main damper
 		{"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":0,"beamDamp":0},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
-		["rs2r","rs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.185,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
-			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
-			"beamLimitDamp":1000,
-			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
-			"dampCutoffHz":500}
-		],
-		["rs2l","rs1l", {
-			"longBoundRange":0.01,"shortBoundRange":0.185,"boundZone":0.01,
-			"beamLimitSpring":1201000,
-			"beamLimitDamp":1000,
-			"beamLimitDampRebound":1000,
-			"dampCutoffHz":500}
-		],
 		["rs2r","rs1r", { // hard bump
 			"name":"bumpstop_RR",
 			"soundFile":"event:>Vehicle>Suspension>longTravel_offroad_01>bump_stop_01",
@@ -610,25 +601,16 @@
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["rh2r", "rs1r", {"pressurePSI":"$dampGas_R","surface":0.00025447,"volumeCoef":0}], // shaft rod diameter 18mm
 		["rh2l", "rs1l", {"pressurePSI":"$dampGas_R","surface":0.00025447,"volumeCoef":0}],
+		// bottom out
+		{"beamPrecompression":1, "beamType":"|SUPPORT", "beamLongBound":100},
+		{"beamSpring":6501000,"beamDamp":1000},
+		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
+		["rs2r","rs1r", {"precompressionRange":-0.305,"dampCutoffHz":500}],
+		["rs2l","rs1l", {"precompressionRange":-0.305,"dampCutoffHz":500}],
 		// main damper
 		{"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
 		{"beamSpring":0,"beamDamp":0},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		{"beamDeform":225000,"beamStrength":"FLT_MAX"},
-		["rs2r","rs1r", { // bottom out
-			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01, // The longBound covers rubber rebound stop failure (highly unlikely). The shortBound includes the rubber bump stop.
-			"beamLimitSpring":1201000,                                      // Total piston travel equals longBound + shortBound.
-			"beamLimitDamp":1000,
-			"beamLimitDampRebound":1000,                                    // Effective damping travel is shorter than total piston travel because of the hard stops.
-			"dampCutoffHz":500}
-		],
-		["rs2l","rs1l", {
-			"longBoundRange":0.01,"shortBoundRange":0.305,"boundZone":0.01,
-			"beamLimitSpring":1201000,
-			"beamLimitDamp":1000,
-			"beamLimitDampRebound":1000,
-			"dampCutoffHz":500}
-		],
 		["rs2r","rs1r", { // hard bump
 			"precompressionRange":-0.295,
 			"longBoundRange":1,"shortBoundRange":0,"boundZone":0.01, // 10mm hard stop for protection

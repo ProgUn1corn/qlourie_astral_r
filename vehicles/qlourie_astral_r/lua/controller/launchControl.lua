@@ -121,7 +121,7 @@ local function setState(nextState)
     stockSounds, soundEngine = nil, nil
   end
   if armed and not wasArmed then
-    if engine.stageLimiterCut then engine:astralReleaseStageCut() end
+    if engine.resetProgressiveLimiter then engine:resetProgressiveLimiter() end
     engine:setTempRevLimiter(preset.rpm * rpmToAV)
   elseif wasArmed and not armed then
     if not preset.torquePercent and engine.tempRevLimiterAV < engine.revLimiterAV then

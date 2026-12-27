@@ -56,7 +56,8 @@
 			[9000, 106],
 		],
 		"hasRevLimiter":true,
-		"revLimiterType":"timeBased",
+		"revLimiterType":"progressive",
+		"revLimiterCutChanceByRPMBelowLimit":[[0,1], [50,0.35], [100,0.15], [150,0]],
 		"revLimiterCutTime":0.10,
 		"revLimiterMaxRPMDrop":100,
 		"idleRPM":1200,
@@ -203,7 +204,7 @@
 	],
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
-		["combustionEngine", "mainEngine", "dummy", 0],
+		["progressiveRevLimiter", "mainEngine", "dummy", 0],
 	],
 },
 "Astral_engine_2.0": {
@@ -264,7 +265,8 @@
 		],
 
 		"hasRevLimiter":true,
-		"revLimiterType":"timeBased",
+		"revLimiterType":"progressive",
+		"revLimiterCutChanceByRPMBelowLimit":[[0,1], [50,0.35], [100,0.15], [150,0]],
 		"revLimiterCutTime":0.10,
 		"revLimiterMaxRPMDrop":250,
 		"idleRPM":1200
@@ -412,7 +414,7 @@
 	],
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
-		["combustionEngine", "mainEngine", "dummy", 0],
+		["progressiveRevLimiter", "mainEngine", "dummy", 0],
 	],
 },
 "Astral_block_wrc17": {

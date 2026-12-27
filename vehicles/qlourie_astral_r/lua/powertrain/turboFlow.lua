@@ -266,7 +266,7 @@ local function updateFixedStep(dt)
   local load = (current + (state.lastLoad or current)) * 0.5
   state.lastLoad = current
   -- combustionEngine consumes a one-step ignition cut before calling updateFixedStep.
-  state.ignitionCut = engine.ignitionCutTime > 0 or engine.stageLimiterCut or engine.launchIdleCut
+  state.ignitionCut = engine.ignitionCutTime > 0 or engine.revLimiterIgnitionCut or engine.launchIdleCut
   M.lastIgnitionCut = state.ignitionCut
   if state.ignitionCut or engine.isStalled or engine.ignitionCoef <= 0 or engine.isDisabled or not engine.hasFuel then
     load, state.lastLoad = 0, 0
