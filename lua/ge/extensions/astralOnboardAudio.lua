@@ -2,11 +2,12 @@ local M = {}
 local pulleyRatio = 2.11
 local sampleAlternatorRPM = 8329 * 60 / 36
 local fadeRPM, fadeSeconds, fullThrottleHoldSeconds = 6500, 0.08, 1
+local whineSmoother = newTemporalSmoothing(1 / fadeSeconds)
 local vehicleId, cameraName, cameraNode, gain
 local emitter
 local rpm, replay
-local brakeDown, fadeStart = false, nil
-local level, simTime = 0, 0
+local brakeDown, whineActive, fadeOutAt = false, false, nil
+local simTime = 0
 
 local function release()
   if emitter and simObjectExists(emitter) then emitter:delete() end
@@ -16,8 +17,9 @@ end
 local function clear()
   release()
   vehicleId, cameraName, cameraNode, gain = nil, nil, nil, nil
-  brakeDown, fadeStart = false, nil
-  level, simTime = 0, 0
+  brakeDown, whineActive, fadeOutAt = false, false, nil
+  whineSmoother:reset()
+  simTime = 0
 end
 
 local function bind(id)
@@ -43,19 +45,18 @@ function M.sample(id, engineRPM, throttle, brake, fromReplay)
   if id ~= vehicleId then
     clear()
     bind(id)
+    if fromReplay then simTime = core_replay.getPositionSeconds() end
   end
   rpm, replay = math.abs(engineRPM), fromReplay
   brakeDown = brake > 0
   if brakeDown then
-    level, fadeStart = 1, nil
-  elseif level > 0 and (not fadeStart or simTime < fadeStart) then
-    if throttle > 0 and rpm >= fadeRPM then
-      fadeStart = simTime
-    elseif throttle >= 1 then
-      fadeStart = fadeStart or simTime + fullThrottleHoldSeconds
-    else
-      fadeStart = nil
-    end
+    whineActive, fadeOutAt = true, nil
+  elseif throttle > 0 and rpm >= fadeRPM then
+    whineActive, fadeOutAt = false, nil
+  elseif whineActive and throttle >= 1 then
+    fadeOutAt = fadeOutAt or simTime + fullThrottleHoldSeconds
+  else
+    fadeOutAt = nil
   end
 end
 
@@ -78,12 +79,16 @@ end
 function M.onPreRender(_, dtSim)
   if not vehicleId then return end
   local now = replay and core_replay.getPositionSeconds() or simTime + dtSim
-  if now < simTime then
-    level, fadeStart = brakeDown and 1 or 0, nil
-  elseif fadeStart and now >= fadeStart then
-    level = math.max(0, 1 - (now - fadeStart) / fadeSeconds)
-    if level == 0 then fadeStart = nil end
+  local elapsed = now - simTime
+  if elapsed < 0 then
+    whineSmoother:reset()
+    whineActive, fadeOutAt = brakeDown, nil
+    elapsed = 0
+  elseif fadeOutAt and now >= fadeOutAt then
+    elapsed = now - fadeOutAt
+    whineActive, fadeOutAt = false, nil
   end
+  local level = whineSmoother:get(whineActive and 1 or 0, elapsed)
   simTime = now
 
   local vehicle = be:getPlayerVehicle(0)
