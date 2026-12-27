@@ -56,7 +56,7 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "%", "Brakes", 0.90, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.90, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"stepDis":1,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -142,7 +142,7 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "%", "Brakes", 0.82, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.82, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"stepDis":1,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -228,7 +228,7 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"stepDis":1,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -314,7 +314,7 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
 		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"stepDis":1,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],

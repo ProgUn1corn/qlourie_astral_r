@@ -1,11 +1,12 @@
 local M = {}
 local pulleyRatio = 2.11
 local sampleAlternatorRPM = 8329 * 60 / 36
+local fadeRPM, fadeSeconds, fullThrottleHoldSeconds = 6500, 0.08, 1
 local vehicleId, cameraName, cameraNode, gain
 local emitter
-local rpm, fullThrottle, replay
-local fullThrottleSince
-local simTime = 0
+local rpm, replay
+local brakeDown, fadeStart = false, nil
+local level, simTime = 0, 0
 
 local function release()
   if emitter and simObjectExists(emitter) then emitter:delete() end
@@ -15,7 +16,8 @@ end
 local function clear()
   release()
   vehicleId, cameraName, cameraNode, gain = nil, nil, nil, nil
-  fullThrottleSince, simTime = nil, 0
+  brakeDown, fadeStart = false, nil
+  level, simTime = 0, 0
 end
 
 local function bind(id)
@@ -36,14 +38,25 @@ local function bind(id)
 end
 
 -- The microphone belongs to the current view, even if another camera recorded the run.
-function M.sample(id, engineRPM, pedal, fromReplay)
+function M.sample(id, engineRPM, throttle, brake, fromReplay)
   if fromReplay ~= (core_replay.getState() == "playback") then return end
   if id ~= vehicleId then
     clear()
     bind(id)
   end
-  rpm, fullThrottle, replay = math.abs(engineRPM), pedal >= 1, fromReplay
-  if not fullThrottle then fullThrottleSince = nil end
+  rpm, replay = math.abs(engineRPM), fromReplay
+  brakeDown = brake > 0
+  if brakeDown then
+    level, fadeStart = 1, nil
+  elseif level > 0 and (not fadeStart or simTime < fadeStart) then
+    if throttle > 0 and rpm >= fadeRPM then
+      fadeStart = simTime
+    elseif throttle >= 1 then
+      fadeStart = fadeStart or simTime + fullThrottleHoldSeconds
+    else
+      fadeStart = nil
+    end
+  end
 end
 
 local function createEmitter(position)
@@ -65,8 +78,11 @@ end
 function M.onPreRender(_, dtSim)
   if not vehicleId then return end
   local now = replay and core_replay.getPositionSeconds() or simTime + dtSim
-  if fullThrottle and (not fullThrottleSince or now < simTime) then
-    fullThrottleSince = now
+  if now < simTime then
+    level, fadeStart = brakeDown and 1 or 0, nil
+  elseif fadeStart and now >= fadeStart then
+    level = math.max(0, 1 - (now - fadeStart) / fadeSeconds)
+    if level == 0 then fadeStart = nil end
   end
   simTime = now
 
@@ -82,8 +98,8 @@ function M.onPreRender(_, dtSim)
     emitter:setPosition(position)
   end
   local pitch = rpm * pulleyRatio / sampleAlternatorRPM
-  local volume = gain * (rpm / 6000)
-  local muted = (fullThrottleSince and now - fullThrottleSince >= 1) or (replay and core_replay.state.paused)
+  local volume = gain * (rpm / 6000) * level
+  local muted = replay and core_replay.state.paused
   emitter:setVolumePitchCT(muted and 0 or volume, pitch > 0 and pitch or 1, 0, 0)
 end
 

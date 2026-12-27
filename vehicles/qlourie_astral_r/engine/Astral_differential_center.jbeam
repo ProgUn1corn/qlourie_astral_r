@@ -72,7 +72,7 @@
 	},
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],
-		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"lsd", "lsdPreload":0, "lsdLockCoef":0.5, "lsdRevLockCoef":0.38, "diffTorqueSplit":"$torquesplit", "speedLimitCoef":0, "friction":0.36, "dynamicFriction":0.00028, "torqueLossCoef": 0.08, "uiName":"Center Differential", "defaultVirtualInertia":0.25}]  // Lock and preload follow the active maps
+		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"lsd", "lsdPreload":0, "lsdLockCoef":0.5, "lsdRevLockCoef":0.38, "diffTorqueSplit":"$torquesplit", "speedLimitCoef":0, "friction":0.36, "dynamicFriction":0.00028, "torqueLossCoef": 0.095, "uiName":"Center Differential", "defaultVirtualInertia":0.25}]  // Lock and preload follow the active maps
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

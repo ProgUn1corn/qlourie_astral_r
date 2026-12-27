@@ -196,7 +196,7 @@
 	],
 	"controller": [
 		["fileName"],
-		["alternatorWhine", {"camera":"POV1", "gainDb":-16}]
+		["alternatorWhine", {"camera":"POV1", "gainDb":-21}]
 	],
 	"camerasInternal":[
 		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],

@@ -15,8 +15,9 @@ end
 
 function M.updateGFX()
   if not engine or not playerInfo.anyPlayerSeated then return end
-  obj:queueGameEngineLua(string.format("extensions.astralOnboardAudio.sample(%d,%.3f,%.17g,false)",
-    obj:getID(), engine.outputAV1 * avToRPM, electrics.values.throttle_input or 0))
+  local e = electrics.values
+  obj:queueGameEngineLua(string.format("extensions.astralOnboardAudio.sample(%d,%.3f,%.17g,%.17g,false)",
+    obj:getID(), engine.outputAV1 * avToRPM, e.throttle_input or 0, e.brake_input or 0))
 end
 
 return M
