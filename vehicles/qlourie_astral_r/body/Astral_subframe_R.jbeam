@@ -31,8 +31,8 @@
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$toe_R", "range", "mm", "Subframes", 0, -0.003, 0.003, "Track Rod Length", "toe_R", {"stepDis":0.1,"subCategory":"Rear Alignment","minDis":-3,"maxDis":3}],
 		["$camber_R", "range", "mm", "Subframes", 0, -0.002, 0.002, "Camber Spacer", "camber_R", {"stepDis":0.4,"subCategory":"Rear Alignment","minDis":-2,"maxDis":2}],
-		["$bumpsteer_R", "range", "mm", "Subframes", 0.0, -0.002, 0.002, "Bumpsteer Spacer", "bumpsteer_R", {"stepDis":1,"minDis":-2,"maxDis":2,"subCategory":"Rear Alignment"}],
-		["$armMount_R", "range", "L/H", "Subframes", 0, 0, 0.01, "Control Arm Mounting Point", "armMount_R", {"stepDis":1,"minDis":0,"maxDis":1,"subCategory":"Rear Alignment"}],
+		["$bumpsteer_R", "range", "mm", "Subframes", 0.0, -0.002, 0.002, "Bump Steer Spacer", "bumpsteer_R", {"stepDis":1,"minDis":-2,"maxDis":2,"subCategory":"Rear Alignment"}],
+		["$armMount_R", "range", "L/H", "Subframes", 0, 0, 0.01, "Rear Arm Mounting Height", "armMount_R", {"stepDis":1,"minDis":0,"maxDis":1,"subCategory":"Rear Alignment"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -562,7 +562,7 @@
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$arb_R", "range", "Unit", "Subframes", 3262, 500, 10000, "ARB Stiffness", "arb_R", {"stepDis":1, "subCategory":"Rear Anti-Roll Bar"}]
+		["$arb_R", "range", "Nm/rad", "Subframes", 3262, 500, 10000, "ARB Stiffness", "arb_R", {"stepDis":1, "subCategory":"Rear Anti-Roll Bar"}]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],

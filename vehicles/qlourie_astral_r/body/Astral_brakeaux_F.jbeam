@@ -2,7 +2,7 @@
 "Astral_brake_caliper_F_3238": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"32/38 mm",
+		"name":"4-Piston 32/38mm",
 		"value":0
 	},
 	"slotType" : "Astral_brake_caliper_F",
@@ -54,7 +54,7 @@
 "Astral_brake_pad_F_tarmac": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeA",
+		"name":"Type A",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",
@@ -67,7 +67,7 @@
 "Astral_brake_pad_F_support": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeB",
+		"name":"Type B",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",
@@ -80,7 +80,7 @@
 "Astral_brake_pad_F_gravel": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeC",
+		"name":"Type C",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_F",

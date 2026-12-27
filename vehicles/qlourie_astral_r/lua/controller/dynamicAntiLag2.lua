@@ -5,7 +5,6 @@
 local M = {type = "auxiliary"}
 local engine, config, setting
 local armed, elapsed
-local names = {[0] = "Off", "Soft", "Medium", "Aggressive"}
 local level = 0
 
 -- Called by the turbo at the same fixed step as the shaft and both air volumes.
@@ -105,7 +104,7 @@ function M.init(data)
 end
 
 function M.displayState()
-  guihooks.message("ALS: " .. names[level], 2, "vehicle.ALS.map")
+  guihooks.message("vehicle.astral.als." .. level, 2, "vehicle.ALS.map")
 end
 
 function M.setParameters(parameters)

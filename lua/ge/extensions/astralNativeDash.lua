@@ -19,7 +19,7 @@ local roadIndicators = {
   {signal = "lowbeam",  glyph = "\xEE\xB3\xA2", color = "green"},
   {signal = "highbeam", glyph = "\xEE\xB2\xAB", color = "blue"},
 }
-local adjustmentTitles = {map = "ENGINE MAP", boost = "BOOST LEVEL", launchPreset = "LAUNCH CONTROL", hybridKit = "E-KIT"}
+local adjustmentTitles = {map = "ENGINE MAP", boost = "BOOST TRIM", launchPreset = "LAUNCH CONTROL", hybridKit = "E-KIT"}
 local pairedAdjustments = {
   centerDiff = {title = "CENTER DIFF", left = "THR", right = "BRAKE", leftSide = "throttle", rightSide = "brake"},
   hybridMaps = {title = "HYBRID MAPS", left = "E-BOOST", right = "E-REGEN", leftSide = "boost", rightSide = "regen"},
@@ -68,7 +68,7 @@ local function build(page, hybrid, centerDiff, palette, offset)
   local pair = pairedAdjustments[page]
   local title = adjustmentTitles[page] or (pair and pair.title)
   if title or page == "launch" then
-    add(text(title or "", 32, 8, 736, 88, 72, "center"), page == "launch" and "launchTitle" or nil)
+    add(text(title or "", 32, 8, 736, 88, page == "launch" and 60 or 72, "center"), page == "launch" and "launchTitle" or nil)
     add(box(32, 88, 736, 2, line))
   end
 
@@ -169,7 +169,7 @@ local function build(page, hybrid, centerDiff, palette, offset)
     add(box(0, 132, 440, 284, palette.background), "panel")
     add(box(440, 132, 2, 284, line))
     add(text("", 24, 183, 416, 220, 182, "center"), "preset")
-    add(text("", 444, 176, 326, 84, 68, "center"), "torquePercent")
+    add(text("", 444, 176, 326, 84, 44, "center"), "torquePercent")
     add(text("", 444, 292, 326, 112, 92, "center"), "limit")
   elseif pair then
     add(box(399, 124, 2, 264, line))
@@ -375,15 +375,15 @@ local function appendPage(d, offset)
     f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
     f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
   elseif d.page == "launch" then
-    f.launchTitle.text = (d.state == "ready" or d.state == "releasing") and "RELEASE OK" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
+    f.launchTitle.text = d.state == "ready" and "RELEASE HANDBRAKE" or d.state == "releasing" and "HANDBRAKE RELEASED" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
     f.panel.color = d.lit and red or palette.background
     f.preset.text = "LC " .. d.preset
-    f.torquePercent.text = d.torquePercent and string.format("TQ %d%%", d.torquePercent) or "RPM"
+    f.torquePercent.text = d.torquePercent and string.format("TQ LIMIT %d%%", d.torquePercent) or "RPM"
     f.limit.text = tostring(d.limit)
   elseif d.page == "map" then
     f.value.text = "MAP " .. d.map
   elseif d.page == "boost" then
-    f.value.text = string.format("%d mBar", -d.trim)
+    f.value.text = string.format("%d mbar", -d.trim)
   elseif d.page == "launchPreset" then
     f.value.text = "LC " .. d.preset
   elseif d.page == "hybridKit" then

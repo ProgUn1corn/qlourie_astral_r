@@ -35,10 +35,8 @@ Use the language selector on the first preset tab to switch between English and 
 | 主题 | 从这里开始 |
 |---|---|
 | 涡轮和 ALS | [工作原理与分车型标定](analytics/turbo_flow.md) 对照节前和歧管压力、轴速、发车与点火限转，列出实车依据、估算参数和离线结果。 |
-| 2021 年柏油遥测 | [RC1 与 WRC17](analytics/rc1_2021_tarmac.md) 和 [RC2 与 Rally2](analytics/rc2_2021_tarmac.md) 分别讨论空力、传动和制动，实车数据的覆盖范围不同。 |
-| 砂石胎回抓 | [WRC17 意大利与 Fafe](analytics/gravel/wrc17_gravel_gx.md) 比较跨路面和连续柏油上的出弯，附[意大利 50 Hz 遥测](analytics/gravel/italy_50hz.csv)。 |
-| 柏油小跳 | [阻尼和限位](analytics/suspension/tarmac-small-jumps.md) 比较限位介入时机、做功和前塔回升。 |
-| 柏油重跳 | [护板与二次离地](analytics/suspension/wrc17-guard-mounts.md) 对照整底板、中央通道、前后轴先落和 Vivace，附时序图及原始数据包。 |
+| 赛段遥测 | [各配置赛段对比](analytics/release_stage_analysis.md) 汇总各组别的驾驶输入、弯速、换挡和制动数据。 |
+| RX 圈速 | [RX1 与 RX3](analytics/rx1_rx3.md) 对比两条赛道上的圈速和驾驶输入。 |
 
 ## 手册与版本
 

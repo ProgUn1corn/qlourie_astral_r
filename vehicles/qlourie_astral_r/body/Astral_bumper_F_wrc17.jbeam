@@ -14,7 +14,7 @@
 	"slots2":[
 		["name"               , "allowTypes"           , "denyTypes", "default"            , "description"],
 		["Astral_lip_wrc17"   , ["Astral_lip_wrc17"]   , []         , "Astral_lip_wrc17"   , "Front Lip"],
-		["Astral_diveplane"   , ["Astral_diveplane"]   , []         , "Astral_diveplane"   , "Front Dive Plane"],
+		["Astral_diveplane"   , ["Astral_diveplane"]   , []         , "Astral_diveplane"   , "Front Diveplane"],
 		["Astral_grille_wrc17", ["Astral_grille_wrc17"], []         , "Astral_grille_wrc17", "Front Grille"],
 	],
 	"flexbodies": [

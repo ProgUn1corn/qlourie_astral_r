@@ -22,18 +22,18 @@
   "Performance Class":"8",
   "Population":0,
   "Power":227,
-  "PowerPeakRPM":"7950 - 8500",
+  "PowerPeakRPM":"8000 - 8500",
   "Propulsion":"ICE",
   "Top Speed":46.38888888888889,
-  "Torque":210,
-  "TorquePeakRPM":"5600 - 7350",
+  "Torque":204,
+  "TorquePeakRPM":"5500 - 7950",
   "Transmission":"Sequential",
   "Value":900000,
   "Weight":1000,
   "Weight/Power":4.405,
   "Years":{
-    "max":2025,
-    "min":2028
+    "max":2028,
+    "min":2025
   },
   "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.RX"
 }

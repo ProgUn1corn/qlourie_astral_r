@@ -221,7 +221,7 @@
 		["Astral_block_rx"          , ["Astral_block_rx"]          , []         , "Astral_block_rx"                      , "Engine Block"     , {"coreSlot": true}],
 		["Astral_oilpan_rx"         , ["Astral_oilpan_rx"]         , []         , "Astral_engine_2.0_oilpan"             , "Oil Pan"          , {"coreSlot": true}],
 		["Astral_exhaust"           , ["Astral_exhaust"]           , []         , "Astral_exhaust"                       , "Exhaust"],
-		["Astral_transmission"      , ["Astral_transmission"]      , []         , "Astral_transmission_sequential_rally2", "Transmission"],
+		["Astral_transmission"      , ["Astral_transmission"]      , []         , "Astral_transmission_sequential_6", "Transmission"],
 		["Astral_fueltank"          , ["Astral_fueltank"]          , []         , "Astral_fueltank"                      , "Fuel Tank"],
 		["Astral_radiator"          , ["Astral_radiator"]          , []         , "Astral_radiator_wrc17"                , "Radiator"],
 	],

@@ -11,7 +11,7 @@
 	},
 	"slots2"	: [
 		["name"             , "allowTypes"         , "denyTypes", "default"                , "description"],
-		["Astral_seat"      , ["Astral_seat"]      , []         , "Astral_seat2"           , "Driver and Seat"],
+		["Astral_seat"      , ["Astral_seat"]      , []         , "Astral_seat2"           , "Seats and Crew"],
 		["Astral_pedal"     , ["Astral_pedal"]     , []         , "Astral_pedal"           , "Pedal Box"             , {"coreSlot":true}],
 		["Astral_onboard"   , ["Astral_onboard"]   , []         , "Astral_onboard"         , "Onboard Camera"],
 		["Astral_handbrake" , ["Astral_handbrake"] , []         , "Astral_handbrake"       , "Handbrake"],
@@ -19,7 +19,7 @@
 		["Astral_shifter"   , ["Astral_shifter"]   , []         , "Astral_shifter_paddle"  , "Shifter"            , {"coreSlot":true}],
 		["Astral_spare"     , ["Astral_spare"]     , []         , ""                       , "Spare Wheel"],
 		["Astral_gauge"     , ["Astral_gauge"]     , []         , "Astral_gauge_rally"     , "Gauge"],
-		["Astral_tools"     , ["Astral_tools"]     , []         , "Astral_tools_15"        , "Crew Weight Ballast"],
+		["Astral_tools"     , ["Astral_tools"]     , []         , "Astral_tools_10"        , "Tools and Ballast"],
 		["Astral_dummy"     , ["Astral_dummy"]     , []         , ""                       , "Test Equipment"],
 		["soundscape_horn"  , ["soundscape_horn"]  , []         , "soundscape_horn_6"      , "Horn"]
 	],
@@ -185,7 +185,7 @@
 "Astral_onboard":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeA",
+		"name":"Type A",
 		"value":320
 	},
 	"slotType" : "Astral_onboard",
@@ -196,7 +196,7 @@
 	],
 	"controller": [
 		["fileName"],
-		["alternatorWhine", {"camera":"POV1", "gainDb":-18}]
+		["alternatorWhine", {"camera":"POV1", "gainDb":-16}]
 	],
 	"camerasInternal":[
 		["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
@@ -254,7 +254,7 @@
 "Astral_onboard_B":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeB",
+		"name":"Type B",
 		"value":320
 	},
 	"slotType" : "Astral_onboard",
@@ -322,7 +322,7 @@
 	"slotType" : "Astral_tools",
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$crewTools", "range", "kg", "Chassis and Interior", 10, 5, 15, "Crew Ballast Weight", "crewTools", {"stepDis":5,"subCategory":"ui.vehicleconfig.variables.category.Weight"}],  // Affects unsprung mass and thermals
+		["$crewTools", "range", "kg", "Chassis and Interior", 10, 5, 15, "Tool Kit Weight", "crewTools", {"stepDis":5,"subCategory":"ui.vehicleconfig.variables.category.Weight"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -596,6 +596,7 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$driver", "range", "kg", "Chassis and Interior", 80, 70, 100, "Driver Weight", "driver", {"stepDis":0.5, "subCategory":"ui.vehicleconfig.variables.category.Weight"}],
+		["$coDriver", "range", "kg", "Chassis and Interior", 80, 70, 100, "Co-Driver Weight", "coDriver", {"stepDis":0.5, "subCategory":"ui.vehicleconfig.variables.category.Weight"}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -610,7 +611,7 @@
 		["a50",  0.330, 0.135, 0.321],
 		{"nodeWeight":20},
 		["driverref",  0.330, 0.245, 0.755],
-		{"nodeWeight":"$=$driver-20-1"},
+		{"nodeWeight":"$=$coDriver-20-1"},
 		{"group":["Astral_copilot"]},
 		["a49", -0.330, 0.135, 0.241],
 		{"nodeWeight":20},
@@ -687,7 +688,7 @@
 "Astral_copilot":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"Rally Copilot",
+		"name":"Rally Co-driver",
 		"value":320
 	},
 	"slotType" : "Astral_copilot",
@@ -1247,7 +1248,7 @@
 "Astral_spare_gravel2":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"2 Gravel Spare Wheel",
+		"name":"2 Gravel Spare Wheels",
 		"value":320
 	},
 	"slotType" : "Astral_spare",
@@ -1358,7 +1359,7 @@
 "Astral_spare_tarmac2":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"2 Tarmac Spare Wheel",
+		"name":"2 Tarmac Spare Wheels",
 		"value":320
 	},
 	"slotType" : "Astral_spare",
@@ -1469,7 +1470,7 @@
 "Astral_spare_arctic2":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"2 Arctic Spare Wheel",
+		"name":"2 Arctic Spare Wheels",
 		"value":320
 	},
 	"slotType" : "Astral_spare",
@@ -1534,7 +1535,7 @@
 "Astral_gauge_rally":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeA",
+		"name":"Type A",
 		"value":320
 	},
 	"slotType" : "Astral_gauge",
@@ -1574,7 +1575,7 @@
 "Astral_gauge_rx":{
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeB",
+		"name":"Type B",
 		"value":320
 	},
 	"slotType" : "Astral_gauge",

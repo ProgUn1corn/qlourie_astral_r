@@ -161,7 +161,7 @@
     "$lrsShim_R":0,
     "$lsdpreload_F":35,
     "$lsdpreload_R":60,
-    "$maxPressure":0.90,
+    "$maxPressure":0.92,
     "$preloadMultiplier_C":25,
     "$pwrStrMul":1,
     "$rearPSI":29,

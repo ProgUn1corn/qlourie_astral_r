@@ -28,9 +28,9 @@ angular.module("beamng.apps").directive("astralHybrid", function () {
         scope.boostKW = Math.max(0, power)
         scope.regenKW = Math.max(0, -power)
         scope.soc = Math.round(e.astralHybridSOC * 100)
-        scope.driveMode = driveModeLabels[e.astralHybridDriveMode]
         const status = e.astralHybridReleaseStatus
         scope.stage = !!status
+        scope.driveMode = !scope.stage && e.astralHybridDriveMode === "hybrid" ? "ICE + REGEN" : driveModeLabels[e.astralHybridDriveMode]
         scope.boostFill = scope.regenFill = 0
         if (scope.stage) {
           const target = e.astralHybridRegenTargetKJ

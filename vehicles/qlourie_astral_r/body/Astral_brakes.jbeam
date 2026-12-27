@@ -15,7 +15,7 @@
 		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
 		["Astral_brake_F"        , ["Astral_brake_F"]        , []         , "Astral_brake_F_300"           , "Front Brake Disc"       , {"coreSlot":true}],
 		["Astral_brake_pad_F"    , ["Astral_brake_pad_F"]    , []         , "Astral_brake_pad_F_gravel"    , "Front Brake Pads"       , {"coreSlot":true}],
-		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+		["Astral_brake_caliper_F", ["Astral_brake_caliper_F"], []         , "Astral_brake_caliper_F_3238"  , "Front Brake Calipers"   , {"coreSlot":true}],
 	]
 },
 "Astral_brake_assembly_R": {
@@ -29,7 +29,7 @@
 		["name"                  , "allowTypes"              , "denyTypes", "default"                      , "description"],
 		["Astral_brake_R"        , ["Astral_brake_R"]        , []         , "Astral_brake_R_300"           , "Rear Brake Disc"        , {"coreSlot":true}],
 		["Astral_brake_pad_R"    , ["Astral_brake_pad_R"]    , []         , "Astral_brake_pad_R_gravel"    , "Rear Brake Pads"        , {"coreSlot":true}],
-		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "4-Piston Brake Calipers", {"coreSlot":true}],
+		["Astral_brake_caliper_R", ["Astral_brake_caliper_R"], []         , "Astral_brake_caliper_R_3238"  , "Rear Brake Calipers"    , {"coreSlot":true}],
 	]
 },
 "Astral_brake_F_300": {
@@ -55,8 +55,8 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
-		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "", "Brakes", 0.90, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.90, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -141,8 +141,8 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
-		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "", "Brakes", 0.82, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.82, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -227,8 +227,8 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
-		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
@@ -313,8 +313,8 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$brakeThickness_F", "range", "mm", "Brakes", 1, 0.95, 1.05, "Front Brake Disc Thickness", "brakeThickness_F", {"stepDis":1,"minDis":31,"maxDis":33,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],  // Affects unsprung mass and thermals
-		["$brakeBias", "range", "", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
-		["$maxPressure", "range", "", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$brakeBias", "range", "%", "Brakes", 0.50, 0.35, 0.65, "Balance Bar", "brakeBias", {"stepDis":1,"minDis":35,"maxDis":65,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
+		["$maxPressure", "range", "%", "Brakes", 0.9, 0.69, 1, "Max Pedal Force", "maxPressure", {"minDis":69,"maxDis":100,"subCategory":"ui.vehicleconfig.variables.category.Brakes"}],
 	],
 	"pressureWheels":[
 		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],

@@ -59,7 +59,7 @@ end
 function M.start()
   if run then return M.status() end
   local battery = energyStorage.getStorage("astralHybridBattery")
-  if not battery or electrics.values.astralHybridFitted ~= 1 then return "Select the Rally1 hybrid vehicle first" end
+  if not battery or electrics.values.astralHybridFitted ~= 1 then return "Select Rally1 HY first." end
   local hybrid = controller.getController("astralHybrid")
   if not hybrid or not hybrid.getReleaseTelemetry then return "Reload the vehicle to enable per-boost telemetry" end
   local stem = "hybrid_stage_" .. os.date("%Y%m%d_%H%M%S") .. "_" .. obj:getID()

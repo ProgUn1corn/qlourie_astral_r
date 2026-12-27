@@ -2,7 +2,7 @@
 "Astral_brake_caliper_R_3238": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"32/38 mm",
+		"name":"4-Piston 32/38mm",
 		"value":0
 	},
 	"slotType" : "Astral_brake_caliper_R",
@@ -54,7 +54,7 @@
 "Astral_brake_pad_R_tarmac": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeA",
+		"name":"Type A",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_R",
@@ -67,7 +67,7 @@
 "Astral_brake_pad_R_support": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeB",
+		"name":"Type B",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_R",
@@ -80,7 +80,7 @@
 "Astral_brake_pad_R_gravel": {
 	"information":{
 		"authors":"Un1corn",
-		"name":"TypeC",
+		"name":"Type C",
 		"value":500
 	},
 	"slotType" : "Astral_brake_pad_R",
@@ -99,7 +99,7 @@
 	"slotType" : "Astral_Bbrake_cylinder",
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
-		["$hbLever", "range", "P", "Brakes", 0.76, 0.62, 0.90, "Cylinder Rod Mounting Point", "hbLever", {"stepDis":1,"minDis":1,"maxDis":3,"subCategory":"ui.vehicleconfig.slot.description.Handbrake"}],
+		["$hbLever", "range", "P", "Brakes", 0.76, 0.62, 0.90, "Handbrake Pushrod Position", "hbLever", {"stepDis":1,"minDis":1,"maxDis":3,"subCategory":"ui.vehicleconfig.slot.description.Handbrake"}],
 	],
 	"components": {
 		"brakes":{

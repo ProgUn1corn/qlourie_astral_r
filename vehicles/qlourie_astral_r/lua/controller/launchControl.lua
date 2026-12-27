@@ -90,8 +90,8 @@ end
 
 local function updateSimpleControlButtons()
   local preset = presets[presetIndex]
-  local label = string.format("LC%d: %d RPM", presetIndex, preset.rpm)
-  if preset.torquePercent then label = label .. string.format(" / %d%%", preset.torquePercent) end
+  local label = string.format("LC %d  %d RPM", presetIndex, preset.rpm)
+  if preset.torquePercent then label = label .. string.format("  TQ %d%%", preset.torquePercent) end
   extensions.ui_simplePowertrainControl.setButton(
     "astralLaunchPreset", label, "astral_launch_" .. presetIndex, state ~= "off" and "FF2701" or "343434", nil,
     "controller.getControllerSafe('launchControl').nextPreset()"
@@ -152,7 +152,7 @@ local function setState(nextState)
   if state == "armed" then
     showPresetMessage("vehicle.astral.launch.active")
   elseif state == "standby" then
-    guihooks.message({txt = "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", handbrakeThreshold * 100)}}, 2, "vehicle.astral.launch")
+    guihooks.message({txt = handbrakeThreshold == 0 and "vehicle.astral.launch.pullHandbrake" or "vehicle.astral.launch.standby", context = {preset = presetIndex, threshold = string.format("%g", handbrakeThreshold * 100)}}, 2, "vehicle.astral.launch")
   elseif state == "ready" then
     guihooks.message({txt = "vehicle.astral.launch.ready", context = {preset = presetIndex}}, 2, "vehicle.astral.launch")
   end

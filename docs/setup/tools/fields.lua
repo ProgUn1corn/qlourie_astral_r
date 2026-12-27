@@ -69,7 +69,8 @@ end
 local function crewNotes(parts, variables)
   local seat, kg = parts.Astral_seat, rawValue(variables, 'driver')
   if seat == 'Astral_seat2' and kg then
-    return format('车手 %g kg，领航员 %g kg。', kg, kg), format('Driver %g kg, co-driver %g kg.', kg, kg)
+    local coDriver = rawValue(variables, 'coDriver') or 80
+    return format('车手 %g kg，领航员 %g kg。', kg, coDriver), format('Driver %g kg, co-driver %g kg.', kg, coDriver)
   elseif seat == 'Astral_seat' and kg then
     return format('单座，车手 %g kg。', kg), format('Single seat, driver %g kg.', kg)
   elseif seat == 'Astral_seat2_occupant' then
@@ -103,9 +104,11 @@ local function shimNotes(result, zh, en)
     return format('%s%.1f', step.rodPerShim < 0 and '∓' or '±', n / 10)
   end
   local shim = result.variables['$camber_F'].step * 1000
+  zh[#zh + 1] = '调整外倾垫片时，加厚看上方符号，减薄看下方符号。'
+  en[#en + 1] = 'Use the top sign for thicker shims, the bottom for thinner shims.'
   for n = 1, 2 do
     zh[#zh + 1] = format('外倾垫片 ±%g mm，转向杆前 %s mm，后 %s mm。', shim*n, rod(f,n), rod(r,n))
-    en[#en + 1] = format('Camber shim ±%g mm, tie-rod F %s mm, R %s mm.', shim*n, rod(f,n), rod(r,n))
+    en[#en + 1] = format('Camber shim ±%g mm, tie rod F %s mm, R %s mm.', shim*n, rod(f,n), rod(r,n))
   end
 end
 
@@ -131,10 +134,10 @@ local function fillMeasurements(result, side, rim, put, zh, en)
   if step then
     local degrees = math.abs(step.degrees)
     local mm = math.sin(math.rad(degrees)) * rim
-    zh[#zh + 1] = format('%s转向杆 %+.1f mm，单轮%s %.2f mm（%.3f°）。',
-      front and '前' or '后', step.step_mm, step.degrees >= 0 and '内收' or '外张', mm, degrees)
-    en[#en + 1] = format('%s tie-rod %+.1f mm, toe %s %.2f mm (%.3f°) per wheel.',
-      front and 'Front' or 'Rear', step.step_mm, step.degrees >= 0 and 'in' or 'out', mm, degrees)
+    zh[#zh + 1] = format('%s转向杆 %+.1f mm，单轮向%s变化 %.2f mm（%.3f°）。',
+      front and '前' or '后', step.step_mm, step.degrees >= 0 and '内' or '外', mm, degrees)
+    en[#en + 1] = format('%s tie rod %+.1f mm, toe changes %.2f mm %s (%.3f°) per wheel.',
+      front and 'Front' or 'Rear', step.step_mm, mm, step.degrees >= 0 and 'in' or 'out', degrees)
   end
 end
 
@@ -194,6 +197,7 @@ function M.build(result, vdata)
     local tyre = nameContext(part(slot))
     local brand = tyre.type and tyre.type.ctx and tyre.type.ctx.brand
     if brand then brand = brand:match('([^.]+)$'):gsub('^Terrastride ', '') end
+    if brand == 'Flux' and not tyre.compound then brand = 'Flux HYB11' end
     axle(26 + offset, brand and (tyre.compound and brand .. ' ' .. tyre.compound or brand))
     local size = slot and slot:match('([^_]+)$')
     axle(27 + offset, tyre.size and size and tyre.size .. ' / ' .. size)

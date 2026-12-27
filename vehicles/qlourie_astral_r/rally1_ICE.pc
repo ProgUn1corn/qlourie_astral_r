@@ -153,7 +153,7 @@
     "$hbRelease":0.4,
     "$lsdpreload_F":35,
     "$lsdpreload_R":60,
-    "$maxPressure":0.90,
+    "$maxPressure":0.92,
     "$pwrStrMul":1,
     "$rearPSI":29,
     "$steer_center_F":0,

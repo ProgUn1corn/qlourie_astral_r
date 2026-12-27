@@ -8,12 +8,12 @@
 	"slots2": [
 		["name"               , "allowTypes"           , "denyTypes", "default"                  , "description"],
 		["Astral_halfshafts_F", ["Astral_halfshafts_F"], []         , "Astral_halfshafts_F"      , "Front Halfshafts"],
-		["Astral_ramp_F"      , ["Astral_ramp_F"]      , []         , "Astral_ramp_F_5072"       , "Front Ramp Set"   , {"coreSlot":true}]
+		["Astral_ramp_F"      , ["Astral_ramp_F"]      , []         , "Astral_ramp_F_m"       , "Front Ramp Set"   , {"coreSlot":true}]
 	],
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$lsdpreload_F", "range", "Nm", "Differentials", 60, 0, 120, "Preload Torque", "lsdpreload_F", {"stepDis":5, "subCategory":"Front"}],
-		["$frictionFace_F", "range", "Faces", "Differentials", 6, 4, 6, "Friction Face", "frictionFace_F", {"stepDis":1, "subCategory":"Front"}]
+		["$frictionFace_F", "range", "Faces", "Differentials", 6, 4, 6, "Friction Faces", "frictionFace_F", {"stepDis":1, "subCategory":"Front"}]
 	],
 	"powertrain" : [
 		["type", "name", "inputName", "inputIndex"],

@@ -328,9 +328,9 @@ try {
     $values['B2'] = $title.Trim()
     $template = Join-Path $setupDir ('setup_sheet_' + $data.model + '.xlsx')
     $saved = Save-Setup $template $data $values $outputPath ([bool]$opts.output) ([bool]$opts.Force)
-    Write-Host ('Stops: {0} low, {1} high, {2} mixed, {3} rejected. Rolling samples: {4}' -f $data.lowN, $data.highN, $data.mixedN, ($data.invalidN + $data.outlierN), $data.rollingN)
+    Write-Host ('Tire positions at rest: {0} low, {1} high, {2} mixed front/rear, {3} rejected. Rolling samples: {4}' -f $data.lowN, $data.highN, $data.mixedN, ($data.invalidN + $data.outlierN), $data.rollingN)
     if (!$data.rollingN) { Write-Warning 'No 15 km/h reference. Static ride height passed all checks.' }
-    Write-Host ('Ride height {0:F1} / {1:F1} mm' -f $values.D7, $values.F7)
+    Write-Host ('Ride height (front / rear) {0:F1} / {1:F1} mm' -f $values.D7, $values.F7)
     Write-Host "Saved $saved"
 } catch {
     [Console]::Error.WriteLine('Setup sheet: ' + $_.Exception.Message)

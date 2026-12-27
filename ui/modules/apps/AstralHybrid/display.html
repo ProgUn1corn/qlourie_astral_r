@@ -5,7 +5,7 @@
     <g font-size="12" font-weight="bold" fill="#bdc8cd">
       <text x="14" y="19">{{stage ? 'STAGE' : 'ROAD'}}</text>
       <text x="70" y="19">{{driveMode}}</text>
-      <text ng-if="stage && pack.astralHybridKitLockSeconds > 0" x="252" y="19" text-anchor="end">OFF {{pack.astralHybridKitLockSeconds}} s</text>
+      <text ng-if="stage && pack.astralHybridKitLockSeconds > 0" x="252" y="19" text-anchor="end">KIT OFF {{pack.astralHybridKitLockSeconds}} s</text>
       <text x="310" y="19" text-anchor="end">KIT {{pack.astralHybridKitMap}}</text>
     </g>
     <!-- Clip each background and its dark text at the same energy level. -->

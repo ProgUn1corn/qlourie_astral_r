@@ -22,9 +22,9 @@
 		["$engineMapThrottle4", "range", " ", "Engine Maps", 2, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 4", "stepDis": 1}],
 		["$engineMapALS5", "range", " ", "Engine Maps", 3, 0, 3, "ALS", "engineMapALS", {"subCategory": "Engine Map 5", "stepDis": 1}],
 		["$engineMapThrottle5", "range", " ", "Engine Maps", 3, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 5", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6900, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6900, 5500, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 90, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -38,7 +38,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.95},
-				{"name":"Subtle Linear", "a":0.25, "k":-0.55},
+				{"name":"Moderate", "a":0.25, "k":-0.55},
 				{"name":"Aggressive", "a":0.1, "k":1}
 			]
 		}]
@@ -221,7 +221,7 @@
 		"ECU": {
 			"shiftlights": { // Red lead (rpm): 350 on the first upshift, 150 on the last, 250 otherwise.
 				"A":[3000, 6780, 7070, 7160, 7220, 7310, 8500], // N, 1, 2, 3, 4, 5, 6
-				"B":[3000, 6940, 7390, 7170, 7180, 7280, 8500], // TypeB
+				"B":[3000, 6940, 7390, 7170, 7180, 7280, 8500], // Type B
 				"rpmRange":[0, 300, 300, 300, 300, 300, 250] // N, 1, 2, 3, 4, 5, 6
 			}
 		},
@@ -287,9 +287,9 @@
 		["$engineMapThrottle4", "range", " ", "Engine Maps", 2, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 4", "stepDis": 1}],
 		["$engineMapALS5", "range", " ", "Engine Maps", 3, 0, 3, "ALS", "engineMapALS", {"subCategory": "Engine Map 5", "stepDis": 1}],
 		["$engineMapThrottle5", "range", " ", "Engine Maps", 3, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 5", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7800, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7800, 5500, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -303,7 +303,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.95},
-				{"name":"Subtle Linear", "a":0.25, "k":-0.55},
+				{"name":"Moderate", "a":0.25, "k":-0.55},
 				{"name":"Aggressive", "a":0.1, "k":1}
 			]
 		}]
@@ -485,7 +485,7 @@
 		"ECU": {
 			"shiftlights": { // Red lead (rpm): 350 on the first upshift, 150 on the last, 250 otherwise.
 				"A":[3000, 7300, 7600, 7370, 7710, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 7480, 7600, 7610, 7710, 8500], // TypeB
+				"B":[3000, 7480, 7600, 7610, 7710, 8500], // Type B
 				"rpmRange":[0, 300, 300, 300, 300, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -549,9 +549,9 @@
 		["$engineMapThrottle4", "range", " ", "Engine Maps", 2, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 4", "stepDis": 1}],
 		["$engineMapALS5", "range", " ", "Engine Maps", 3, 0, 3, "ALS", "engineMapALS", {"subCategory": "Engine Map 5", "stepDis": 1}],
 		["$engineMapThrottle5", "range", " ", "Engine Maps", 3, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 5", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7800, 5500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 7200, 5500, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7500, 5500, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7800, 5500, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -565,7 +565,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.95},
-				{"name":"Subtle Linear", "a":0.25, "k":-0.55},
+				{"name":"Moderate", "a":0.25, "k":-0.55},
 				{"name":"Aggressive", "a":0.1, "k":1}
 			]
 		}]
@@ -747,7 +747,7 @@
 		"ECU": {
 			"shiftlights": { // Red lead (rpm): 350 on the first upshift, 150 on the last, 250 otherwise.
 				"A":[3000, 7490, 7740, 7470, 7830, 8500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 7670, 7740, 7730, 7830, 8500], // TypeB
+				"B":[3000, 7670, 7740, 7730, 7830, 8500], // Type B
 				"rpmRange":[0, 300, 300, 300, 300, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -811,9 +811,9 @@
 		["$engineMapThrottle4", "range", " ", "Engine Maps", 2, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 4", "stepDis": 1}],
 		["$engineMapALS5", "range", " ", "Engine Maps", 3, 0, 3, "ALS", "engineMapALS", {"subCategory": "Engine Map 5", "stepDis": 1}],
 		["$engineMapThrottle5", "range", " ", "Engine Maps", 3, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 5", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4500, 7500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4500, 7500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4500, 7500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4500, 7500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4500, 7500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4500, 7500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 90, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -828,7 +828,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.92},
-				{"name":"Subtle Linear", "a":0.5, "k":-0.45},
+				{"name":"Moderate", "a":0.5, "k":-0.45},
 				{"name":"Aggressive", "a":0.35, "k":1.5}
 			]
 		}]
@@ -1010,8 +1010,8 @@
 		"ECU": {
 			"shiftlights": { // Red lead (rpm): 350 on the first upshift, 150 on the last, 250 otherwise.
 				"A":[3000, 5930, 6190, 6130, 6070, 7500], // N, 1, 2, 3, 4, 5
-				"B":[3000, 6190, 6320, 6000, 6030, 7500], // TypeB
-				"A33":[3000, 6190, 6410, 6350, 6300, 7500], // WRC Kit: TypeA, 33 mm
+				"B":[3000, 6190, 6320, 6000, 6030, 7500], // Type B
+				"A33":[3000, 6190, 6410, 6350, 6300, 7500], // WRC Kit: Type A, 33 mm
 				"rpmRange":[0, 300, 300, 300, 300, 250] // N, 1, 2, 3, 4, 5
 			}
 		},
@@ -1076,9 +1076,9 @@
 		["$engineMapThrottle4", "range", " ", "Engine Maps", 2, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 4", "stepDis": 1}],
 		["$engineMapALS5", "range", " ", "Engine Maps", 3, 0, 3, "ALS", "engineMapALS", {"subCategory": "Engine Map 5", "stepDis": 1}],
 		["$engineMapThrottle5", "range", " ", "Engine Maps", 3, 1, 3, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 5", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6500, 4500, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7000, 4500, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7500, 4500, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6500, 4500, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 7000, 4500, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 7500, 4500, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 90, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -1092,7 +1092,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.92},
-				{"name":"Subtle Linear", "a":0.4, "k":-0.45},
+				{"name":"Moderate", "a":0.4, "k":-0.45},
 				{"name":"Aggressive", "a":0.1, "k":1.5}
 			]
 		}]
@@ -1330,14 +1330,14 @@
 	"variables": [
 		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
 		["$engineMapALS1", "range", " ", "Engine Maps", 0, 0, 2, "ALS", "engineMapALSRX", {"subCategory": "Engine Map 1", "stepDis": 1}],
-		["$engineMapThrottle1", "range", " ", "Engine Maps", 2, 1, 2, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 1", "stepDis": 1}],
+		["$engineMapThrottle1", "range", " ", "Engine Maps", 2, 1, 2, "Throttle Map", "engineMapThrottleRX", {"subCategory": "Engine Map 1", "stepDis": 1}],
 		["$engineMapALS2", "range", " ", "Engine Maps", 1, 0, 2, "ALS", "engineMapALSRX", {"subCategory": "Engine Map 2", "stepDis": 1}],
-		["$engineMapThrottle2", "range", " ", "Engine Maps", 1, 1, 2, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 2", "stepDis": 1}],
+		["$engineMapThrottle2", "range", " ", "Engine Maps", 1, 1, 2, "Throttle Map", "engineMapThrottleRX", {"subCategory": "Engine Map 2", "stepDis": 1}],
 		["$engineMapALS3", "range", " ", "Engine Maps", 2, 0, 2, "ALS", "engineMapALSRX", {"subCategory": "Engine Map 3", "stepDis": 1}],
-		["$engineMapThrottle3", "range", " ", "Engine Maps", 2, 1, 2, "Throttle Map", "engineMapThrottle", {"subCategory": "Engine Map 3", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 5700, 4000, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 5900, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6200, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$engineMapThrottle3", "range", " ", "Engine Maps", 2, 1, 2, "Throttle Map", "engineMapThrottleRX", {"subCategory": "Engine Map 3", "stepDis": 1}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 5700, 4000, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 5900, 4000, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6200, 4000, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 		["$launchTorque1", "range", "%", "Launch Control Maps", 50, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 1", "stepDis": 5}],
 		["$launchTorque2", "range", "%", "Launch Control Maps", 75, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 2", "stepDis": 5}],
 		["$launchTorque3", "range", "%", "Launch Control Maps", 100, 50, 100, "Launch Torque Limit", "launchTorqueLimit", {"subCategory": "Launch Control 3", "stepDis": 5}],
@@ -1351,7 +1351,7 @@
 			"tMap":2,
 			"maps":[
 				{"name":"Progressive", "a":0, "k":-0.97},
-				{"name":"Subtle Linear", "a":0.15, "k":-0.65}
+				{"name":"Moderate", "a":0.15, "k":-0.65}
 			]
 		}]
 	],
@@ -1566,9 +1566,9 @@
 		["$engineMapTorque1", "range", "%", "Engine Maps", 50, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 1", "stepDis": 1}],
 		["$engineMapTorque2", "range", "%", "Engine Maps", 80, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 2", "stepDis": 1}],
 		["$engineMapTorque3", "range", "%", "Engine Maps", 100, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 3", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4000, 8500, "Launch Control RPM", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4000, 8500, "Launch Control RPM", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4000, 8500, "Launch Control RPM", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4000, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4000, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4000, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 	],
 	"slotType" : "Astral_enginemanagement_1",
 	"controller": [

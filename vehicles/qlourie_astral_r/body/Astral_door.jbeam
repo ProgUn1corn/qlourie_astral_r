@@ -8,7 +8,7 @@
 	"slotType" : "Astral_door_R",
 	"slots2"	: [
 		["name"           , "allowTypes"       , "denyTypes", "default"            , "description"],
-		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_BRC", "Right Mirror"]
+		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_wrc17", "Right Mirror"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
@@ -216,7 +216,7 @@
 	"slotType" : "Astral_door_L",
 	"slots2"	: [
 		["name"           , "allowTypes"       , "denyTypes", "default"            , "description"],
-		["Astral_mirror_L", ["Astral_mirror_L"], []         , "Astral_mirror_L_BRC", "Left Mirror"]
+		["Astral_mirror_L", ["Astral_mirror_L"], []         , "Astral_mirror_L_wrc17", "Left Mirror"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
@@ -426,7 +426,7 @@
 	"slotType" : "Astral_door_R",
 	"slots2"	: [
 		["name"           , "allowTypes"       , "denyTypes", "default"            , "description"],
-		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_BRC", "Right Mirror"]
+		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_rally2", "Right Mirror"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
@@ -632,7 +632,7 @@
 	"slotType" : "Astral_door_R",
 	"slots2"	: [
 		["name"           , "allowTypes"       , "denyTypes", "default"            , "description"],
-		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_BRC", "Right Mirror"]
+		["Astral_mirror_R", ["Astral_mirror_R"], []         , "Astral_mirror_R_rally2", "Right Mirror"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
@@ -840,7 +840,7 @@
 	"slotType" : "Astral_door_L",
 	"slots2"	: [
 		["name"           , "allowTypes"       , "denyTypes", "default"            , "description"],
-		["Astral_mirror_L", ["Astral_mirror_L"], []         , "Astral_mirror_L_BRC", "Left Mirror"]
+		["Astral_mirror_L", ["Astral_mirror_L"], []         , "Astral_mirror_L_rally2", "Left Mirror"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],

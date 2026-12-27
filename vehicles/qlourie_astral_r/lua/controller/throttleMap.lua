@@ -18,7 +18,7 @@ local function selectMap(index)
 end
 
 local function displayState()
-	guihooks.message(string.format("Throttle Map: %s (%s)", tMap, maps[tMap].name or tostring(tMap)), 2, "vehicle.throttleMap.map")
+	guihooks.message({txt = "vehicle.astral.throttle." .. tMap}, 2, "vehicle.throttleMap.map")
 end
 
 local function updateGFX(dt)
@@ -43,7 +43,7 @@ local function init(jbeamData)
 	if not maps or #maps == 0 then
 		maps = {
 			{name = "Progressive", a = 0.15, k = -0.88},
-			{name = "Subtle Linear", a = 0.69, k = -0.28},
+			{name = "Moderate", a = 0.69, k = -0.28},
 			{name = "Aggressive", a = 0.59, k = 9.8},
 		}
 	end

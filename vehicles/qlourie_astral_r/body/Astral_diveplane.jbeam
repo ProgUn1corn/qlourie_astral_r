@@ -6,7 +6,7 @@
 			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
 			"ctx":{
 				"prefix":"WRC+",
-				"name":"ui.vehicleconfig.information.name.Astral.Dive Plane",
+				"name":"ui.vehicleconfig.information.name.Astral.Diveplane",
 			},
 		},
 		"value":1000

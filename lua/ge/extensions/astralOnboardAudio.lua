@@ -1,4 +1,6 @@
 local M = {}
+local pulleyRatio = 2.11
+local sampleAlternatorRPM = 8329 * 60 / 36
 local vehicleId, cameraName, cameraNode, gain
 local emitter
 local rpm, fullThrottle, replay
@@ -79,9 +81,10 @@ function M.onPreRender(_, dtSim)
   else
     emitter:setPosition(position)
   end
-  local pitch = rpm / 6000
+  local pitch = rpm * pulleyRatio / sampleAlternatorRPM
+  local volume = gain * (rpm / 6000)
   local muted = (fullThrottleSince and now - fullThrottleSince >= 1) or (replay and core_replay.state.paused)
-  emitter:setVolumePitchCT(muted and 0 or gain * pitch, pitch > 0 and pitch or 1, 0, 0)
+  emitter:setVolumePitchCT(muted and 0 or volume, pitch > 0 and pitch or 1, 0, 0)
 end
 
 function M.onReplayCoreEvent(event)

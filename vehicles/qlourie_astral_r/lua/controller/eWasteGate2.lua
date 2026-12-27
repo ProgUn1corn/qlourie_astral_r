@@ -94,7 +94,7 @@ end
 local function changeBoostTrim(direction)
   trimIndex = clamp(trimIndex + direction, 1, #config.boostTrimStepsMbar)
   controller.getControllerSafe("gauge").displayPopupMessage("boost", nil, 1.6)
-  guihooks.message(string.format("BOOST LEVEL: %d mbar", -config.boostTrimStepsMbar[trimIndex]), 2, "vehicle.boost.trim")
+  guihooks.message({txt = "vehicle.astral.boost.trim", context = {trim = -config.boostTrimStepsMbar[trimIndex]}}, 2, "vehicle.boost.trim")
 end
 
 local function reset()

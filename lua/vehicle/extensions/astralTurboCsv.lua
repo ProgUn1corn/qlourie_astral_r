@@ -98,10 +98,10 @@ function M.start()
   local engine = powertrain.getDevice("mainEngine")
   local turbo = engine and engine.turbocharger
   if not (turbo and turbo.setAstralSample) then
-    return reject("Turbo CSV not started. Select a turboFlow configuration and reload the vehicle (Ctrl+R).")
+    return reject("Select a turbocharged vehicle. Press Ctrl+R to reload it.")
   end
   if turbo.astralSampleVersion ~= sampleVersion then
-    return reject("Turbo CSV version mismatch. Reload the vehicle (Ctrl+R), then start recording again.")
+    return reject("Press Ctrl+R to reload the vehicle, then start recording again.")
   end
   local config = tostring(v.config.partConfigFilename or ""):match("([^/\\]+)%.pc$") or v.data.model or "vehicle"
   local stem = "turbo_" .. config:gsub("[^%w_-]", "_") .. "_" .. os.date("%Y%m%d_%H%M%S") .. "_" .. obj:getID()
