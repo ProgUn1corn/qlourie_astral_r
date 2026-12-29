@@ -142,12 +142,10 @@
 		["dh2r", "a87"],
 		["dh2r", "chs4r"],
 		["dh2r", "a53"],
-		// Damp hinge rotation without pulling the door shut
 		{"beamSpring":0,"beamDamp":420},
 		["dh3r", "a85"],
 		["dh3r", "a87"],
 		["dh3r", "a53"],
-		// Light damping at the longer panel lever arms
 		{"beamSpring":0,"beamDamp":2},
 		["d7r" , "chsc1"],
 		["d8r" , "a21"],
@@ -167,16 +165,13 @@
 		["dh1r", "d7r"],
 		["dh1r", "d6r"],
 		{"breakGroup":""}
-		// Door seal pushes only at release
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
 		["dh1r", "a9", {"beamPrecompression":1.014}],
-		// Door check at 41 and 60 degrees under the panel's weight
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["d6r", "a16", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
 		["d6r", "a16", {"beamPrecompression":1.52,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		// Check strap reaches full travel at 70 degrees
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
 		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
@@ -358,12 +353,10 @@
 		["dh2l", "a84"],
 		["dh2l", "chs4l"],
 		["dh2l", "a54"],
-		// Damp hinge rotation without pulling the door shut
 		{"beamSpring":0,"beamDamp":420},
 		["dh3l", "a86"],
 		["dh3l", "a84"],
 		["dh3l", "a54"],
-		// Light damping at the longer panel lever arms
 		{"beamSpring":0,"beamDamp":2},
 		["d7l" , "chsc1"],
 		["d8l" , "a22"],
@@ -384,16 +377,13 @@
 		["dh1l", "d7l"],
 		["dh1l", "d6l"],
 		{"breakGroup":""}
-		// Door seal pushes only at release
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
 		["dh1l", "a10", {"beamPrecompression":1.014}],
-		// Door check at 41 and 60 degrees under the panel's weight
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["d6l", "a19", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
 		["d6l", "a19", {"beamPrecompression":1.52,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		// Check strap reaches full travel at 70 degrees
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
 		["d6l", "a19", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
@@ -572,12 +562,10 @@
 		["dh2r", "a87"],
 		["dh2r", "chs4r"],
 		["dh2r", "a53"],
-		// Damp hinge rotation without pulling the door shut
 		{"beamSpring":0,"beamDamp":420},
 		["dh3r", "a85"],
 		["dh3r", "a87"],
 		["dh3r", "a53"],
-		// Light damping at the longer panel lever arms
 		{"beamSpring":0,"beamDamp":2},
 		["d7r" , "chsc1"],
 		["d8r" , "a21"],
@@ -597,16 +585,13 @@
 		["dh1r", "d7r"],
 		["dh1r", "d6r"],
 		{"breakGroup":""}
-		// Door seal pushes only at release
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
 		["dh1r", "a9", {"beamPrecompression":1.014}],
-		// Door check at 41 and 60 degrees under the panel's weight
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["d6r", "a16", {"beamPrecompression":1.31,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
 		["d6r", "a16", {"beamPrecompression":1.505,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		// Check strap reaches full travel at 70 degrees
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
 		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
@@ -787,12 +772,10 @@
 		["dh2r", "a87"],
 		["dh2r", "chs4r"],
 		["dh2r", "a53"],
-		// Damp hinge rotation without pulling the door shut
 		{"beamSpring":0,"beamDamp":420},
 		["dh3r", "a85"],
 		["dh3r", "a87"],
 		["dh3r", "a53"],
-		// Light damping at the longer panel lever arms
 		{"beamSpring":0,"beamDamp":2},
 		["d7r" , "chsc1"],
 		["d8r" , "a21"],
@@ -812,16 +795,13 @@
 		["dh1r", "d7r"],
 		["dh1r", "d6r"],
 		{"breakGroup":""}
-		// Door seal pushes only at release
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
 		["dh1r", "a9", {"beamPrecompression":1.014}],
-		// Door check at 41 and 60 degrees under the panel's weight
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["d6r", "a16", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
 		["d6r", "a16", {"beamPrecompression":1.54,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		// Check strap reaches full travel at 70 degrees
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
 		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
@@ -1003,12 +983,10 @@
 		["dh2l", "a84"],
 		["dh2l", "chs4l"],
 		["dh2l", "a54"],
-		// Damp hinge rotation without pulling the door shut
 		{"beamSpring":0,"beamDamp":420},
 		["dh3l", "a86"],
 		["dh3l", "a84"],
 		["dh3l", "a54"],
-		// Light damping at the longer panel lever arms
 		{"beamSpring":0,"beamDamp":2},
 		["d7l" , "chsc1"],
 		["d8l" , "a22"],
@@ -1029,16 +1007,13 @@
 		["dh1l", "d7l"],
 		["dh1l", "d6l"],
 		{"breakGroup":""}
-		// Door seal pushes only at release
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
 		["dh1l", "a10", {"beamPrecompression":1.014}],
-		// Door check at 41 and 60 degrees under the panel's weight
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
 		["d6l", "a19", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
 		["d6l", "a19", {"beamPrecompression":1.54,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		// Check strap reaches full travel at 70 degrees
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
 		["d6l", "a19", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters

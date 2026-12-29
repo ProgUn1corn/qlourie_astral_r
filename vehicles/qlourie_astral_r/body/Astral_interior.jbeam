@@ -1027,13 +1027,11 @@
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
-		// The pin is at (-89.82, 250.77) mm from the paddle origin. Use the half-chord of the +/-5 degree sweep.
 		["sequentialLeverY", "Astral_paddle", "dsh1","dsh3","dsh2", {"x":"$=-80+$steeringAngle", "y":0, "z":0}, {"x":0, "y":0, "z":5}, {"x":0.021856, "y":"$=-0.007828*cos(rad(10+$steeringAngle))", "z":"$=0.007828*sin(rad(10+$steeringAngle))"}, -1, 1, 0, 1, {"translationUseMeters":true}]
 		["sequentialLeverY", "Astral_paddle_control", "dsh1","dsh3","dsh2", {"x":"$=-80+$steeringAngle", "y":0 "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0.0, "z":0}, 0, 0, 0, 1]
 		// aux shifter
 		["sequentialLeverY", "Astral_sfstick_aux", "a17","a18","a13", {"x":75, "y":0 "z":0}, {"x":10, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -1, 1, 0, 0.8]
 		// linkage
-		// Keep the original 8.12 mm stroke along the column, independent of dash node spacing.
 		["sequentialLeverY", "Astral_paddle_link", "dsh1","dsh3","dsh2", {"x":"$=-80+$steeringAngle", "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":"$=0.00812*cos(rad(10+$steeringAngle))", "z":"$=-0.00812*sin(rad(10+$steeringAngle))"}, -1, 1, 0, 1, {"translationUseMeters":true}]
 		["sequentialLeverY", "Astral_sfstick_link", "a17","a18","a13", {"x":90, "y":0 "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":-0.05, "z":0.005}, -1, 1, 0, 0.8]
 		// cylinder

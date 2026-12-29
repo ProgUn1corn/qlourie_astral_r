@@ -23,7 +23,6 @@
 		["Astral_patch_CF", ["Astral_chassis_F"]],
 		["Astral_patch_CR", ["Astral_chassis_R"]],
 		["Astral_towhitch", ["Astral_chassis_F"]],
-		// Both rear lamp surrounds share the right indicator's source material.
 		["Astral_shell", ["Astral_carbody"], [], {"materialOverride":[["material_47_12b74","material_75_12b74"]]}],
 		["Astral_roof", ["Astral_carbody"]],
 	],

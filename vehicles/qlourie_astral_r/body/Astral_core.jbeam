@@ -29,7 +29,6 @@
 		"material_51_12b74":{"simpleFunction":"signal_L", "off":"astral_indicator_lens_off", "on":"astral_indicator_amber"},
 		"astral_drl_led_outline":{"simpleFunction":{"running":0.3}, "off":"astral_drl_off", "on":"astral_drl_led_outline_on", "on_intense":"astral_drl_led_outline_on_intense"},
 		"astral_headlight_led":{"simpleFunction":"astralHeadlightGlow", "materialEmissiveScaling":{"on_max":0.3,"on_intense_max":3}, "off":"astral_led_off", "on":"astral_headlight_on", "on_intense":"astral_headlight_on_intense"},
-		// The small lens beside each reverse light uses material_90. The tailgate separates left and right signals.
 		"astral_rear_signal_L":{"simpleFunction":"signal_L", "off":"astral_rear_signal_clear", "on":"material_90_12b74_on"},
 		"astral_rear_signal_R":{"simpleFunction":"signal_R", "off":"astral_rear_signal_clear", "on":"material_90_12b74_on"},
 		"material_93_12b74":{"simpleFunction":{"lowhighbeam":0.49,"brakelights":1}, "off":"material_93_12b74_off", "on":"material_93_12b74_on", "on_intense":"material_93_12b74_onIntense"},
