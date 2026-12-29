@@ -560,7 +560,7 @@
 		{"slidingFrictionCoef":1.10},
 		{"stribeckExponent":1.45},
 		{"stribeckVelMult":1.05},
-		{"treadCoef":0.60},
+		{"treadCoef":0.55},
 
 		// advanced friction values
 		{"noLoadCoef":1.95},
@@ -658,7 +658,7 @@
 		{"slidingFrictionCoef":1.10},
 		{"stribeckExponent":1.45},
 		{"stribeckVelMult":1.05},
-		{"treadCoef":0.60},
+		{"treadCoef":0.55},
 
 		// advanced friction values
 		{"noLoadCoef":1.95},

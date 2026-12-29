@@ -44,7 +44,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -307,7 +307,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -568,7 +568,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -830,7 +830,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.70,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -946,8 +946,8 @@
 			[4000, 31],
 			[4500, 34],
 			[5000, 34],
-			[5500, 32],
-			[6000, 31],
+			[5500, "$=$components.restrictorMm == 33 and 30.7 or 32"],
+			[6000, "$=$components.restrictorMm == 33 and 29.8 or 31"],
 			[6500, 28],
 			[7000, 21],
 			[7500, 13],
@@ -1093,7 +1093,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.75,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -1350,7 +1350,7 @@
 		}]
 	],
 	"launchControl": {
-		"cyclicIdleThrottle":0.10,
+		"cyclicIdleThrottle":0.20,
 		"cyclicIdleCutProbability":0.82,
 		"presets": [
 			{"rpm":"$launchRPM1", "torquePercent":"$launchTorque1"},
@@ -1650,12 +1650,12 @@
 			[3000, -18],
 			[3500, -16],
 			[4000, -9],
-			[4500, 3],
-			[5000, 17],
-			[5500, 31],
-			[6000, 40],
-			[6500, 45],
-			[7000, 52],
+			[4500, -1],
+			[5000, 10],
+			[5500, 23],
+			[6000, 34],
+			[6500, 43],
+			[7000, 53],
 			[7500, 59],
 			[8000, 70],
 			[8500, 78],

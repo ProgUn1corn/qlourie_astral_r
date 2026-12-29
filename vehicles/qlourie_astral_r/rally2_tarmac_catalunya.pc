@@ -150,7 +150,7 @@
     "$hbLever":0.76,
     "$hbRelease":0.4,
     "$launchTorque1":75,
-    "$launchTorque2":90,
+    "$launchTorque2":100,
     "$launchTorque3":100,
     "$lrsShim_F":0,
     "$lrsShim_R":0,

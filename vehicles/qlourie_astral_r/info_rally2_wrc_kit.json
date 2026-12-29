@@ -21,8 +21,8 @@
   "Off-Road Score":27,
   "Performance Class":"8",
   "Population":0,
-  "Power":307,
-  "PowerPeakRPM":"5100 - 6950",
+  "Power":305,
+  "PowerPeakRPM":"5050 - 6800",
   "Propulsion":"ICE",
   "Top Speed":51.94444444444444,
   "Torque":431,
@@ -30,7 +30,7 @@
   "Transmission":"Sequential",
   "Value":870003,
   "Weight":1220,
-  "Weight/Power":3.9739,
+  "Weight/Power":4,
   "Years":{
     "max":2027,
     "min":2027

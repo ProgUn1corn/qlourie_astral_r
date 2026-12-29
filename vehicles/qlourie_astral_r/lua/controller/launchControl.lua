@@ -40,13 +40,13 @@ local function setLaunchIgnition(cut)
   engine.launchIdleCut = cut
 end
 
-local function cycleIgnition(av, dt)
+local function cycleIgnition(av, dt, demand)
   firingAngle = firingAngle - av * dt
   if firingAngle <= 0 then
     -- One firing opportunity every half revolution on a four-stroke inline four.
     firingAngle = firingAngle + math.pi
-    local demand = engine.requestedThrottle
-    local targetAV = engine.idleAV + (engine.tempRevLimiterAV - engine.idleAV) * demand
+    local targetAV = engine.idleAV
+    if demand > 0 then targetAV = targetAV + (engine.tempRevLimiterAV - targetAV) * demand end
     engine.launchIdleRPM = targetAV / rpmToAV
     -- Fuel cut above the target leaves no unburnt charge for the exhaust.
     skipInjection = av > targetAV
@@ -58,9 +58,17 @@ end
 local function applyLaunchIdle(av, throttle, dt, limited, limiterCut)
   local e = electrics.values
   local canCycle = e.gearIndex == 0 or (e.clutchRatio or 1) < 1
-  if (not canCycle and state ~= "ready") or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
+  local demand = engine.requestedThrottle
+  local leaveIdle = state == "standby" and (demand > 0 or engine.revLimiterIgnitionCut)
+  if leaveIdle or (not canCycle and state ~= "ready") or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
     resetCycle()
     setLaunchIgnition(false)
+    return limited
+  end
+  -- Before the handbrake engages, skip firings at idle without adding throttle or launch heat.
+  if state == "standby" then
+    local cut = cycleIgnition(av, dt, 0)
+    setLaunchIgnition(cut)
     return limited
   end
   if state == "ready" then
@@ -69,8 +77,8 @@ local function applyLaunchIdle(av, throttle, dt, limited, limiterCut)
   end
 
   local cut, fuelCut = false, false
-  if engine.requestedThrottle < 1 then
-    cut, fuelCut = cycleIgnition(av, dt)
+  if demand < 1 then
+    cut, fuelCut = cycleIgnition(av, dt, math.max(demand, idleThrottle))
     throttle = math.max(throttle, idleThrottle)
   else
     resetCycle()
@@ -137,7 +145,7 @@ local function setState(nextState)
     previousTorqueLimit = nil
   end
   state = nextState
-  engine.astralLaunchIdle = armed and idleThrottle and applyLaunchIdle or nil
+  engine.astralLaunchIdle = idleThrottle and (state == "standby" or armed) and applyLaunchIdle or nil
   engine.launchLateBurnTime = state == "armed" and idleThrottle and 0 or nil
   resetCycle()
   timeBelowLimit, timeStopped = 0, 0
