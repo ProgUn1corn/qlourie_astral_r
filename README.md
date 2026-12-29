@@ -5,7 +5,7 @@ This BeamNG.drive mod includes rally and rallycross versions of the Qlourie Astr
 
 [Documentation index / 文档目录](docs/README.md)
 
-**The [vehicle manual](docs/manual/MANUAL.md) is still being written.** The rally and rallycross cars use different ECUs, transmissions and suspension setups. Documenting how their controls and adjustments work together takes time.
+**The vehicle manual is still being written.** The rally and rallycross cars use different ECUs, transmissions and suspension setups. Documenting how their controls and adjustments work together takes time.
 
 - The [parameter workbooks](docs/datasheet/) show the curves and calculations behind each setup, including [throttle response](docs/datasheet/throttle_curve.xlsx), [gearing and shift lights](docs/datasheet/gearing_shiftlights.xlsx) and [damper curves](docs/datasheet/damping_curve_RAx0.xlsx).
 - The [setup folder](docs/setup/) contains the Rally2, WRC17, WRC16, Rally1 and RX sheets and the [setup KPI workbook](docs/setup/setup_kpi.xlsx). Drag a WRC17, Rally2 or Rally1 `.pc` onto [Astral_setup_sheet.cmd](docs/setup/Astral_setup_sheet.cmd) to generate a bilingual sheet, or double-click the launcher and type a preset name. BeamNG.drive's physics console measures the car and Windows PowerShell writes the workbook. If using the standalone ZIP, extract it first. Keep the launcher, its `tools` folder and the `setup_sheet_*.xlsx` templates together.
