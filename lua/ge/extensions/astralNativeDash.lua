@@ -268,7 +268,7 @@ function M.updateReplay(filename, json)
     -- Old recordings contain the ECU readings but omit the display controller's local page selections.
     local name = e.engineMapName or "Stage"
     local powered = (e.ignitionLevel or 0) > 0
-    local launch = e.launchState == "standby" or e.launchArmed == 1
+    local launch = readings.isLaunchPage(e.launchState) or e.launchArmed == 1
     local model = core_vehicle_manager.getVehicleData(id)
     local gauge = model and model.vdata and model.vdata.gauge
     view = {
@@ -277,6 +277,9 @@ function M.updateReplay(filename, json)
       color = legacyColors[name] or "BBBBBB", modeTitle = name:match("^Stage") and "STAGE" or name:upper(),
       imperial = settings.getValue("uiUnitLength") == "imperial"
     }
+  elseif view.page == "launch" and e.launchState == "releasing" then
+    -- Older recordings kept the launch page during the clutch handoff.
+    view.page = "stage"
   end
   local frame = readings.frame(e, view)
   local key = serialize(frame)
@@ -375,8 +378,9 @@ local function appendPage(d, offset)
     f.front.style.width = math.floor(d.frontPressure * pressureBarWidth + 0.5)
     f.rear.style.width = math.floor(math.min(d.rearPressure, 1) * pressureBarWidth + 0.5)
   elseif d.page == "launch" then
-    f.launchTitle.text = d.state == "ready" and "RELEASE HANDBRAKE" or d.state == "releasing" and "HANDBRAKE RELEASED" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
-    f.panel.color = d.lit and red or palette.background
+    local ready = d.state == "ready"
+    f.launchTitle.text = ready and "RELEASE" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
+    f.panel.color = ready and red or palette.background
     f.preset.text = "LC " .. d.preset
     f.torquePercent.text = d.torquePercent and string.format("TQ LIMIT %d%%", d.torquePercent) or "RPM"
     f.limit.text = tostring(d.limit)

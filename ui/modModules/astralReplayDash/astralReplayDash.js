@@ -8,11 +8,11 @@ window.angular.module("astralReplayDash", []);
   const streams = window.StreamsManager;
   const fields = [
     "astralDashView", "page", "codriverPage", "modeTitle", "color", "side", "imperial", "lightTheme",
-    "engineMapNumber", "engineMapName", "ignitionLevel", "gearIndex", "rpm", "throttle_input", "brake_input", "wheelspeed",
+    "engineMapNumber", "engineMapName", "engineMapRevLimit", "ignitionLevel", "gearIndex", "rpm", "throttle_input", "brake_input", "wheelspeed",
     "watertemp", "oiltemp", "fuelVolume", "manifoldPressurePa", "signal_L", "signal_R", "lowbeam", "highbeam",
-    "led0", "led1", "led2", "launchState", "launchArmed", "launchLight", "launchPreset",
+    "led0", "led1", "led2", "launchState", "launchArmed", "launchPreset",
     "launchTargetRPM", "launchTargetTorquePercent", "boostTrimMbar", "centerDiffThrottleMap", "centerDiffBrakeMap",
-    "astralHybridFitted", "astralHybridReleaseStatus", "astralHybridValidRegenKJ", "astralHybridRegenTargetKJ",
+    "astralHybridFitted", "astralHybridSOC", "astralHybridReleaseStatus", "astralHybridValidRegenKJ", "astralHybridRegenTargetKJ",
     "astralHybridBudgetKJ", "astralHybridBudgetLimitKJ",
     "astralHybridKitMap", "astralHybridRegenMap", "astralHybridBoostMap"
   ];

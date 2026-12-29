@@ -3,10 +3,7 @@
 -- file, You can obtain one at http://beamng.com/bCDDL-1.1.txt
 local M = {}
 
-local tMap
-local maps
-local throttle
-local newThrottle
+local maps, tMap
 
 local function calculateThrottleMap(x, a, k)
 	if k == 0 then return x end
@@ -18,36 +15,25 @@ local function selectMap(index)
 end
 
 local function displayState()
+	if not maps[tMap] then return end
 	guihooks.message({txt = "vehicle.astral.throttle." .. tMap}, 2, "vehicle.throttleMap.map")
 end
 
-local function updateGFX(dt)
-	if not electrics.values.cruiseControlActive or electrics.values.cruiseControlActive == 0 then
+local function updateGFX()
+	local map = maps[tMap]
+	local cruise = electrics.values.cruiseControlActive
+	if map and (not cruise or cruise == 0) then
 		-- Arcade mode swaps the pedals when reversing.
-		throttle = controller.mainController.throttle
-
-		local map = maps[tMap]
-		newThrottle = calculateThrottleMap(throttle, map.a, map.k)
-
-		-- Apply throttle map
-		electrics.values.throttle = newThrottle
+		electrics.values.throttle = calculateThrottleMap(controller.mainController.throttle, map.a, map.k)
 		-- print(tMap)
 	end
 end
 
-local function reset()
-end
-
 local function init(jbeamData)
-	maps = jbeamData.maps
-	if not maps or #maps == 0 then
-		maps = {
-			{name = "Progressive", a = 0.15, k = -0.88},
-			{name = "Moderate", a = 0.69, k = -0.28},
-			{name = "Aggressive", a = 0.59, k = 9.8},
-		}
+	maps = jbeamData.maps or {}
+	if #maps == 0 then
+		log("E", "throttleMap", "Missing ECU throttle maps. Using the original throttle input.")
 	end
-	-- Get map number
 	selectMap(jbeamData.tMap)
 	-- print(tMap)
 end
@@ -60,7 +46,7 @@ local function setParameters(parameters)
 end
 
 M.init = init
-M.reset = reset
+M.reset = nop
 M.updateGFX = updateGFX
 M.setParameters = setParameters
 M.displayState = displayState

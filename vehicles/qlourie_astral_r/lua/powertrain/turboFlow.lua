@@ -127,7 +127,7 @@ local function intake(dt, ambient, rpm, load)
   local tempRatio = math.sqrt(airT / 302.78)
   local correctedPump = pump * 96180 * tempRatio / chargeRT
   local mapEndRPM = compressorMap[#compressorMap][1]
-  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, demand, correctedPump, tempRatio, surgeSpeed, mapEndRPM)
+  M.requestALS(dt, state, rpm, M.turboAV * avToRPM, pedal, correctedPump, tempRatio, surgeSpeed, mapEndRPM)
   -- The physical plate already has its own travel limit. Aim at the ECU request on opening.
   if state.launchControl or (not engine.revLimiterActive and not state.ignitionCut and engine.ignitionCoef > 0) then
     demand = max(demand, pedal)

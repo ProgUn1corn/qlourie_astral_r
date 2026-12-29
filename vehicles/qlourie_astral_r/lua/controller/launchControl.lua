@@ -9,7 +9,7 @@ local stoppedSpeed = 0.5 -- m/s
 local exitSpeed = 10 / 3.6 -- m/s
 local releaseWindow = 1 -- s to complete the pedal handoff
 local timeBelowLimit, timeStopped = 0, 0
-local engine, presets, electricsName
+local engine, presets
 local previousTorqueLimit
 local presetIndex = 1
 local allowed = false
@@ -21,6 +21,11 @@ local firingAngle, skipFiring, skipInjection, firingLimit
 local function handbrakeActive()
   local input = electrics.values.parkingbrake_input or 0
   return input > 0 and input >= handbrakeThreshold
+end
+
+-- Keep the same two-step cut while the driver releases the handbrake and engages the clutch.
+local function isReady(phase)
+  return phase == "ready" or phase == "releasing"
 end
 
 local function resetCycle()
@@ -57,10 +62,11 @@ end
 
 local function applyLaunchIdle(av, throttle, dt, limited, limiterCut)
   local e = electrics.values
+  local ready = isReady(state)
   local canCycle = e.gearIndex == 0 or (e.clutchRatio or 1) < 1
   local demand = engine.requestedThrottle
   local leaveIdle = state == "standby" and (demand > 0 or engine.revLimiterIgnitionCut)
-  if leaveIdle or (not canCycle and state ~= "ready") or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
+  if leaveIdle or (not canCycle and not ready) or engine.ignitionCoef <= 0 or engine.isStalled or engine.isDisabled or not engine.hasFuel then
     resetCycle()
     setLaunchIgnition(false)
     return limited
@@ -71,7 +77,7 @@ local function applyLaunchIdle(av, throttle, dt, limited, limiterCut)
     setLaunchIgnition(cut)
     return limited
   end
-  if state == "ready" then
+  if ready then
     setLaunchIgnition(limiterCut)
     return throttle
   end
@@ -114,12 +120,12 @@ local function updateLaunchSounds(device, dt)
 end
 
 local function setState(nextState)
-  setLaunchIgnition(false)
+  if nextState ~= "releasing" then setLaunchIgnition(false) end
   local selected = nextState ~= "off"
-  local armed = nextState == "armed" or nextState == "ready"
-  local wasArmed = state == "armed" or state == "ready"
+  local armed = nextState == "armed" or isReady(nextState)
+  local wasArmed = state == "armed" or isReady(state)
   local preset = presets[presetIndex]
-  local limitTorque = preset.torquePercent and (armed or nextState == "releasing" or nextState == "launching")
+  local limitTorque = preset.torquePercent and (armed or nextState == "launching")
   if idleThrottle and armed and not wasArmed and engine.updateSounds then
     stockSounds = engine.updateSounds
     soundEngine = setmetatable({}, {__index = engine})
@@ -150,12 +156,10 @@ local function setState(nextState)
   resetCycle()
   timeBelowLimit, timeStopped = 0, 0
   electrics.values.launchState = state
-  electrics.values.launchArmed = armed and 1 or 0
   electrics.values.launchActive = armed and 1 or 0
   electrics.values.launchTorqueActive = limitTorque and 1 or 0
   electrics.values.launchTargetRPM = selected and preset.rpm or 0
   electrics.values.launchTargetTorquePercent = preset.torquePercent and (selected and preset.torquePercent or 0)
-  electrics.values[electricsName] = armed and 1 or 0
   updateSimpleControlButtons()
   if state == "armed" then
     showPresetMessage("vehicle.astral.launch.active")
@@ -208,21 +212,17 @@ local function updateFixedStep(dt)
   end
   local handbrake = handbrakeActive()
   local stopped = speed <= stoppedSpeed
-  if state == "ready" and not handbrake then
-    if presets[presetIndex].torquePercent then
-      setState(stopped and "releasing" or "launching")
-    else
-      setState("off")
-    end
-  elseif state == "releasing" then
-    if handbrake then
-      setState(stopped and "armed" or "off")
-    elseif not stopped then
-      setState("launching")
+  if isReady(state) and not handbrake then
+    if not stopped then
+      setState(presets[presetIndex].torquePercent and "launching" or "off")
+    elseif state == "ready" then
+      setState("releasing")
     else
       timeStopped = timeStopped + dt
       if timeStopped >= releaseWindow then setState("off") end
     end
+  elseif state == "releasing" then
+    setState(stopped and "armed" or "off")
   elseif state == "launching" then
     if stopped and handbrake then
       setState("armed")
@@ -236,9 +236,8 @@ local function updateFixedStep(dt)
     if handbrake then setState("armed") end
   elseif not handbrake then
     setState("standby")
-  elseif idleThrottle and engine.requestedThrottle < 1 then
-    if state == "ready" then setState("armed") end
   elseif engine.outputAV1 >= engine.tempRevLimiterAV or (engine.revLimiterActive and engine.tempRevLimiterAV <= engine.revLimiterAV) then
+    -- The limiter can cut and drop RPM between two controller updates.
     timeBelowLimit = 0
     if state ~= "ready" then setState("ready") end
   elseif state == "ready" then
@@ -265,7 +264,6 @@ local function init(jbeamData)
   local release = v.data.variables and v.data.variables["$hbRelease"]
   handbrakeThreshold = release and release.val or 0.4
   engine = powertrain.getDevice(jbeamData.engineName or "mainEngine")
-  electricsName = jbeamData.electricsName or "twoStep"
   presets = jbeamData.presets
   idleThrottle = jbeamData.cyclicIdleThrottle
   idleCutProbability = jbeamData.cyclicIdleCutProbability

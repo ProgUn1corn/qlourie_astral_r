@@ -22,40 +22,16 @@ local baseSustainedAfterFireCoef, overrunAfterFireCoef
 local netTorqueLimit
 local idleRamp
 
-local simpleControlButtons, signalButtons = {}, {}
-
 local stateData
 local stateDataNameActiveMode
 
-local function updateSimpleControlButton(button)
-  local active
-  if not button.color then
-    active = activeDriveMode ~= nil and activeDriveMode.mapId ~= firstMapId
-  end
-  local color = button.off and button.offColor or button.color
-  extensions.ui_simplePowertrainControl.setButton(button.id, button.uiName, button.icon, color, nil, button.onClick, nil, active)
-end
-
-local function setSimpleControlButton(id, buttonUIName, icon, color, offColor, offColorElectric, onClick, remove)
-  if remove then
-    simpleControlButtons[id], signalButtons[id] = nil, nil
-    extensions.ui_simplePowertrainControl.setButton(id, nil, nil, nil, nil, nil, true)
-    return
-  end
-  local button = {
-    id = id, uiName = buttonUIName, icon = icon, color = color,
-    offColor = offColor or "343434", offColorElectric = offColorElectric, off = false,
-    onClick = onClick or string.format("controller.getController(%q).nextDriveMode()", M.name)
-  }
-  simpleControlButtons[id] = button
-  signalButtons[id] = offColorElectric and button or nil
-  updateSimpleControlButton(button)
-end
-
 local function updateSimpleControlButtons()
-  for _, buttonData in pairs(simpleControlButtons) do
-    updateSimpleControlButton(buttonData)
-  end
+  if not activeDriveMode then return end
+  local button = activeDriveMode.settings.simpleControlButton
+  extensions.ui_simplePowertrainControl.setButton(
+    button.buttonId, activeDriveMode.label, button.icon, button.color, nil,
+    string.format("controller.getController(%q).nextDriveMode()", M.name)
+  )
 end
 
 -- combustionEngine caps gross torque before friction and load-dependent engine braking.
@@ -76,7 +52,7 @@ local function applyEngineMap(engine, engineAV, throttle, dt)
   local limited = engine:baseRevLimiter(engineAV, throttle, dt)
   local hardCut = wasActive or engine.revLimiterActive
   if activeDriveMode.torquePercent then
-    if hardCut and electrics.values.launchArmed == 1 then
+    if hardCut and electrics.values.launchActive == 1 then
       engine.maxTorqueLimit = 0
       return throttle
     end
@@ -188,8 +164,6 @@ local function applyDriveMode(mode, restoring)
           engine.idleAVReadError = 0
         end
       end
-    elseif setting.type == "simpleControlButton" then
-      setSimpleControlButton(setting.buttonId, setting.uiName or mode.label, setting.icon, setting.color, setting.offColor, setting.offColorElectric, setting.onClick, setting.remove)
     elseif setting.type == "controller" then
       local receiver = controller.getController(setting.controllerName)
       if receiver and receiver.setParameters then
@@ -211,14 +185,6 @@ local function updateGFX(dt)
   end
   -- The main controller republishes the pedal ratio every graphics frame.
   if roadShiftEngine then updateRoadClutch() end
-
-  for _, button in pairs(signalButtons) do
-    local off = (electrics.values[button.offColorElectric] or 0) >= 1
-    if off ~= button.off then
-      button.off = off
-      updateSimpleControlButton(button)
-    end
-  end
 end
 
 local function getDriveModeData(idOrKey)
@@ -230,6 +196,7 @@ local function setDriveMode(idOrKey, silent, restoring)
   if mode then
     activeDriveMode = mode
     applyDriveMode(mode, restoring)
+    updateSimpleControlButtons()
 
     local als = mode.settings.dynamicAntiLag
     electrics.values.engineMapNumber = mode.mapId + 1
@@ -387,6 +354,5 @@ M.getCurrentDriveModeKey = getCurrentDriveModeKey
 M.getDriveModeData = getDriveModeData
 
 M.updateSimpleControlButtons = updateSimpleControlButtons
-M.setSimpleControlButton = setSimpleControlButton
 
 return M

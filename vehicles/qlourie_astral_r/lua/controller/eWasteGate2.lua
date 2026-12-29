@@ -4,7 +4,8 @@
 
 local M = {type = "auxiliary"}
 local avToRPM = 30 / math.pi
-local engine, config, mapBoostPsi, trimIndex
+local engine, config, mapBoostPsi
+local trimIndex, trimPa
 local integral = 0
 local paPerPsi = 6894.757293178
 
@@ -27,8 +28,7 @@ local function fullBoostPa(launch, ambient, rpm, tempRatio)
     local ratio = interpolate(config.maxManifoldRatioByRPM, rpm * tempRatio)
     target = math.min(target, (ratio - 1) * ambient)
   end
-  local trim = config.boostTrimStepsMbar[trimIndex]
-  target = math.max(0, target - (launch and 0 or trim * 100))
+  target = math.max(0, target - (launch and 0 or trimPa))
 
   local freeRev = config.freeRevBoostPsi * paPerPsi
   if not launch and target > freeRev then
@@ -37,7 +37,6 @@ local function fullBoostPa(launch, ambient, rpm, tempRatio)
     target = freeRev + (target - freeRev) * math.max(engagement, rolling)
   end
 
-  e.boostTrimMbar = trim
   return target
 end
 
@@ -91,10 +90,17 @@ local function setParameters(parameters)
   mapBoostPsi = parameters.mapBoostPsi
 end
 
+local function setBoostTrim(index)
+  trimIndex = clamp(index, 1, #config.boostTrimStepsMbar)
+  local trim = config.boostTrimStepsMbar[trimIndex]
+  trimPa = trim * 100
+  electrics.values.boostTrimMbar = trim
+end
+
 local function changeBoostTrim(direction)
-  trimIndex = clamp(trimIndex + direction, 1, #config.boostTrimStepsMbar)
+  setBoostTrim(trimIndex + direction)
   controller.getControllerSafe("gauge").displayPopupMessage("boost", nil, 1.6)
-  guihooks.message({txt = "vehicle.astral.boost.trim", context = {trim = -config.boostTrimStepsMbar[trimIndex]}}, 2, "vehicle.boost.trim")
+  guihooks.message({txt = "vehicle.astral.boost.trim", context = {trim = -electrics.values.boostTrimMbar}}, 2, "vehicle.boost.trim")
 end
 
 local function reset()
@@ -104,8 +110,7 @@ local function reset()
   engine.turbocharger.regulate = regulate
   engine.turbocharger.wastegateRate = config.wastegateRate
   electrics.values.boostTargetPsi = 0
-  electrics.values.boostTargetTurboRPM = 0
-  electrics.values.boostTrimMbar = config.boostTrimStepsMbar[trimIndex]
+  setBoostTrim(trimIndex)
 end
 
 local function init(jbeamData)

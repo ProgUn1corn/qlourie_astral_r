@@ -75,7 +75,7 @@ local function updateGFX()
   local map = e.engineMapNumber or 0
   local powered = (e.ignitionLevel or 0) > 0
   local active = powered and map > 0
-  local launch = e.launchState == "standby" or e.launchState == "releasing" or e.launchArmed == 1
+  local launch = readings.isLaunchPage(e.launchState)
   if not active or launch or now >= overlayUntil then overlay = nil end
   local page = not active and "off" or launch and "launch" or overlay or (map == 1 and "road" or "stage")
   -- Record the visible pages alongside the telemetry so a replay seek restores the same screens.

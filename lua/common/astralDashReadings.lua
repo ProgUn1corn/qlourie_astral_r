@@ -1,6 +1,10 @@
 -- Live and recorded electrics share one 30 Hz dashboard frame.
 local M = {refreshHz = 30}
 
+function M.isLaunchPage(state)
+  return state == "standby" or state == "armed" or state == "ready"
+end
+
 local function displaySpeed(e, view)
   return math.floor(math.abs(e.wheelspeed or 0) * (view.imperial and 2.236936 or 3.6) + 0.5)
 end
@@ -47,7 +51,7 @@ local function driver(e, view)
       data.lowbeam, data.highbeam = e.lowbeam == 1, e.highbeam == 1
     end
   elseif page == "launch" then
-    data.state, data.lit = e.launchState, e.launchLight == 1
+    data.state = e.launchState
     data.preset, data.torquePercent, data.limit = e.launchPreset, e.launchTargetTorquePercent, e.launchTargetRPM
   elseif page == "map" then
     data.map = e.engineMapNumber
