@@ -1,8 +1,10 @@
 local M = {}
 local pulleyRatio = 2.11
 local sampleAlternatorRPM = 8329 * 60 / 36
-local fadeRPM, fadeSeconds, fullThrottleHoldSeconds = 6500, 0.08, 1
-local whineSmoother = newTemporalSmoothing(1 / fadeSeconds)
+local fadeRPM, fullThrottleHoldSeconds = 6500, 1
+local fadeInSeconds, fadeOutSeconds = 0.08, 0.24
+-- BeamNG takes the rate toward zero first.
+local whineSmoother = newTemporalSmoothing(1 / fadeOutSeconds, 1 / fadeInSeconds)
 local vehicleId, cameraName, cameraNode, gain
 local emitter
 local rpm, replay
