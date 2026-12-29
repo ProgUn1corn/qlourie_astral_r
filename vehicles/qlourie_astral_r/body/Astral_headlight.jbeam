@@ -31,7 +31,7 @@
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_R", "$nodeRef":"hl4r", "$nodeX":"hl1r", "$nodeY":"hl3r",
 				"$posX":-0.650, "$posY":-1.782, "$posZ":0.640,
-				"$rotX":0, "$rotY":0, "$rotZ":198, "$deformGroup":"", "$shadowEnable":1
+				"$rotX":0, "$rotY":0, "$rotZ":198, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-120, "$lightRange":8
 			}}],
 	],
 	"flexbodies": [
@@ -151,7 +151,7 @@
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_L", "$nodeRef":"hl4l", "$nodeX":"hl1l", "$nodeY":"hl3l",
 				"$posX":0.650, "$posY":-1.782, "$posZ":0.640,
-				"$rotX":0, "$rotY":0, "$rotZ":162, "$deformGroup":"", "$shadowEnable":1
+				"$rotX":0, "$rotY":0, "$rotZ":162, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-120, "$lightRange":8
 			}}],
 	],
 	"flexbodies": [

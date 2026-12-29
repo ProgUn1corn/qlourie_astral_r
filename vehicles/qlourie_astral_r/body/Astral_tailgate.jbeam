@@ -13,14 +13,14 @@
 		["Astral_tailgate_R_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Right Tail LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"lowhighbeam", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.487, "$posY":1.800, "$posZ":0.826,
+				"$posX":-0.520, "$posY":1.802, "$posZ":0.818,
 				"$rotX":-3.43, "$rotY":0, "$rotZ":-15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
 			}}],
 		["Astral_tailgate_R_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Right Brake LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"brakelights", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.365, "$posY":1.827, "$posZ":0.808,
-				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1
+				"$posX":-0.520, "$posY":1.802, "$posZ":0.818,
+				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
 			}}],
 		["Astral_tailgate_R_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Right Reverse LED Unit",
 			{"coreSlot":true, "variables":{
@@ -31,20 +31,20 @@
 		["Astral_tailgate_R_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Right Rear Signal LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_R", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.560, "$posY":1.806, "$posZ":0.808,
-				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
+				"$posX":-0.430, "$posY":1.802, "$posZ":0.860,
+				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-170, "$lightRange":5
 			}}],
 		["Astral_tailgate_L_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Left Tail LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"lowhighbeam", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.487, "$posY":1.800, "$posZ":0.826,
+				"$posX":0.520, "$posY":1.802, "$posZ":0.818,
 				"$rotX":-3.43, "$rotY":0, "$rotZ":15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
 			}}],
 		["Astral_tailgate_L_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Left Brake LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"brakelights", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.365, "$posY":1.827, "$posZ":0.808,
-				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1
+				"$posX":0.520, "$posY":1.802, "$posZ":0.818,
+				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
 			}}],
 		["Astral_tailgate_L_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Left Reverse LED Unit",
 			{"coreSlot":true, "variables":{
@@ -55,8 +55,8 @@
 		["Astral_tailgate_L_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Left Rear Signal LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_L", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.560, "$posY":1.806, "$posZ":0.808,
-				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
+				"$posX":0.430, "$posY":1.802, "$posZ":0.860,
+				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-170, "$lightRange":5
 			}}],
 	],
 	"controller": [
@@ -101,8 +101,8 @@
 		["$=$components.tailgate.mesh", ["Astral_tailgate"]],
 		["Astral_logoback", ["Astral_tailgate"]],
 		["Astral_window_R", ["Astral_tailgate"]],
-		["Astral_rearlight_L", ["Astral_tailgate"]],
-		["Astral_rearlight_R", ["Astral_tailgate"]],
+		["Astral_rearlight_L", ["Astral_tailgate"], [], {"materialOverride":[["material_90_12b74","astral_rear_signal_L"],["material_44_12b74","material_107_12b74"],["material_89_12b74","astral_rear_reflector"]]}],
+		["Astral_rearlight_R", ["Astral_tailgate"], [], {"materialOverride":[["material_90_12b74","astral_rear_signal_R"],["material_47_12b74","material_107_12b74"],["material_89_12b74","astral_rear_reflector"]]}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -387,14 +387,14 @@
 		["Astral_tailgate_R_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Right Tail LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"lowhighbeam", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.487, "$posY":1.800, "$posZ":0.826,
+				"$posX":-0.520, "$posY":1.802, "$posZ":0.818,
 				"$rotX":-3.43, "$rotY":0, "$rotZ":-15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
 			}}],
 		["Astral_tailgate_R_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Right Brake LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"brakelights", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.365, "$posY":1.827, "$posZ":0.808,
-				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1
+				"$posX":-0.520, "$posY":1.802, "$posZ":0.818,
+				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
 			}}],
 		["Astral_tailgate_R_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Right Reverse LED Unit",
 			{"coreSlot":true, "variables":{
@@ -405,20 +405,20 @@
 		["Astral_tailgate_R_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Right Rear Signal LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_R", "$nodeRef":"t3r", "$nodeX":"rl1r", "$nodeY":"t3l",
-				"$posX":-0.560, "$posY":1.806, "$posZ":0.808,
-				"$rotX":2, "$rotY":0, "$rotZ":-18, "$deformGroup":"", "$shadowEnable":1
+				"$posX":-0.430, "$posY":1.802, "$posZ":0.860,
+				"$rotX":0.1, "$rotY":0, "$rotZ":-12, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-170, "$lightRange":5
 			}}],
 		["Astral_tailgate_L_running_bulb", ["ledPositionLightbar_2W"], [], "ledPositionLightbar_2W", "Left Tail LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"lowhighbeam", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.487, "$posY":1.800, "$posZ":0.826,
+				"$posX":0.520, "$posY":1.802, "$posZ":0.818,
 				"$rotX":-3.43, "$rotY":0, "$rotZ":15, "$deformGroup":"", "$shadowEnable":1, "$lightRange":20
 			}}],
 		["Astral_tailgate_L_brake_bulb", ["led_modern_red_5W"], [], "led_modern_red_5W", "Left Brake LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"brakelights", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.365, "$posY":1.827, "$posZ":0.808,
-				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1
+				"$posX":0.520, "$posY":1.802, "$posZ":0.818,
+				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
 			}}],
 		["Astral_tailgate_L_reverse_bulb", ["led_modern_white_5W"], [], "led_modern_white_5W", "Left Reverse LED Unit",
 			{"coreSlot":true, "variables":{
@@ -429,8 +429,8 @@
 		["Astral_tailgate_L_signal_bulb", ["led_modern_amber_5W"], [], "led_modern_amber_5W", "Left Rear Signal LED Unit",
 			{"coreSlot":true, "variables":{
 				"$electric":"signal_L", "$nodeRef":"t3l", "$nodeX":"rl1l", "$nodeY":"t3r",
-				"$posX":0.560, "$posY":1.806, "$posZ":0.808,
-				"$rotX":2, "$rotY":0, "$rotZ":18, "$deformGroup":"", "$shadowEnable":1
+				"$posX":0.430, "$posY":1.802, "$posZ":0.860,
+				"$rotX":0.1, "$rotY":0, "$rotZ":12, "$deformGroup":"", "$shadowEnable":1, "$intensityMod":-170, "$lightRange":5
 			}}],
 	],
 	"controller": [
@@ -475,8 +475,8 @@
 		["$=$components.tailgate.mesh", ["Astral_tailgate"]],
 		["Astral_logoback", ["Astral_tailgate"]],
 		["Astral_window_R", ["Astral_tailgate"]],
-		["Astral_rearlight_L", ["Astral_tailgate"]],
-		["Astral_rearlight_R", ["Astral_tailgate"]],
+		["Astral_rearlight_L", ["Astral_tailgate"], [], {"materialOverride":[["material_90_12b74","astral_rear_signal_L"],["material_44_12b74","material_107_12b74"],["material_89_12b74","astral_rear_reflector"]]}],
+		["Astral_rearlight_R", ["Astral_tailgate"], [], {"materialOverride":[["material_90_12b74","astral_rear_signal_R"],["material_47_12b74","material_107_12b74"],["material_89_12b74","astral_rear_reflector"]]}],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

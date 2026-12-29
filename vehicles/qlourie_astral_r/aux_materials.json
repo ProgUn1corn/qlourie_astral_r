@@ -839,47 +839,12 @@
             "normalMap": "camso_col_0xff8080ff.dds",
             "clearCoatFactor": 0,
             "clearCoatRoughnessFactor": 0,
-            "diffuseColor": [ 1, 0.271, 0, 1 ],
+            "baseColorFactor": [ 0.47, 0.04, 0.025, 1 ],
             "roughnessFactor": 0.4,
             "metallicFactor": 0.01,
-            "emissiveMap": "red.png",
-            "emissiveFactor": [ 2, 2, 2 ],
-            "glow": true
-        },
-        {
-        },
-        {
-        },
-        {
-        }
-    ],
-    "alphaRef": 1,
-    "alphaTest": true,
-    "translucent": false,
-    "translucentBlendOp": "None",
-    "doubleSided": true,
-    "invertBackFaceNormals": true,
-    "dynamicCubemap": true,
-    "activeLayers": 1,
-    "materialTag0": "beamng",
-    "order_simset": 0,
-    "version": 1.5
-},
-"Astral_brakelight_onIntense":{
-    "name": "Astral_brakelight_onIntense",
-    "class": "Material",
-    "mapTo": "Astral_brakelight_onIntense",
-    "Stages": [
-        {
-            "normalMap": "camso_col_0xff8080ff.dds",
-            "clearCoatFactor": 0,
-            "clearCoatRoughnessFactor": 0,
-            "diffuseColor": [ 1, 0.271, 0, 1 ],
-            "roughnessFactor": 0.4,
-            "metallicFactor": 0.01,
-            "emissiveMap": "red.png",
-            "emissiveFactor": [ 3, 3, 3 ],
-            "glow": true
+            "emissiveMap": "camso_t_blankwhite.dds",
+            "emissiveFactor": [ 1, 0.03, 0.006 ],
+            "emissiveIntensityNits": 7500
         },
         {
         },

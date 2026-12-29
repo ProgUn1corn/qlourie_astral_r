@@ -23,7 +23,8 @@
 		["Astral_patch_CF", ["Astral_chassis_F"]],
 		["Astral_patch_CR", ["Astral_chassis_R"]],
 		["Astral_towhitch", ["Astral_chassis_F"]],
-		["Astral_shell", ["Astral_carbody"]],
+		// Both rear lamp surrounds share the right indicator's source material.
+		["Astral_shell", ["Astral_carbody"], [], {"materialOverride":[["material_47_12b74","material_75_12b74"]]}],
 		["Astral_roof", ["Astral_carbody"]],
 	],
 	"controller": [
@@ -1289,8 +1290,8 @@
 	},
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_taillight_L", ["Astral_carbody"]]
-		["Astral_taillight_R", ["Astral_carbody"]]
+		["Astral_taillight_L", ["Astral_carbody"], [], {"materialOverride":[["material_89_12b74","astral_rear_reflector"]]}],
+		["Astral_taillight_R", ["Astral_carbody"], [], {"materialOverride":[["material_89_12b74","astral_rear_reflector"]]}],
 		["Astral_window_F", ["Astral_carbody"]],
 		["Astral_antenna", ["Astral_antenna"]],
 		["Astral_antenna_base", ["Astral_carbody"]],

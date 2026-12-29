@@ -1627,7 +1627,6 @@
 		"dashblue":			   {"simpleFunction":{"led0":1}, "off":"dashblue_off", "on":"dashblue_on"},
 		"dashyellow":			 {"simpleFunction":{"led1":1}, "off":"dashyellow_off", "on":"dashyellow_on"},
 		"dashred":				{"simpleFunction":{"led2":1}, "off":"dashred_off", "on":"dashred_on"},
-		"Astral_brakelight":	  {"simpleFunction":{"brake":0.6}, "off":"Astral_brakelight_off", "on":"Astral_brakelight_on", "on_intense":"Astral_brakelight_onIntense"}
 	},
 	"nodes": [
 		["id", "posX", "posY", "posZ"],

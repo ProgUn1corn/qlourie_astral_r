@@ -65,6 +65,48 @@
 		"dynamicCubemap": true,
 		"version": 1.5
 	},
+	"astral_indicator_lens_off": {
+		"name": "astral_indicator_lens_off",
+		"mapTo": "astral_indicator_lens_off",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.65, 0.68, 0.72, 1 ],
+				"normalMap": "camso_t_taillightreflector_05_normal.dds",
+				"metallicFactor": 0.42,
+				"roughnessFactor": 0.19,
+				"opacityFactor": 0.62,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.055,
+				"pixelSpecular": true,
+				"useAnisotropic": true
+			}, {}, {}, {}
+		],
+		"translucent": true,
+		"translucentBlendOp": "PreMulAlpha",
+		"translucentZWrite": false,
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
+	"astral_indicator_amber": {
+		"name": "astral_indicator_amber",
+		"mapTo": "astral_indicator_amber",
+		"class": "Material",
+		"Stages": [
+			{
+				"baseColorFactor": [ 1, 0.48, 0, 1 ],
+				"metallicFactor": 0,
+				"roughnessFactor": 0.16,
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.481122, 0 ],
+				"emissiveIntensityNits": 15000
+			}, {}, {}, {}
+		],
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
 	"astral_drl_off": {
 		"name": "astral_drl_off",
 		"mapTo": "astral_drl_off",

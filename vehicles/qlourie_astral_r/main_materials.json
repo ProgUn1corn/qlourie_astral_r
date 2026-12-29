@@ -4157,74 +4157,69 @@
 		"order_simset": 0,
 		"version": 1.5
 	},
+	"astral_rear_reflector": {
+		"name": "astral_rear_reflector",
+		"class": "Material",
+		"mapTo": "astral_rear_reflector",
+		"Stages": [
+			{
+				"baseColorFactor": [ 0.44, 0.46, 0.485, 1 ],
+				"metallicFactor": 0.78,
+				"roughnessFactor": 0.17,
+				"clearCoatFactor": 0.9,
+				"clearCoatRoughnessFactor": 0.07
+			}, {}, {}, {}
+		],
+		"doubleSided": true,
+		"invertBackFaceNormals": true,
+		"castShadows": false,
+		"dynamicCubemap": true,
+		"version": 1.5
+	},
 	"material_90_12b74": {
 		"name": "material_90_12b74",
 		"class": "Material",
 		"mapTo": "material_90_12b74",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
+				"baseColorFactor": [ 0.34, 0.37, 0.41, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.22,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
+			}, {}, {}, {}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
-		"castShadows": false,
 		"translucentRecvShadows": true,
+		"castShadows": false,
 		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
 		"version": 1.5
 	},
-	"material_90_12b74_off": {
-		"name": "material_90_12b74_off",
+	"astral_rear_signal_clear": {
+		"name": "astral_rear_signal_clear",
 		"class": "Material",
-		"mapTo": "material_90_12b74_off",
+		"mapTo": "astral_rear_signal_clear",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
+				"baseColorFactor": [ 0.34, 0.37, 0.41, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.22,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
+			}, {}, {}, {}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
-		"castShadows": false,
 		"translucentRecvShadows": true,
+		"castShadows": false,
 		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
 		"version": 1.5
 	},
 	"material_90_12b74_on": {
@@ -4233,16 +4228,16 @@
 		"mapTo": "material_90_12b74_on",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
+				"baseColorFactor": [ 1, 0.48, 0, 1 ],
+				"roughnessFactor": 0.035,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 0.905694, 0.361288, 0.301898 ],
-				"glow": true,
-				"useAnisotropic": true
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.481122, 0 ],
+				"emissiveIntensityNits": 6000,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -4251,45 +4246,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_90_12b74_onIntense": {
-		"name": "material_90_12b74_onIntense",
-		"class": "Material",
-		"mapTo": "material_90_12b74_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 0.398907, 0.333333 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -4370,11 +4326,13 @@
 		"mapTo": "material_93_12b74",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
+				"baseColorFactor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.82,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -4383,8 +4341,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -4402,11 +4358,13 @@
 		"mapTo": "material_93_12b74_off",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
+				"baseColorFactor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.82,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -4415,8 +4373,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -4435,12 +4391,13 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
+				"baseColorFactor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 0.905694, 0.361288, 0.301898 ],
-				"glow": true
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.03, 0.006 ],
+				"emissiveIntensityNits": 1500
 			},
 			{
 			},
@@ -4469,12 +4426,13 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
+				"baseColorFactor": [ 0.470588, 0.0666667, 0.0470588, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 0.398907, 0.333333 ],
-				"glow": true
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.03, 0.006 ],
+				"emissiveIntensityNits": 7500
 			},
 			{
 			},
@@ -4922,11 +4880,13 @@
 		"mapTo": "material_107_12b74",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
+				"baseColorFactor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.8,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -4935,8 +4895,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -4954,11 +4912,13 @@
 		"mapTo": "material_107_12b74_off",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1
+				"baseColorFactor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.8,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -4967,8 +4927,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -4987,12 +4945,13 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
+				"baseColorFactor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 0.952847, 0.287159, 0.287159 ],
-				"glow": true
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.03, 0.006 ],
+				"emissiveIntensityNits": 1500
 			},
 			{
 			},
@@ -5021,12 +4980,13 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
+				"baseColorFactor": [ 0.737255, 0.0588235, 0.0588235, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 1, 0.30137, 0.30137 ],
-				"glow": true
+				"emissiveMap": "camso_t_blankwhite.dds",
+				"emissiveFactor": [ 1, 0.03, 0.006 ],
+				"emissiveIntensityNits": 7500
 			},
 			{
 			},
@@ -8293,14 +8253,13 @@
 		"mapTo": "material_202_12b74",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
+				"baseColorFactor": [ 0.8, 0.84, 0.88, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.48,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -8309,8 +8268,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -8328,14 +8285,13 @@
 		"mapTo": "material_202_12b74_off",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
-				"useAnisotropic": true
+				"baseColorFactor": [ 0.8, 0.84, 0.88, 1 ],
+				"metallicFactor": 0.12,
+				"roughnessFactor": 0.035,
+				"opacityFactor": 0.48,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -8344,8 +8300,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
@@ -8363,53 +8317,16 @@
 		"mapTo": "material_202_12b74_on",
 		"Stages": [
 			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
+				"baseColorFactor": [ 1, 1, 1, 1 ],
+				"roughnessFactor": 0.035,
 				"metallicFactor": 0,
 				"opacityFactor": 1,
-				"emissiveFactor": [ 0.990831, 0.990831, 0.990831 ],
-				"glow": true,
-				"useAnisotropic": true
-			},
-			{
-			},
-			{
-			},
-			{
-			}
-		],
-		"alphaRef": 1,
-		"alphaTest": true,
-		"translucent": true,
-		"translucentBlendOp": "PreMulAlpha",
-		"translucentZWrite": false,
-		"castShadows": false,
-		"translucentRecvShadows": true,
-		"dynamicCubemap": true,
-		"activeLayers": 1,
-		"materialTag0": "beamng",
-		"order_simset": 0,
-		"version": 1.5
-	},
-	"material_202_12b74_onIntense": {
-		"name": "material_202_12b74_onIntense",
-		"class": "Material",
-		"mapTo": "material_202_12b74_onIntense",
-		"Stages": [
-			{
-				"normalMap": "camso_col_0xff8080ff.dds",
-				"opacityMap": "12b74_stamp2.dds",
-				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 1, 1, 1 ],
-				"roughnessFactor": 0,
-				"metallicFactor": 0,
-				"opacityFactor": 1,
+				"emissiveMap": "camso_t_blankwhite.dds",
 				"emissiveFactor": [ 1, 1, 1 ],
-				"glow": true,
-				"useAnisotropic": true
+				"emissiveIntensityNits": 6000,
+				"clearCoatFactor": 1,
+				"clearCoatRoughnessFactor": 0.035,
+				"pixelSpecular": true
 			},
 			{
 			},
@@ -8418,8 +8335,6 @@
 			{
 			}
 		],
-		"alphaRef": 1,
-		"alphaTest": true,
 		"translucent": true,
 		"translucentBlendOp": "PreMulAlpha",
 		"translucentZWrite": false,
