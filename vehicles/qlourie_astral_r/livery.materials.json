@@ -104,10 +104,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery.skin.astral_works": {
-    "name": "astral_livery.skin.astral_works",
+  "astral_livery.skin.astral_presentation": {
+    "name": "astral_livery.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery.skin.astral_works",
+    "mapTo": "astral_livery.skin.astral_presentation",
     "Stages": [
       {
         "diffuseColor": [1, 1, 1, 1],
@@ -147,10 +147,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery.skin.astral_club": {
-    "name": "astral_livery.skin.astral_club",
+  "astral_livery.skin.astral_meridian": {
+    "name": "astral_livery.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery.skin.astral_club",
+    "mapTo": "astral_livery.skin.astral_meridian",
     "Stages": [
       {
         "diffuseColor": [1, 1, 1, 1],
@@ -190,10 +190,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery.skin.astral_cross": {
-    "name": "astral_livery.skin.astral_cross",
+  "astral_livery.skin.astral_rx": {
+    "name": "astral_livery.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery.skin.astral_cross",
+    "mapTo": "astral_livery.skin.astral_rx",
     "Stages": [
       {
         "diffuseColor": [1, 1, 1, 1],
@@ -233,10 +233,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery.skin.astral_development": {
-    "name": "astral_livery.skin.astral_development",
+  "astral_livery.skin.astral_camo": {
+    "name": "astral_livery.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery.skin.astral_development",
+    "mapTo": "astral_livery.skin.astral_camo",
     "Stages": [
       {
         "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
@@ -341,10 +341,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_carbon.skin.astral_works": {
-    "name": "astral_livery_carbon.skin.astral_works",
+  "astral_livery_carbon.skin.astral_presentation": {
+    "name": "astral_livery_carbon.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery_carbon.skin.astral_works",
+    "mapTo": "astral_livery_carbon.skin.astral_presentation",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -396,10 +396,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_carbon.skin.astral_club": {
-    "name": "astral_livery_carbon.skin.astral_club",
+  "astral_livery_carbon.skin.astral_meridian": {
+    "name": "astral_livery_carbon.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery_carbon.skin.astral_club",
+    "mapTo": "astral_livery_carbon.skin.astral_meridian",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -434,10 +434,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_carbon.skin.astral_cross": {
-    "name": "astral_livery_carbon.skin.astral_cross",
+  "astral_livery_carbon.skin.astral_rx": {
+    "name": "astral_livery_carbon.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery_carbon.skin.astral_cross",
+    "mapTo": "astral_livery_carbon.skin.astral_rx",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -472,10 +472,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_carbon.skin.astral_development": {
-    "name": "astral_livery_carbon.skin.astral_development",
+  "astral_livery_carbon.skin.astral_camo": {
+    "name": "astral_livery_carbon.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery_carbon.skin.astral_development",
+    "mapTo": "astral_livery_carbon.skin.astral_camo",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -585,10 +585,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_blade.skin.astral_works": {
-    "name": "astral_livery_blade.skin.astral_works",
+  "astral_livery_blade.skin.astral_presentation": {
+    "name": "astral_livery_blade.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery_blade.skin.astral_works",
+    "mapTo": "astral_livery_blade.skin.astral_presentation",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -631,10 +631,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_blade.skin.astral_club": {
-    "name": "astral_livery_blade.skin.astral_club",
+  "astral_livery_blade.skin.astral_meridian": {
+    "name": "astral_livery_blade.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery_blade.skin.astral_club",
+    "mapTo": "astral_livery_blade.skin.astral_meridian",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -660,10 +660,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_blade.skin.astral_cross": {
-    "name": "astral_livery_blade.skin.astral_cross",
+  "astral_livery_blade.skin.astral_rx": {
+    "name": "astral_livery_blade.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery_blade.skin.astral_cross",
+    "mapTo": "astral_livery_blade.skin.astral_rx",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -689,10 +689,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_blade.skin.astral_development": {
-    "name": "astral_livery_blade.skin.astral_development",
+  "astral_livery_blade.skin.astral_camo": {
+    "name": "astral_livery_blade.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery_blade.skin.astral_development",
+    "mapTo": "astral_livery_blade.skin.astral_camo",
     "Stages": [
       {
         "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
@@ -789,10 +789,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_lower.skin.astral_works": {
-    "name": "astral_livery_lower.skin.astral_works",
+  "astral_livery_lower.skin.astral_presentation": {
+    "name": "astral_livery_lower.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery_lower.skin.astral_works",
+    "mapTo": "astral_livery_lower.skin.astral_presentation",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -812,10 +812,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_lower.skin.astral_club": {
-    "name": "astral_livery_lower.skin.astral_club",
+  "astral_livery_lower.skin.astral_meridian": {
+    "name": "astral_livery_lower.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery_lower.skin.astral_club",
+    "mapTo": "astral_livery_lower.skin.astral_meridian",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -835,10 +835,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_lower.skin.astral_cross": {
-    "name": "astral_livery_lower.skin.astral_cross",
+  "astral_livery_lower.skin.astral_rx": {
+    "name": "astral_livery_lower.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery_lower.skin.astral_cross",
+    "mapTo": "astral_livery_lower.skin.astral_rx",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -858,10 +858,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_lower.skin.astral_development": {
-    "name": "astral_livery_lower.skin.astral_development",
+  "astral_livery_lower.skin.astral_camo": {
+    "name": "astral_livery_lower.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery_lower.skin.astral_development",
+    "mapTo": "astral_livery_lower.skin.astral_camo",
     "Stages": [
       {
         "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
@@ -958,10 +958,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_sunstrip.skin.astral_works": {
-    "name": "astral_livery_sunstrip.skin.astral_works",
+  "astral_livery_sunstrip.skin.astral_presentation": {
+    "name": "astral_livery_sunstrip.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery_sunstrip.skin.astral_works",
+    "mapTo": "astral_livery_sunstrip.skin.astral_presentation",
     "Stages": [
       {
         "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
@@ -1009,10 +1009,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_sunstrip.skin.astral_club": {
-    "name": "astral_livery_sunstrip.skin.astral_club",
+  "astral_livery_sunstrip.skin.astral_meridian": {
+    "name": "astral_livery_sunstrip.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery_sunstrip.skin.astral_club",
+    "mapTo": "astral_livery_sunstrip.skin.astral_meridian",
     "Stages": [
       {
         "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
@@ -1060,10 +1060,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_sunstrip.skin.astral_cross": {
-    "name": "astral_livery_sunstrip.skin.astral_cross",
+  "astral_livery_sunstrip.skin.astral_rx": {
+    "name": "astral_livery_sunstrip.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery_sunstrip.skin.astral_cross",
+    "mapTo": "astral_livery_sunstrip.skin.astral_rx",
     "Stages": [
       {
         "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
@@ -1111,10 +1111,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_sunstrip.skin.astral_development": {
-    "name": "astral_livery_sunstrip.skin.astral_development",
+  "astral_livery_sunstrip.skin.astral_camo": {
+    "name": "astral_livery_sunstrip.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery_sunstrip.skin.astral_development",
+    "mapTo": "astral_livery_sunstrip.skin.astral_camo",
     "Stages": [
       {
         "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
@@ -1278,10 +1278,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_hd.skin.astral_works": {
-    "name": "astral_livery_hd.skin.astral_works",
+  "astral_livery_hd.skin.astral_presentation": {
+    "name": "astral_livery_hd.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_livery_hd.skin.astral_works",
+    "mapTo": "astral_livery_hd.skin.astral_presentation",
     "Stages": [
       {
         "diffuseColor": [
@@ -1331,10 +1331,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_hd.skin.astral_club": {
-    "name": "astral_livery_hd.skin.astral_club",
+  "astral_livery_hd.skin.astral_meridian": {
+    "name": "astral_livery_hd.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_livery_hd.skin.astral_club",
+    "mapTo": "astral_livery_hd.skin.astral_meridian",
     "Stages": [
       {
         "diffuseColor": [
@@ -1384,10 +1384,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_hd.skin.astral_cross": {
-    "name": "astral_livery_hd.skin.astral_cross",
+  "astral_livery_hd.skin.astral_rx": {
+    "name": "astral_livery_hd.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_livery_hd.skin.astral_cross",
+    "mapTo": "astral_livery_hd.skin.astral_rx",
     "Stages": [
       {
         "diffuseColor": [
@@ -1437,10 +1437,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_livery_hd.skin.astral_development": {
-    "name": "astral_livery_hd.skin.astral_development",
+  "astral_livery_hd.skin.astral_camo": {
+    "name": "astral_livery_hd.skin.astral_camo",
     "class": "Material",
-    "mapTo": "astral_livery_hd.skin.astral_development",
+    "mapTo": "astral_livery_hd.skin.astral_camo",
     "Stages": [
       {
         "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
@@ -1545,10 +1545,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_rally2_accent.skin.astral_works": {
-    "name": "astral_rally2_accent.skin.astral_works",
+  "astral_rally2_accent.skin.astral_presentation": {
+    "name": "astral_rally2_accent.skin.astral_presentation",
     "class": "Material",
-    "mapTo": "astral_rally2_accent.skin.astral_works",
+    "mapTo": "astral_rally2_accent.skin.astral_presentation",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -1588,10 +1588,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_rally2_accent.skin.astral_club": {
-    "name": "astral_rally2_accent.skin.astral_club",
+  "astral_rally2_accent.skin.astral_meridian": {
+    "name": "astral_rally2_accent.skin.astral_meridian",
     "class": "Material",
-    "mapTo": "astral_rally2_accent.skin.astral_club",
+    "mapTo": "astral_rally2_accent.skin.astral_meridian",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
@@ -1631,10 +1631,10 @@
     "materialTag0": "beamng",
     "version": 1.5
   },
-  "astral_rally2_accent.skin.astral_cross": {
-    "name": "astral_rally2_accent.skin.astral_cross",
+  "astral_rally2_accent.skin.astral_rx": {
+    "name": "astral_rally2_accent.skin.astral_rx",
     "class": "Material",
-    "mapTo": "astral_rally2_accent.skin.astral_cross",
+    "mapTo": "astral_rally2_accent.skin.astral_rx",
     "Stages": [
       {
         "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",

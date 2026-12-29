@@ -94,7 +94,7 @@
     "Astral_scoop":"Astral_scoop",
     "Astral_seat":"Astral_seat2",
     "Astral_shifter":"Astral_shifter_stick",
-    "Astral_skin":"Astral_skin_development",
+    "Astral_skin":"Astral_skin_camo",
     "Astral_skirt_L":"Astral_skirt_L_rally1",
     "Astral_skirt_R":"Astral_skirt_R_rally1",
     "Astral_spare":"Astral_spare_tarmac",

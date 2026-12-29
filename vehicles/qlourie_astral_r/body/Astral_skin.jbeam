@@ -5,28 +5,28 @@
 	"skinType":"paint_design",
 	"globalSkin":"astral_wrt"
 },
-"Astral_skin_works": {
+"Astral_skin_presentation": {
 	"information":{"authors":"Un1corn","name":"Astral Presentation","value":0},
 	"slotType":"skin_astral",
 	"skinType":"paint_design",
-	"globalSkin":"astral_works"
+	"globalSkin":"astral_presentation"
 },
-"Astral_skin_club": {
+"Astral_skin_meridian": {
 	"information":{"authors":"Un1corn","name":"Meridian Rally Team","value":0},
 	"slotType":"skin_astral",
 	"skinType":"paint_design",
-	"globalSkin":"astral_club"
+	"globalSkin":"astral_meridian"
 },
-"Astral_skin_cross": {
+"Astral_skin_rx": {
 	"information":{"authors":"Un1corn","name":"Qlourie Meridian RX","value":0},
 	"slotType":"skin_astral",
 	"skinType":"paint_design",
-	"globalSkin":"astral_cross"
+	"globalSkin":"astral_rx"
 },
-"Astral_skin_development": {
+"Astral_skin_camo": {
 	"information":{"authors":"Un1corn","name":"Development Camo","value":0},
 	"slotType":"skin_astral",
 	"skinType":"paint_design",
-	"globalSkin":"astral_development"
+	"globalSkin":"astral_camo"
 }
 }
