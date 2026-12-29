@@ -11,7 +11,7 @@
 				"opacityMapUseUV": 1,
 				"clearCoatFactor": 0.645,
 				"clearCoatRoughnessFactor": 0.015,
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.092,
 				"metallicFactor": 0.035,
 				"useAnisotropic": true
@@ -78,7 +78,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp0.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.623529, 0.717647, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -457,7 +457,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"clearCoatFactor": 0,
 				"clearCoatRoughnessFactor": 0,
-				"diffuseColor": [ 0.941, 0.784, 0.824, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.85,
 				"metallicFactor": 0.5,
 				"useAnisotropic": true
@@ -834,7 +834,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0
 			},
@@ -1638,7 +1638,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -3395,7 +3395,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -3630,7 +3630,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0
 			},
@@ -3752,7 +3752,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0
 			},
@@ -3782,7 +3782,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.8, 0.360784, 0.541176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0
 			},
@@ -3812,7 +3812,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.623529, 0.717647, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0
 			},
@@ -4133,7 +4133,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp2.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.933333, 0.968627, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -4341,7 +4341,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.584314, 0.741176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0
 			},
@@ -4627,7 +4627,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp2.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.513725, 0.576471, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -4693,7 +4693,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.513725, 0.576471, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0
 			},
@@ -4821,7 +4821,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.623529, 0.717647, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -6322,7 +6322,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.623529, 0.717647, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.4,
 				"metallicFactor": 0
 			},
@@ -6382,7 +6382,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 0.8, 0.360784, 0.541176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"clearCoatFactor": 0.1,
 				"clearCoatRoughnessFactor": 0.8,
 				"roughnessFactor": 0.5,
@@ -6414,7 +6414,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.584314, 0.741176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"clearCoatFactor": 0.1,
 				"clearCoatRoughnessFactor": 0.8,
 				"roughnessFactor": 0.5,
@@ -6446,7 +6446,7 @@
 		"Stages": [
 			{
 				"normalMap": "camso_col_0xff8080ff.dds",
-				"diffuseColor": [ 1, 0.513725, 0.576471, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0
 			},
@@ -6478,7 +6478,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.513725, 0.576471, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0.1,
 				"metallicFactor": 0.2,
 				"useAnisotropic": true
@@ -6511,7 +6511,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.513725, 0.576471, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -6544,7 +6544,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.8, 0.360784, 0.541176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -6673,7 +6673,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 1, 0.584314, 0.741176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"useAnisotropic": true
@@ -6706,7 +6706,7 @@
 				"normalMap": "camso_col_0xff8080ff.dds",
 				"opacityMap": "12b74_stamp1.dds",
 				"opacityMapUseUV": 1,
-				"diffuseColor": [ 0.8, 0.360784, 0.541176, 1 ],
+				"diffuseColor": [ 1, 1, 1, 1 ],
 				"roughnessFactor": 0,
 				"metallicFactor": 0,
 				"useAnisotropic": true

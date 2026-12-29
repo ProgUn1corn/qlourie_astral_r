@@ -35,5 +35,6 @@
     "max":2021,
     "min":2017
   },
+  "defaultMultiPaintSetup":"Heritage WRT",
   "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.WRC+"
 }

@@ -35,5 +35,6 @@
     "max":2027,
     "min":2027
   },
+  "defaultMultiPaintSetup":"Heritage WRT",
   "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.PrototypeTesting"
 }

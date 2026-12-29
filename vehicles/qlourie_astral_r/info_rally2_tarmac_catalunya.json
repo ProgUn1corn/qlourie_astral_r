@@ -35,5 +35,6 @@
     "max":2028,
     "min":2021
   },
+  "defaultMultiPaintSetup":"Xi 105",
   "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.Rally2"
 }

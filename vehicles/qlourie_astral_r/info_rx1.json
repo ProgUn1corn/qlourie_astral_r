@@ -35,5 +35,6 @@
     "max":2028,
     "min":2021
   },
+  "defaultMultiPaintSetup":"Crimson",
   "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.RX"
 }
