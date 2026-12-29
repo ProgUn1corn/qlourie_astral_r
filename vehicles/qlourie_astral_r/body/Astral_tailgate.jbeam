@@ -76,7 +76,7 @@
 		"detachSoundEvent": "event:>Vehicle>Latches>Trunk>modern_05_open",
 		"breakSoundEvent":""
 		"openForceMagnitude": 150,
-		"openForceDuration": 1,
+		"openForceDuration": 1.5,
 		"closeForceMagnitude": 300,
 		"closeForceDuration": 2.5,
 	},
@@ -98,7 +98,7 @@
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_tailgate", ["Astral_tailgate"]],
+		["$=$components.tailgate.mesh", ["Astral_tailgate"]],
 		["Astral_logoback", ["Astral_tailgate"]],
 		["Astral_window_R", ["Astral_tailgate"]],
 		["Astral_rearlight_L", ["Astral_tailgate"]],
@@ -326,10 +326,10 @@
 		{"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":4, "beamShortBound":4},
 		{"beamSpring":0,"beamDamp":0},
 		{"beamDeform":14510,"beamStrength":25500},
-		["a70", "w7r", {"longBoundRange":0.245,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
-		["a71", "w7l", {"longBoundRange":0.245,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
+		["a70", "w7r", {"longBoundRange":0.265,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
+		["a71", "w7l", {"longBoundRange":0.265,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
 		// support beams
-		{"beamType":"|SUPPORT", "beamLongBound":8},
+		{"beamType":"|SUPPORT", "beamLongBound":15},
 		{"beamSpring":1001000,"beamDamp":50},
 		{"beamDeform":7500,"beamStrength":230000},
 		["t6r", "qp1r"],
@@ -450,7 +450,7 @@
 		"detachSoundEvent": "event:>Vehicle>Latches>Trunk>modern_05_open",
 		"breakSoundEvent":""
 		"openForceMagnitude": 150,
-		"openForceDuration": 1,
+		"openForceDuration": 1.5,
 		"closeForceMagnitude": 300,
 		"closeForceDuration": 2.5,
 	},
@@ -472,7 +472,7 @@
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_tailgate", ["Astral_tailgate"]],
+		["$=$components.tailgate.mesh", ["Astral_tailgate"]],
 		["Astral_logoback", ["Astral_tailgate"]],
 		["Astral_window_R", ["Astral_tailgate"]],
 		["Astral_rearlight_L", ["Astral_tailgate"]],
@@ -695,15 +695,15 @@
 		{"beamPrecompression":1, "beamType":"|PRESSURED"},
 		{"beamSpring":50,"beamDamp":10},
 		{"beamDeform":15500,"beamStrength":25500},
-		["a70", "w7r", {"pressurePSI":947,"surface":0.00007854,"volumeCoef":0.01}],
-		["a71", "w7l", {"pressurePSI":947,"surface":0.00007854,"volumeCoef":0.01}],
+		["a70", "w7r", {"pressurePSI":947,"surface":0.00011854,"volumeCoef":0.01}],
+		["a71", "w7l", {"pressurePSI":947,"surface":0.00011854,"volumeCoef":0.01}],
 		{"beamPrecompression":1, "beamType":"|BOUNDED", "beamLongBound":4, "beamShortBound":4},
 		{"beamSpring":0,"beamDamp":0},
 		{"beamDeform":14510,"beamStrength":25500},
-		["a70", "w7r", {"longBoundRange":0.245,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
-		["a71", "w7l", {"longBoundRange":0.245,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
+		["a70", "w7r", {"longBoundRange":0.265,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
+		["a71", "w7l", {"longBoundRange":0.265,"shortBoundRange":0.01,"boundZone":0.01,"beamLimitSpring":251000,"beamLimitDamp":1000,"dampCutoffHz":1000}],
 		// support beams
-		{"beamType":"|SUPPORT", "beamLongBound":8},
+		{"beamType":"|SUPPORT", "beamLongBound":15},
 		{"beamSpring":1001000,"beamDamp":50},
 		{"beamDeform":7500,"beamStrength":230000},
 		["t6r", "qp1r"],
@@ -758,7 +758,6 @@
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["licenseplate-52-11", ["Astral_tailgate"],[],{"pos":{"x":0.0, "y":1.915, "z":0.59}, "rot":{"x":-0.4, "y":0, "z":180}, "scale":{"x":0.7, "y":0.7, "z":0.7}}],
-		["Astral_numplatecurve", ["Astral_tailgate"]],
 	]
 },
 "Astral_licenseplate_no": {
@@ -767,11 +766,7 @@
 		"name":"No License Plate",
 		"value":0,
 	},
-	"slotType" : "Astral_license",
-	"flexbodies": [
-		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_numplatecurve", ["Astral_tailgate"]],
-	]
+	"slotType" : "Astral_license"
 },
 "Astral_licenseplate_rx": {
 	"information":{
@@ -786,9 +781,8 @@
 		"value":0,
 	},
 	"slotType" : "Astral_license",
-	"flexbodies": [
-		["mesh", "[group]:", "nonFlexMaterials"],
-		["Astral_numplategrille", ["Astral_tailgate"]],
-	]
+	"components":{
+		"tailgate":{"mesh":"Astral_tailgate_rx"}
+	}
 }
 }
