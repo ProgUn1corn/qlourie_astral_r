@@ -120,7 +120,7 @@
     "$arbPoint_R":3,
     "$armMount_F":0.005,
     "$armMount_R":0.01,
-    "$ballastWeightF":20,
+    "$ballastWeightF":15,
     "$ballastWeightR":20,
     "$brakeBias":0.60,
     "$brakeThickness_F":1,

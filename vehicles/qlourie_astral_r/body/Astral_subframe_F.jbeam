@@ -484,7 +484,7 @@
 		{"dampCutoffHz":1000}
 		["st2r","st2l"],
 		// tie rode damper
-		{"beamSpring":0,"beamDamp":25},
+		{"beamSpring":0,"beamDamp":50},
 		["st2r", "fx1r"],
 		["st2r", "fx2r"],
 		["st2r", "a22"],
@@ -498,13 +498,13 @@
 		{"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1.0, "beamShortBound":1.0},
 		{"beamDeform":25000,"beamStrength":125000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		{"beamSpring":0,"beamDamp":80},
-		["fh3r", "fx1r", {"beamDampVelocitySplit":0.15,"beamDampFast":800,"dampCutoffHz":500}],
-		["fh3l", "fx1l", {"beamDampVelocitySplit":0.15,"beamDampFast":800,"dampCutoffHz":500}],
-		["fh5r", "fx2r", {"beamDampVelocitySplit":0.15,"beamDampFast":800,"dampCutoffHz":500}],
-		["fh5l", "fx2l", {"beamDampVelocitySplit":0.15,"beamDampFast":800,"dampCutoffHz":500}],
+		{"beamSpring":0,"beamDamp":120},
+		["fh3r", "fx1r", {"beamDampVelocitySplit":0.15,"beamDampFast":1200,"dampCutoffHz":500}],
+		["fh3l", "fx1l", {"beamDampVelocitySplit":0.15,"beamDampFast":1200,"dampCutoffHz":500}],
+		["fh5r", "fx2r", {"beamDampVelocitySplit":0.15,"beamDampFast":1200,"dampCutoffHz":500}],
+		["fh5l", "fx2l", {"beamDampVelocitySplit":0.15,"beamDampFast":1200,"dampCutoffHz":500}],
 		// additional damping
-		{"beamSpring":0,"beamDamp":150},
+		{"beamSpring":0,"beamDamp":120},
 		["fh3r", "st2l"],
 		["fh3l", "st2r"],
 		["fh5r", "fx2l"],
