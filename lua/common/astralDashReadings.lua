@@ -34,9 +34,8 @@ local function driver(e, view)
     local fitted = e.astralHybridFitted == 1
     data.hybridKit = fitted and e.astralHybridKitMap or nil
     data.gear, data.rpm = e.gearIndex or 0, math.floor((e.rpm or 0) + 0.5)
-    data.map, data.color = e.engineMapNumber or 0, view.color
+    data.modeTitle, data.map, data.color = view.modeTitle, e.engineMapNumber or 0, view.color
     if page == "stage" then
-      data.modeTitle = view.modeTitle
       data.hybridRegen = fitted and e.astralHybridRegenMap or nil
       data.hybridBoost = fitted and e.astralHybridBoostMap or nil
       data.blue, data.yellow, data.red = e.led0 == 1, e.led1 == 1, e.led2 == 1
@@ -47,6 +46,9 @@ local function driver(e, view)
       data.speed, data.imperial = displaySpeed(e, view), view.imperial
       data.coolant = math.floor((e.watertemp or 0) + 0.5)
       data.fuel = string.format("%.1f", e.fuelVolume or 0)
+    end
+    -- A hidden turn signal must not trigger a redraw under the shift bands.
+    if not data.blue then
       data.signal_L, data.signal_R = e.signal_L == 1, e.signal_R == 1
       data.lowbeam, data.highbeam = e.lowbeam == 1, e.highbeam == 1
     end

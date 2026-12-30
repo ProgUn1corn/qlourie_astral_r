@@ -12,8 +12,8 @@ local hybridLampColors = {regen = "#69D4F2", deploy = "#FFAB6C"}
 local rpmBarWidth, rpmCells, rpmGap = 736, 10, 4
 local rpmCellWidth = (rpmBarWidth - (rpmCells - 1) * rpmGap) / rpmCells
 local font = "/ui/common/Overpass/static/Overpass-Bold.ttf"
--- Glyphs from BeamNG's bngIcons font, in Road header order.
-local roadIndicators = {
+-- BeamNG's bngIcons glyphs in the Road and Stage headers.
+local indicators = {
   {signal = "signal_L", glyph = "\xEE\xAF\xBE", color = "green"},
   {signal = "signal_R", glyph = "\xEE\xAF\xBF", color = "green"},
   {signal = "lowbeam",  glyph = "\xEE\xB3\xA2", color = "green"},
@@ -72,8 +72,17 @@ local function build(page, hybrid, centerDiff, palette, offset)
     add(box(32, 88, 736, 2, line))
   end
 
-  if page == "stage" then
+  local driverHeader = page == "stage" or page == "road"
+  if driverHeader then
     add(box(32, 67, 736, 2, line), "line")
+    for i, indicator in ipairs(indicators) do
+      local icon = text("", 248 + (i - 1) * 80, 9, 64, 52, 48, "center", palette[indicator.color])
+      icon.font = "/ui/ui-vue/src/assets/fonts/bngIcons/bngIcons.ttf"
+      add(icon, indicator.signal)
+    end
+  end
+
+  if page == "stage" then
     if hybrid or centerDiff then
       local left = palette == day and "#934300" or hybridLampColors.deploy
       local right = palette == day and palette.accent or hybridLampColors.regen
@@ -83,26 +92,13 @@ local function build(page, hybrid, centerDiff, palette, offset)
       add(text("", 526, 220, 240, 101, 84, "center", right), "right")
       if hybrid then add(text("", 250, 437, 300, 33, 27, "center", label), "kit") end
     end
-    -- The bands cover the selectors but leave the gear, RPM and badges on top.
+    -- The bands cover the indicators and selectors. The gear, RPM and badges stay on top.
     add(box(0, 0, 800, 480, transparent), "red")
     add(band(152), "yellow")
     add(band(104), "blue")
     add(text("", 170, 65, 460, 420, 350, "center"), "gear")
     add(text("", 220, 378, 360, 53, 44, "center"), "rpm")
-    add(box(32, 15, 118, 40, black, 7))
-    add(box(656, 15, 112, 40, black, 7))
-    add(text("", 32, 18, 118, 39, 32, "center", white), "modeTitle")
-    add(text("", 656, 22, 112, 33, 27, "center"), "map")
   elseif page == "road" then
-    add(text("ROAD", 32, 15, 190, 56, 46, "left"))
-    add(box(622, 14, 146, 48, black, 6), "mapBadge")
-    add(text("", 622, 17, 146, 48, 36, "center", black), "map")
-    for i, indicator in ipairs(roadIndicators) do
-      local icon = text("", 248 + (i - 1) * 80, 9, 64, 62, 56, "center", palette[indicator.color])
-      icon.font = "/ui/ui-vue/src/assets/fonts/bngIcons/bngIcons.ttf"
-      add(icon, indicator.signal)
-    end
-    add(box(32, 76, 736, 2, line))
     add(box(510, 92, 1, 214, palette.divider))
     add(text("", 32, 90, 285, 40, 32, "left", label), "unit")
     if hybrid then
@@ -182,6 +178,12 @@ local function build(page, hybrid, centerDiff, palette, offset)
     local value = text("", 32, 240 - size / 2, 736, math.ceil(size * 1.2), size, "center")
     value.fit = "shrink"
     add(value, "value")
+  end
+  if driverHeader then
+    add(box(32, 15, 118, 40, black, 7))
+    add(box(656, 15, 112, 40, black, 7))
+    add(text("", 32, 18, 118, 39, 32, "center", white), "modeTitle")
+    add(text("", 656, 22, 112, 33, 27, "center"), "map")
   end
   if hybrid and page ~= "road" then
     if page == "stage" then
@@ -266,7 +268,7 @@ function M.updateReplay(filename, json)
   local view = e.astralDashView
   if not view or not view.page then
     -- Old recordings contain the ECU readings but omit the display controller's local page selections.
-    local name = e.engineMapName or "Stage"
+    local name = e.engineMapName or (e.engineMapNumber == 1 and "Road" or "Stage")
     local powered = (e.ignitionLevel or 0) > 0
     local launch = readings.isLaunchPage(e.launchState) or e.launchArmed == 1
     local model = core_vehicle_manager.getVehicleData(id)
@@ -333,11 +335,14 @@ local function appendPage(d, offset)
     f.speed.text = tostring(d.speed)
   end
   if d.page == "stage" or d.page == "road" then
+    f.modeTitle.text = d.modeTitle
     f.gear.text = d.gear < 0 and "R" or d.gear == 0 and "N" or tostring(d.gear)
     f.rpm.text = tostring(d.rpm)
+    for _, indicator in ipairs(indicators) do
+      f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""
+    end
 
     if d.page == "stage" then
-      f.modeTitle.text = d.modeTitle
       if f.left then
         f.left.text = tostring(d.hybridBoost or d.centerDiffThrottleMap)
         f.right.text = tostring(d.hybridRegen or d.centerDiffBrakeMap)
@@ -362,9 +367,6 @@ local function appendPage(d, offset)
         f.kit.text = tostring(d.hybridKit)
         f.soc.text = d.hybridSOC and d.hybridSOC .. "%" or "--"
       end
-      for _, indicator in ipairs(roadIndicators) do
-        f[indicator.signal].text = d[indicator.signal] and indicator.glyph or ""
-      end
       f.coolant.text, f.fuel.text = tostring(d.coolant), d.fuel
     end
   elseif d.page == "codriver" then
@@ -382,7 +384,7 @@ local function appendPage(d, offset)
     f.launchTitle.text = ready and "RELEASE" or d.state == "armed" and "LAUNCH ARMED" or "LAUNCH STANDBY"
     f.panel.color = ready and red or palette.background
     f.preset.text = "LC " .. d.preset
-    f.torquePercent.text = d.torquePercent and string.format("TQ LIMIT %d%%", d.torquePercent) or "RPM"
+    f.torquePercent.text = d.torquePercent and string.format("TQ %d%%", d.torquePercent) or "RPM"
     f.limit.text = tostring(d.limit)
   elseif d.page == "map" then
     f.value.text = "MAP " .. d.map
