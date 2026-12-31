@@ -14,6 +14,7 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_door_R", ["Astral_door_R"]],
 		["Astral_doorlatch_R", ["Astral_door_R"]],
+		["Astral_door_pull_R", ["Astral_door_R"]],
 		["Astral_door_foam_R", ["Astral_door_R"]],
 	],
 	"sounds": {
@@ -21,9 +22,9 @@
 	},
 	"controller": [
 		["fileName"],
-		["advancedCouplerControl", {"name":"doorFRCoupler"}],
+		["advancedCouplerControl", {"name":"door_FR_coupler"}],
 	],
-	"doorFRCoupler":{
+	"door_FR_coupler":{
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"],
 			["a44",	 "dh1r",	 65000,					 0.02,				   0.01,					  0.2,				 0.1,				   "door_R"]
@@ -40,19 +41,19 @@
 		"closeForceMagnitude": 100,
 		"closeForceDuration": 0.5
 	},
-	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
+	"triggers2":[
+		["id", "idRef:", "idX:", "idY:", "type", "size", "baseTranslationGlobalRigid", "mesh"],
+		["door_FR", "d5r", "d6r", "d7r", "box", {"x":0.191, "y":-0.030, "z":0.065}, {"x":-0.834, "y":0.336, "z":0.711}, "Astral_doorlatch_R"],
+		["door_FR_int", "d6r", "dh2r", "d8r", "box", {"x":0.202, "y":-0.070, "z":0.073}, {"x":-0.718, "y":-0.271, "z":0.689}, "Astral_door_pull_R"],
 	],
-	"triggerEventLinks":[
-		["triggerId:triggers", "action", "targetEventId:events"],
-		["door_R", "action0", "doorLatch_R"],
-		["door_R_int", "action0", "doorLatch_R"],
+	"triggerEventLinks2":[
+		["triggerId:triggers2", "triggerInput", "inputAction"],
+		["door_FR", "action0", "door_FR"],
+		["door_FR_int", "action0", "door_FR"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["doorLatch_R", "Right Door Latch", "Open right door", {"onDown":"controller.getControllerSafe('doorFRCoupler').toggleGroup()"}],
+	"actionsEnabled":[
+		["id"],
+		["door_FR"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -167,13 +168,13 @@
 		{"breakGroup":""}
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
-		["dh1r", "a9", {"beamPrecompression":1.014}],
+		["dh1r", "a9", {"beamPrecompression":1.006}],
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		["d6r", "a16", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		["d6r", "a16", {"beamPrecompression":1.52,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.03,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.467,"shortBoundRange":0.04,"longBoundRange":0.05,"boundZone":0.01}],
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
-		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
+		["d6r", "a16", {"beamLongBound":0.531,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
 		{"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":8},
 		{"beamSpring":1001000,"beamDamp":100},
@@ -224,6 +225,7 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_door_L", ["Astral_door_L"]],
 		["Astral_doorlatch_L", ["Astral_door_L"]],
+		["Astral_door_pull_L", ["Astral_door_L"]],
 		["Astral_door_foam_L", ["Astral_door_L"]],
 	],
 	"sounds": {
@@ -231,9 +233,9 @@
 	},
 	"controller": [
 		["fileName"],
-		["advancedCouplerControl", {"name":"doorFLCoupler"}],
+		["advancedCouplerControl", {"name":"door_FL_coupler"}],
 	],
-	"doorFLCoupler":{
+	"door_FL_coupler":{
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"],
 			["a47",	 "dh1l",	 65000,					 0.02,				   0.01,					  0.2,				 0.1,				   "door_L"]
@@ -250,19 +252,19 @@
 		"closeForceMagnitude": 100,
 		"closeForceDuration": 0.5
 	},
-	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":0.03}}],
-		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":-0.05}}],
+	"triggers2":[
+		["id", "idRef:", "idX:", "idY:", "type", "size", "baseTranslationGlobalRigid", "mesh"],
+		["door_FL", "d5l", "d6l", "d7l", "box", {"x":0.191, "y":0.030, "z":0.065}, {"x":0.834, "y":0.336, "z":0.711}, "Astral_doorlatch_L"],
+		["door_FL_int", "d6l", "dh2l", "d8l", "box", {"x":0.202, "y":0.070, "z":0.073}, {"x":0.718, "y":-0.271, "z":0.689}, "Astral_door_pull_L"],
 	],
-	"triggerEventLinks":[
-		["triggerId:triggers", "action", "targetEventId:events"],
-		["door_L", "action0", "doorLatch_L"],
-		["door_L_int", "action0", "doorLatch_L"],
+	"triggerEventLinks2":[
+		["triggerId:triggers2", "triggerInput", "inputAction"],
+		["door_FL", "action0", "door_FL"],
+		["door_FL_int", "action0", "door_FL"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["doorLatch_L", "Left Door Latch", "Open left door", {"onDown":"controller.getControllerSafe('doorFLCoupler').toggleGroup()"}],
+	"actionsEnabled":[
+		["id"],
+		["door_FL"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -379,13 +381,13 @@
 		{"breakGroup":""}
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
-		["dh1l", "a10", {"beamPrecompression":1.014}],
+		["dh1l", "a10", {"beamPrecompression":1.006}],
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		["d6l", "a19", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		["d6l", "a19", {"beamPrecompression":1.52,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
+		["d6l", "a19", {"beamPrecompression":1.32,"shortBoundRange":0.05,"longBoundRange":0.03,"boundZone":0.01}],
+		["d6l", "a19", {"beamPrecompression":1.467,"shortBoundRange":0.04,"longBoundRange":0.05,"boundZone":0.01}],
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
-		["d6l", "a19", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
+		["d6l", "a19", {"beamLongBound":0.531,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
 		{"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":8},
 		{"beamSpring":1001000,"beamDamp":100},
@@ -436,15 +438,16 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_door_R", ["Astral_door_R"]],
 		["Astral_doorlatch_R", ["Astral_door_R"]],
+		["Astral_door_pull_R", ["Astral_door_R"]],
 	],
 	"sounds": {
 		"$+cabinFilterCoef": 0.075
 	},
 	"controller": [
 		["fileName"],
-		["advancedCouplerControl", {"name":"doorFRCoupler"}],
+		["advancedCouplerControl", {"name":"door_FR_coupler"}],
 	],
-	"doorFRCoupler":{
+	"door_FR_coupler":{
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"],
 			["a44",	 "dh1r",	 65000,					 0.02,				   0.01,					  0.2,				 0.1,				   "door_R"]
@@ -461,19 +464,19 @@
 		"closeForceMagnitude": 100,
 		"closeForceDuration": 0.5
 	},
-	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
+	"triggers2":[
+		["id", "idRef:", "idX:", "idY:", "type", "size", "baseTranslationGlobalRigid", "mesh"],
+		["door_FR", "d5r", "d6r", "d7r", "box", {"x":0.191, "y":-0.030, "z":0.065}, {"x":-0.834, "y":0.336, "z":0.711}, "Astral_doorlatch_R"],
+		["door_FR_int", "d6r", "dh2r", "d8r", "box", {"x":0.202, "y":-0.070, "z":0.073}, {"x":-0.718, "y":-0.271, "z":0.689}, "Astral_door_pull_R"],
 	],
-	"triggerEventLinks":[
-		["triggerId:triggers", "action", "targetEventId:events"],
-		["door_R", "action0", "doorLatch_R"],
-		["door_R_int", "action0", "doorLatch_R"],
+	"triggerEventLinks2":[
+		["triggerId:triggers2", "triggerInput", "inputAction"],
+		["door_FR", "action0", "door_FR"],
+		["door_FR_int", "action0", "door_FR"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["doorLatch_R", "Right Door Latch", "Open right door", {"onDown":"controller.getControllerSafe('doorFRCoupler').toggleGroup()"}],
+	"actionsEnabled":[
+		["id"],
+		["door_FR"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -587,13 +590,13 @@
 		{"breakGroup":""}
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
-		["dh1r", "a9", {"beamPrecompression":1.014}],
+		["dh1r", "a9", {"beamPrecompression":1.006}],
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		["d6r", "a16", {"beamPrecompression":1.31,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		["d6r", "a16", {"beamPrecompression":1.505,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.31,"shortBoundRange":0.05,"longBoundRange":0.03,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.453,"shortBoundRange":0.04,"longBoundRange":0.05,"boundZone":0.01}],
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
-		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
+		["d6r", "a16", {"beamLongBound":0.531,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
 		{"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":8},
 		{"beamSpring":1001000,"beamDamp":100},
@@ -644,6 +647,7 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_door_R", ["Astral_door_R"]],
 		["Astral_doorlatch_R", ["Astral_door_R"]],
+		["Astral_door_pull_R", ["Astral_door_R"]],
 		["Astral_door_foam_R", ["Astral_door_R"]],
 	],
 	"sounds": {
@@ -651,9 +655,9 @@
 	},
 	"controller": [
 		["fileName"],
-		["advancedCouplerControl", {"name":"doorFRCoupler"}],
+		["advancedCouplerControl", {"name":"door_FR_coupler"}],
 	],
-	"doorFRCoupler":{
+	"door_FR_coupler":{
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"],
 			["a44",	 "dh1r",	 65000,					 0.02,				   0.01,					  0.2,				 0.1,				   "door_R"]
@@ -670,19 +674,19 @@
 		"closeForceMagnitude": 100,
 		"closeForceDuration": 0.5
 	},
-	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["door_R", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":-0.03}}],
-		["door_R_int", "", "d5r","d6r","d7r", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":0.05}}],
+	"triggers2":[
+		["id", "idRef:", "idX:", "idY:", "type", "size", "baseTranslationGlobalRigid", "mesh"],
+		["door_FR", "d5r", "d6r", "d7r", "box", {"x":0.191, "y":-0.030, "z":0.065}, {"x":-0.834, "y":0.336, "z":0.711}, "Astral_doorlatch_R"],
+		["door_FR_int", "d6r", "dh2r", "d8r", "box", {"x":0.202, "y":-0.070, "z":0.073}, {"x":-0.718, "y":-0.271, "z":0.689}, "Astral_door_pull_R"],
 	],
-	"triggerEventLinks":[
-		["triggerId:triggers", "action", "targetEventId:events"],
-		["door_R", "action0", "doorLatch_R"],
-		["door_R_int", "action0", "doorLatch_R"],
+	"triggerEventLinks2":[
+		["triggerId:triggers2", "triggerInput", "inputAction"],
+		["door_FR", "action0", "door_FR"],
+		["door_FR_int", "action0", "door_FR"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["doorLatch_R", "Right Door Latch", "Open right door", {"onDown":"controller.getControllerSafe('doorFRCoupler').toggleGroup()"}],
+	"actionsEnabled":[
+		["id"],
+		["door_FR"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -797,13 +801,13 @@
 		{"breakGroup":""}
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
-		["dh1r", "a9", {"beamPrecompression":1.014}],
+		["dh1r", "a9", {"beamPrecompression":1.006}],
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		["d6r", "a16", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		["d6r", "a16", {"beamPrecompression":1.54,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.03,"boundZone":0.01}],
+		["d6r", "a16", {"beamPrecompression":1.485,"shortBoundRange":0.04,"longBoundRange":0.05,"boundZone":0.01}],
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
-		["d6r", "a16", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
+		["d6r", "a16", {"beamLongBound":0.531,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
 		{"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":8},
 		{"beamSpring":1001000,"beamDamp":100},
@@ -854,6 +858,7 @@
 		["mesh", "[group]:", "nonFlexMaterials"],
 		["Astral_door_L", ["Astral_door_L"]],
 		["Astral_doorlatch_L", ["Astral_door_L"]],
+		["Astral_door_pull_L", ["Astral_door_L"]],
 		["Astral_door_foam_L", ["Astral_door_L"]],
 	],
 	"sounds": {
@@ -861,9 +866,9 @@
 	},
 	"controller": [
 		["fileName"],
-		["advancedCouplerControl", {"name":"doorFLCoupler"}],
+		["advancedCouplerControl", {"name":"door_FL_coupler"}],
 	],
-	"doorFLCoupler":{
+	"door_FL_coupler":{
 		"couplerNodes":[
 			["cid1",	"cid2",	 "autoCouplingStrength",	"autoCouplingRadius",   "autoCouplingLockRadius",   "autoCouplingSpeed", "couplingStartRadius",  "breakGroup"],
 			["a47",	 "dh1l",	 65000,					 0.02,				   0.01,					  0.2,				 0.1,				   "door_L"]
@@ -880,19 +885,19 @@
 		"closeForceMagnitude": 100,
 		"closeForceDuration": 0.5
 	},
-	"triggers":[
-		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
-		["door_L", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0,"y":0,"z":0.03}}],
-		["door_L_int", "", "d5l","d6l","d7l", "box", {"x":0.25, "y":0.02, "z":0.1}, {"baseTranslation":{"x":0.6,"y":0.03,"z":-0.05}}],
+	"triggers2":[
+		["id", "idRef:", "idX:", "idY:", "type", "size", "baseTranslationGlobalRigid", "mesh"],
+		["door_FL", "d5l", "d6l", "d7l", "box", {"x":0.191, "y":0.030, "z":0.065}, {"x":0.834, "y":0.336, "z":0.711}, "Astral_doorlatch_L"],
+		["door_FL_int", "d6l", "dh2l", "d8l", "box", {"x":0.202, "y":0.070, "z":0.073}, {"x":0.718, "y":-0.271, "z":0.689}, "Astral_door_pull_L"],
 	],
-	"triggerEventLinks":[
-		["triggerId:triggers", "action", "targetEventId:events"],
-		["door_L", "action0", "doorLatch_L"],
-		["door_L_int", "action0", "doorLatch_L"],
+	"triggerEventLinks2":[
+		["triggerId:triggers2", "triggerInput", "inputAction"],
+		["door_FL", "action0", "door_FL"],
+		["door_FL_int", "action0", "door_FL"],
 	],
-	"events":[
-		["id", "title", "desc"],
-		["doorLatch_L", "Left Door Latch", "Open left door", {"onDown":"controller.getControllerSafe('doorFLCoupler').toggleGroup()"}],
+	"actionsEnabled":[
+		["id"],
+		["door_FL"],
 	],
 	"nodes": [
 		["id", "posX", "posY", "posZ"],
@@ -1009,13 +1014,13 @@
 		{"breakGroup":""}
 		{"beamType":"|SUPPORT","beamLongBound":25,"beamSpring":50000,"beamDamp":1320},
 		{"beamDeform":40000,"beamStrength":10000},
-		["dh1l", "a10", {"beamPrecompression":1.014}],
+		["dh1l", "a10", {"beamPrecompression":1.006}],
 		{"beamType":"|BOUNDED","beamSpring":800,"beamDamp":230,"beamStrength":8000},
 		{"beamLimitSpring":0,"beamLimitDamp":0},
-		["d6l", "a19", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
-		["d6l", "a19", {"beamPrecompression":1.54,"shortBoundRange":0.05,"longBoundRange":0.05,"boundZone":0.01}],
+		["d6l", "a19", {"beamPrecompression":1.335,"shortBoundRange":0.05,"longBoundRange":0.03,"boundZone":0.01}],
+		["d6l", "a19", {"beamPrecompression":1.485,"shortBoundRange":0.04,"longBoundRange":0.05,"boundZone":0.01}],
 		{"beamSpring":0,"beamDamp":5,"beamDeform":3000,"beamStrength":10000},
-		["d6l", "a19", {"beamLongBound":0.58,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
+		["d6l", "a19", {"beamLongBound":0.531,"beamShortBound":1,"beamLimitSpring":500000,"beamLimitDamp":500}],
 		// limiters
 		{"beamType":"|SUPPORT", "beamPrecompression":1, "beamLongBound":8},
 		{"beamSpring":1001000,"beamDamp":100},

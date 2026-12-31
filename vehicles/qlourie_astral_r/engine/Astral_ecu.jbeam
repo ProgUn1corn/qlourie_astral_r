@@ -1559,9 +1559,9 @@
 		["$engineMapTorque1", "range", "%", "Engine Maps", 50, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 1", "stepDis": 1}],
 		["$engineMapTorque2", "range", "%", "Engine Maps", 80, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 2", "stepDis": 1}],
 		["$engineMapTorque3", "range", "%", "Engine Maps", 100, 50, 100, "Torque Limit", "engineMapTorqueLimit", {"subCategory": "Engine Map 3", "stepDis": 1}],
-		["$launchRPM1", "range", "RPM", "Launch Control Maps", 6000, 4000, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
-		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6500, 4000, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
-		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6900, 4000, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
+		["$launchRPM1", "range", "RPM", "Launch Control Maps", 5500, 4000, 8500, "Launch RPM Limit", "launchRPM1", {"subCategory": "Launch Control 1", "stepDis": 100}],
+		["$launchRPM2", "range", "RPM", "Launch Control Maps", 6000, 4000, 8500, "Launch RPM Limit", "launchRPM2", {"subCategory": "Launch Control 2", "stepDis": 100}],
+		["$launchRPM3", "range", "RPM", "Launch Control Maps", 6500, 4000, 8500, "Launch RPM Limit", "launchRPM3", {"subCategory": "Launch Control 3", "stepDis": 100}],
 	],
 	"slotType" : "Astral_enginemanagement_1",
 	"controller": [

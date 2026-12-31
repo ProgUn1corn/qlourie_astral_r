@@ -278,7 +278,7 @@
 	},
 	"slotType":"Astral_transfercase_output",
 	"torsionReactorR": {
-		"gearRatio":"$=12/32"
+		"gearRatio":0.3750000006 // 12/32 teeth, paired with 32/12 for 1:1 after loading
 	}
 },
 }

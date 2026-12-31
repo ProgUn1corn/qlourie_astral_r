@@ -224,13 +224,13 @@
 	],
 	"components":{
 		"dampers":{
-			"bump1_R":"$=4200+2400*$dampClicks_bump_R/$components.dampers.bumpClicks_R",
-			"bump2_R":"$=(4200+2400*$dampClicks_bump_R/$components.dampers.bumpClicks_R)*(0.9-0.1*$dampClicks_bump_R/$components.dampers.bumpClicks_R)",
-			"rebound_R":"$=3800+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R",
-			"HSrebound_R":"$=(3800+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)*(0.82-0.12*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)",
+			"bump1_R":"$=3950+2400*$dampClicks_bump_R/$components.dampers.bumpClicks_R",
+			"bump2_R":"$=(3950+2400*$dampClicks_bump_R/$components.dampers.bumpClicks_R)*(0.9-0.1*$dampClicks_bump_R/$components.dampers.bumpClicks_R)",
+			"rebound_R":"$=3500+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R",
+			"HSrebound_R":"$=(3500+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)*(0.86-0.12*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)",
 			"bumpKnee_R":0.1,
-			"HSbump_R":"$=1000+1400*$dampClicks_bump_R_fast",
-			"HSbumpKnee_R":"$=0.57-0.30*$dampClicks_bump_R_fast",
+			"HSbump_R":"$=2000*$dampClicks_bump_R_fast",
+			"HSbumpKnee_R":"$=0.60-0.30*$dampClicks_bump_R_fast",
 			"reboundKnee_R":"$=0.33+0.1*$dampClicks_rebound_R/$components.dampers.reboundClicks_R",
 			"LRS_R":"$=0.605-0.15-0.30*$dampClicks_rebound_R/$components.dampers.reboundClicks_R"
 		}
@@ -277,8 +277,8 @@
 	],
 	"components":{
 		"dampers":{
-			"bump1_R":"$=4400+1800*$dampClicks_bump_R/$components.dampers.bumpClicks_R",
-			"bump2_R":"$=(4400+1800*$dampClicks_bump_R/$components.dampers.bumpClicks_R)*(0.6-0.08*$dampClicks_bump_R/$components.dampers.bumpClicks_R)",
+			"bump1_R":"$=3900+1800*$dampClicks_bump_R/$components.dampers.bumpClicks_R",
+			"bump2_R":"$=(3900+1800*$dampClicks_bump_R/$components.dampers.bumpClicks_R)*(0.6-0.08*$dampClicks_bump_R/$components.dampers.bumpClicks_R)",
 			"rebound_R":"$=4500+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R",
 			"HSrebound_R":"$=(4500+2000*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)*(0.6-0.16*$dampClicks_rebound_R/$components.dampers.reboundClicks_R)",
 			"bumpKnee_R":"$=0.12+0.40*$dampClicks_bump_R_fast",

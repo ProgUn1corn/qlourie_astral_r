@@ -42,7 +42,7 @@
 	},
 	"slotType":"Astral_finaldrive_R",
 	"differential_R":{
-		"gearRatio":"$=32/12"
+		"gearRatio":2.6666666624 // 32/12 teeth, paired with 12/32 for 1:1 after loading
 	}
 }
 }

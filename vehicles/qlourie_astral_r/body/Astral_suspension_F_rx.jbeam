@@ -16,7 +16,7 @@
 		["name"               , "allowTypes"           , "denyTypes", "default"               , "description"],
 		["Astral_hubs_F"      , ["wheel_F_5"]          , []         , "Astral_wheels_F_17x8_c0" , "Front Wheels"    , {"nodeOffset":{"x":0.299,"y":-1.287,"z":0.076}}],
 		["Astral_brake_assembly_F", ["Astral_brake_assembly_F"], [], "Astral_brake_assembly_F", "Front Brake", {"nodeOffset":{"x":0,"y":-1.287,"z":0.076}}],
-		["Astral_spring_F_rx" , ["Astral_spring_F_rx"] , []         , "Astral_spring_F_rx_365", "Front Springs"],
+		["Astral_spring_F_rx" , ["Astral_spring_F_rx"] , []         , "Astral_spring_F_rx_405", "Front Springs"],
 		["Astral_valving_F_rx", ["Astral_valving_F_rx"], []         , "Astral_valving_F_rx_l" , "Front Valving"   , {"coreSlot":true, "beamDeform":125000, "beamStrength":175000}],
 	],
 	"variables": [
@@ -25,9 +25,9 @@
 		["$dampClicks_bump_F_fast", "range", "C", "Dampers and Springs", 0.5, 0, 1, "HS Bump", "dampClicks_bump_F_fast", {"stepDis":1,"minDis":-20,"maxDis":0,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_rebound_F", "range", "R", "Dampers and Springs", -20, -40, 0, "Rebound", "dampClicks_rebound_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
 		["$dampClicks_stop_F", "range", "HBS", "Dampers and Springs", -8, -16, 0, "HBS Damping", "dampClicks_stop_F", {"stepDis":1,"subCategory":"Front Damper - 3+1-Way"}],
-		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.035, 0.030, 0.040, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":30,"maxDis":40,"subCategory":"Front Damper Internal"}],
+		["$dampPos_hystop_F", "range", "mm", "Dampers and Springs", 0.030, 0.025, 0.035, "HBS Travel", "dampPos_hystop_F", {"stepDis":1,"minDis":25,"maxDis":35,"subCategory":"Front Damper Internal"}],
 		["$dampGas_F", "range", "PSI", "Dampers and Springs", 125, 50, 200, "Damper Gas Pressure", "dampGas_F", {"stepDis":25,"subCategory":"Front Damper Internal"}],
-		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.015, 0.003, 0.036, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-12,"maxDis":21,"subCategory":"Front Damper - 3+1-Way"}], // fg3 122mm at 15km/h neutral
+		["$rideHeightOffset_F", "range", "mm", "Dampers and Springs", 0.015, 0.003, 0.036, "Platform Height Offset", "rideHeightOffset_F", {"stepDis":3,"minDis":-12,"maxDis":21,"subCategory":"Front Damper - 3+1-Way"}],
 		["$lrsShim_F", "range", "mm", "Dampers and Springs", 0, -0.001, 0.001, "LRS Shim", "lrsShim_F", {"stepDis":0.5,"minDis":1,"maxDis":3,"subCategory":"Front Damper Internal"}],
 	],
 	"controller":[
@@ -179,9 +179,9 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.750+0.00650","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.750+0.0095","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.750+0.00650","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.750+0.0095","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
@@ -189,8 +189,8 @@
 		// tie rods
 		{"beamSpring":15001000,"beamDamp":600},
 		{"beamDeform":235100,"beamStrength":625000},
-		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F+0.0008","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
-		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F+0.0008","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
+		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F+0.0006","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
+		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F+0.0006","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
 
 		// --SPRINGS--
 		// main spring
@@ -220,7 +220,7 @@
 			"precompressionRange":"$=$components.springs.lengthF","beamPrecompressionTime":0.3}
 		],
 		// helper spring
-		{"beamSpring":5000,"beamDamp":10},
+		{"beamSpring":8000,"beamDamp":10},
 		["fhe1r", "fcl1r", {"precompressionRange":0.091,"beamPrecompressionTime":0.3}],
 		["fhe1l", "fcl1l", {"precompressionRange":0.091,"beamPrecompressionTime":0.3}],
 		// helper stopper
@@ -589,9 +589,9 @@
 		// camber
 		{"beamSpring":6501000,"beamDamp":180},
 		{"breakGroup":"wheel_FR"},
-		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.678-0.00436","beamPrecompressionTime":0.2}],
+		["fh2r","fw1rr", {"precompressionRange":"$=$camber_F*2.678-0.00287","beamPrecompressionTime":0.2}],
 		{"breakGroup":"wheel_FL"},
-		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.678-0.00536","beamPrecompressionTime":0.2}],
+		["fh2l","fw1ll", {"precompressionRange":"$=$camber_F*2.678-0.00387","beamPrecompressionTime":0.2}],
 		{"breakGroup":""},
 		{"optional":false},
 
@@ -599,8 +599,8 @@
 		// tie rods
 		{"beamSpring":15001000,"beamDamp":600},
 		{"beamDeform":235100,"beamStrength":625000},
-		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F-0.0004","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
-		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F-0.0005","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
+		["fh3r", "st2r", {"precompressionRange":"$=$toe_F-$steer_center_F-0.00026","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
+		["fh3l", "st2l", {"precompressionRange":"$=$toe_F+$steer_center_F-0.00036","beamPrecompressionTime":0.2,"dampCutoffHz":1000}],
 
 		// --SPRINGS--
 		// main spring
