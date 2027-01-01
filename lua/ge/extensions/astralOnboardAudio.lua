@@ -11,6 +11,69 @@ local emitter
 local rpm, replay
 local brakeDown, whineActive, fadeOutAt = false, false, nil
 local simTime = 0
+local flutter, flutterReported
+
+local function clearFlutter()
+  if flutter and flutter.sound and simObjectExists(flutter.sound) then flutter.sound:delete() end
+  flutter = nil
+end
+
+-- Replay restores source parameters but can miss the FMOD event restart.
+function M.replayFlutter(id, level)
+  if level <= 0 or core_replay.getState() ~= "playback" then
+    clearFlutter()
+    return
+  end
+  if not flutter or flutter.id ~= id then
+    clearFlutter()
+    local model = core_vehicle_manager.getVehicleData(id)
+    local data = model and model.vdata
+    local engine = data and data.mainEngine
+    local turbo = engine and data[engine.turbocharger]
+    local node = engine and engine.torqueReactionNodes_nodes and engine.torqueReactionNodes_nodes[1]
+    if not turbo or not turbo.flutterSoundFileName or type(node) ~= "number" or node < 0 then return end
+    flutter = {id = id, node = node, event = turbo.flutterSoundFileName, color = turbo.flutterSoundVolumeCoef}
+  end
+  flutter.level = level
+end
+
+local function updateFlutter()
+  local vehicle = be:getObjectByID(flutter.id)
+  if not vehicle or core_replay.getState() ~= "playback" then
+    clearFlutter()
+    return
+  end
+  local sound = flutter.sound
+  if sound and not simObjectExists(sound) then sound, flutter.sound = nil, nil end
+  if core_replay.state.paused then
+    if sound then
+      sound:delete()
+      flutter.sound = nil
+    end
+    return
+  end
+  local position = vehicle:getPosition() + vehicle:getNodePosition(flutter.node)
+  if not sound then
+    sound = Sim.upcast(createObject("SFXEmitter"))
+    sound.canSave = false
+    sound.playOnAdd = false
+    sound.is3D = true
+    sound:setTransform(MatrixF(true))
+    sound:setField("track", 0, flutter.event)
+    sound:setField("sourceGroup", 0, "AudioChannelPower")
+    sound:registerObject("AstralFlutter_" .. Engine.generateUUID())
+  end
+  sound:setPosition(position)
+  sound:setVolumePitchCT(flutter.level, 1, flutter.color, 0)
+  if not flutter.sound then
+    sound:play()
+    flutter.sound = sound
+    if not flutterReported then
+      log("D", "astralOnboardAudio", "Replay flutter start on node " .. flutter.node .. " at " .. core_replay.getPositionSeconds())
+      flutterReported = true
+    end
+  end
+end
 
 local function release()
   if emitter and simObjectExists(emitter) then emitter:delete() end
@@ -80,6 +143,7 @@ local function createEmitter(position)
 end
 
 function M.onPreRender(_, dtSim)
+  if flutter then updateFlutter() end
   if not vehicleId then return end
   local now = replay and core_replay.getPositionSeconds() or simTime + dtSim
   local elapsed = now - simTime
@@ -114,14 +178,22 @@ function M.onPreRender(_, dtSim)
 end
 
 function M.onReplayCoreEvent(event)
-  if event.event == "playbackStarted" or event.event == "playbackStopped" or event.event == "loadedFileChanged" then clear() end
+  if event.event == "playbackStarted" or event.event == "playbackStopped" or event.event == "loadedFileChanged" then
+    flutterReported = nil
+    clearFlutter()
+    clear()
+  end
 end
 
 function M.onVehicleDestroyed(id)
+  if flutter and id == flutter.id then clearFlutter() end
   if id == vehicleId then clear() end
 end
 
 M.onVehicleSpawned = M.onVehicleDestroyed
-M.onClientEndMission = clear
-M.onExtensionUnloaded = clear
+function M.onClientEndMission()
+  clearFlutter()
+  clear()
+end
+M.onExtensionUnloaded = M.onClientEndMission
 return M

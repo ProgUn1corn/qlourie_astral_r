@@ -2,7 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
 
-set "folders=art locales lua ui vehicles"
+set "folders=art locales lua scripts ui vehicles"
 for %%D in ("..\un1corn_qlourie_astral_r.zip") do set "output=%%~fD"
 set "archive="
 for %%D in (%folders%) do (

@@ -1,0 +1,9 @@
+{
+    "AstralShiftProfile": {
+        "name": "AstralShiftProfile",
+        "class": "SFXProfile",
+        "description": "AstralShift3D",
+        "fileName": "art/sound/shift/shift.flac",
+        "preload": true
+    }
+}

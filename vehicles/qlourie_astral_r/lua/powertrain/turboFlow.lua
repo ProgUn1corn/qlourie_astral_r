@@ -16,7 +16,9 @@ local alsMaxTemperatureK, alsHeatEfficiency = 1270, 0.65
 local engine, spec, exhaustCurve, efficiency, maxRPM, baseBoostPa
 local inlet, manifold, opening, massFlow, previousDP
 local wear, frictionDamage, turbineHealth
-local flutter, spin, whineSound, hissSound, flutterSound
+local spin, whineSound, hissSound, flutterSound
+local flutterGain = 10^(3 / 20)
+local flutterPeriod, flutterSamples, lastInlet, flutterLevel, flutterPeak, flutterPlaying
 local onSample
 local state = {}
 local compressorMap, filling, fullLoad, fullLoadEnd
@@ -257,6 +259,42 @@ local function intake(dt, ambient, rpm, load)
   state.minFlow, state.maxFlow, state.windage = minFlow * 1000, maxFlow * 1000, windSum / steps
 end
 
+local function resetFlutter()
+  flutterSamples, lastInlet, flutterLevel, flutterPeak, flutterPlaying = {}, nil, 0, 0, false
+  electrics.values.astralFlutter = 0
+  if flutterSound then obj:setVolumePitchCT(flutterSound, 0, 1, spec.flutterSoundVolumeCoef, 0) end
+end
+
+local function sampleFlutter(dt, ambient)
+  local pressureSwing = math.abs(inlet - (lastInlet or inlet))
+  lastInlet = inlet
+  local surge = state.surging or state.reverseFlow > 0
+  if not surge and #flutterSamples == 0 then return end
+
+  local boost = ratedBoostPa(ambient)
+  local level = boost > 0 and clamp((inlet - ambient) / boost, 0, 1) or 0
+  if not state.surging then
+    -- Convert the pressure swing to equivalent pipe flow in g/s.
+    local pipeFlow = pressureSwing * pipeLitres / (chargeRT * dt)
+    local pulse = math.sqrt(pipeFlow * (state.maxFlow - state.minFlow))
+    local deficit = max(0, state.surgeFlow - state.minFlow)
+    local strength = state.reverseFlow + min(pulse, deficit)
+    level = level * (state.surgeFlow > 0 and min(1, strength / state.surgeFlow) or 0)
+  end
+
+  -- Measure RMS over one charge-pipe oscillation, retaining the attack between graphics frames.
+  local energy, count = level * level, math.ceil(flutterPeriod / dt)
+  for i = #flutterSamples, count, -1 do flutterSamples[i] = nil end
+  for i = #flutterSamples, 1, -1 do
+    energy = energy + flutterSamples[i]
+    flutterSamples[i + 1] = flutterSamples[i]
+  end
+  flutterSamples[1] = level * level
+  if energy == 0 then flutterSamples = {} end
+  flutterLevel = max(level, math.sqrt(energy / count))
+  flutterPeak = max(flutterPeak, flutterLevel)
+end
+
 local function updateFixedStep(dt)
   local e = electrics.values
   local ambient = powertrain.currentEnvPressure
@@ -272,6 +310,7 @@ local function updateFixedStep(dt)
     load, state.lastLoad = 0, 0
   end
   intake(dt, ambient, rpm, load)
+  if flutterSound then sampleFlutter(dt, ambient) end
   state.fuelW = state.heatW / alsHeatEfficiency
   engine.spentEnergy = engine.spentEnergy + state.fuelW * dt
   -- Four-stroke pumping work saved by the extra overrun opening, per radian of crank travel.
@@ -299,15 +338,19 @@ local function updateGFX(dt)
     damageTracker.setDamage("engine", "turbochargerHot", true)
   end
 
-  if state.surging then
-    local level = clamp((inlet - powertrain.currentEnvPressure) / (e.turboBoostMax * psiToPa), 0, 1) * spec.turboSizeCoef
-    flutterSound = flutterSound or obj:createSFXSource2(spec.flutterSoundFileName, "AudioDefaultLoop3D", "Flutter", engine.engineNodeID, 0)
-    obj:setVolumePitchCT(flutterSound, level, 1, spec.flutterSoundVolumeCoef, 0)
-    if not flutter then obj:playSFX(flutterSound) end
-  elseif flutter then
-    obj:stopSFX(flutterSound)
+  if flutterSound then
+    local level = max(flutterPeak, flutterLevel) * spec.turboSizeCoef * flutterGain
+    e.astralFlutter = level
+    flutterPeak = 0
+    if level > 0 or flutterPlaying then
+      obj:setVolumePitchCT(flutterSound, level, 1, spec.flutterSoundVolumeCoef, 0)
+      if level > 0 and not flutterPlaying then
+        obj:cutSFX(flutterSound)
+        obj:playSFX(flutterSound)
+      end
+      flutterPlaying = level > 0
+    end
   end
-  flutter = state.surging
 
   local rpm = M.turboAV * avToRPM
   spin = spin + rpm * dt
@@ -326,6 +369,9 @@ local function initSounds()
   local node = engine.engineNodeID
   whineSound = obj:createSFXSource(spec.whineLoopEvent, "AudioDefaultLoop3D", "TurboWhine", node)
   hissSound = obj:createSFXSource(spec.hissLoopEvent, "AudioDefaultLoop3D", "TurboHiss", node)
+  flutterSound = obj:createSFXSource2(spec.flutterSoundFileName, "AudioDefaultLoop3D", "Flutter", node, 0)
+  flutterPeriod = 2 * math.pi * math.sqrt(pipeLitres * 0.001 / (chargeRT * spec.ductAreaOverLength))
+  resetFlutter()
   engine:setSoundLocation("turbochargerwhine", "Turbo Whine", {node})
   engine:setSoundLocation("turbochargerhiss", "Turbo Hiss", {node})
 end
@@ -340,8 +386,8 @@ end
 local function reset()
   local e = electrics.values
   M.turboAV, opening, spin = 0, 1, 0
-  if flutter then obj:stopSFX(flutterSound) end
-  flutter, previousDP = false, 0
+  resetFlutter()
+  previousDP = 0
   wear, frictionDamage, turbineHealth = 1, 1, 1
   M.launchExhaustLoad, M.lastIgnitionCut = 0, false
   M.alsHeatRatio = 0
@@ -426,5 +472,5 @@ M.setAntilagCoef = nop -- Native engine callback. Exhaust heat is already includ
 function M.setAstralSample(callback) onSample = callback end
 M.init, M.reset = init, reset
 M.updateFixedStep, M.updateGFX = updateFixedStep, updateGFX
-M.initSounds, M.resetSounds, M.updateSounds = initSounds, nop, updateSounds
+M.initSounds, M.resetSounds, M.updateSounds = initSounds, resetFlutter, updateSounds
 return M

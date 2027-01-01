@@ -264,6 +264,7 @@ function M.updateReplay(filename, json)
   if e.rpm and e.throttle_input then
     local audio = extensions.astralOnboardAudio or extensions.use("astralOnboardAudio")
     audio.sample(id, e.rpm, e.throttle_input, e.brake_input or 0, true)
+    audio.replayFlutter(id, e.astralFlutter or 0)
   end
   local view = e.astralDashView
   if not view or not view.page then

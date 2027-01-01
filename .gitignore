@@ -23,6 +23,8 @@
 !/lua/common/astralDashReadings.lua
 !/lua/ge/extensions/astralNativeDash.lua
 !/lua/ge/extensions/astralOnboardAudio.lua
+!/lua/ge/extensions/astralShiftAudio.lua
+!/scripts/un1corn_qlourie_astral_r/modScript.lua
 !/lua/vehicle/controller/vehicleController/shiftLogic/astralSequential.lua
 !/lua/vehicle/extensions/astralCenterDiffCsv.lua
 !/lua/vehicle/extensions/astralDamperCsv.lua
@@ -43,6 +45,7 @@
 !/vehicles/qlourie_astral_r/main_materials2.json
 !/vehicles/qlourie_astral_r/aux_materials.json
 !/vehicles/qlourie_astral_r/astral_shift.materials.json
+!/vehicles/qlourie_astral_r/astral_shift_profile.datablocks.json
 !/vehicles/qlourie_astral_r/headlights.materials.json
 !/vehicles/qlourie_astral_r/livery.materials.json
 !/vehicles/qlourie_astral_r/livery/*.color.dds
