@@ -70,9 +70,10 @@ local function request(dt, s, rpm, shaftRPM, pedal, correctedPump, tempRatio, su
   end
   if lateBurn > 0 then engine.launchLateBurnTime = 0 end
 
-  s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
   -- Hand off overrun air only on tip-in. Heat still follows the original ALS weight.
-  if config.throttleHandoff then
+  if config.freshAirValve then
+    s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
+  else
     s.tipInRatio = nil
     if not armed or cut or s.ignitionCut or launch or s.launchControl or correctedPump <= 0 then
       s.handoff = false

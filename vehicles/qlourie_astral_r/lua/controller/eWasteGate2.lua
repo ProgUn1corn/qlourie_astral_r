@@ -72,14 +72,24 @@ local function regulate(dt, inlet, manifold, demand, s)
   local derivative = weight * (s.chargeRate or 0) * 1e-5
   local command = clamp(base + 1.1 * errorBar + 0.045 * derivative + integral, 0, 1)
   local airWeight = math.max(s.alsAirWeight, s.tipInWeight)
-  if airWeight > 0 then
+  if airWeight > 0 or s.gateLimit then
     -- Shaft control replaces boost tracking on overrun, with the full-load pressure as a ceiling.
     local relief = clamp(1.1 * (inlet - ambient - s.inletCeilingPa) * 1e-5, 0, 1)
     command = command + airWeight * (relief - command)
+    -- Keep overboost relief available. Release control as soon as the requested opening fits.
+    if s.gateLimit then
+      local limit = math.max(s.gateLimit, relief)
+      if command > limit then
+        command = limit
+      else
+        s.gateLimit = nil
+      end
+    end
   end
   if s.launch or manifoldTarget <= 0 or s.alsWeight > 0 then
     integral = 0
-  elseif not s.ignitionCut then
+  elseif not s.ignitionCut and not s.gateLimit then
+    -- Avoid accumulating an opening request while the gate cannot follow it.
     local travel = errorBar > 0 and 1 - command or command
     integral = integral + 6 * travel * errorBar * dt
   end

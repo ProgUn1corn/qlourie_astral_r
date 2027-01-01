@@ -22,7 +22,7 @@ local flutterPeriod, flutterSamples, lastInlet, flutterLevel, flutterPeak, flutt
 local onSample
 local state = {}
 local compressorMap, filling, fullLoad, fullLoadEnd
-local maxManifoldPa, boostReservePa, freshAirHandoff
+local maxManifoldPa, boostReservePa
 local manifoldLitres, pipeLitres, displacementLitres, closedArea, fullFlow, throat
 local turbineRadius, turbineCapacity, exhaustJPerKg, coldWindage, hotWindage
 
@@ -161,14 +161,24 @@ local function intake(dt, ambient, rpm, load)
     end
   end
 
-  local transferAllowed
-  if freshAirHandoff then
-    -- ALS can hold the plate ahead of the pedal while demand is rising.
-    transferAllowed = state.allowTransfer and state.lastDemand and demand >= state.lastDemand
-    state.lastDemand = demand
-  else
-    transferAllowed = state.allowTransfer and state.plate and demand > state.plate
+  -- ALS can hold the plate ahead of the pedal while demand is rising.
+  local transferAllowed = state.allowTransfer and state.lastDemand and demand >= state.lastDemand
+  state.lastDemand = demand
+  local freshRequest = state.freshAirRatio * ambient * pump / (chargeRT * 1000)
+  -- Keep bypass flow only until engine throughput replaces it during tip-in.
+  local transferFlow
+  if transferAllowed and state.freshFlow > freshRequest * 1000 then
+    transferFlow = (state.freshFlow + state.engineFlow) * 0.001
   end
+  -- The pipe can still be above target after the cylinders take all the bypass flow.
+  -- Keep turbine drive until cylinder flow alone clears the compressor surge line.
+  local unloading = transferFlow or (freshRequest == 0 and state.gateLimit)
+  if transferAllowed and unloading and inlet > ambient + state.inletTargetPa and state.engineFlow > 0 then
+    state.gateLimit = max(0, 1 - state.surgeFlow / state.engineFlow)
+  else
+    state.gateLimit = nil
+  end
+
   local command
   command, state.feedbackPa, state.mapWeight = M.regulate(dt, inlet, manifold, demand, state)
   -- Open the gate across the last speed band. Never overwrite the integrated shaft speed.
@@ -179,12 +189,6 @@ local function intake(dt, ambient, rpm, load)
   local windCold = coldWindage / (287 * airT)
   local windHot = hotWindage * ambient / 287
   local av = M.turboAV
-  local freshRequest = state.freshAirRatio * ambient * pump / (chargeRT * 1000)
-  -- Keep bypass flow only until engine throughput replaces it during tip-in.
-  local transferFlow
-  if transferAllowed and state.freshFlow > freshRequest * 1000 then
-    transferFlow = (state.freshFlow + state.engineFlow) * 0.001
-  end
   local freshSum, heatSum, exhaustSum, availableSum = 0, 0, 0, 0
   local exhaustT = chargeTemperatureK + combustionJPerKg / exhaustCp
   local heatLimitK = state.launch and spec.launchExhaustK or alsMaxTemperatureK
@@ -214,6 +218,9 @@ local function intake(dt, ambient, rpm, load)
       local bypass = freshRequest
       if transferFlow then
         bypass = max(bypass, min(state.freshFlow * 0.001, transferFlow - cylinderFlow))
+        -- Convert excess pipe pressure to kg/s over this control step, down to the inlet target.
+        local excess = min(-dp, inlet - ambient - state.inletTargetPa)
+        if excess > 0 then bypass = bypass + excess * pipeLitres / (chargeRT * 1000 * dt) end
       end
       fresh = min(bypass, max(0, capacity - cylinderFlow))
     end
@@ -428,7 +435,6 @@ end
 
 local function init(device, data)
   engine, spec = device, data
-  freshAirHandoff = v.data.dynamicAntiLag and v.data.dynamicAntiLag.freshAirHandoff
   displacementLitres = v.data[engine.name].displacementLitres
   compressorMap, filling = spec.compressorMap, createCurve(spec.volumetricEfficiency)
   baseBoostPa = v.data.eWasteGate.baseBoostPsi and v.data.eWasteGate.baseBoostPsi * psiToPa
