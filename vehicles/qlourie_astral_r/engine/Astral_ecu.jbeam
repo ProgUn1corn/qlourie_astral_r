@@ -246,6 +246,7 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":true,
+		"freshAirHandoff":true,
 		"throttleAirShare":0.30,
 		"highSpeedAirShare":[139100,155400,0.60],
 		"armThrottle":0.25,
@@ -509,6 +510,7 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":false,
+		"throttleHandoff":true,
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2800,
@@ -770,6 +772,7 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":false,
+		"throttleHandoff":true,
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2800,
@@ -1034,6 +1037,7 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":false,
+		"throttleHandoff":true,
 		"armThrottle":0.25,
 		"fullEffectThrottle":0.05,
 		"startRPM":2800,
@@ -1294,6 +1298,7 @@
 	},
 	"dynamicAntiLag": {
 		"freshAirValve":true,
+		"freshAirHandoff":true,
 		"throttleAirShare":0.35,
 		"highSpeedAirShare":[133600,151100,0.75],
 		"armThrottle":0.25,

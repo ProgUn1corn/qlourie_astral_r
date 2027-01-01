@@ -71,6 +71,22 @@ local function request(dt, s, rpm, shaftRPM, pedal, correctedPump, tempRatio, su
   if lateBurn > 0 then engine.launchLateBurnTime = 0 end
 
   s.allowTransfer = armed and pedal > config.fullEffectThrottle and not s.ignitionCut
+  -- Hand off overrun air only on tip-in. Heat still follows the original ALS weight.
+  if config.throttleHandoff then
+    s.tipInRatio = nil
+    if not armed or cut or s.ignitionCut or launch or s.launchControl or correctedPump <= 0 then
+      s.handoff = false
+    elseif pedal <= config.fullEffectThrottle then
+      s.handoff = true
+    elseif s.lastPedal and pedal < s.lastPedal then
+      s.handoff = false
+    elseif s.handoff then
+      local coast = v.data.eWasteGate.coastPressureRatio
+      local required = (s.correctedSurge or 0) * (1 + config.surgeMargin) / correctedPump
+      s.tipInRatio = math.min(required, coast + setting.extraAirRatio)
+    end
+    s.lastPedal = pedal
+  end
   s.launch, s.alsWeight, s.heatDemand = launch, weight, heat
   e.alsCoef = alsCoef
   s.targetRPM = target

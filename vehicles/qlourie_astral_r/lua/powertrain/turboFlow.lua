@@ -22,7 +22,7 @@ local flutterPeriod, flutterSamples, lastInlet, flutterLevel, flutterPeak, flutt
 local onSample
 local state = {}
 local compressorMap, filling, fullLoad, fullLoadEnd
-local maxManifoldPa, boostReservePa
+local maxManifoldPa, boostReservePa, freshAirHandoff
 local manifoldLitres, pipeLitres, displacementLitres, closedArea, fullFlow, throat
 local turbineRadius, turbineCapacity, exhaustJPerKg, coldWindage, hotWindage
 
@@ -142,8 +142,33 @@ local function intake(dt, ambient, rpm, load)
   local overrunArea = 2 * pump * overrunAbs / (fullFlow * inlet)
   state.baseArea = linearScale(rpm - idleRPM, 300, 800, closedArea, max(closedArea, overrunArea))
   local requested = pump * (ambient + state.manifoldTargetPa)
-  local pedalArea = 1 - (1 - state.baseArea) * math.cos(demand * math.pi * 0.5)
-  local openingPlate = state.allowTransfer and state.plate and demand > state.plate
+  local pedalCos = math.cos(demand * math.pi * 0.5)
+  local pedalArea = 1 - (1 - state.baseArea) * pedalCos
+  -- Compare the pedal alone with the flow needed by the spinning compressor.
+  local handoffArea
+  state.tipInWeight = 0
+  if state.tipInRatio then
+    local areaPerPa = 2 * pump / (fullFlow * inlet)
+    local coast = max(closedArea, areaPerPa * (overrunAbs - state.extraAirRatio * ambient))
+    local driver = 1 - (1 - coast) * pedalCos
+    local needed = areaPerPa * ambient * state.tipInRatio
+    if needed > driver and inlet > ambient then
+      handoffArea = needed
+      -- Keep only the fraction of shaft control the pedal has yet to replace.
+      state.tipInWeight = (needed - driver) / (needed - coast)
+    else
+      state.handoff = false
+    end
+  end
+
+  local transferAllowed
+  if freshAirHandoff then
+    -- ALS can hold the plate ahead of the pedal while demand is rising.
+    transferAllowed = state.allowTransfer and state.lastDemand and demand >= state.lastDemand
+    state.lastDemand = demand
+  else
+    transferAllowed = state.allowTransfer and state.plate and demand > state.plate
+  end
   local command
   command, state.feedbackPa, state.mapWeight = M.regulate(dt, inlet, manifold, demand, state)
   -- Open the gate across the last speed band. Never overwrite the integrated shaft speed.
@@ -157,7 +182,7 @@ local function intake(dt, ambient, rpm, load)
   local freshRequest = state.freshAirRatio * ambient * pump / (chargeRT * 1000)
   -- Keep bypass flow only until engine throughput replaces it during tip-in.
   local transferFlow
-  if openingPlate and state.freshFlow > freshRequest * 1000 then
+  if transferAllowed and state.freshFlow > freshRequest * 1000 then
     transferFlow = (state.freshFlow + state.engineFlow) * 0.001
   end
   local freshSum, heatSum, exhaustSum, availableSum = 0, 0, 0, 0
@@ -197,6 +222,7 @@ local function intake(dt, ambient, rpm, load)
     -- Invert the same end-of-step pressure balance as valveFlow for the requested cylinder flow.
     local u, m = up - a * requested, down + b * requested
     local area = u > m and min(pedalArea, flowArea(u, m, requested)) or pedalArea
+    if handoffArea then area = max(area, handoffArea) end
     local valve = throttleValve(h, area)
     local flow = up >= down and valveFlow(up, down, a, b, valve) or -valveFlow(down, up, b, a, valve)
     inlet, manifold = up - a * flow, down + b * flow
@@ -402,6 +428,7 @@ end
 
 local function init(device, data)
   engine, spec = device, data
+  freshAirHandoff = v.data.dynamicAntiLag and v.data.dynamicAntiLag.freshAirHandoff
   displacementLitres = v.data[engine.name].displacementLitres
   compressorMap, filling = spec.compressorMap, createCurve(spec.volumetricEfficiency)
   baseBoostPa = v.data.eWasteGate.baseBoostPsi and v.data.eWasteGate.baseBoostPsi * psiToPa

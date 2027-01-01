@@ -71,10 +71,11 @@ local function regulate(dt, inlet, manifold, demand, s)
   local base = interpolate(bypass, engine.outputAV1 * avToRPM) * demand
   local derivative = weight * (s.chargeRate or 0) * 1e-5
   local command = clamp(base + 1.1 * errorBar + 0.045 * derivative + integral, 0, 1)
-  if s.alsWeight > 0 then
+  local airWeight = math.max(s.alsAirWeight, s.tipInWeight)
+  if airWeight > 0 then
     -- Shaft control replaces boost tracking on overrun, with the full-load pressure as a ceiling.
     local relief = clamp(1.1 * (inlet - ambient - s.inletCeilingPa) * 1e-5, 0, 1)
-    command = command + s.alsAirWeight * (relief - command)
+    command = command + airWeight * (relief - command)
   end
   if s.launch or manifoldTarget <= 0 or s.alsWeight > 0 then
     integral = 0
