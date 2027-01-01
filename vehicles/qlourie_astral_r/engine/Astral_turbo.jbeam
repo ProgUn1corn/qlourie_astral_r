@@ -184,8 +184,8 @@
 	"turbocharger": {
 		// BeamNG - sound
 		"flutterSoundFileName":"event:>Vehicle>Forced_Induction>Turbo_03>turbo_flt_race",
-		"flutterSoundVolumeCoef": 0.66,
-		"turboSizeCoef": 0.75,
+		"flutterSoundVolumeCoef": 0.74,
+		"turboSizeCoef": 1.00,
 		"hissLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_hiss_race",
 		"hissVolumePerPSI": 0.00006,
 		"whineLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_spin_race",
@@ -487,8 +487,8 @@
 	"turbocharger": {
 		// BeamNG - sound
 		"flutterSoundFileName":"event:>Vehicle>Forced_Induction>Turbo_03>turbo_flt_race",
-		"flutterSoundVolumeCoef": 0.66,
-		"turboSizeCoef": 0.75,
+		"flutterSoundVolumeCoef": 0.72,
+		"turboSizeCoef": 1.00,
 		"hissLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_hiss_race",
 		"hissVolumePerPSI": 0.006,
 		"whineLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_spin_race",
@@ -791,8 +791,8 @@
 	"turbocharger": {
 		// BeamNG - sound
 		"flutterSoundFileName":"event:>Vehicle>Forced_Induction>Turbo_03>turbo_flt_race",
-		"flutterSoundVolumeCoef": 0.72,
-		"turboSizeCoef":1,
+		"flutterSoundVolumeCoef": 0.74,
+		"turboSizeCoef":1.00,
 		"hissLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_hiss_race",
 		"hissVolumePerPSI": 0.008,
 		"whineLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_05>turbo_spin_race",

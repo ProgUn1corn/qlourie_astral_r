@@ -86,7 +86,7 @@
     "Astral_power_steering":"Astral_power_steering",
     "Astral_radiator":"Astral_radiator_wrc17",
     "Astral_rallylight":"Astral_rallylight_no",
-    "Astral_ramp_F":"Astral_ramp_F_m",
+    "Astral_ramp_F":"Astral_ramp_F_h",
     "Astral_ramp_R":"Astral_ramp_R_m",
     "Astral_restrictor":"Astral_restrictor_wrc17",
     "Astral_scoop":"Astral_scoop",

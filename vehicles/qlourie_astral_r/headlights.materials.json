@@ -189,7 +189,7 @@
 				"metallicFactor": 0,
 				"emissiveMap": "camso_t_blankwhite.dds",
 				"emissiveFactor": [ 1, 1, 1 ],
-				"emissiveIntensityNits": 20000
+				"emissiveIntensityNits": 25000
 			}, {}, {}, {}
 		],
 		"castShadows": false,
@@ -207,7 +207,7 @@
 				"metallicFactor": 0,
 				"emissiveMap": "camso_t_blankwhite.dds",
 				"emissiveFactor": [ 1, 1, 1 ],
-				"emissiveIntensityNits": 7500
+				"emissiveIntensityNits": 20000
 			}, {}, {}, {}
 		],
 		"castShadows": false,

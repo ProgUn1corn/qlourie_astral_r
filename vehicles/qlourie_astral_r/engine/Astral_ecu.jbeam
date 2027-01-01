@@ -183,10 +183,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -446,10 +446,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -707,10 +707,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -969,10 +969,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -1233,10 +1233,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -1461,10 +1461,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": 0,
 		"lowShelfFreq": 500,
@@ -1674,10 +1674,10 @@
 
 		"mainGain": -3,
 		"onLoadGain": 1,
-		"offLoadGain": 0.47,
+		"offLoadGain": 0.65,
 
-		"maxLoadMix": 0.69,
-		"minLoadMix": 0.02,
+		"maxLoadMix": 0.74,
+		"minLoadMix": 0,
 
 		"lowShelfGain": -6,
 		"lowShelfFreq": 500,

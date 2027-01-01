@@ -44,13 +44,14 @@
 !/vehicles/qlourie_astral_r/aux_materials.json
 !/vehicles/qlourie_astral_r/headlights.materials.json
 !/vehicles/qlourie_astral_r/livery.materials.json
-!/vehicles/qlourie_astral_r/livery/*.color.png
-!/vehicles/qlourie_astral_r/livery/*.data.png
+!/vehicles/qlourie_astral_r/livery/*.color.dds
+!/vehicles/qlourie_astral_r/livery/*.data.dds
 !/vehicles/qlourie_astral_r/blue.png
 !/vehicles/qlourie_astral_r/red.png
 !/vehicles/qlourie_astral_r/yellow.png
 !/vehicles/qlourie_astral_r/license.txt
 !/art/sound/blends/*.sfxBlend2D.json
+!/art/special/astral_rally_spot.png
 !/locales/translations/**/*.json
 !/ui/astral_artwork/icons/*.svg
 !/ui/astral_artwork/source/*.svg

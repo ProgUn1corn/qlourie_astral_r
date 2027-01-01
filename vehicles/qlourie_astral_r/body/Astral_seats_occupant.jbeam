@@ -9,6 +9,7 @@
     "slotType":"Astral_seat",
     // Cockpit equipment stays attached to the roll cage when either crew member gets out.
     "components":{
+      "lights":{"codriverLamp":true},
       "cockpitAnchors":{"lowerL":"rc4l", "lowerR":"rc4r", "upperL":"rc3l", "upperR":"rc3r"}
     },
     "occupantSystem":{"enabled":true, "version":1},

@@ -2,7 +2,8 @@ local M = {}
 local pulleyRatio = 2.11
 local sampleAlternatorRPM = 8329 * 60 / 36
 local fadeRPM, fullThrottleHoldSeconds = 6500, 1
-local fadeInSeconds, fadeOutSeconds = 0.08, 0.24
+local minSpeed = 1.8 / 3.6
+local fadeInSeconds, fadeOutSeconds = 0.24, 0.24
 -- BeamNG takes the rate toward zero first.
 local whineSmoother = newTemporalSmoothing(1 / fadeOutSeconds, 1 / fadeInSeconds)
 local vehicleId, cameraName, cameraNode, gain
@@ -90,11 +91,13 @@ function M.onPreRender(_, dtSim)
     elapsed = now - fadeOutAt
     whineActive, fadeOutAt = false, nil
   end
-  local level = whineSmoother:get(whineActive and 1 or 0, elapsed)
   simTime = now
 
   local vehicle = be:getPlayerVehicle(0)
-  if not vehicle or vehicle:getID() ~= vehicleId or core_camera.getActiveCamName(0) ~= cameraName then
+  local currentVehicle = vehicle and vehicle:getID() == vehicleId
+  local audible = whineActive and currentVehicle and vehicle:getVelocity():length() > minSpeed
+  local level = whineSmoother:get(audible and 1 or 0, elapsed)
+  if not currentVehicle or core_camera.getActiveCamName(0) ~= cameraName then
     if emitter then release() end
     return
   end

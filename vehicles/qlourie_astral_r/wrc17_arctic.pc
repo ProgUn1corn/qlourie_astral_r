@@ -151,7 +151,7 @@
     "$dampClicks_stop_R":-8,
     "$driver":80,
     "$ffbTune":1,
-    "$frictionFace_F":5,
+    "$frictionFace_F":6,
     "$frictionFace_R":6,
     "$frontPSI":29,
     "$fuel":40,

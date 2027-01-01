@@ -77,7 +77,6 @@
 		"instantAfterFireVolumeCoef":1,
 		"sustainedAfterFireVolumeCoef":0.8,
 		"shiftAfterFireVolumeCoef":1,
-		"afterFireMufflingCoef":0.4,
 		"instantAfterFireSound": "event:>Vehicle>Afterfire>03_Single_EQ1",
 		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi",
 		"shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
@@ -288,7 +287,6 @@
 		"instantAfterFireVolumeCoef":1,
 		"sustainedAfterFireVolumeCoef":0.8,
 		"shiftAfterFireVolumeCoef":1,
-		"afterFireMufflingCoef":0.4,
 		"instantAfterFireSound": "event:>Vehicle>Afterfire>03_Single_EQ1",
 		"sustainedAfterFireSound": "event:>Vehicle>Afterfire>03_Multi",
 		"shiftAfterFireSound": "event:>Vehicle>Afterfire>i4_01>shift",
@@ -477,11 +475,11 @@
 	},
 	"soundConfig": {
 		"sampleName": "H4DPA",
-		"intakeMuffling": 0.50,
+		"intakeMuffling": 0.30,
 
 		"mainGain": 0,
 		"onLoadGain": 1,
-		"offLoadGain": 0.36,
+		"offLoadGain": 0.45,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
@@ -567,11 +565,11 @@
 	},
 	"soundConfig": {
 		"sampleName": "H4DPA",
-		"intakeMuffling": 0.50,
+		"intakeMuffling": 0.30,
 
 		"mainGain": 0,
 		"onLoadGain": 1,
-		"offLoadGain": 0.36,
+		"offLoadGain": 0.45,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
@@ -654,11 +652,11 @@
 	},
 	"soundConfig": {
 		"sampleName": "H4DPF",
-		"intakeMuffling": 0.50,
+		"intakeMuffling": 0.30,
 
 		"mainGain": 0,
 		"onLoadGain": 1,
-		"offLoadGain": 0.36,
+		"offLoadGain": 0.45,
 
 		"maxLoadMix": 0.69,
 		"minLoadMix": 0,
