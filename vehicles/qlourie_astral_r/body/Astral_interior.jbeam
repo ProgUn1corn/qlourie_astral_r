@@ -21,7 +21,7 @@
 		["Astral_gauge"     , ["Astral_gauge"]     , []         , "Astral_gauge_rally"     , "Gauge"],
 		["Astral_tools"     , ["Astral_tools"]     , []         , "Astral_tools_10"        , "Tools and Ballast"],
 		["Astral_dummy"     , ["Astral_dummy"]     , []         , ""                       , "Test Equipment"],
-		["soundscape_horn"  , ["soundscape_horn"]  , []         , "soundscape_horn_6"      , "Horn"]
+		["soundscape_horn"  , ["soundscape_horn"]  , []         , "soundscape_horn_9"      , "Horn"]
 	],
 	"flexbodies": [
 		["mesh", "[group]:", "nonFlexMaterials"],
@@ -1034,9 +1034,9 @@
 	],
 	"sequentialLever": {
 		"shiftSoundNode:":["chsc2"],
-		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
+		"shiftSoundEventSequentialGearDown": "AstralShiftProfile",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 1.8
+		"shiftSoundVolumeSequentialGearDown": 3
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
@@ -1069,9 +1069,9 @@
 	],
 	"sequentialLever": {
 		"shiftSoundNode:":["chsc2"],
-		"shiftSoundEventSequentialGearDown": "file:>art>sound>shift>shift.flac",
+		"shiftSoundEventSequentialGearDown": "AstralShiftProfile",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 1.8
+		"shiftSoundVolumeSequentialGearDown": 3
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]

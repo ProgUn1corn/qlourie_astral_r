@@ -101,7 +101,7 @@
     "Astral_wheeldata_R":"Astral_wheeldata_R",
     "Astral_wing":"Astral_wing_rally2",
     "Camso_Trim":"Astral_trim",
-    "soundscape_horn":"soundscape_horn_6",
+    "soundscape_horn":"soundscape_horn_9",
     "tire_F_17x8":"Astral_wheels_F_205_620_17",
     "tire_R_17x8":"Astral_wheels_R_205_620_17"
   },

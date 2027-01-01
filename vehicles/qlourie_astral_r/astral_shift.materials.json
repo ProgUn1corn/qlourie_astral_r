@@ -1,0 +1,19 @@
+{
+    "AstralShift3D": {
+        "name": "AstralShift3D",
+        "class": "SFXDescription",
+        "is3D": true,
+        "isLooping": false,
+        "volume": 1,
+        "referenceDistance": 0.5,
+        "maxDistance": 30,
+        "rolloffFactor": 5
+    },
+    "AstralShiftProfile": {
+        "name": "AstralShiftProfile",
+        "class": "SFXProfile",
+        "description": "AstralShift3D",
+        "fileName": "art/sound/shift/shift.flac",
+        "preload": true
+    }
+}
