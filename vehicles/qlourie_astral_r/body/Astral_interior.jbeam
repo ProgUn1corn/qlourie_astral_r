@@ -1036,7 +1036,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "AstralShiftProfile",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 3
+		"shiftSoundVolumeSequentialGearDown": 2.7
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
@@ -1071,7 +1071,7 @@
 		"shiftSoundNode:":["chsc2"],
 		"shiftSoundEventSequentialGearDown": "AstralShiftProfile",
 		"shiftSoundVolumeSequentialGearUp": 0,
-		"shiftSoundVolumeSequentialGearDown": 3
+		"shiftSoundVolumeSequentialGearDown": 2.7
 	}
 	"props": [
 		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
