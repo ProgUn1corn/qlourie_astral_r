@@ -1,0 +1,1677 @@
+{
+  "astral_livery": {
+    "name": "astral_livery",
+    "class": "Material",
+    "mapTo": "astral_livery",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskR.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_paint_primary": {
+    "name": "astral_paint_primary",
+    "class": "Material",
+    "mapTo": "astral_paint_primary",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskR.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery.skin.astral_wrt": {
+    "name": "astral_livery.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery.skin.astral_wrt",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery.skin.astral_presentation": {
+    "name": "astral_livery.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery.skin.astral_presentation",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/works_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/works_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery.skin.astral_meridian": {
+    "name": "astral_livery.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery.skin.astral_meridian",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/club_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/club_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/club_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery.skin.astral_rx": {
+    "name": "astral_livery.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery.skin.astral_rx",
+    "Stages": [
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/cross_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/cross_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/cross_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery.skin.astral_camo": {
+    "name": "astral_livery.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery.skin.astral_camo",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
+        "diffuseMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.38,
+        "metallicFactor": 0.03,
+        "clearCoatFactor": 0.33,
+        "clearCoatRoughnessFactor": 0.2,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon": {
+    "name": "astral_livery_carbon",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon.skin.astral_wrt": {
+    "name": "astral_livery_carbon.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon.skin.astral_wrt",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon.skin.astral_presentation": {
+    "name": "astral_livery_carbon.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon.skin.astral_presentation",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/works_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/works_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon.skin.astral_meridian": {
+    "name": "astral_livery_carbon.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon.skin.astral_meridian",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/club_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/club_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon.skin.astral_rx": {
+    "name": "astral_livery_carbon.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon.skin.astral_rx",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/cross_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/cross_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_carbon.skin.astral_camo": {
+    "name": "astral_livery_carbon.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery_carbon.skin.astral_camo",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "roughnessMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_t_rbgmaskg.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.5,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade": {
+    "name": "astral_livery_blade",
+    "class": "Material",
+    "mapTo": "astral_livery_blade",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.37,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true,
+        "detailNormalMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n.dds",
+        "detailScale": [180, 180],
+        "detailNormalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade.skin.astral_wrt": {
+    "name": "astral_livery_blade.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery_blade.skin.astral_wrt",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.37,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true,
+        "detailNormalMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n.dds",
+        "detailScale": [180, 180],
+        "detailNormalMapStrength": 0.35
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade.skin.astral_presentation": {
+    "name": "astral_livery_blade.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery_blade.skin.astral_presentation",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.37,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true,
+        "detailNormalMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n.dds",
+        "detailScale": [180, 180],
+        "detailNormalMapStrength": 0.35
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/works_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade.skin.astral_meridian": {
+    "name": "astral_livery_blade.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery_blade.skin.astral_meridian",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.37,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true,
+        "detailNormalMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n.dds",
+        "detailScale": [180, 180],
+        "detailNormalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade.skin.astral_rx": {
+    "name": "astral_livery_blade.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery_blade.skin.astral_rx",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "clearCoatFactor": 0.8,
+        "clearCoatRoughnessFactor": 0.5,
+        "diffuseMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n_lerpb_0xff000000_0xff000000.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.37,
+        "metallicFactor": 0.001,
+        "useAnisotropic": true,
+        "detailNormalMap": "/vehicles/qlourie_astral_r/camso_t_carbonfiber_twill_n.dds",
+        "detailScale": [180, 180],
+        "detailNormalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_blade.skin.astral_camo": {
+    "name": "astral_livery_blade.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery_blade.skin.astral_camo",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
+        "diffuseMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.38,
+        "metallicFactor": 0.03,
+        "clearCoatFactor": 0.33,
+        "clearCoatRoughnessFactor": 0.2,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower": {
+    "name": "astral_livery_lower",
+    "class": "Material",
+    "mapTo": "astral_livery_lower",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [0.0509804, 0.0509804, 0.0509804, 1],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower.skin.astral_wrt": {
+    "name": "astral_livery_lower.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery_lower.skin.astral_wrt",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [0.0509804, 0.0509804, 0.0509804, 1],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower.skin.astral_presentation": {
+    "name": "astral_livery_lower.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery_lower.skin.astral_presentation",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [0.0509804, 0.0509804, 0.0509804, 1],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower.skin.astral_meridian": {
+    "name": "astral_livery_lower.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery_lower.skin.astral_meridian",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [0.0509804, 0.0509804, 0.0509804, 1],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower.skin.astral_rx": {
+    "name": "astral_livery_lower.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery_lower.skin.astral_rx",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [0.0509804, 0.0509804, 0.0509804, 1],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_lower.skin.astral_camo": {
+    "name": "astral_livery_lower.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery_lower.skin.astral_camo",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
+        "diffuseMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.38,
+        "metallicFactor": 0.03,
+        "clearCoatFactor": 0.33,
+        "clearCoatRoughnessFactor": 0.2,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip": {
+    "name": "astral_livery_sunstrip",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip.skin.astral_wrt": {
+    "name": "astral_livery_sunstrip.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip.skin.astral_wrt",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip.skin.astral_presentation": {
+    "name": "astral_livery_sunstrip.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip.skin.astral_presentation",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/works_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/works_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip.skin.astral_meridian": {
+    "name": "astral_livery_sunstrip.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip.skin.astral_meridian",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/club_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/club_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/club_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/club_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip.skin.astral_rx": {
+    "name": "astral_livery_sunstrip.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip.skin.astral_rx",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/cross_trim.data.png",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/cross_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/cross_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/cross_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 3,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_sunstrip.skin.astral_camo": {
+    "name": "astral_livery_sunstrip.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery_sunstrip.skin.astral_camo",
+    "Stages": [
+      {
+        "diffuseColor": [0.12549, 0.137255, 0.192157, 1],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": false,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_sunstrip_inner": {
+    "name": "astral_sunstrip_inner",
+    "class": "Material",
+    "mapTo": "astral_sunstrip_inner",
+    "Stages": [
+      {
+        "diffuseColor": [0.075, 0.078, 0.085, 1],
+        "roughnessFactor": 0.94,
+        "metallicFactor": 0
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": false,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_wheel_paint": {
+    "name": "astral_wheel_paint",
+    "class": "Material",
+    "mapTo": "astral_wheel_paint",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "diffuseColor": [1, 1, 1, 1],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskG.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd": {
+    "name": "astral_livery_hd",
+    "class": "Material",
+    "mapTo": "astral_livery_hd",
+    "Stages": [
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskR.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd.skin.astral_wrt": {
+    "name": "astral_livery_hd.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_livery_hd.skin.astral_wrt",
+    "Stages": [
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/wrt_detail_palette.color.png",
+        "colorPaletteMapUseUV": 0,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/wrt_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/wrt_detail_decals.data.png",
+        "opacityMapUseUV": 0
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd.skin.astral_presentation": {
+    "name": "astral_livery_hd.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_livery_hd.skin.astral_presentation",
+    "Stages": [
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/works_detail_palette.color.png",
+        "colorPaletteMapUseUV": 0,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/works_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/works_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd.skin.astral_meridian": {
+    "name": "astral_livery_hd.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_livery_hd.skin.astral_meridian",
+    "Stages": [
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/club_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/club_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/club_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd.skin.astral_rx": {
+    "name": "astral_livery_hd.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_livery_hd.skin.astral_rx",
+    "Stages": [
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/qlourie_astral_r/livery/cross_palette.color.png",
+        "colorPaletteMapUseUV": 1,
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 0.29,
+        "metallicFactor": 0.06,
+        "clearCoatFactor": 0.76,
+        "clearCoatRoughnessFactor": 0.105,
+        "useAnisotropic": true,
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/cross_decals.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/qlourie_astral_r/livery/cross_decals.data.png",
+        "opacityMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 2,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_livery_hd.skin.astral_camo": {
+    "name": "astral_livery_hd.skin.astral_camo",
+    "class": "Material",
+    "mapTo": "astral_livery_hd.skin.astral_camo",
+    "Stages": [
+      {
+        "baseColorMap": "/vehicles/qlourie_astral_r/livery/development.color.png",
+        "diffuseMapUseUV": 1,
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 0.38,
+        "metallicFactor": 0.03,
+        "clearCoatFactor": 0.33,
+        "clearCoatRoughnessFactor": 0.2,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_rally2_accent": {
+    "name": "astral_rally2_accent",
+    "class": "Material",
+    "mapTo": "astral_rally2_accent",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "opacityMap": "/vehicles/qlourie_astral_r/12b74_stamp0.dds",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [
+          0.0509804,
+          0.0509804,
+          0.0509804,
+          1
+        ],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0,
+        "useAnisotropic": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_rally2_accent.skin.astral_wrt": {
+    "name": "astral_rally2_accent.skin.astral_wrt",
+    "class": "Material",
+    "mapTo": "astral_rally2_accent.skin.astral_wrt",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "opacityMap": "/vehicles/qlourie_astral_r/12b74_stamp0.dds",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskB.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_rally2_accent.skin.astral_presentation": {
+    "name": "astral_rally2_accent.skin.astral_presentation",
+    "class": "Material",
+    "mapTo": "astral_rally2_accent.skin.astral_presentation",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "opacityMap": "/vehicles/qlourie_astral_r/12b74_stamp0.dds",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskB.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_rally2_accent.skin.astral_meridian": {
+    "name": "astral_rally2_accent.skin.astral_meridian",
+    "class": "Material",
+    "mapTo": "astral_rally2_accent.skin.astral_meridian",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "opacityMap": "/vehicles/qlourie_astral_r/12b74_stamp0.dds",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskG.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  },
+  "astral_rally2_accent.skin.astral_rx": {
+    "name": "astral_rally2_accent.skin.astral_rx",
+    "class": "Material",
+    "mapTo": "astral_rally2_accent.skin.astral_rx",
+    "Stages": [
+      {
+        "normalMap": "/vehicles/qlourie_astral_r/camso_col_0xff8080ff.dds",
+        "opacityMap": "/vehicles/qlourie_astral_r/12b74_stamp0.dds",
+        "opacityMapUseUV": 1,
+        "diffuseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughnessFactor": 1,
+        "metallicFactor": 1,
+        "clearCoatFactor": 1,
+        "clearCoatRoughnessFactor": 1,
+        "useAnisotropic": true,
+        "instanceDiffuse": true,
+        "colorPaletteMap": "/vehicles/common/nullcolormaskG.color.png",
+        "paletteBaseColor": true,
+        "paletteRoughness": true,
+        "paletteMetallic": true,
+        "paletteClearCoat": true,
+        "paletteClearCoatRoughness": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "alphaRef": 1,
+    "alphaTest": true,
+    "translucent": false,
+    "translucentBlendOp": "None",
+    "doubleSided": true,
+    "invertBackFaceNormals": true,
+    "dynamicCubemap": true,
+    "activeLayers": 1,
+    "materialTag0": "beamng",
+    "version": 1.5
+  }
+}

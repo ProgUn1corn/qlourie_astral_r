@@ -1,0 +1,284 @@
+{
+"Astral_differential_center_e": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Active Center Differential",
+		"value":2500
+	},
+	"slotType" : "Astral_transfercase",
+	"slots2": [
+		["name", "allowTypes", "denyTypes", "default", "description"],
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$torquesplit", "range", "", "Differentials", 0.57, 0.57, 0.63, "Torque Split", "torquesplit",{"subCategory": "Active Map 1.Master", "stepDis":6, "minDis":57,"maxDis":63}]
+		["$minLock_C", "range", "", "Differentials", 0.20, 0, 0.5, "Minimum Lock Factor", "minLock_C", {"minDis":0, "maxDis":50, "subCategory":"Active Map 1.Master"}],
+		["$lockThrottleTravel_C", "range", "%", "Differentials", 0.80, 0.01, 1, "Throttle Lock Travel", "lockThrottleTravel_C", {"minDis":1, "maxDis":100, "stepDis":1, "subCategory":"Active Map 2.Throttle"}],
+		["$lockBrakeTravel_C", "range", "%", "Differentials", 0.80, 0.01, 1, "Brake Lock Travel", "lockBrakeTravel_C", {"minDis":1, "maxDis":100, "stepDis":1, "subCategory":"Active Map 3.Brake"}],
+		["$lockThrottleStart_C", "range", "%", "Differentials", 0.15, 0, 0.6, "Throttle Lock Start", "lockThrottleStart_C", {"minDis":0, "maxDis":60, "subCategory":"Active Map 2.Throttle"}],
+		["$lockBrakeStart_C", "range", "%", "Differentials", 0.15, 0, 0.6, "Brake Lock Start", "lockBrakeStart_C", {"minDis":0, "maxDis":60, "subCategory":"Active Map 3.Brake"}],
+		["$steeringLockCut_C", "range", "%", "Differentials", 0.4, 0, 1, "Steering Map Cut", "steeringLockCut_C", {"minDis":0, "maxDis":100, "subCategory":"Active Map 5.Steering"}],
+		["$speedMapFactor_C", "range", "%", "Differentials", 0.54, 0, 1, "Speed Map Factor", "speedMapFactor_C", {"minDis":0, "maxDis":100, "subCategory":"Active Map 5.Steering"}],
+		["$leftAStart_C", "range", "", "Differentials", 0.15, 0, 0.5, "L.foot Input Threshold", "leftAStart_C", {"minDis":0, "maxDis":50, "subCategory":"Active Map 4.L.foot"}],
+		["$leftThrottleGain_C", "range", "", "Differentials", 1, 0, 1, "L.foot Throttle Gain", "leftThrottleGain_C", {"minDis":0, "maxDis":100, "subCategory":"Active Map 4.L.foot"}],
+		["$leftBrakeGain_C", "range", "", "Differentials", 1, 0, 1, "L.foot Brake Gain", "leftBrakeGain_C", {"minDis":0, "maxDis":100, "subCategory":"Active Map 4.L.foot"}],
+		["$hbRelease", "range", "%", "Differentials", 0.4, 0, 1, "Handbrake Threshold", "hbRelease", {"minDis":0, "maxDis":100, "subCategory":"Active Map 1.Master"}],
+		["$preloadMultiplier_C", "range", "x", "Differentials", 25, 10, 50, "Brake Preload Multiplier", "preloadMultiplier_C", {"stepDis":1, "subCategory":"Active Map 3.Brake"}],
+	],
+	"controller": [
+		["fileName"],
+		["eCenterDiff", {"name":"activeCenterDiff"}],
+	],
+	"actionsEnabled": [
+		["id"],
+		["nextCenterDiffThrottleMap"],
+		["previousCenterDiffThrottleMap"],
+		["selectCenterDiffThrottleMap1"],
+		["selectCenterDiffThrottleMap2"],
+		["selectCenterDiffThrottleMap3"],
+		["selectCenterDiffThrottleMap4"],
+		["selectCenterDiffThrottleMap5"],
+		["nextCenterDiffBrakeMap"],
+		["previousCenterDiffBrakeMap"],
+		["selectCenterDiffBrakeMap1"],
+		["selectCenterDiffBrakeMap2"],
+		["selectCenterDiffBrakeMap3"],
+		["selectCenterDiffBrakeMap4"],
+		["selectCenterDiffBrakeMap5"],
+	],
+	"activeCenterDiff":{
+		"transferType":"active",
+		"transfercaseName":"transfercase",
+		"lockMap":{
+			"minLockCoef":"$minLock_C"
+			"throttleTravel":"$lockThrottleTravel_C"
+			"brakeTravel":"$lockBrakeTravel_C"
+			"throttleStart":"$lockThrottleStart_C"
+			"brakeStart":"$lockBrakeStart_C"
+			"throttleMidpoints":[0.15, 0.20, 0.25, 0.30, 0.35]
+			"brakeMidpoints":[0.65, 0.70, 0.75, 0.80, 0.85]
+			"defaultThrottleMap":3
+			"defaultBrakeMap":3
+			"steeringLockCut":"$steeringLockCut_C"
+			"speedMapFactor":"$speedMapFactor_C"
+			"lbThreshold":"$leftAStart_C"
+			"lbThrottleGain":"$leftThrottleGain_C"
+			"lbBrakeGain":"$leftBrakeGain_C"
+			"coastStart":0.05
+			"preloadMultiplier":"$preloadMultiplier_C"
+			"basePreload":"$=20*$components.diff.finalDrive"
+		}
+	},
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"lsd", "lsdPreload":0, "lsdLockCoef":0.5, "lsdRevLockCoef":0.38, "diffTorqueSplit":"$torquesplit", "speedLimitCoef":0, "friction":0.36, "dynamicFriction":0.00028, "torqueLossCoef": 0.095, "uiName":"Center Differential", "defaultVirtualInertia":0.25}]  // Lock and preload follow the active maps
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeWeight":22},
+		// --TRANSFER CASE--
+		{"group":["Astral_transfercase"]},
+		["tra", 0.022, -1.028, 0.2],
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"deformLimitExpansion":1.2},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --TRANSFER CASE--
+		{"breakGroup":""}
+		{"beamSpring":8501000,"beamDamp":850},
+		{"beamDeform":35000,"beamStrength":"FLT_MAX"},
+		{"deformGroup":"transfercase", "deformationTriggerRatio":0.001},
+		["tra", "eg0"],
+		["tra", "eg1"],
+		["tra", "eg2"],
+		["tra", "eg3"],
+		["tra", "eg6"],
+		["tra", "eg7"],
+		["tra", "ftral"],
+		["tra", "ftrar"],
+		{"deformGroup":"", "deformationTriggerRatio":0},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+},
+"Astral_differential_center_m": {
+	"information":{
+		"name":"1.5-Way Clutch-Type LSD",
+		"value":2500
+	},
+	"slotType" : "Astral_transfercase",
+	"slots2": [
+		["name"         , "allowTypes"     , "denyTypes", "default"           , "description"],
+		["Astral_ramp_C", ["Astral_ramp_C"], []         , "Astral_ramp_C", "Center Ramp Set", {"coreSlot":true}],
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$torquesplit", "range", "", "Differentials", 0.50, 0.3, 0.7, "Torque Split", "torquesplit",{"subCategory": "Center", "stepDis": 3, "minDis":30,"maxDis":70}]
+		["$lsdpreload_C", "range", "Nm", "Differentials", 20, 0, 120, "Preload Torque", "lsdpreload_C", {"stepDis":5, "subCategory":"Center"}],
+		["$frictionFace_C", "range", "Faces", "Differentials", 6, 4, 6, "Friction Faces", "frictionFace_C", {"stepDis":1, "subCategory":"Center"}]
+		["$hbRelease", "range", "%", "Differentials", 0.4, 0, 1, "Handbrake Threshold", "hbRelease", {"minDis":0, "maxDis":100, "subCategory":"Center"}],
+	],
+	"controller": [
+		["fileName"],
+		["eCenterDiff", {"name":"passiveCenterDiff"}],
+	],
+	"passiveCenterDiff":{
+		"transferType":"passive",
+		"transfercaseName":"transfercase"
+	},
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"lsd", "lsdPreload":"$=$lsdpreload_C*$components.diff.finalDrive", "lsdLockCoef":"$=$components.diff.clock", "lsdRevLockCoef":"$=$components.diff.crevlock", "diffTorqueSplit":"$=$torquesplit", "speedLimitCoef":0, "friction":0.28, "dynamicFriction":0.00025, "torqueLossCoef": 0.08, "uiName":"Center Differential", "defaultVirtualInertia":0.25}]
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeWeight":20},
+		// --TRANSFER CASE--
+		{"group":["Astral_transfercase"]},
+		["tra", 0.022, -1.058, 0.2],
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"deformLimitExpansion":1.2},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --TRANSFER CASE--
+		{"breakGroup":""}
+		{"beamSpring":8501000,"beamDamp":650},
+		{"beamDeform":35000,"beamStrength":"FLT_MAX"},
+		{"deformGroup":"transfercase", "deformationTriggerRatio":0.001},
+		["tra", "eg0"],
+		["tra", "eg1"],
+		["tra", "eg2"],
+		["tra", "eg3"],
+		["tra", "eg6"],
+		["tra", "eg7"],
+		["tra", "ftral"],
+		["tra", "ftrar"],
+		{"deformGroup":"", "deformationTriggerRatio":0},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+},
+"Astral_ramp_C": {
+	"information":{
+		"name":"45/25 (Coupled with 45/35)",
+		"value":1000
+	},
+	"slotType" : "Astral_ramp_C",
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$coastRamp_C", "range", "Degrees", "Differentials", 35, 25, 35, "Coast Ramp Angle", "coastRamp_C", {"stepDis":10, "subCategory":"Center"}]
+	],
+	"components": {
+		"diff":{
+			"clock":"$=0.35*($frictionFace_C/8)/tan((45+5)*pi/180)",
+			"crevlock":"$=0.35*($frictionFace_C/8)/tan(($coastRamp_C+5)*pi/180)"
+		},
+	}
+},
+"Astral_ramp_C_d": {
+	"information":{
+		"name":"Adjustable Debug Ramp",
+		"value":1000
+		"isAuxiliary":true
+	},
+	"slotType" : "Astral_ramp_C",
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$powerRamp_C", "range", "Degrees", "Differentials", 54, 25, 85, "Power Ramp Angle", "powerRamp_C", {"stepDis":1, "subCategory":"Center"}]
+		["$coastRamp_C", "range", "Degrees", "Differentials", 25, 25, 85, "Coast Ramp Angle", "coastRamp_C", {"stepDis":1, "subCategory":"Center"}]
+	],
+	"components": {
+		"diff":{
+			"clock":"$=0.35*($frictionFace_C/8)/tan(($powerRamp_C+5)*pi/180)",
+			"crevlock":"$=0.35*($frictionFace_C/8)/tan(($coastRamp_C+5)*pi/180)",
+		},
+	}
+},
+"Astral_differential_center_locked": {
+	"information":{
+		"name":"4WD Transfer Case",
+		"value":2500
+	},
+	"slotType" : "Astral_transfercase",
+	"slots2": [
+		["name", "allowTypes", "denyTypes", "default", "description"],
+		["Astral_transfercase_output", ["Astral_transfercase_output"], [], "Astral_transfercase_output_32_12", "Rear Output Gears", {"coreSlot":true}]
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$hbRelease", "range", "%", "Differentials", 0.4, 0, 1, "Handbrake Threshold", "hbRelease", {"minDis":0, "maxDis":100, "subCategory":"Center"}],
+	],
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["differential", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["transfercase"], "diffType":"locked", "lockTorque":12000, "lockSpring":104000, "lockDampRatio":0.15, "speedLimitCoef":0, "friction":0.25, "dynamicFriction":0.00025, "torqueLossCoef": 0.076, "uiName":"Transfer Case","defaultVirtualInertia":0.1}],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeWeight":18},
+		// --TRANSFER CASE--
+		{"group":["Astral_transfercase"]},
+		["tra", 0.020, -1.168, 0.2],
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"deformLimitExpansion":1.2},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --TRANSFER CASE--
+		{"breakGroup":""}
+		{"beamSpring":8501000,"beamDamp":450},
+		{"beamDeform":35000,"beamStrength":"FLT_MAX"},
+		{"deformGroup":"transfercase", "deformationTriggerRatio":0.001},
+		["tra", "eg0"],
+		["tra", "eg1"],
+		["tra", "eg2"],
+		["tra", "eg3"],
+		["tra", "eg6"],
+		["tra", "eg7"],
+		["tra", "ftral"],
+		["tra", "ftrar"],
+		{"deformGroup":"", "deformationTriggerRatio":0},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+},
+"Astral_differential_center_fwd": {
+	"information":{
+		"name":"FWD Output Shaft",
+		"value":2500
+	},
+	"slotType" : "Astral_transfercase",
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["shaft", "transfercase", "gearbox", 1, {"gearRatio":"$=$components.diff.finalDrive", "deformGroups":["gearbox"], "outputPortOverride":[2], "friction":0.18, "dynamicFriction":0.00020, "uiName":"Front Output Shaft"}],
+	],
+},
+"Astral_transfercase_output_32_12": {
+	"information":{
+		"name":"32x12",
+		"value":1000
+	},
+	"slotType":"Astral_transfercase_output",
+	"torsionReactorR": {
+		"gearRatio":0.3750000006 // 12/32 teeth, paired with 32/12 for 1:1 after loading
+	}
+},
+}

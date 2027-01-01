@@ -1,0 +1,142 @@
+{
+"Astral_spring_F_rx3_30": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"30.0N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rx3",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":30000,
+			"lengthF":0.052,
+		},
+	}
+},
+"Astral_spring_F_rx_365": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"36.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rx",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":36500,
+			"lengthF":-0.068,
+		},
+	}
+},
+"Astral_spring_F_rx_405": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"40.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rx",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":40500,
+			"lengthF":-0.0753,
+		},
+	}
+},
+"Astral_spring_F_rx_445": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"44.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rx",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":44500,
+			"lengthF":-0.0813,
+		},
+	}
+},
+}

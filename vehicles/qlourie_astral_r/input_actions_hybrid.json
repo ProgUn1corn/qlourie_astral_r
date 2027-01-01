@@ -1,0 +1,128 @@
+{
+    "nextHybridKitMap": {
+        "order": 25,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('kit', 1)",
+        "title": "ui.inputActions.astral.nextHybridKitMap.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "previousHybridKitMap": {
+        "order": 25.1,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('kit', -1)",
+        "title": "ui.inputActions.astral.previousHybridKitMap.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "cycleHybridKitMap": {
+        "order": 25.2,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').cycleMap('kit')",
+        "title": "ui.inputActions.astral.cycleHybridKitMap.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "selectHybridKitMap1": {
+        "order": 25.3,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('kit', 1)",
+        "title": "ui.inputActions.astral.selectHybridKitMap1.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "selectHybridKitMap2": {
+        "order": 25.4,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('kit', 2)",
+        "title": "ui.inputActions.astral.selectHybridKitMap2.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "selectHybridKitMap3": {
+        "order": 25.5,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('kit', 3)",
+        "title": "ui.inputActions.astral.selectHybridKitMap3.title",
+        "desc": "ui.inputActions.astral.hybridKitMap.description"
+    },
+    "nextHybridRegenMap": {
+        "order": 26,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('regen', 1)",
+        "title": "ui.inputActions.astral.nextHybridRegenMap.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "previousHybridRegenMap": {
+        "order": 26.1,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('regen', -1)",
+        "title": "ui.inputActions.astral.previousHybridRegenMap.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "cycleHybridRegenMap": {
+        "order": 26.2,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').cycleMap('regen')",
+        "title": "ui.inputActions.astral.cycleHybridRegenMap.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "selectHybridRegenMap1": {
+        "order": 26.3,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('regen', 1)",
+        "title": "ui.inputActions.astral.selectHybridRegenMap1.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "selectHybridRegenMap2": {
+        "order": 26.4,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('regen', 2)",
+        "title": "ui.inputActions.astral.selectHybridRegenMap2.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "selectHybridRegenMap3": {
+        "order": 26.5,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('regen', 3)",
+        "title": "ui.inputActions.astral.selectHybridRegenMap3.title",
+        "desc": "ui.inputActions.astral.hybridRegenMap.description"
+    },
+    "nextHybridBoostMap": {
+        "order": 27,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('boost', 1)",
+        "title": "ui.inputActions.astral.nextHybridBoostMap.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    },
+    "previousHybridBoostMap": {
+        "order": 27.1,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').changeMap('boost', -1)",
+        "title": "ui.inputActions.astral.previousHybridBoostMap.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    },
+    "cycleHybridBoostMap": {
+        "order": 27.2,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').cycleMap('boost')",
+        "title": "ui.inputActions.astral.cycleHybridBoostMap.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    },
+    "selectHybridBoostMap1": {
+        "order": 27.3,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('boost', 1)",
+        "title": "ui.inputActions.astral.selectHybridBoostMap1.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    },
+    "selectHybridBoostMap2": {
+        "order": 27.4,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('boost', 2)",
+        "title": "ui.inputActions.astral.selectHybridBoostMap2.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    },
+    "selectHybridBoostMap3": {
+        "order": 27.5,
+        "ctx": "vlua",
+        "onDown": "controller.getControllerSafe('astralHybrid').setMap('boost', 3)",
+        "title": "ui.inputActions.astral.selectHybridBoostMap3.title",
+        "desc": "ui.inputActions.astral.hybridBoostMap.description"
+    }
+}

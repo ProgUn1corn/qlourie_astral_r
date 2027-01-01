@@ -1,0 +1,685 @@
+{
+"Astral_wheels_R_205_65_15_wrc17":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameCompound",
+            "ctx":{
+				"size":"205/65R15",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Strata",
+					}
+				},
+				"compound":"GX"
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_15x7",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_205_65_15", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_205_65_15", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}],
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        // general settings
+		{"radius":0.324},
+		{"tireWidth":0.185},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*875","wheelSideBeamDamp":65},
+		{"wheelSideBeamSpringExpansion":481000,"wheelSideBeamDampExpansion":65},
+		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
+
+		{"wheelReinfBeamSpring":22800,"wheelReinfBeamDamp":200},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
+
+		{"wheelTreadBeamSpring":121000,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
+
+		{"wheelTreadReinfBeamSpring":199000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
+
+		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.985},
+
+		{"wheelPeripheryReinfBeamSpring":90000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.985},
+
+		// general tire values
+		{"nodeWeight":0.224},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.15},
+		{"stribeckExponent":1.25},
+		{"stribeckVelMult":1.0},
+		{"treadCoef":0.90},
+
+		// advanced friction values
+		{"noLoadCoef":1.40},
+		{"loadSensitivitySlope":0.000058},
+		{"fullLoadCoef":0.55},
+		{"softnessCoef":0.99},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":22500},
+		{"wheelTreadBeamDeform":22000,"wheelTreadBeamStrength":22000},
+		{"wheelPeripheryBeamDeform":50000,"wheelPeripheryBeamStrength":53000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_205_65_15_rally2":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameCompound",
+            "ctx":{
+				"size":"205/65R15",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Strata",
+					}
+				},
+				"compound":"G"
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_15x7",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_205_65_15", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_205_65_15", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}],
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        // general settings
+		{"radius":0.324},
+		{"tireWidth":0.185},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*850","wheelSideBeamDamp":65},
+		{"wheelSideBeamSpringExpansion":461000,"wheelSideBeamDampExpansion":65},
+		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.99},
+
+		{"wheelReinfBeamSpring":22000,"wheelReinfBeamDamp":200},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
+
+		{"wheelTreadBeamSpring":114514,"wheelTreadBeamDamp":65},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.985},
+
+		{"wheelTreadReinfBeamSpring":196000,"wheelTreadReinfBeamDamp":65},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.985},
+
+		{"wheelPeripheryBeamSpring":51000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.985},
+
+		{"wheelPeripheryReinfBeamSpring":86000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.985},
+
+		// general tire values
+		{"nodeWeight":0.224},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.14},
+		{"stribeckExponent":1.25},
+		{"stribeckVelMult":1.0},
+		{"treadCoef":0.88},
+
+		// advanced friction values
+		{"noLoadCoef":1.40},
+		{"loadSensitivitySlope":0.000058},
+		{"fullLoadCoef":0.55},
+		{"softnessCoef":0.99},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":22500},
+		{"wheelTreadBeamDeform":22000,"wheelTreadBeamStrength":22000},
+		{"wheelPeripheryBeamDeform":50000,"wheelPeripheryBeamStrength":53000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_205_65_15_arctic":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameCompound",
+            "ctx":{
+				"size":"205/65R15",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Rime",
+					}
+				},
+				"compound":"BRL"
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_15x7",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_205_65_15_a", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_205_65_15_a", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}],
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        // general settings
+		{"radius":0.324},
+		{"tireWidth":0.150},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*825","wheelSideBeamDamp":65},
+		{"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":65},
+		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.98},
+
+		{"wheelReinfBeamSpring":23100,"wheelReinfBeamDamp":210},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.978},
+
+		{"wheelTreadBeamSpring":102000,"wheelTreadBeamDamp":80},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.978},
+
+		{"wheelTreadReinfBeamSpring":168000,"wheelTreadReinfBeamDamp":60},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+
+		{"wheelPeripheryBeamSpring":58000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+
+		{"wheelPeripheryReinfBeamSpring":96000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+		// general tire values
+		{"nodeWeight":0.214},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"triangleCollision":false},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.00},
+		{"slidingFrictionCoef":1.22},
+		{"stribeckExponent":1.20},
+		{"stribeckVelMult":1.10},
+		{"treadCoef":1.00},
+
+		// advanced friction values
+		{"noLoadCoef":1.46},
+		{"loadSensitivitySlope":0.000085},
+		{"fullLoadCoef":0.57},
+		{"softnessCoef":0.99},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":25500},
+		{"wheelTreadBeamDeform":22000,"wheelTreadBeamStrength":26000},
+		{"wheelPeripheryBeamDeform":50000,"wheelPeripheryBeamStrength":55000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_235_40_18_wrc17":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameCompound",
+            "ctx":{
+				"size":"235/40R18",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Vector",
+					}
+				},
+				"compound":"FX"
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_18x8",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_235_40_18", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_235_40_18", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}]
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        // general settings
+        {"radius":0.325},
+        {"tireWidth":0.210},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*724","wheelSideBeamDamp":100},
+		{"wheelSideBeamSpringExpansion":442000,"wheelSideBeamDampExpansion":60},
+		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.98},
+
+		{"wheelReinfBeamSpring":42600,"wheelReinfBeamDamp":200},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.98},
+
+		{"wheelTreadBeamSpring":126000,"wheelTreadBeamDamp":75},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+
+		{"wheelTreadReinfBeamSpring":151000,"wheelTreadReinfBeamDamp":60},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+
+		{"wheelPeripheryBeamSpring":75000,"wheelPeripheryBeamDamp":75},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+
+		{"wheelPeripheryReinfBeamSpring":125000,"wheelPeripheryReinfBeamDamp":75},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+		// general tire values
+		{"nodeWeight":0.159},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.0},
+		{"treadCoef":0.10},
+		{"stribeckExponent":1.55},
+		{"stribeckVelMult":1.05},
+
+		// advanced friction values
+		{"noLoadCoef":2.00},
+		{"loadSensitivitySlope":0.000221},
+		{"fullLoadCoef":0.70},
+		{"softnessCoef":0.99},
+
+		// deform values
+		{"wheelSideBeamDeform":21000,"wheelSideBeamStrength":21500},
+		{"wheelTreadBeamDeform":21000,"wheelTreadBeamStrength":21000},
+		{"wheelPeripheryBeamDeform":45000,"wheelPeripheryBeamStrength":49000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_235_40_18_monte":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameCompound",
+            "ctx":{
+				"size":"235/40R18",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Rime",
+					}
+				},
+				"compound":"ALP"
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_18x8",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_235_40_18_f999", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_235_40_18_f999", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 29, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}]
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+		{"hasTire":true},
+		{"enableTireReinfBeams":false},
+		{"enableTireLbeams":true},
+		{"enableTireSideReinfBeams":false},
+		{"enableTreadReinfBeams":true},
+		{"enableTirePeripheryReinfBeams":true},
+		{"triangleCollision":false},
+
+		// general settings
+        {"radius":0.325},
+        {"tireWidth":0.210},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*685","wheelSideBeamDamp":120},
+		{"wheelSideBeamSpringExpansion":425000,"wheelSideBeamDampExpansion":60},
+		{"wheelSideTransitionZone":0.08,"wheelSideBeamPrecompression":0.982},
+
+		{"wheelReinfBeamSpring":42500,"wheelReinfBeamDamp":200},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.981},
+
+		{"wheelTreadBeamSpring":110000,"wheelTreadBeamDamp":85},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.981},
+
+		{"wheelTreadReinfBeamSpring":141000,"wheelTreadReinfBeamDamp":60},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.981},
+
+		{"wheelPeripheryBeamSpring":70000,"wheelPeripheryBeamDamp":65},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.980},
+
+		{"wheelPeripheryReinfBeamSpring":115000,"wheelPeripheryReinfBeamDamp":65},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.980},
+
+		// general tire values
+		{"nodeWeight":0.159},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.05},
+		{"treadCoef":0.48},
+		{"stribeckExponent":1.50},
+		{"stribeckVelMult":1.02},
+
+		// advanced friction values
+		{"noLoadCoef":1.95},
+		{"loadSensitivitySlope":0.000225},
+		{"fullLoadCoef":0.70},
+		{"softnessCoef":0.99},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":27000},
+		{"wheelTreadBeamDeform":22000,"wheelTreadBeamStrength":27000},
+		{"wheelPeripheryBeamDeform":68000,"wheelPeripheryBeamStrength":68000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_225_640_17":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameNoCompound",
+            "ctx":{
+				"size":"225/640R17",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Flux",
+					}
+				},
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_17x8",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_225_640_17", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_225_640_17", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 27, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}]
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+		{"hasTire":true},
+		{"enableTireReinfBeams":false},
+		{"enableTireLbeams":true},
+		{"enableTireSideReinfBeams":false},
+		{"enableTreadReinfBeams":true},
+		{"enableTirePeripheryReinfBeams":true},
+		{"triangleCollision":false},
+
+		// general settings
+		{"radius":0.320},
+		{"tireWidth":0.225},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*947","wheelSideBeamDamp":95},
+		{"wheelSideBeamSpringExpansion":395000,"wheelSideBeamDampExpansion":75},
+		{"wheelSideTransitionZone":0.06,"wheelSideBeamPrecompression":0.985},
+
+		{"wheelReinfBeamSpring":29000,"wheelReinfBeamDamp":185},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
+
+		{"wheelTreadBeamSpring":80000,"wheelTreadBeamDamp":75},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+
+		{"wheelTreadReinfBeamSpring":120000,"wheelTreadReinfBeamDamp":52},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+
+		{"wheelPeripheryBeamSpring":55000,"wheelPeripheryBeamDamp":45},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+
+		{"wheelPeripheryReinfBeamSpring":45000,"wheelPeripheryReinfBeamDamp":45},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+		// general tire values
+		{"nodeWeight":0.173},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"triangleCollision":false},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.10},
+		{"stribeckExponent":1.35},
+		{"stribeckVelMult":1.0},
+		{"treadCoef":0.60},
+
+		// advanced friction values
+		{"noLoadCoef":1.92},
+		{"loadSensitivitySlope":0.000251},
+		{"fullLoadCoef":0.60},
+		{"softnessCoef":1},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":24000},
+		{"wheelTreadBeamDeform":17000,"wheelTreadBeamStrength":18000},
+		{"wheelPeripheryBeamDeform":44000,"wheelPeripheryBeamStrength":44000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+},
+"Astral_wheels_R_205_620_17":{
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+            "txt":"ui.vehicleconfig.generic.tireNameNoCompound",
+            "ctx":{
+				"size":"205/620R17",
+				"type":{
+					"txt":"ui.vehicleconfig.information.type.brand Rear Tires",
+					"ctx":{
+						"brand":"ui.vehicleconfig.brand.Terrastride Flux",
+					}
+				},
+			}
+        },
+        "value":420,
+	},
+	"slotType" : "tire_R_17x8",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_tire_205_620_17", ["tire_RL", "wheel_RL"], [], {"pos":{"x": 0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+		["Astral_tire_205_620_17", ["tire_RR", "wheel_RR"], [], {"pos":{"x":-0.48, "y":0, "z":0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+	],
+	"variables": [
+		["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+		["$rearPSI", "range", "PSI", "Tires", 27, 5, 45, "Rear Tire Pressure", "rearPSI", {"stepDis":0.5}]
+	],
+	"pressureWheels": [
+		["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+		{"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+		{"hasTire":true},
+		{"enableTireReinfBeams":false},
+		{"enableTireLbeams":true},
+		{"enableTireSideReinfBeams":false},
+		{"enableTreadReinfBeams":true},
+		{"enableTirePeripheryReinfBeams":true},
+		{"triangleCollision":false},
+
+		// general settings
+		{"radius":0.310},
+		{"tireWidth":0.220},
+
+		// tire options
+		{"wheelSideBeamSpring":"$=$rearPSI*985","wheelSideBeamDamp":99},
+		{"wheelSideBeamSpringExpansion":411000,"wheelSideBeamDampExpansion":78},
+		{"wheelSideTransitionZone":0.06,"wheelSideBeamPrecompression":0.985},
+
+		{"wheelReinfBeamSpring":31500,"wheelReinfBeamDamp":195},
+		{"wheelReinfBeamDampCutoffHz":500,"wheelReinfBeamPrecompression":0.985},
+
+		{"wheelTreadBeamSpring":82000,"wheelTreadBeamDamp":75},
+		{"wheelTreadBeamDampCutoffHz":500,"wheelTreadBeamPrecompression":0.98},
+
+		{"wheelTreadReinfBeamSpring":127000,"wheelTreadReinfBeamDamp":56},
+		{"wheelTreadReinfBeamDampCutoffHz":500,"wheelTreadReinfBeamPrecompression":0.98},
+
+		{"wheelPeripheryBeamSpring":55500,"wheelPeripheryBeamDamp":45},
+		{"wheelPeripheryBeamDampCutoffHz":500,"wheelPeripheryBeamPrecompression":0.98},
+
+		{"wheelPeripheryReinfBeamSpring":45500,"wheelPeripheryReinfBeamDamp":45},
+		{"wheelPeripheryReinfBeamDampCutoffHz":500,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+		// general tire values
+		{"nodeWeight":0.167},
+		{"nodeMaterial":"|NM_RUBBER"},
+		{"triangleCollision":false},
+		{"pressurePSI":"$rearPSI"},
+		{"dragCoef":5},
+
+		// groundmodel friction multipliers
+		{"frictionCoef":1.0},
+		{"slidingFrictionCoef":1.10},
+		{"stribeckExponent":1.35},
+		{"stribeckVelMult":1.0},
+		{"treadCoef":0.60},
+
+		// advanced friction values
+		{"noLoadCoef":1.92},
+		{"loadSensitivitySlope":0.000251},
+		{"fullLoadCoef":0.58},
+		{"softnessCoef":1},
+
+		// deform values
+		{"wheelSideBeamDeform":22000,"wheelSideBeamStrength":24000},
+		{"wheelTreadBeamDeform":17000,"wheelTreadBeamStrength":18000},
+		{"wheelPeripheryBeamDeform":44000,"wheelPeripheryBeamStrength":44000},
+
+		// Cancel out brake properties before future wheel parts are loaded
+		{"brakeTorque":0},
+		{"parkingTorque":0},
+		{"enableBrakeThermals":false},
+		{"brakeDiameter":false},
+		{"brakeMass":false},
+		{"brakeType":false},
+		{"rotorMaterial":false},
+		{"brakeVentingCoef":false}
+	]
+}
+}

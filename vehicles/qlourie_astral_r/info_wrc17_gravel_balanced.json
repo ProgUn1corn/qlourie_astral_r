@@ -1,0 +1,40 @@
+{
+  "0-100 km/h":3.2,
+  "BoundingBox":[
+    [
+      -0.834,
+      -1.87,
+      -0.394
+    ],
+    [
+      1.058,
+      2.239,
+      1.527
+    ]
+  ],
+  "Config Type":"Rally",
+  "Configuration":"vehiclesData.configuration.qlourie_astral_r.wrc17_gravel_balanced",
+  "Description":"vehiclesData.description.qlourie_astral_r.wrc17_gravel_balanced",
+  "Drivetrain":"4WD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"Turbo",
+  "Off-Road Score":41,
+  "Performance Class":"8",
+  "Population":0,
+  "Power":380,
+  "PowerPeakRPM":"5950 - 8000",
+  "Propulsion":"ICE",
+  "Top Speed":57.22222222222222,
+  "Torque":450,
+  "TorquePeakRPM":"3850 - 6050",
+  "Transmission":"Sequential",
+  "Value":850005,
+  "Weight":1190,
+  "Weight/Power":3.1316,
+  "Years":{
+    "max":2021,
+    "min":2017
+  },
+  "defaultMultiPaintSetup":"Heritage WRT",
+  "vehicleSelectorSubGroup":"vehiclesData.vehicleSelectorSubGroup.Astral.WRC+"
+}

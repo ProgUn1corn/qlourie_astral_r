@@ -1,0 +1,304 @@
+{
+"Astral_frame": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Lightweight Mount",
+		"value":640
+	},
+	"slotType" : "Astral_frame",
+	"electrics":{
+		"customValues":[
+			["electricsName", "electricsDefault", "electricsFunction"],
+			["hoodLift", 0],
+			// Offset the 5 Hz pulse by 0.1 rad to keep transitions off common frame boundaries.
+			["astralHighbeam", 0, "$=$components.lights.safariFlash and 'max(electrics.highbeam, (electrics.engineMapNumber or 1) > 1 and electrics.ignitionLevel >= 2 and pwm(1, 5, 0.5, 0.1) or 0)' or 'electrics.highbeam'"],
+			// White lenses only. Manual high beams stay at normal brightness.
+			["astralHeadlightGlow", 0, "electrics.highbeam > 0 and 1 or max(3 * electrics.astralHighbeam, electrics.hazard, 0.3 * electrics.lowbeam)"],
+		],
+	},
+	"events":[
+		["id", "title", "desc"],
+		["hoodLatch", "Hood Latch", "Open or close hood", {
+			"onDown":"local e = electrics.values; local pod = controller.getControllerSafe('rallyLampLatch').getGroupState(); if e.hoodLift == 1 then e.hoodLift = 0; controller.getControllerSafe('hoodCoupler').tryAttachGroupImpulse() elseif pod == 'attached' or pod == 'desyncedAttached' then guihooks.message('vehicle.astral.hood.releasePodFirst', 3) else e.hoodLift = 1 end"
+		}],
+	],
+	"slots2"	: [
+		["name"              , "allowTypes"          , "denyTypes", "default"               , "description"],
+		["Astral_bumper_F"   , ["Astral_bumper_F"]   , []         , "Astral_bumper_F_wrc17" , "Front Bumper"],
+		["Astral_hood"       , ["Astral_hood"]       , []         , "Astral_hood_wrc17"     , "Hood"],
+		["Astral_fender_FL"  , ["Astral_fender_FL"]  , []         , "Astral_fender_FL_wrc17", "Front Left Fender"],
+		["Astral_fender_FR"  , ["Astral_fender_FR"]  , []         , "Astral_fender_FR_wrc17", "Front Right Fender"],
+		["Astral_headlight_L", ["Astral_headlight_L"], []         , "Astral_headlight_L"    , "Left Headlight"],
+		["Astral_headlight_R", ["Astral_headlight_R"], []         , "Astral_headlight_R"    , "Right Headlight"],
+		["Astral_rallylight" , ["Astral_rallylight"] , []         , "Astral_rallylight_no"  , "Auxiliary Light"   , {"coreSlot":true}]
+	],
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		// ["Astral_frame", ["Astral_frame"]]
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// --FRONT FRAME--
+		// mounting for arch and fender things
+		{"nodeWeight":4},
+		{"group":["Astral_frame"]},
+		["a88", -0.732, -1.365, 0.721, {"selfCollision":false}],
+		["a91",  0.732, -1.365, 0.721, {"selfCollision":false}],
+		// ["a93", -0.287, -1.9445, 0.669, {"selfCollision":false}],
+		// ["a94",  0, -1.89, 0.65],
+		// ["a95",  0.287, -1.9445, 0.669, {"selfCollision":false}],
+		{"collision":true},
+		{"selfCollision":true},
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --FRONT FRAME--
+		// front frame shape
+		{"optional":true},
+		{"beamSpring":4001000,"beamDamp":150},
+		{"beamDeform":10000,"beamStrength":"FLT_MAX"},
+		["a84", "a88"],
+		["a87", "a91"],
+		// front frame crossing
+		{"beamDeform":8500},
+		["a85", "a88"],
+		["a86", "a91"],
+		// front frame mount to body
+		{"beamSpring":4001000,"beamDamp":150},
+		{"beamDeform":15500},
+		["a88", "chs4r"],
+		["a88", "chs3r"],
+		["a88", "chsf"],
+		["a88", "a25"],
+		["a88", "a20"],
+		["a88", "a53"],
+		["a88", "a94"  , {"beamSpring":1001000,"beamDamp":100}],
+		// *
+		["a91", "chs4l"],
+		["a91", "chs3l"],
+		["a91", "chsf"],
+		["a91", "a26"],
+		["a91", "a23"],
+		["a91", "a54"],
+		["a91", "a94"  , {"beamSpring":1001000,"beamDamp":100}],
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+},
+"Astral_rallylight_no": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"No Additional Light",
+		"value":1000
+	},
+	"slotType" : "Astral_rallylight",
+	"components": {
+		"lights":{
+			"rallylight_rally2":"Astral_bumper_F_rally2_cap",
+			"rallylight_rally1":"Astral_bumper_F_rally1_cap",
+			"rallylight_wrc17":"Astral_bumper_F_wrc17_cap",
+		},
+	}
+}
+"Astral_rallylight": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Rally Lamp Pod",
+		"value":1000
+	},
+	"slotType" : "Astral_rallylight",
+	"controller":[
+		["fileName"],
+		["advancedCouplerControl", {"name":"rallyLampLatch"}],
+	],
+	"rallyLampLatch":{
+		"groupType":"autoCoupling",
+		"couplerNodes":[
+			["cid1", "cid2", "autoCouplingStrength", "autoCouplingRadius", "autoCouplingLockRadius", "autoCouplingSpeed", "couplingStartRadius", "breakGroup"],
+			["rlpinr", "fb1r", 8500, 0.015, 0.005, 0.1, 0.015, "hooddetach"],
+			["rlpinl", "fb1l", 8500, 0.015, 0.005, 0.1, 0.015, "hooddetach"],
+		],
+		"soundNode:":["rly1r"],
+		"attachSoundVolume":1, "detachSoundVolume":1,
+		"attachSoundEvent":"event:>Vehicle>Latches>Hood>modern_01_close",
+		"detachSoundEvent":"event:>Vehicle>Latches>Hood>modern_01_open_hood",
+		"openForceMagnitude":0, "openForceDuration":0,
+		"closeForceMagnitude":0, "closeForceDuration":0,
+	},
+	"triggers":[
+		["id", "label", "idRef:", "idX:", "idY:", "type", "size"],
+		// Follow the curved lamp face. All five hotspots operate the same pair of lower clips.
+		{"mesh":"Astral_rallylight"},
+		["lampPodOuterR", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":-0.300, "y":-2.004, "z":0.730}}],
+		["lampPodInnerR", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":-0.150, "y":-2.019, "z":0.730}}],
+		["lampPodCenter", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.000, "y":-2.026, "z":0.730}}],
+		["lampPodInnerL", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.150, "y":-2.019, "z":0.730}}],
+		["lampPodOuterL", "", "rly1r", "rly1l", "rly2r", "sphere", 0.092, {"baseTranslationGlobalRigid":{"x":0.300, "y":-2.004, "z":0.730}}],
+	],
+	"triggerEventLinks":[
+		["triggerId:triggers", "action", "targetEventId:events"],
+		["lampPodOuterR", "action0", "rallyLampLatch"],
+		["lampPodInnerR", "action0", "rallyLampLatch"],
+		["lampPodCenter", "action0", "rallyLampLatch"],
+		["lampPodInnerL", "action0", "rallyLampLatch"],
+		["lampPodOuterL", "action0", "rallyLampLatch"],
+	],
+	"events":[
+		["id", "title", "desc"],
+		["rallyLampLatch", "vehicle.astral.hood.podLatch", "vehicle.astral.hood.podLatch", {"onDown":"controller.getControllerSafe('rallyLampLatch').toggleGroup()"}],
+	],
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_rallylight", ["Astral_rlight"]]
+	],
+	"props": [
+		["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
+		// Upper pair: wide beam
+		["highbeam", "SPOTLIGHT", "rly1l", "rly2l", "rly2r", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":0.186, "y":-2.020, "z":0.742}, "deformGroup":"rll",
+			"baseRotationGlobal":{"x":0, "y":0, "z":176},
+			"lightIntensityCd":160200, "lightRange":600, "lightInnerAngle":22, "lightOuterAngle":75,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":false, "texSize":256,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.08,
+		}],
+		["highbeam", "SPOTLIGHT", "rly1r", "rly2r", "rly2l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":-0.186, "y":-2.020, "z":0.742}, "deformGroup":"rlr",
+			"baseRotationGlobal":{"x":0, "y":0, "z":184},
+			"lightIntensityCd":160200, "lightRange":600, "lightInnerAngle":22, "lightOuterAngle":75,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":false, "texSize":256,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.08,
+		}],
+		// Lower pair: long-range beam
+		["highbeam", "SPOTLIGHT", "rly1l", "rly2l", "rly2r", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":0.186, "y":-2.020, "z":0.707}, "deformGroup":"rll",
+			"baseRotationGlobal":{"x":0, "y":0, "z":176.5},
+			"lightIntensityCd":410112, "lightRange":1000, "lightInnerAngle":8, "lightOuterAngle":36,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":256,
+			"cookieName":"art/special/astral_rally_spot.png", "flareName":"vehicleHeadLightFlare", "flareScale":0.12,
+		}],
+		["highbeam", "SPOTLIGHT", "rly1r", "rly2r", "rly2l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":-0.186, "y":-2.020, "z":0.707}, "deformGroup":"rlr",
+			"baseRotationGlobal":{"x":0, "y":0, "z":183.5},
+			"lightIntensityCd":410112, "lightRange":1000, "lightInnerAngle":8, "lightOuterAngle":36,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":true, "texSize":256,
+			"cookieName":"art/special/astral_rally_spot.png", "flareName":"vehicleHeadLightFlare", "flareScale":0.12,
+		}],
+		// Bumper corner lights
+		["highbeam", "SPOTLIGHT", "fb4l", "fb3l", "fb1l", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":0.636, "y":-1.872, "z":0.426}, "baseRotationGlobal":{"x":-0.7, "y":0, "z":155}, "breakGroup":"fbl",
+			"disable":"$=not $components.lights.cornerLampMounts",
+			"lightIntensityCd":79500, "lightRange":300, "lightInnerAngle":42, "lightOuterAngle":64,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":false, "texSize":256,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.05,
+		}],
+		["highbeam", "SPOTLIGHT", "fb4r", "fb3r", "fb1r", {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, 0, 0, 0, 1, {
+			"baseTranslationGlobal":{"x":-0.636, "y":-1.872, "z":0.426}, "baseRotationGlobal":{"x":-0.7, "y":0, "z":205}, "breakGroup":"fbr",
+			"disable":"$=not $components.lights.cornerLampMounts",
+			"lightIntensityCd":79500, "lightRange":300, "lightInnerAngle":42, "lightOuterAngle":64,
+			"lightColor":{"r":255, "g":239, "b":219, "a":255}, "lightCastShadows":false, "texSize":256,
+			"cookieName":"art/special/BNG_LED_LightbarWide.dds", "flareName":"vehicleHeadLightFlare", "flareScale":0.05,
+		}],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_PLASTIC"},
+		// --RALLY LIGHT--
+		// light
+		{"nodeWeight":0.9},
+		{"group":["Astral_rlight"]},
+		["rly1r", -0.331, -2.00, 0.696, {"nodeWeight":0.55}],
+		["rly1l",  0.331, -2.00, 0.696, {"nodeWeight":0.55}],
+		["rly2r", -0.331, -2.00, 0.808],
+		["rly2l",  0.331, -2.00, 0.808],
+		// Lower mounting pins seat in the bumper at fb1r/fb1l.
+		{"nodeWeight":0.35, "group":"", "collision":false, "selfCollision":false},
+		["rlpinr", -0.381, -1.901, 0.693, {"tag":"astralPodPinR", "breakGroup":["rlr","fbr"], "breakGroupType":1}],
+		["rlpinl",  0.381, -1.901, 0.693, {"tag":"astralPodPinL", "breakGroup":["rll","fbl"], "breakGroupType":1}],
+		{"collision":true},
+		{"selfCollision":true},
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --RALLY LIGHT--
+		// light shape
+		{"beamSpring":351000,"beamDamp":50},
+		{"beamDeform":6500,"beamStrength":"FLT_MAX"},
+		["rly1r", "rly2r"],
+		["rly2r", "rly2l"],
+		["rly2l", "rly1l"],
+		["rly1l", "rly1r"],
+		// crossing
+		{"beamDeform":4500},
+		["rly1r", "rly2l"],
+		["rly1l", "rly2r"],
+		// rigidifier
+		{"beamDeform":3800},
+		["hd1", "rly1r", {"breakGroup":"rlr", "breakGroupType":1}],
+		["hd1", "rly2r", {"breakGroup":"rlr", "breakGroupType":1}],
+		["hd1", "rly1l", {"breakGroup":"rll", "breakGroupType":1}],
+		["hd1", "rly2l", {"breakGroup":"rll", "breakGroupType":1}],
+		// Pod brackets stay on the hood when the lower pins are released.
+		{"beamSpring":121000,"beamDamp":25},
+		{"beamDeform":2600,"beamStrength":8500},
+		{"breakGroup":"rlr"},
+		["rly2r", "hd5r"],
+		["rly2r", "hd3r"],
+		["rly2r", "hd1l"],
+		["rly2r", "hd1r"],
+		["rly1r", "hd3r"],
+		["rly1r", "hd1r"],
+		["rly1r", "hd1l"],
+		["rlpinr", "rly1r"],
+		["rlpinr", "rly2r"],
+		["rlpinr", "rly1l"],
+		// *
+		{"breakGroup":"rll"},
+		["rly2l", "hd5l"],
+		["rly2l", "hd3l"],
+		["rly2l", "hd1r"],
+		["rly2l", "hd1l"],
+		["rly1l", "hd3l"],
+		["rly1l", "hd1l"],
+		["rly1l", "hd1r"],
+		["rlpinl", "rly1l"],
+		["rlpinl", "rly2l"],
+		["rlpinl", "rly1r"],
+		{"breakGroup":""},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+	"triangles": [
+		["id1:", "id2:", "id3:"],
+		{"groundModel":"metal"},
+		// --RALLYLIGHT--
+		{"dragCoef":10},
+		{"liftCoef":0,"stallAngle":0}
+		["rly1r", "rly2l", "rly2r"],
+		["rly1r", "rly1l", "rly2l"],
+		["rly1r", "rly2r", "hd4r"],
+		["rly1l", "hd4l", "rly2l"],
+		["rly2r", "hd4l", "hd4r"],
+		["rly2r", "rly2l", "hd4l"],
+		{"dragCoef":0},
+		{"liftCoef":0,"stallAngle":0}
+	]
+	"components": {
+		"lights":{
+			"rallylight_rally2":"Astral_bumper_F_rally2_light",
+			"rallylight_rally1":"Astral_bumper_F_rally1_light",
+			"rallylight_wrc17":"Astral_bumper_F_wrc17_light",
+		},
+	}
+}
+}

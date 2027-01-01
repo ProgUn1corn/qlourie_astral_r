@@ -1,0 +1,404 @@
+{
+"Astral_transmission_sequential_6": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"6-Speed Sequential",
+	}
+	"slotType" : "Astral_transmission",
+	"slots2": [
+		["name"                 , "allowTypes"             , "denyTypes", "default"                     , "description"],
+		["Astral_finaldrive", ["Astral_finaldrive"], [], "Astral_finaldrive_15_67", "Final Drive", {"coreSlot":true}],
+		["Astral_transfercase"  , ["Astral_transfercase"]  , []         , "Astral_differential_center_e", "Transfer Case"],
+		["Astral_differential_F", ["Astral_differential_F"], []         , "Astral_differential_F_race"  , "Front Differential"],
+		["Astral_flywheel"      , ["Astral_flywheel"]      , []         , "Astral_flywheel"             , "Flywheel"          , {"coreSlot":true}],
+		["Astral_gearratio_6"   , ["Astral_gearratio_6"]   , []         , "Astral_gearratio_6_A_wrc17"  , "Gear Ratios"       , {"coreSlot":true}],
+	],
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_engine_transmission", ["Astral_engine","Astral_transmission"]],
+	],
+	"gearbox": {
+		"uiName":"Gearbox",
+		"friction": 1.85,
+		"dynamicFriction":0.00098,
+		"torqueLossCoef": 0.025,
+		"gearboxNode:":["ftra"],
+		"gearWhineCoefsInput":  [1.35, 0.00, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+		"gearWhineCoefsOutput": [0.00, 0.00, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
+		"gearWhineInputEvent": "event:>Vehicle>Transmission>straight_01>twine_in_race_sq",
+		"gearWhineOutputEvent": "event:>Vehicle>Transmission>straight_01>twine_out_race_sq",
+		"forwardInputPitchCoef": 0.63,
+		"forwardOutputPitchCoef": 0.69,
+		"reverseInputPitchCoef": 0.69,
+		"reverseOutputPitchCoef": 0.69,
+	},
+	"clutch": {
+		"clutchFreePlay":0.69,
+		"lockSpringCoef":0.25,
+	},
+	"vehicleController":{
+        "shiftDownRPMOffsetCoef":1.20,
+        "aggressionHoldOffThrottleDelay":3,
+		"shiftLogicName":"astralSequential",
+		"clutchLaunchStartRPM": 3000,
+		"clutchLaunchTargetRPM": 2000,
+		"ignitionCutTime": 0.050,
+	},
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"collision":true},
+		{"selfCollision":true},
+		// --FRONT DRIVETRAIN--
+		{"group":["Astral_transmission"]},
+		{"nodeWeight":21},
+		["ftra", 0.198, -1.366, 0.251, {"selfCollision":false}],
+		{"nodeWeight":9},
+		["ftrar", -0.245, -1.29, 0.196, {"selfCollision":false}],
+		["ftral",  0.245, -1.29, 0.196, {"selfCollision":false}],
+		// engine mount
+		{"engineGroup":""},
+		{"nodeWeight":5},
+		["em1l", 0.365, -1.371, 0.352, {"selfCollision":false}],
+		{"group":""},
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"deformLimitExpansion":1.2},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --FRONT DRIVETRAIN--
+		// gearbox
+		{"deformGroup":["gearbox"], "deformationTriggerRatio":0.001},
+		{"beamSpring":8501500,"beamDamp":450},
+		{"beamDeform":42000,"beamStrength":"FLT_MAX"},
+		["ftra", "eg0"],
+		["ftra", "eg1"],
+		["ftra", "eg2"],
+		["ftra", "eg3"],
+		["ftra", "eg4"],
+		["ftra", "eg5"],
+		["ftra", "eg6"],
+		["ftra", "eg7"],
+		// diff
+		{"beamSpring":6501500,"beamDamp":450},
+		{"beamDeform":38000,"beamStrength":"FLT_MAX"},
+		["ftral", "ftrar"],
+		["ftra" , "ftrar"],
+		["ftra" , "ftral"],
+		// Mount to engine
+		["ftrar", "eg0"],
+		["ftrar", "eg3"],
+		["ftrar", "eg4"],
+		["ftrar", "eg7"],
+		// *
+		["ftral", "eg1"],
+		["ftral", "eg2"],
+		["ftral", "eg5"],
+		["ftral", "eg6"],
+		{"deformGroup":""},
+		// engine mount node
+		{"beamSpring":4501000,"beamDamp":150},
+		{"beamDeform":60000,"beamStrength":"FLT_MAX"},
+		["em1l", "ftra"],
+		["em1l", "eg0"],
+		["em1l", "eg1"],
+		["em1l", "eg2"],
+		["em1l", "eg3"],
+		["em1l", "eg4"],
+		["em1l", "eg5"],
+		["em1l", "eg6"],
+		["em1l", "eg7"],
+		{"deformGroup":[""], "deformationTriggerRatio":""},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["frictionClutch", "clutch", "mainEngine", 1],
+		["sequentialGearbox", "gearbox", "clutch", 1],
+	],
+},
+"Astral_transmission_sequential_5": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"5-Speed Sequential",
+	}
+	"slotType" : "Astral_transmission",
+	"slots2": [
+		["name"                 , "allowTypes"             , "denyTypes", "default"                          , "description"],
+		["Astral_finaldrive", ["Astral_finaldrive"], [], "Astral_finaldrive_15_62", "Final Drive", {"coreSlot":true}],
+		["Astral_transfercase"  , ["Astral_transfercase"]  , []         , "Astral_differential_center_locked", "Transfer Case"],
+		["Astral_differential_F", ["Astral_differential_F"], []         , "Astral_differential_F_race"       , "Front Differential"],
+		["Astral_flywheel"      , ["Astral_flywheel"]      , []         , "Astral_flywheel"                  , "Flywheel"          , {"coreSlot":true}],
+		["Astral_gearratio_5"   , ["Astral_gearratio_5"]   , []         , "Astral_gearratio_5_A_rally2"      , "Gear Ratios"       , {"coreSlot":true}],
+	],
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_engine_transmission", ["Astral_engine","Astral_transmission"]],
+	],
+	"gearbox": {
+		"uiName":"Gearbox",
+		"friction": 1.65,
+		"dynamicFriction":0.00078,
+		"torqueLossCoef": 0.025,
+		"gearboxNode:":["ftra"],
+		"gearWhineCoefsInput":  [1.35, 0.00, 1.35, 1.35, 1.35, 1.35, 1.35],
+		"gearWhineCoefsOutput": [0.00, 0.00, 1.35, 1.35, 1.35, 1.35, 1.35],
+		"gearWhineInputEvent": "event:>Vehicle>Transmission>straight_01>twine_in_race_sq",
+		"gearWhineOutputEvent": "event:>Vehicle>Transmission>straight_01>twine_out_race_sq",
+		"forwardInputPitchCoef": 0.63,
+		"forwardOutputPitchCoef": 0.69,
+		"reverseInputPitchCoef": 0.69,
+		"reverseOutputPitchCoef": 0.69,
+	},
+	"clutch": {
+		"clutchFreePlay":0.69,
+		"lockSpringCoef":0.25,
+	},
+	"vehicleController":{
+        "shiftDownRPMOffsetCoef":1.20,
+        "aggressionHoldOffThrottleDelay":3,
+		"shiftLogicName":"astralSequential",
+		"clutchLaunchStartRPM": 3000,
+		"clutchLaunchTargetRPM": 2000,
+		"ignitionCutTime": 0.055,
+	},
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"nodeMaterial":"|NM_METAL"},
+		{"collision":true},
+		{"selfCollision":true},
+		// --FRONT DRIVETRAIN--
+		{"group":["Astral_transmission"]},
+		{"nodeWeight":21},
+		["ftra", 0.254, -1.372, 0.241, {"selfCollision":false}],
+		{"nodeWeight":9},
+		["ftrar", -0.245, -1.29, 0.196, {"selfCollision":false}],
+		["ftral",  0.245, -1.29, 0.196, {"selfCollision":false}],
+		// engine mount
+		{"engineGroup":""},
+		{"nodeWeight":5},
+		["em1l", 0.365, -1.371, 0.352, {"selfCollision":false}],
+		{"group":""},
+	],
+	"beams": [
+		["id1:", "id2:"],
+		{"deformLimitExpansion":1.2},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		// --FRONT DRIVETRAIN--
+		// gearbox
+		{"deformGroup":["gearbox"], "deformationTriggerRatio":0.001},
+		{"beamSpring":8501500,"beamDamp":450},
+		{"beamDeform":42000,"beamStrength":"FLT_MAX"},
+		["ftra", "eg0"],
+		["ftra", "eg1"],
+		["ftra", "eg2"],
+		["ftra", "eg3"],
+		["ftra", "eg4"],
+		["ftra", "eg5"],
+		["ftra", "eg6"],
+		["ftra", "eg7"],
+		// diff
+		{"beamSpring":6501500,"beamDamp":450},
+		{"beamDeform":38000,"beamStrength":"FLT_MAX"},
+		["ftral", "ftrar"],
+		["ftra" , "ftrar"],
+		["ftra" , "ftral"],
+		// Mount to engine
+		["ftrar", "eg0"],
+		["ftrar", "eg3"],
+		["ftrar", "eg4"],
+		["ftrar", "eg7"],
+		// *
+		["ftral", "eg1"],
+		["ftral", "eg2"],
+		["ftral", "eg5"],
+		["ftral", "eg6"],
+		{"deformGroup":""},
+		// engine mount node
+		{"beamSpring":4501000,"beamDamp":150},
+		{"beamDeform":60000,"beamStrength":"FLT_MAX"},
+		["em1l", "ftra"],
+		["em1l", "eg0"],
+		["em1l", "eg1"],
+		["em1l", "eg2"],
+		["em1l", "eg3"],
+		["em1l", "eg4"],
+		["em1l", "eg5"],
+		["em1l", "eg6"],
+		["em1l", "eg7"],
+		{"deformGroup":[""], "deformationTriggerRatio":""},
+		{"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+		{"beamSpring":false,"beamDamp":false,"beamDeform":false,"beamStrength":false},
+		{"beamLimitSpring":"","beamLimitDamp":"","beamLimitDampRebound":""},
+	],
+	"powertrain" : [
+		["type", "name", "inputName", "inputIndex"],
+		["frictionClutch", "clutch", "mainEngine", 1],
+		["sequentialGearbox", "gearbox", "clutch", 1],
+	],
+},
+"Astral_gearratio_5_A_rally2": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"Rally2",
+				"name":"ui.vehicleconfig.information.name.Type A",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_5",
+	"components": {
+		"gearSet":"A"
+	},
+	"gearbox": {
+		"gearRatios":[-2.968, 0, 3.762, 2.690, 1.961, 1.490, 1.189],
+	},
+},
+"Astral_gearratio_5_B_rally2": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"Rally2",
+				"name":"ui.vehicleconfig.information.name.Type B",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_5",
+	"components": {
+		"gearSet":"B"
+	},
+	"gearbox": {
+		"gearRatios":[-2.968, 0, 3.600, 2.450, 1.758, 1.383, 1.114],
+	},
+},
+"Astral_gearratio_5_rx3": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"RX3",
+	}
+	"slotType" : "Astral_gearratio_5",
+	"gearbox": {
+		"gearRatios":[-2.968, 0, 4.024, 2.934, 2.181, 1.658, 1.323],
+	},
+},
+"Astral_gearratio_5_A_rally1": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"Rally1",
+				"name":"ui.vehicleconfig.information.name.Type A",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_5",
+	"components": {
+		"gearSet":"A"
+	},
+	"gearbox": {
+		"gearRatios":[-3.298, 0, 4.186, 2.991, 2.182, 1.730, 1.323],
+	},
+},
+"Astral_gearratio_5_B_rally1": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"Rally1",
+				"name":"ui.vehicleconfig.information.name.Type B",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_5",
+	"components": {
+		"gearSet":"B"
+	},
+	"gearbox": {
+		"gearRatios":[-3.298, 0, 4.186, 2.872, 2.109, 1.592, 1.222],
+	},
+},
+"Astral_gearratio_6_A_wrc17": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"WRC+",
+				"name":"ui.vehicleconfig.information.name.Type A",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_6",
+	"components": {
+		"gearSet":"A"
+	},
+	"gearbox": {
+		"gearRatios":[-2.966, 0, 3.515, 2.860, 2.295, 1.848, 1.491, 1.218],
+	},
+},
+"Astral_gearratio_6_B_wrc17": {
+	"information":{
+		"authors":"Un1corn",
+		"name": {
+			"txt":"ui.vehicleconfig.generic.Astral.prefixedName",
+			"ctx":{
+				"prefix":"WRC+",
+				"name":"ui.vehicleconfig.information.name.Type B",
+			},
+		},
+	}
+	"slotType" : "Astral_gearratio_6",
+	"components": {
+		"gearSet":"B"
+	},
+	"gearbox": {
+		"gearRatios":[-2.966, 0, 3.385, 2.680, 2.038, 1.651, 1.350, 1.114],
+	},
+},
+"Astral_gearratio_6_A_wrc": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"WRC",
+	}
+	"slotType" : "Astral_gearratio_6",
+	"components": {
+		"gearSet":"A"
+	},
+	"gearbox": {
+		"gearRatios":[-3.001, 0, 3.492, 2.842, 2.280, 1.837, 1.482, 1.210],
+	},
+},
+"Astral_gearratio_6_B_rx": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"RX1",
+	}
+	"slotType" : "Astral_gearratio_6",
+	"gearbox": {
+		"gearRatios":[-2.97, 0, 3.24, 2.599, 2.086, 1.69, 1.382, 1.141],
+	},
+},
+"Astral_flywheel": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"Race Flywheel",
+		"value":150,
+	},
+	"slotType" : "Astral_flywheel",
+	"clutch": {
+		"uiName":"Clutch",
+		"additionalEngineInertia":0.0265,
+		"clutchMass":3.25,
+	},
+},
+}

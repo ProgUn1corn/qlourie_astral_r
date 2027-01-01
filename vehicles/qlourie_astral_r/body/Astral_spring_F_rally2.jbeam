@@ -1,0 +1,422 @@
+{
+"Astral_spring_F_rally2_tarmac_375": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"37.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f499", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":37500,
+			"lengthF":0.060,
+		},
+	}
+},
+"Astral_spring_F_rally2_tarmac_425": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"42.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":42500,
+			"lengthF":0.050,
+		},
+	}
+},
+"Astral_spring_F_rally2_tarmac_475": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"47.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":47500,
+			"lengthF":0.043,
+		},
+	}
+},
+"Astral_spring_F_rally2_tarmac_525": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"52.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+		"components": {
+		"springs":{
+			"kF":52500,
+			"lengthF":0.036,
+		},
+	}
+},
+"Astral_spring_F_rally2_tarmac_575": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"57.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":57500,
+			"lengthF":0.031,
+		},
+	}
+},
+"Astral_spring_F_rally2_tarmac_625": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"62.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_tarmac",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f4", ["Astral_spring_F"]],
+		["Astral_helper_f4", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.6},
+		{"selfCollision":false},
+		["fhe1r", -0.593, -1.267, 0.562],
+		["fhe1l",  0.593, -1.267, 0.562],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":62500,
+			"lengthF":0.027,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_172": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"17.2N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f399", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":17200,
+			"lengthF":0.099,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_185": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"18.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":18500,
+			"lengthF":0.082,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_21": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"21.0N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":21000,
+			"lengthF":0.062,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_235": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"23.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":23500,
+			"lengthF":0.045,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_26": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"26.0N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":26000,
+			"lengthF":0.033,
+		},
+	}
+},
+"Astral_spring_F_rally2_gravel_285": {
+	"information":{
+		"authors":"Un1corn",
+		"name":"28.5N/mm",
+		"value":3200,
+	},
+	"slotType" : "Astral_spring_F_rally2_gravel",
+	"flexbodies": [
+		["mesh", "[group]:", "nonFlexMaterials"],
+		["Astral_spring_f3", ["Astral_spring_F"]],
+		["Astral_helper_f3", ["Astral_helper_F"]],
+	],
+	"nodes": [
+		["id", "posX", "posY", "posZ"],
+		{"frictionCoef":0.5},
+		{"collision":true},
+		{"selfCollision":true},
+		{"nodeMaterial":"|NM_METAL"},
+		// helper spring collar
+		{"group":["Astral_spring_F","Astral_helper_F"]},
+		{"nodeWeight":0.8},
+		{"selfCollision":false},
+		["fhe1r", -0.605, -1.301, 0.369],
+		["fhe1l",  0.605, -1.301, 0.369],
+		{"group":[""]},
+		{"collision":true},
+		{"selfCollision":true}
+	],
+	"components": {
+		"springs":{
+			"kF":28500,
+			"lengthF":0.022,
+		},
+	}
+}
+}
